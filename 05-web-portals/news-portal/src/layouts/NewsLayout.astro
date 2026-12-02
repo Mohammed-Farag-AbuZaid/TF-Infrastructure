@@ -96,6 +96,14 @@ const updated = new Date(dataMeta.fetchedAt).toISOString().slice(0, 10);
             >{t(lang, 'lang.switch')}</a>
           )}
           <a
+            href={href(lang, '/calendar')}
+            class="hidden sm:inline-flex items-center text-[13px] font-medium text-tf-muted hover:text-tf-ink transition"
+          >{lang === 'ar' ? 'التقويم' : 'Calendar'}</a>
+          <a
+            href="https://guides.tfunions.com/ask"
+            class="hidden sm:inline-flex items-center text-[13px] font-medium text-tf-accent-text hover:underline transition"
+          >{lang === 'ar' ? 'المستشار الذكي' : 'Ask Advisor'}</a>
+          <a
             href="https://www.tfunions.com"
             class="hidden sm:inline-flex items-center text-[13px] font-medium text-tf-muted hover:text-tf-ink transition"
           >{t(lang, 'nav.foundation')}</a>
@@ -115,6 +123,8 @@ const updated = new Date(dataMeta.fetchedAt).toISOString().slice(0, 10);
       <div class="max-w-[1100px] mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
         <span data-tf-copy={`news_footer${lang === 'ar' ? '_ar' : ''}.note`}>{t(lang, 'footer.note')}</span>
         <div class="flex flex-wrap items-center gap-5">
+          <a href={href(lang, '/calendar')}>{lang === 'ar' ? 'التقويم' : 'Calendar'}</a>
+          <a href="https://guides.tfunions.com/ask">{lang === 'ar' ? 'المستشار الذكي' : 'Ask Advisor'}</a>
           <a href="https://www.tfunions.com">Foundation</a>
           <a href="https://guides.tfunions.com">Guides</a>
           <a href="https://connect.tfunions.com">Connect</a>

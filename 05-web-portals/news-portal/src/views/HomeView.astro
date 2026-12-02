@@ -86,6 +86,9 @@ const ld = {
     <a href={href(lang, '/must-know')} class="h-9 px-3.5 inline-flex items-center rounded-tf-pill bg-tf-surface border border-tf-border hover:border-tf-brand text-[13px] font-medium transition">
       {t(lang, 'must.title')}
     </a>
+    <a href={href(lang, '/calendar')} class="h-9 px-3.5 inline-flex items-center rounded-tf-pill bg-tf-accent-soft border border-tf-accent-border hover:border-tf-brand text-[13px] font-medium text-tf-accent-text transition">
+      {lang === 'ar' ? 'تقويم الاستعداد للمنح' : 'Predictive Prep Calendar'}
+    </a>
   </section>
 
   <script type="application/json" id="opp-dates" set:html={dates}></script>

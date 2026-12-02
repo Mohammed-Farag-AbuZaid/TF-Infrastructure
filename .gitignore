@@ -3,6 +3,7 @@ dist/
 !packages/tokens/dist/
 !packages/tokens/dist/**
 .astro/
+.wrangler/
 .env
 *.local
 baserow-provisioned.json

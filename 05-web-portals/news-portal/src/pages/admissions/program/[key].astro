@@ -1,6 +1,7 @@
 ---
 import NewsLayout from '../../../layouts/NewsLayout.astro';
 import { programs, qsLabel, type Program } from '../../../lib/data';
+import peerInsightsRaw from '../../../data/generated/peer-insights.json';
 
 export function getStaticPaths() {
   return programs.map((program) => ({
@@ -16,6 +17,16 @@ interface Props {
 const { program } = Astro.props;
 const covLabel =
   program.coverage === 'full' ? 'Full funding' : program.coverage === 'partial' ? 'Partial funding' : 'Funding';
+const piMap = (peerInsightsRaw as any)?.by_target_id || {};
+const progLow = program.name.toLowerCase();
+const peerInsight =
+  piMap[`prog:${program.key}`] ||
+  Object.values(piMap).find((x: any) => {
+    const tid = String(x?.target_id || '');
+    if (!tid.startsWith('prog:')) return false;
+    const slugWord = tid.replace('prog:', '').split('-')[0];
+    return slugWord.length >= 3 && (program.key.includes(slugWord) || progLow.includes(slugWord));
+  });
 ---
 <NewsLayout
   title={`${program.name} — Funding Program`}
@@ -64,5 +75,27 @@ const covLabel =
         ))}
       </div>
     </section>
+
+    {peerInsight && (
+      <section class="mt-8 bg-tf-surface border border-tf-border rounded-tf-card p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-tf-border">
+          <h2 class="font-display text-[19px] font-bold text-tf-ink">Egyptian Student Peer Reality</h2>
+          <span class="tf-serial-chip">Community Wisdom · Egypt</span>
+        </div>
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-5 text-[13.5px]">
+          <ul class="space-y-2 text-tf-ink list-disc ps-4">
+            {(peerInsight.tips_en || []).map((tip: string) => <li>{tip}</li>)}
+          </ul>
+          <ul dir="rtl" class="space-y-2 text-tf-ink list-disc ps-4">
+            {(peerInsight.tips_ar || []).map((tip: string) => <li>{tip}</li>)}
+          </ul>
+        </div>
+        {peerInsight.egypt_quirks_ar && (
+          <div dir="rtl" class="mt-4 p-3.5 rounded-tf-input bg-tf-signal-soft/75 border border-tf-signal/25 text-[13px] text-tf-ink">
+            <strong>ملاحظة خاصة بالطلاب المصريين:</strong> {peerInsight.egypt_quirks_ar}
+          </div>
+        )}
+      </section>
+    )}
   </article>
 </NewsLayout>

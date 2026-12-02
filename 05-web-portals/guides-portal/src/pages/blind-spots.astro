@@ -1,0 +1,248 @@
+---
+import GuidesLayout from '../layouts/GuidesLayout.astro';
+import blindSpotsRaw from '../data/generated/blind-spots.json';
+import mythsRaw from '../data/generated/myth-busters.json';
+import calendarRaw from '../data/generated/opportunity-calendar.json';
+
+const ragApiUrl = import.meta.env.PUBLIC_RAG_API_URL || 'https://n8n.tfunions.com/tf-rag';
+const bsJson = JSON.stringify(blindSpotsRaw);
+const mythsJson = JSON.stringify(mythsRaw);
+const calJson = JSON.stringify(calendarRaw);
+---
+<GuidesLayout title="5-Tap Unknown Unknowns Radar — TF Guides" backHref="/" backLabel="All workbooks">
+  <main id="bs-root" class="max-w-[1160px] mx-auto px-4 sm:px-6 mt-7 mb-16">
+    <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-tf-border">
+      <div class="max-w-[66ch]">
+        <div class="tf-ledger-line !mt-0 !mb-3 print:hidden">
+          <span class="tf-ledger-line__label">Diagnostic Engine</span>
+        </div>
+        <h1 class="font-display text-[clamp(1.75rem,3.2vw,2.45rem)] font-bold leading-[1.12] text-tf-ink" id="bs-h1">
+          5-Tap Unknown Unknowns Radar
+        </h1>
+        <p class="mt-2.5 text-[15px] leading-[1.65] text-tf-muted" id="bs-sub">
+          Tell us where you are in Egypt right now. Surface the exact bureaucracy traps, hidden fee waivers, and early deadlines that 12,000+ students wished they had known 6 months earlier.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 print:hidden">
+        <div class="inline-flex p-0.5 bg-tf-sunken border border-tf-border rounded-lg" role="group" aria-label="Language switch">
+          <button type="button" id="bs-lang-en" class="px-3 py-1.5 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border">English</button>
+          <button type="button" id="bs-lang-ar" class="px-3 py-1.5 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink">العربية</button>
+        </div>
+        <button type="button" id="bs-pdf-btn" class="h-9 px-4 rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition cursor-pointer">
+          Print / Save Blueprint A4
+        </button>
+      </div>
+    </div>
+
+    <section class="mt-6 grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-6 items-start">
+      <!-- 5-Tap Persona Selector -->
+      <aside class="bg-tf-surface border border-tf-border rounded-tf-card p-6 space-y-4 print:hidden">
+        <div class="font-display text-[17px] font-semibold text-tf-ink" id="bs-form-title">Your 5-Tap Student Profile</div>
+
+        <div>
+          <label for="p-system" class="block text-[12.5px] font-medium text-tf-muted mb-1">1. Education System</label>
+          <select id="p-system" class="w-full h-10 px-3 rounded-tf-input bg-tf-canvas border border-tf-border text-[13.5px] text-tf-ink focus:border-tf-brand focus:outline-none">
+            <option value="STEM">STEM Egypt</option>
+            <option value="Thanaweya">Thanaweya Amma</option>
+            <option value="Azhar">Al-Azhar</option>
+            <option value="IG">IGCSE / American</option>
+            <option value="University">Egyptian University (Public / National / Private)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="p-stage" class="block text-[12.5px] font-medium text-tf-muted mb-1">2. Academic Stage</label>
+          <select id="p-stage" class="w-full h-10 px-3 rounded-tf-input bg-tf-canvas border border-tf-border text-[13.5px] text-tf-ink focus:border-tf-brand focus:outline-none">
+            <option value="G10-G11">Grade 10–11 (Early High School)</option>
+            <option value="G12">Grade 12 / Senior Year</option>
+            <option value="Undergrad Y1-Y2">University Year 1–2</option>
+            <option value="Undergrad Y3-Y5">University Year 3–5</option>
+            <option value="Grad">Fresh Graduate</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="p-eng" class="block text-[12.5px] font-medium text-tf-muted mb-1">3. English &amp; Test Budget</label>
+          <select id="p-eng" class="w-full h-10 px-3 rounded-tf-input bg-tf-canvas border border-tf-border text-[13.5px] text-tf-ink focus:border-tf-brand focus:outline-none">
+            <option value="A2-B1 Zero Budget">Beginner / Intermediate (Zero test budget)</option>
+            <option value="B2 Ready">Upper-Intermediate B2 (Preparing IELTS/DET)</option>
+            <option value="C1 Certified">Advanced / Already tested (IELTS 7.0+)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="p-goal" class="block text-[12.5px] font-medium text-tf-muted mb-1">4. Primary 12-Month Goal</label>
+          <select id="p-goal" class="w-full h-10 px-3 rounded-tf-input bg-tf-canvas border border-tf-border text-[13.5px] text-tf-ink focus:border-tf-brand focus:outline-none">
+            <option value="Global Scholarships & Financial Aid">Fully Funded Global Scholarships</option>
+            <option value="Research & ISEF / Olympiads">Scientific Research, ISEF &amp; Olympiads</option>
+            <option value="Tech Internships & Career">Tech Internships, ITI/DEPI &amp; Freelancing</option>
+            <option value="Masters / PhD Abroad">Masters / Graduate Study Abroad</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="p-blocker" class="block text-[12.5px] font-medium text-tf-muted mb-1">5. Biggest Bottleneck Right Now</label>
+          <select id="p-blocker" class="w-full h-10 px-3 rounded-tf-input bg-tf-canvas border border-tf-border text-[13.5px] text-tf-ink focus:border-tf-brand focus:outline-none">
+            <option value="fees budget dollar">Application fees / No USD card / Test cost</option>
+            <option value="gpa average score">Average GPA or non-STEM background</option>
+            <option value="military visa paperwork">Military permit / Enrollment freeze / Visas</option>
+            <option value="lost overwhelmed reject">Feeling lost, behind peers, or post-rejection</option>
+            <option value="cv empty cold email">Empty CV / Finding mentors or internships</option>
+          </select>
+        </div>
+      </aside>
+
+      <!-- Matched Diagnostic Results -->
+      <div class="space-y-6">
+        <div class="bg-tf-surface border border-tf-border rounded-tf-card p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-tf-border">
+            <h2 class="font-display text-[20px] font-bold text-tf-ink" id="bs-res-head">Matched Critical Blind Spots</h2>
+            <span class="tf-serial-chip" id="bs-match-count">0 traps surfaced</span>
+          </div>
+          <div id="bs-cards" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="bg-tf-surface border border-tf-border rounded-tf-card p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-tf-border">
+            <h2 class="font-display text-[19px] font-bold text-tf-ink" id="bs-cal-head">Start-Preparing-Now Trigger Radar (2–3 Months Ahead)</h2>
+            <a href="/myths" class="text-[12.5px] font-medium text-tf-brand hover:underline print:hidden">See debunked myths →</a>
+          </div>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-start text-[13px] border-collapse">
+              <thead>
+                <tr class="bg-tf-sunken text-tf-brand">
+                  <th class="p-2.5 text-start font-mono text-[12px]">Prep Window</th>
+                  <th class="p-2.5 text-start font-mono text-[12px]">Peak Months</th>
+                  <th class="p-2.5 text-start">Program / Opportunity</th>
+                  <th class="p-2.5 text-start font-mono text-[12px]">Student Signals</th>
+                </tr>
+              </thead>
+              <tbody id="bs-cal-body" class="divide-y divide-tf-border"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="application/json" id="bs-data" set:html={bsJson}></script>
+  <script type="application/json" id="myths-data" set:html={mythsJson}></script>
+  <script type="application/json" id="cal-data" set:html={calJson}></script>
+  <script is:inline define:vars={{ ragApiUrl }}>
+    const bsList = JSON.parse(document.getElementById('bs-data').textContent || '[]');
+    const calList = JSON.parse(document.getElementById('cal-data').textContent || '[]');
+    let lang = 'en';
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function computeMatches() {
+      const sys = document.getElementById('p-system').value;
+      const stg = document.getElementById('p-stage').value;
+      const eng = document.getElementById('p-eng').value;
+      const goal = document.getElementById('p-goal').value;
+      const blk = document.getElementById('p-blocker').value;
+      const qTokens = `${sys} ${stg} ${eng} ${goal} ${blk}`.toLowerCase().split(/[\s/&,-]+/).filter((w) => w.length >= 2);
+
+      const scored = bsList.map((b) => {
+        const hay = `${b.title_en} ${b.title_ar} ${b.trap_en} ${b.trap_ar} ${(b.match_systems || []).join(' ')} ${(b.match_stages || []).join(' ')} ${(b.match_goals || []).join(' ')}`.toLowerCase();
+        let sc = b.priority === 'critical' ? 4 : b.priority === 'high' ? 2 : 1;
+        qTokens.forEach((t) => { if (hay.includes(t)) sc += 3; });
+        return { sc, b };
+      }).sort((a, b) => b.sc - a.sc);
+
+      const topBs = scored.slice(0, 6).map((x) => x.b);
+      const isAr = lang === 'ar';
+      document.getElementById('bs-root').setAttribute('dir', isAr ? 'rtl' : 'ltr');
+      document.getElementById('bs-h1').textContent = isAr ? 'رادار النقاط العمياء والمعلومات الخفية (5 نقرات)' : '5-Tap Unknown Unknowns Radar';
+      document.getElementById('bs-sub').textContent = isAr
+        ? 'حدّد مسارك الدراسي الآن لنكشف لك الفخاخ الإدارية وأسرار الإعفاءات والمواعيد التي تمنى آلاف الطلاب معرفتها قبل التقديم بـ 6 أشهر.'
+        : 'Tell us where you are in Egypt right now. Surface the exact bureaucracy traps, hidden fee waivers, and early deadlines that 12,000+ students wished they had known 6 months earlier.';
+      document.getElementById('bs-res-head').textContent = isAr ? 'أهم النقاط العمياء المناسبة لملفك' : 'Matched Critical Blind Spots';
+      document.getElementById('bs-cal-head').textContent = isAr ? 'رادار الاستعداد المبكر للفرص (قبل الموعد بـ 2–3 شهور)' : 'Start-Preparing-Now Trigger Radar (2–3 Months Ahead)';
+      document.getElementById('bs-match-count').textContent = isAr ? `${topBs.length} نقطة مكتشفة` : `${topBs.length} blind spots surfaced`;
+
+      const wrap = document.getElementById('bs-cards');
+      wrap.innerHTML = topBs.map((b, i) => {
+        const prio = (b.priority || 'high').toUpperCase();
+        const badgeCls = prio === 'CRITICAL' ? 'bg-tf-danger-soft text-tf-danger border-tf-danger/30' : 'bg-tf-signal-soft text-tf-signal border-tf-signal/30';
+        return `
+          <div class="p-4 rounded-tf-card border border-tf-border bg-tf-canvas/60 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11.5px] font-mono">
+                <span class="px-2 py-0.5 rounded border font-semibold ${badgeCls}">${esc(prio)}</span>
+                <span class="text-tf-muted">№ ${String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <h3 class="font-display text-[16px] font-semibold text-tf-ink mt-2">${esc(isAr ? b.title_ar : b.title_en)}</h3>
+              <p class="text-[13px] text-tf-muted mt-1.5 leading-relaxed">${esc(isAr ? b.trap_ar : b.trap_en)}</p>
+            </div>
+            <div class="p-3 rounded-tf-input bg-tf-accent-soft border-s-2 border-tf-accent text-[12.5px] text-tf-ink">
+              <strong class="text-tf-accent-text">${isAr ? 'الخطوة الذكية:' : 'Early Move:'}</strong>
+              ${esc(isAr ? b.early_action_ar : b.early_action_en)}
+            </div>
+          </div>`;
+      }).join('');
+
+      const activeCal = calList.filter((p) => p.peak_months && p.peak_months.length > 0).slice(0, 10);
+      document.getElementById('bs-cal-body').innerHTML = activeCal.map((p) => `
+        <tr class="hover:bg-tf-canvas/60">
+          <td class="p-2.5 font-mono font-semibold text-tf-accent-text">${esc(p.recommended_prep_trigger_month)}</td>
+          <td class="p-2.5 font-mono text-tf-muted">${esc((p.peak_months || []).join(', '))}</td>
+          <td class="p-2.5 font-medium text-tf-ink">${esc(p.name)}</td>
+          <td class="p-2.5 font-mono text-tf-muted">${Number(p.total_mentions || 0).toLocaleString()} (${p.active_years}y)</td>
+        </tr>`).join('');
+    }
+
+    ['p-system', 'p-stage', 'p-eng', 'p-goal', 'p-blocker'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('change', computeMatches);
+    });
+
+    function setBsLang(next) {
+      lang = next;
+      const bEn = document.getElementById('bs-lang-en');
+      const bAr = document.getElementById('bs-lang-ar');
+      if (bEn && bAr) {
+        bEn.className = next === 'en' ? 'px-3 py-1.5 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border' : 'px-3 py-1.5 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink';
+        bAr.className = next === 'ar' ? 'px-3 py-1.5 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border' : 'px-3 py-1.5 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink';
+      }
+      computeMatches();
+    }
+    document.getElementById('bs-lang-en')?.addEventListener('click', () => setBsLang('en'));
+    document.getElementById('bs-lang-ar')?.addEventListener('click', () => setBsLang('ar'));
+
+    document.getElementById('bs-pdf-btn')?.addEventListener('click', async () => {
+      const apiBase = ragApiUrl || localStorage.getItem('tf_rag_api_url') || '';
+      if (!apiBase) {
+        window.print();
+        return;
+      }
+      try {
+        const res = await fetch(`${apiBase.replace(/\/$/, '')}/api/rag/blueprint-pdf`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            student_name: 'TF Unions Scholar',
+            education_system: document.getElementById('p-system').value,
+            grade_or_year: document.getElementById('p-stage').value,
+            english_level: document.getElementById('p-eng').value,
+            goal: document.getElementById('p-goal').value,
+            lang,
+          }),
+        });
+        if (!res.ok) throw new Error('PDF request failed');
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `tf-unions-blueprint-${lang}.pdf`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch {
+        window.print();
+      }
+    });
+
+    computeMatches();
+  </script>
+</GuidesLayout>

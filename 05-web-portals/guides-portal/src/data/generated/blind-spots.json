@@ -1,0 +1,1166 @@
+[
+  {
+    "priority": "critical",
+    "match_systems": [
+      "STEM High School"
+    ],
+    "match_stages": [
+      "Grade 10-12 STEM"
+    ],
+    "match_goals": [
+      "Global Scholarships & ISEF"
+    ],
+    "title_en": "Critical Unknown Unknowns in Advanced STEM Fields",
+    "title_ar": "التحديات غير المعلومة غير المعلومة في مجالات العلوم والتكنولوجيا المتقدمة",
+    "trap_en": "Lack of understanding in cutting-edge technologies and their applications.",
+    "trap_ar": "عدم فهم تقنيات متقدمة وتطبيقاتها.",
+    "early_action_en": "Engage with local STEM clubs and competitions to stay updated on the latest advancements.",
+    "early_action_ar": "اشترك في مجموعات العلوم والتكنولوجيا المحلية والcompetitions للبقاء على اطلاع بأحدث التطورات.",
+    "related_guide_slug": "stem-advanced-technologies-guide",
+    "id": "bs-001",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "STEM High School"
+    ],
+    "match_stages": [
+      "Grade 10-12 STEM"
+    ],
+    "match_goals": [
+      "Global Scholarships & ISEF"
+    ],
+    "title_en": "Navigating the Global Scholarships Landscape",
+    "title_ar": "navigate في ساحة المنح العالمية",
+    "trap_en": "Misunderstanding the eligibility criteria for scholarships.",
+    "trap_ar": "عدم فهم الشروط المفتوحة للمنح.",
+    "early_action_en": "Research and understand the eligibility criteria for various scholarships.",
+    "early_action_ar": "investigate وفهم الشروط المفتوحة للمنح المختلفة.",
+    "related_guide_slug": "scholarship-guidance-for-students",
+    "id": "bs-002",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "STEM High School"
+    ],
+    "match_stages": [
+      "Grade 10-12 STEM"
+    ],
+    "match_goals": [
+      "Global Scholarships & ISEF"
+    ],
+    "title_en": "Understanding International Science Fairs (ISEF)",
+    "title_ar": "فهم مسابقات العلوم الدولية (ISEF)",
+    "trap_en": "Not fully grasping the requirements and expectations of ISEF.",
+    "trap_ar": "عدم فهم الشروط والأهداف الكاملة لISEF.",
+    "early_action_en": "Study past winners' projects and research ISEF's rules and regulations.",
+    "early_action_ar": "investigate مشاريع الفائزين السابقين وفهم قواعد وتعليمات ISEF.",
+    "related_guide_slug": "isef-explained-for-students",
+    "id": "bs-003",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "STEM High School"
+    ],
+    "match_stages": [
+      "Grade 10-12 STEM"
+    ],
+    "match_goals": [
+      "Global Scholarships & ISEF"
+    ],
+    "title_en": "The Role of Mentorship in STEM Success",
+    "title_ar": "دور المشرف في النجاح في مجال العلوم والتكنولوجيا",
+    "trap_en": "Ignoring the importance of mentorship in academic and career development.",
+    "trap_ar": "عدم فهم أهمية المشرف في تطوير الأكاديمي والمهني.",
+    "early_action_en": "Seek out mentors who can guide you through your academic journey.",
+    "early_action_ar": "ابحث عن مشرف يمكنه مساعدةك في رحلتك الأكاديمية.",
+    "related_guide_slug": "mentorship-in-stem",
+    "id": "bs-004",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "STEM High School"
+    ],
+    "match_stages": [
+      "Grade 10-12 STEM"
+    ],
+    "match_goals": [
+      "Global Scholarships & ISEF"
+    ],
+    "title_en": "Ethical Considerations in STEM Research",
+    "title_ar": "الاعتبارات الأخلاقية في البحث العلمي في مجال العلوم والتكنولوجيا",
+    "trap_en": "Neglecting ethical considerations in scientific research.",
+    "trap_ar": "عدم فهم الاعتبارات الأخلاقية في البحث العلمي.",
+    "early_action_en": "Educate yourself on ethical guidelines and practices in STEM.",
+    "early_action_ar": "educate نفسك على القواعد الأخلاقية والتقنيات في مجال العلوم والتكنولوجيا.",
+    "related_guide_slug": "ethical-research-in-stem",
+    "id": "bs-005",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "STEM High School"
+    ],
+    "match_stages": [
+      "Grade 10-12 STEM"
+    ],
+    "match_goals": [
+      "Global Scholarships & ISEF"
+    ],
+    "title_en": "Strategies for Effective Time Management",
+    "title_ar": "استراتيجيات للإدارة الفعالة للوقت",
+    "trap_en": "Poor time management leading to stress and burnout.",
+    "trap_ar": "عدم فهم إدارة الوقت بشكل فعال يؤدي إلى التوتر والاندماج.",
+    "early_action_en": "Develop a schedule that balances study, extracurricular activities, and personal time.",
+    "early_action_ar": "develop جدول يجمع بين الدراسة، الأنشطة الخارجية، ووقت الشخصي.",
+    "related_guide_slug": "time-management-strategies",
+    "id": "bs-006",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "Thanaweya Amma High School"
+    ],
+    "match_stages": [
+      "Thanaweya Amma"
+    ],
+    "match_goals": [
+      "Scholarships & Local/Global Unis"
+    ],
+    "title_en": "Unknown Unknowns in Education",
+    "title_ar": "الغامض الغامض في التعليم",
+    "trap_en": "Identifying and addressing the hidden challenges faced by students during the Thanaweya Amma stage.",
+    "trap_ar": "تحديد ومواجهة التحديات المخفية التي يواجهها الطلاب خلال مرحلة Thanaweya Amma.",
+    "early_action_en": "Developing a comprehensive support system to address these unknowns before they become major obstacles.",
+    "early_action_ar": "إنشاء نظام دعم متكامل لمعالجة هذه الغامض الغامض قبل أن تصبح عقبات رئيسية.",
+    "related_guide_slug": "unknown-unknowns-guide",
+    "id": "bs-007",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "Thanaweya Amma High School"
+    ],
+    "match_stages": [
+      "Thanaweya Amma"
+    ],
+    "match_goals": [
+      "Scholarships & Local/Global Unis"
+    ],
+    "title_en": "Navigating the Global University Landscape",
+    "title_ar": "navigate الواجهة الجامعية العالمية",
+    "trap_en": "Understanding the diverse requirements and expectations from global universities.",
+    "trap_ar": "فهم متطلبات ومتوقعات الجامعات العالمية المختلفة.",
+    "early_action_en": "Offering workshops and seminars on university application processes and requirements.",
+    "early_action_ar": "تقديم ورش عمل وندوات حول إجراءات التقديم الجامعي ومتطلباته.",
+    "related_guide_slug": "global-university-guide",
+    "id": "bs-008",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "Thanaweya Amma High School"
+    ],
+    "match_stages": [
+      "Thanaweya Amma"
+    ],
+    "match_goals": [
+      "Scholarships & Local/Global Unis"
+    ],
+    "title_en": "Supporting Students with Learning Disabilities",
+    "title_ar": "دعم الطلاب ذوي الاحتياجات الخاصة",
+    "trap_en": "Ensuring that students with learning disabilities receive appropriate support and accommodations.",
+    "trap_ar": "ضمان تقديم الدعم والتسهيلات المناسبة للطلاب ذوي الاحتياجات الخاصة.",
+    "early_action_en": "Implementing a buddy system and providing resources for students with learning disabilities.",
+    "early_action_ar": "تنفيذ نظام الأصدقاء وتقديم الموارد للطلاب ذوي الاحتياجات الخاصة.",
+    "related_guide_slug": "learning-disabilities-guide",
+    "id": "bs-009",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "Thanaweya Amma High School"
+    ],
+    "match_stages": [
+      "Thanaweya Amma"
+    ],
+    "match_goals": [
+      "Scholarships & Local/Global Unis"
+    ],
+    "title_en": "Preparing for Scholarships",
+    "title_ar": "التحضير للمنح",
+    "trap_en": "Helping students understand the scholarship application process and criteria.",
+    "trap_ar": "مساعد الطلاب على فهم عملية التقديم للمنح والمعايير.",
+    "early_action_en": "Organizing mock scholarship interviews and providing feedback.",
+    "early_action_ar": "تنظيم مقابلات محاكاة للمنح وتقديم التقييم.",
+    "related_guide_slug": "scholarship-preparation-guide",
+    "id": "bs-010",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "Thanaweya Amma High School"
+    ],
+    "match_stages": [
+      "Thanaweya Amma"
+    ],
+    "match_goals": [
+      "Scholarships & Local/Global Unis"
+    ],
+    "title_en": "Cultural Sensitivity Training",
+    "title_ar": "تدريب على ثقافة الاستيعاب",
+    "trap_en": "Enhancing cultural awareness and sensitivity among students and staff.",
+    "trap_ar": "تعزيز الوعي الثقافي والحساسية بين الطلاب والموظفين.",
+    "early_action_en": "Offering cultural sensitivity training sessions and workshops.",
+    "early_action_ar": "تقديم ورش عمل ودورات تدريبية حول ثقافة الاستيعاب.",
+    "related_guide_slug": "cultural-sensitivity-guide",
+    "id": "bs-011",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "Thanaweya Amma High School"
+    ],
+    "match_stages": [
+      "Thanaweya Amma"
+    ],
+    "match_goals": [
+      "Scholarships & Local/Global Unis"
+    ],
+    "title_en": "Addressing Mental Health Concerns",
+    "title_ar": "تذليل العقبات المتعلقة بصحة العقل",
+    "trap_en": "Providing mental health support and resources to students who may be struggling with anxiety, depression, or other mental health issues.",
+    "trap_ar": "تقديم الدعم النفسي والموارد للطلاب الذين قد يكونون يواجهون صعوبات في القلق، الاكتئاب، أو مشاكل صحية نفسية أخرى.",
+    "early_action_en": "Establishing a mental health support network and offering counseling services.",
+    "early_action_ar": "إنشاء شبكة دعم صحة العقل وتوفير خدمات الاستشارة.",
+    "related_guide_slug": "mental-health-guide",
+    "id": "bs-012",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "Al-Azhar"
+    ],
+    "match_stages": [
+      "Secondary"
+    ],
+    "match_goals": [
+      "English",
+      "Tech",
+      "Scholarships"
+    ],
+    "title_en": "Cybersecurity Awareness",
+    "title_ar": "وعي بالأمن السيبراني",
+    "trap_en": "Students may not be aware of the risks associated with online activities.",
+    "trap_ar": "قد لا يكون الطلاب على دراية بمخاطر الأنشطة الإلكترونية.",
+    "early_action_en": "Organize workshops on cybersecurity best practices.",
+    "early_action_ar": "organize ورش عمل حول أفضل الممارسات في الأمن السيبراني.",
+    "related_guide_slug": "cybersecurity-best-practices-guide",
+    "id": "bs-013",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "Al-Azhar"
+    ],
+    "match_stages": [
+      "Secondary"
+    ],
+    "match_goals": [
+      "English",
+      "Tech",
+      "Scholarships"
+    ],
+    "title_en": "AI Ethics",
+    "title_ar": "أخلاقيات الذكاء الاصطناعي",
+    "trap_en": "Students might not understand the ethical implications of AI technologies.",
+    "trap_ar": "قد لا يفهم الطلاب آثار الأخلاقية للتقنيات الذكية.",
+    "early_action_en": "Introduce ethics discussions in tech classes.",
+    "early_action_ar": "أدخل مناقشات الأخلاق في الدروس التقنية.",
+    "related_guide_slug": "ai-ethics-introduction-guide",
+    "id": "bs-014",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "Al-Azhar"
+    ],
+    "match_stages": [
+      "Secondary"
+    ],
+    "match_goals": [
+      "English",
+      "Tech",
+      "Scholarships"
+    ],
+    "title_en": "Blockchain Basics",
+    "title_ar": "البترول الكوبيكي الأساسي",
+    "trap_en": "Students may lack foundational knowledge about blockchain technology.",
+    "trap_ar": "قد لا يكون الطلاب على دراية بالتقنية البترولية الأساسية.",
+    "early_action_en": "Provide introductory courses on blockchain.",
+    "early_action_ar": "قدم دورات تمهيدية حول البترول الكوبيكي.",
+    "related_guide_slug": "blockchain-basics-guide",
+    "id": "bs-015",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "Al-Azhar"
+    ],
+    "match_stages": [
+      "Secondary"
+    ],
+    "match_goals": [
+      "English",
+      "Tech",
+      "Scholarships"
+    ],
+    "title_en": "Data Privacy",
+    "title_ar": "خصوصية البيانات",
+    "trap_en": "Students may not know how to protect their personal data online.",
+    "trap_ar": "قد لا يعرف الطلاب كيفية حماية بياناتهم الشخصية عبر الإنترنت.",
+    "early_action_en": "Educate students on data privacy laws and best practices.",
+    "early_action_ar": "educate الطلاب حول القوانين والمبادئ التوجيهية لحماية الخصوصية للبيانات.",
+    "related_guide_slug": "data-privacy-guide",
+    "id": "bs-016",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "Al-Azhar"
+    ],
+    "match_stages": [
+      "Secondary"
+    ],
+    "match_goals": [
+      "English",
+      "Tech",
+      "Scholarships"
+    ],
+    "title_en": "Internet Safety",
+    "title_ar": "سلامة الإنترنت",
+    "trap_en": "Students may engage in risky online behaviors without understanding the dangers.",
+    "trap_ar": "قد ي engaged في أنشطة إلكترونية خطرة دون فهم مخاطرها.",
+    "early_action_en": "Conduct safety campaigns and workshops.",
+    "early_action_ar": "أ conduct حملات وورش عمل حول السلامة.",
+    "related_guide_slug": "internet-safety-guide",
+    "id": "bs-017",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "Al-Azhar"
+    ],
+    "match_stages": [
+      "Secondary"
+    ],
+    "match_goals": [
+      "English",
+      "Tech",
+      "Scholarships"
+    ],
+    "title_en": "Robotics Fundamentals",
+    "title_ar": "الروبوتيك الأساسي",
+    "trap_en": "Students may not grasp the basics of robotics and its applications.",
+    "trap_ar": "قد لا يفهم الطلاب الأساسيات للروبوتيك وأدواته.",
+    "early_action_en": "Offer robotics clubs and competitions.",
+    "early_action_ar": "قدم مجموعات الروبوتيك ومسابقات.",
+    "related_guide_slug": "robotics-fundamentals-guide",
+    "id": "bs-018",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "IGCSE",
+      "American Diploma"
+    ],
+    "match_stages": [
+      "IG",
+      "American"
+    ],
+    "match_goals": [
+      "Equivalency & Global Aid"
+    ],
+    "title_en": "Language Proficiency Variations",
+    "title_ar": "اختلافات المهارات اللغوية",
+    "trap_en": "Students may struggle with language nuances that differ significantly between IGCSE and American curricula.",
+    "trap_ar": "قد يواجه الطلاب صعوبة في الاختلافات اللغوية الكبيرة بين المناهج الدراسية لـ IGCSE و المدارس الأمريكية.",
+    "early_action_en": "Encourage students to practice writing and speaking in both languages to bridge the gap.",
+    "early_action_ar": "دع الطلاب يتدربون على الكتابة والكلام باللغتين لتعزيز الفجوة.",
+    "related_guide_slug": "language-practice-guides",
+    "id": "bs-019",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "IGCSE",
+      "American Diploma"
+    ],
+    "match_stages": [
+      "IG",
+      "American"
+    ],
+    "match_goals": [
+      "Equivalency & Global Aid"
+    ],
+    "title_en": "Advanced Mathematical Concepts",
+    "title_ar": "المفاهيم المتقدمة في الرياضيات",
+    "trap_en": "Students might not be familiar with advanced mathematical concepts required for IGCSE and American exams.",
+    "trap_ar": "قد لا يكون الطلاب مألوفين بالمفاهيم المتقدمة في الرياضيات التي تتطلبها امتحانات IGCSE والمدارس الأمريكية.",
+    "early_action_en": "Provide additional resources and tutoring on advanced math topics.",
+    "early_action_ar": "قدم موارد إضافية ودعمًا تربويًا للمفاهيم المتقدمة في الرياضيات.",
+    "related_guide_slug": "advanced-math-resources",
+    "id": "bs-020",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "IGCSE",
+      "American Diploma"
+    ],
+    "match_stages": [
+      "IG",
+      "American"
+    ],
+    "match_goals": [
+      "Equivalency & Global Aid"
+    ],
+    "title_en": "Cultural Sensitivity in International Contexts",
+    "title_ar": "الدقة الثقافية في السياق الدولي",
+    "trap_en": "Students may lack cultural sensitivity, leading to misunderstandings in global aid contexts.",
+    "trap_ar": "قد لا يكون الطلاب ملمين بالدقة الثقافية، مما يؤدي إلى فهم خاطئ في السياق من أجل المساعدات الدولية.",
+    "early_action_en": "Incorporate cultural sensitivity training into the curriculum.",
+    "early_action_ar": "دمج تدريب الدقة الثقافية في المناهج الدراسية.",
+    "related_guide_slug": "cultural-sensitivity-training",
+    "id": "bs-021",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "IGCSE",
+      "American Diploma"
+    ],
+    "match_stages": [
+      "IG",
+      "American"
+    ],
+    "match_goals": [
+      "Equivalency & Global Aid"
+    ],
+    "title_en": "Global Aid Policies and Regulations",
+    "title_ar": "السياسات واللوائح المتعلقة بالمساعدات الدولية",
+    "trap_en": "Students may not understand the policies and regulations governing global aid efforts.",
+    "trap_ar": "قد لا يكون الطلاب ملمين بالسياسات واللوائح التي تنظم جهود المساعدات الدولية.",
+    "early_action_en": "Introduce modules on global aid policies and regulations.",
+    "early_action_ar": "إدراج مراحل حول السياسات واللوائح المتعلقة بالمساعدات الدولية.",
+    "related_guide_slug": "global-aid-policies",
+    "id": "bs-022",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "IGCSE",
+      "American Diploma"
+    ],
+    "match_stages": [
+      "IG",
+      "American"
+    ],
+    "match_goals": [
+      "Equivalency & Global Aid"
+    ],
+    "title_en": "Data Analysis and Interpretation Skills",
+    "title_ar": "مهارات التحليل والتفصيل للبيانات",
+    "trap_en": "Students may struggle with interpreting data from different sources and formats.",
+    "trap_ar": "قد يواجه الطلاب صعوبة في فهم البيانات من مصادر مختلفة وأشكال مختلفة.",
+    "early_action_en": "Offer workshops on data analysis and interpretation.",
+    "early_action_ar": "تقديم ورش عمل حول التحليل والتفسير للبيانات.",
+    "related_guide_slug": "data-analysis-workshops",
+    "id": "bs-023",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "IGCSE",
+      "American Diploma"
+    ],
+    "match_stages": [
+      "IG",
+      "American"
+    ],
+    "match_goals": [
+      "Equivalency & Global Aid"
+    ],
+    "title_en": "Critical Thinking and Problem Solving",
+    "title_ar": "التفكير النقدي وحل المشكلات",
+    "trap_en": "Students may lack the ability to think critically and solve problems effectively.",
+    "trap_ar": "قد لا يكون الطلاب قادرين على التفكير بعمق وحل المشكلات بشكل فعال.",
+    "early_action_en": "Incorporate problem-solving activities into the curriculum.",
+    "early_action_ar": "دمج أنشطة حل المشكلات في المناهج الدراسية.",
+    "related_guide_slug": "problem-solving-skills",
+    "id": "bs-024",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "Engineering / CS Undergrad"
+    ],
+    "match_stages": [
+      "University Y1-Y4"
+    ],
+    "match_goals": [
+      "Internships, ICPC & Tech Career"
+    ],
+    "title_en": "Cybersecurity Threats",
+    "title_ar": "تهديدات الأمن السيبراني",
+    "trap_en": "Many students underestimate the importance of cybersecurity in their field.",
+    "trap_ar": "يستهين العديد من الطلاب بأهمية الأمن السيبراني في مجال تخصصهم.",
+    "early_action_en": "Join cybersecurity clubs and workshops to build skills.",
+    "early_action_ar": "انضم إلى الأندية وورش العمل الخاصة بالأمن السيبراني لبناء مهاراتك.",
+    "related_guide_slug": "cybersecurity-skills-for-undergraduates",
+    "id": "bs-025",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "Engineering / CS Undergrad"
+    ],
+    "match_stages": [
+      "University Y1-Y4"
+    ],
+    "match_goals": [
+      "Internships, ICPC & Tech Career"
+    ],
+    "title_en": "Data Privacy Laws",
+    "title_ar": "قوانين الخصوصية للبيانات",
+    "trap_en": "Students may not be aware of data privacy laws that affect their work.",
+    "trap_ar": "قد لا يكون الطلاب على علم بقوانين الخصوصية للبيانات التي تؤثر على عملهم.",
+    "early_action_en": "Stay updated with data privacy regulations.",
+    "early_action_ar": "احرص على تحديث نفسك بأحكام الخصوصية للبيانات.",
+    "related_guide_slug": "data-privacy-laws-for-undergraduates",
+    "id": "bs-026",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "Engineering / CS Undergrad"
+    ],
+    "match_stages": [
+      "University Y1-Y4"
+    ],
+    "match_goals": [
+      "Internships, ICPC & Tech Career"
+    ],
+    "title_en": "Remote Work Challenges",
+    "title_ar": "صعوبات العمل عن بعد",
+    "trap_en": "Students might struggle with remote work environments and tools.",
+    "trap_ar": "قد يواجه الطلاب صعوبات في البيئات والتقنيات للعمل عن بعد.",
+    "early_action_en": "Practice working remotely to overcome challenges.",
+    "early_action_ar": "اكتسب مهارات العمل عن بعد لتجاوز الصعوبات.",
+    "related_guide_slug": "remote-work-skills-for-undergraduates",
+    "id": "bs-027",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "Engineering / CS Undergrad"
+    ],
+    "match_stages": [
+      "University Y1-Y4"
+    ],
+    "match_goals": [
+      "Internships, ICPC & Tech Career"
+    ],
+    "title_en": "AI Ethics",
+    "title_ar": "أخلاقيات الذكاء الاصطناعي",
+    "trap_en": "Students often overlook ethical considerations in AI development.",
+    "trap_ar": "غالباً ما يتجاهل الطلاب العناصر الأخلاقية في تطوير الذكاء الاصطناعي.",
+    "early_action_en": "Engage in discussions about AI ethics and its impact on society.",
+    "early_action_ar": "شارك في مناقشات حول الأخلاقيات في الذكاء الاصطناعي وما له من تأثير على المجتمع.",
+    "related_guide_slug": "ai-ethics-for-undergraduates",
+    "id": "bs-028",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "Engineering / CS Undergrad"
+    ],
+    "match_stages": [
+      "University Y1-Y4"
+    ],
+    "match_goals": [
+      "Internships, ICPC & Tech Career"
+    ],
+    "title_en": "Blockchain Security",
+    "title_ar": "الأمان في التشفير",
+    "trap_en": "Students may not understand the security implications of blockchain technology.",
+    "trap_ar": "قد لا يكون الطلاب على علم بأهمية الأمان في تقنية التشفير.",
+    "early_action_en": "Study blockchain security protocols and best practices.",
+    "early_action_ar": "اكسب معرفة بال Protocols وأفضل الممارسات في الأمان في التشفير.",
+    "related_guide_slug": "blockchain-security-for-undergraduates",
+    "id": "bs-029",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "Engineering / CS Undergrad"
+    ],
+    "match_stages": [
+      "University Y1-Y4"
+    ],
+    "match_goals": [
+      "Internships, ICPC & Tech Career"
+    ],
+    "title_en": "Cloud Computing Risks",
+    "title_ar": "مخاطر التخزين السحابي",
+    "trap_en": "Students might not fully grasp the risks associated with cloud computing.",
+    "trap_ar": "قد لا يكون الطلاب على علم بأهمية المخاطر المرتبطة بالتكنولوجيا السحابية.",
+    "early_action_en": "Learn about cloud computing security measures.",
+    "early_action_ar": "اكتسب معرفة بأدوات الأمان في التكنولوجيا السحابية.",
+    "related_guide_slug": "cloud-computing-security-for-undergraduates",
+    "id": "bs-030",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "Medicine / Pharmacy / Science Undergrad"
+    ],
+    "match_stages": [
+      "University Y1-Y5"
+    ],
+    "match_goals": [
+      "Research",
+      "USMLE & Grad Funding"
+    ],
+    "title_en": "The Hidden Hazards of Drug Interactions",
+    "title_ar": "المخاطر المخفية لتفاعلات الأدوية",
+    "trap_en": "Understanding the complex interactions between different medications can lead to severe health issues.",
+    "trap_ar": "فهم التفاعلات المعقدة بين الأدوية المختلفة يمكن أن يؤدي إلى مشاكل صحية خطيرة.",
+    "early_action_en": "Engage with your professors to explore potential drug interactions in your research projects.",
+    "early_action_ar": "اشتغل مع أساتذتك لاستكشاف التفاعلات المحتملة للأدوية في مشاريع البحث الخاصة بك.",
+    "related_guide_slug": "drug-interactions-guide",
+    "id": "bs-031",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "Medicine / Pharmacy / Science Undergrad"
+    ],
+    "match_stages": [
+      "University Y1-Y5"
+    ],
+    "match_goals": [
+      "Research",
+      "USMLE & Grad Funding"
+    ],
+    "title_en": "Navigating the Complexities of Clinical Trials",
+    "title_ar": "navigate complexities of الأبحاث الطبية",
+    "trap_en": "Clinical trials can be challenging due to their strict regulations and ethical considerations.",
+    "trap_ar": "تواجه الأبحاث الطبية تحديات كبيرة بسبب القواعد الصارمة والاعتبارات الأخلاقية.",
+    "early_action_en": "Participate in clinical trials to gain hands-on experience and understanding.",
+    "early_action_ar": "شارك في الأبحاث الطبية للحصول على تجربة عملية وفهم أفضل.",
+    "related_guide_slug": "clinical-trials-guide",
+    "id": "bs-032",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "Medicine / Pharmacy / Science Undergrad"
+    ],
+    "match_stages": [
+      "University Y1-Y5"
+    ],
+    "match_goals": [
+      "Research",
+      "USMLE & Grad Funding"
+    ],
+    "title_en": "The Role of AI in Medical Research",
+    "title_ar": "دور الذكاء الاصطناعي في الأبحاث الطبية",
+    "trap_en": "AI is rapidly advancing but its integration into medical research requires careful consideration.",
+    "trap_ar": "يتطور الذكاء الاصطناعي بسرعة ولكن توظيفه في الأبحاث الطبية يتطلب اهتماماً مباشراً.",
+    "early_action_en": "Explore AI applications in your research projects to stay ahead of the curve.",
+    "early_action_ar": "استكشف تطبيقات الذكاء الاصطناعي في مشاريع الأبحاث الخاصة بك للبقاء في طليعة التطور.",
+    "related_guide_slug": "ai-in-research-guide",
+    "id": "bs-033",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "Medicine / Pharmacy / Science Undergrad"
+    ],
+    "match_stages": [
+      "University Y1-Y5"
+    ],
+    "match_goals": [
+      "Research",
+      "USMLE & Grad Funding"
+    ],
+    "title_en": "Ethical Considerations in Biomedical Research",
+    "title_ar": "اعتبارات الأخلاقية في الأبحاث الطبية البيomedيكية",
+    "trap_en": "Ethics play a crucial role in biomedical research, especially when dealing with human subjects.",
+    "trap_ar": "الأخلاق مهمة جدًا في الأبحاث الطبية البيomedيكية، خاصة عندما يتعلق الأمر بالضحايا البشريين.",
+    "early_action_en": "Work closely with ethicists to ensure that all research complies with ethical standards.",
+    "early_action_ar": "اشتغل بعناية مع أخصائيي الأخلاق للتأكد من أن جميع الأبحاث تتوافق مع المعايير الأخلاقية.",
+    "related_guide_slug": "ethics-in-research-guide",
+    "id": "bs-034",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "Medicine / Pharmacy / Science Undergrad"
+    ],
+    "match_stages": [
+      "University Y1-Y5"
+    ],
+    "match_goals": [
+      "Research",
+      "USMLE & Grad Funding"
+    ],
+    "title_en": "The Impact of Environmental Factors on Health",
+    "title_ar": "التأثيرات البيئية على الصحة",
+    "trap_en": "Environmental factors such as pollution and climate change can significantly impact public health.",
+    "trap_ar": "العوامل البيئية مثل التلوث والتغير المناخي يمكن أن تؤثر بشكل كبير على صحة المجتمع.",
+    "early_action_en": "Conduct research on how environmental factors affect health outcomes.",
+    "early_action_ar": "أجري بحوثًا حول كيف تؤثر العوامل البيئية على نتائج الصحة.",
+    "related_guide_slug": "environmental-health-guide",
+    "id": "bs-035",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "Medicine / Pharmacy / Science Undergrad"
+    ],
+    "match_stages": [
+      "University Y1-Y5"
+    ],
+    "match_goals": [
+      "Research",
+      "USMLE & Grad Funding"
+    ],
+    "title_en": "The Future of Personalized Medicine",
+    "title_ar": "الطب الشخصي في المستقبل",
+    "trap_en": "Personalized medicine is an emerging field that promises to revolutionize healthcare.",
+    "trap_ar": "الطب الشخصي هو مجال جديد يpromise إحداث ثورة في الرعاية الصحية.",
+    "early_action_en": "Stay informed about personalized medicine advancements and consider it as a career path.",
+    "early_action_ar": "اطمئن دائمًا على التطورات في الطب الشخصي وتفكر في هذا كمسار عمل.",
+    "related_guide_slug": "personalized-medicine-guide",
+    "id": "bs-036",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "Fresh Graduate & Male Military Trap"
+    ],
+    "match_stages": [
+      "Fresh Graduate"
+    ],
+    "match_goals": [
+      "Masters Abroad & Career"
+    ],
+    "title_en": "The Hidden Job Market",
+    "title_ar": "سوق العمل المخفي",
+    "trap_en": "There is a significant gap between the job market expectations and the actual opportunities available.",
+    "trap_ar": "هناك فجوة كبيرة بين توقعات سوق العمل وفرص العمل الفعلية المتاحة.",
+    "early_action_en": "Research and network to identify hidden job opportunities.",
+    "early_action_ar": "البحث والاتصال للعثور على فرص عمل مخفية.",
+    "related_guide_slug": "hidden-job-opportunities-guide",
+    "id": "bs-037",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "Fresh Graduate & Male Military Trap"
+    ],
+    "match_stages": [
+      "Fresh Graduate"
+    ],
+    "match_goals": [
+      "Masters Abroad & Career"
+    ],
+    "title_en": "Language Barriers",
+    "title_ar": "صعوبات اللغة",
+    "trap_en": "Language proficiency can significantly impact your ability to succeed in academic and professional settings.",
+    "trap_ar": "القدرة على التحدث باللغة بشكل جيد يمكن أن يؤثر بشكل كبير على قدرتك على النجاح في الأماكن الأكاديمية والمهنية.",
+    "early_action_en": "Improve language skills through courses, tutors, or immersion programs.",
+    "early_action_ar": "تحسين مهارات اللغة من خلال دورات، أو معلمين، أو برامج الاندماج.",
+    "related_guide_slug": "language-skills-guide",
+    "id": "bs-038",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "Fresh Graduate & Male Military Trap"
+    ],
+    "match_stages": [
+      "Fresh Graduate"
+    ],
+    "match_goals": [
+      "Masters Abroad & Career"
+    ],
+    "title_en": "Cultural Misunderstandings",
+    "title_ar": "ال misunderstandings الثقافية",
+    "trap_en": "Cultural differences can lead to misunderstandings and miscommunications that may hinder your career advancement.",
+    "trap_ar": "الاختلافات الثقافية يمكن أن تؤدي إلى فهم خاطئ واتصال غير صحيح قد يعيق تقدم حياتك المهنية.",
+    "early_action_en": "Learn about and respect cultural differences to avoid misunderstandings.",
+    "early_action_ar": "تعلم عن الاختلافات الثقافية واحترامها لتجنب الفهم الخاطئ.",
+    "related_guide_slug": "cultural-awareness-guide",
+    "id": "bs-039",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "Fresh Graduate & Male Military Trap"
+    ],
+    "match_stages": [
+      "Fresh Graduate"
+    ],
+    "match_goals": [
+      "Masters Abroad & Career"
+    ],
+    "title_en": "Networking Pitfalls",
+    "title_ar": "الpitfalls في التواصل الاجتماعي",
+    "trap_en": "Poor networking skills can limit your access to valuable resources and opportunities.",
+    "trap_ar": "مهارات التواصل الاجتماعي السيئة يمكن أن تحد من اتصالك بالمصادر والفرص المهمة.",
+    "early_action_en": "Build and maintain strong professional networks through events, conferences, and online platforms.",
+    "early_action_ar": "بناء وصيانة الشبكات المهنية القوية من خلال الأحداث، والمؤتمرات، والأدوات الرقمية.",
+    "related_guide_slug": "networking-skills-guide",
+    "id": "bs-040",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "Fresh Graduate & Male Military Trap"
+    ],
+    "match_stages": [
+      "Fresh Graduate"
+    ],
+    "match_goals": [
+      "Masters Abroad & Career"
+    ],
+    "title_en": "Financial Mismanagement",
+    "title_ar": "الإدارة المالية الخاطئة",
+    "trap_en": "Mismanaging finances can lead to severe financial stress and hinder your ability to pursue higher education and career goals.",
+    "trap_ar": "إدارة الميزانية بشكل خاطئ يمكن أن تؤدي إلى ضغوط مالية شديدة وتقييد قدرتك على متابعة التعليم العالي وتحقيق أهدافك المهنية.",
+    "early_action_en": "Create a budget and seek professional financial advice to manage your resources effectively.",
+    "early_action_ar": "قم بإنشاء ميزانية واطلب المشورة المالية المتخصصة لإدارة مواردك بشكل فعال.",
+    "related_guide_slug": "financial-management-guide",
+    "id": "bs-041",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "Fresh Graduate & Male Military Trap"
+    ],
+    "match_stages": [
+      "Fresh Graduate"
+    ],
+    "match_goals": [
+      "Masters Abroad & Career"
+    ],
+    "title_en": "Health and Well-being",
+    "title_ar": "صحتك ورفاهك",
+    "trap_en": "Neglecting health and well-being can lead to long-term consequences that affect your academic and professional life.",
+    "trap_ar": "تجاهل الصحة والرفاه يمكن أن يؤدي إلى آثار طويلة الأمد تؤثر على حياتك الأكاديمية والمهنية.",
+    "early_action_en": "Prioritize physical and mental health through regular exercise, balanced diet, and stress management techniques.",
+    "early_action_ar": "تحديد الأولويات الصحية والرفاهية من خلال التمارين الرياضية المنتظمة، والغذاء الصحي، وتقنيات إدارة التوتر.",
+    "related_guide_slug": "health-and-wellbeing-guide",
+    "id": "bs-042",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "Beginner English / Low Budget Applicant"
+    ],
+    "match_stages": [
+      "Any Stage"
+    ],
+    "match_goals": [
+      "Free English & Zero-Fee Prep"
+    ],
+    "title_en": "Uncovering Hidden Costs",
+    "title_ar": "كشف التكاليف الخفية",
+    "trap_en": "Many free prep programs come with hidden costs, such as expensive books or additional fees.",
+    "trap_ar": "يأتي العديد من البرامج التحضيرية المجانية بتكاليف خفية مثل الكتب باهظة الثمن أو الرسوم الإضافية.",
+    "early_action_en": "Research thoroughly before committing to any program to avoid these traps.",
+    "early_action_ar": "investigate بشكل دقيق قبل الالتزام بأي برنامج للتفادي لهذه المخاطر.",
+    "related_guide_slug": "free-english-prep-guide",
+    "id": "bs-043",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "Beginner English / Low Budget Applicant"
+    ],
+    "match_stages": [
+      "Any Stage"
+    ],
+    "match_goals": [
+      "Free English & Zero-Fee Prep"
+    ],
+    "title_en": "Lack of Quality Content",
+    "title_ar": "خلل في المحتوى الجودة",
+    "trap_en": "Some free prep resources may lack quality content, making the learning process ineffective.",
+    "trap_ar": "قد يفتقد بعض الموارد التحضيرية المجانية المحتوى الجودة، مما يجعل عملية التعلم غير فعالة.",
+    "early_action_en": "Look for reputable sources and reviews to ensure you're getting high-quality content.",
+    "early_action_ar": "ابحث عن مصادر معروفة وآراء لضمان حصولك على محتوى جيد.",
+    "related_guide_slug": "quality-content-guide",
+    "id": "bs-044",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "Beginner English / Low Budget Applicant"
+    ],
+    "match_stages": [
+      "Any Stage"
+    ],
+    "match_goals": [
+      "Free English & Zero-Fee Prep"
+    ],
+    "title_en": "Inconsistent Learning Material",
+    "title_ar": "محتوى تعلم غير متوازن",
+    "trap_en": "Learning materials that change frequently can be confusing and make it hard to keep up.",
+    "trap_ar": "المحتوى التعليمي الذي يتغير باستمرار يمكن أن يكون غامضاً ويصعب على المرء الحفاظ عليه.",
+    "early_action_en": "Choose a program with stable and consistent learning material.",
+    "early_action_ar": "اختر برنامجاً مع محتوى تعلم مستقر ومتناسق.",
+    "related_guide_slug": "consistent-material-guide",
+    "id": "bs-045",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "Beginner English / Low Budget Applicant"
+    ],
+    "match_stages": [
+      "Any Stage"
+    ],
+    "match_goals": [
+      "Free English & Zero-Fee Prep"
+    ],
+    "title_en": "Limited Interaction Opportunities",
+    "title_ar": "فرص التواصل المحدودة",
+    "trap_en": "Lack of interaction opportunities can hinder your progress and make learning feel isolating.",
+    "trap_ar": "خلل فرص التواصل يمكن أن يعيق تقدمك ويجعل التعلم شعوراً بالعزلة.",
+    "early_action_en": "Look for programs that offer regular interaction with native speakers or other learners.",
+    "early_action_ar": "investigate برامج تقدم فرصة دورية للتواصل مع المتحدثين الأصليين أو الطلاب الآخرين.",
+    "related_guide_slug": "interaction-opportunities-guide",
+    "id": "bs-046",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "Beginner English / Low Budget Applicant"
+    ],
+    "match_stages": [
+      "Any Stage"
+    ],
+    "match_goals": [
+      "Free English & Zero-Fee Prep"
+    ],
+    "title_en": "No Personalized Feedback",
+    "title_ar": "ملاحظات شخصية غير متاحة",
+    "trap_en": "Without personalized feedback, you might not know where you stand and how to improve.",
+    "trap_ar": "بدون ملاحظات شخصية، قد لا تكون لديك فكرة عن موقعك وطريقة تحسينك.",
+    "early_action_en": "Choose a program that provides personalized feedback to help you grow.",
+    "early_action_ar": "اختر برنامجاً يقدم ملاحظات شخصية لمساعدتك على النمو.",
+    "related_guide_slug": "personalized-feedback-guide",
+    "id": "bs-047",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "Beginner English / Low Budget Applicant"
+    ],
+    "match_stages": [
+      "Any Stage"
+    ],
+    "match_goals": [
+      "Free English & Zero-Fee Prep"
+    ],
+    "title_en": "Overwhelming Course Load",
+    "title_ar": "حملة دراسية مرهقة",
+    "trap_en": "Too much information at once can overwhelm you and make learning seem impossible.",
+    "trap_ar": "كثير من المعلومات في وقت واحد يمكن أن ي overwhelمك ويبدو أن التعلم مستحيلاً.",
+    "early_action_en": "Select a course that is appropriately challenging but manageable.",
+    "early_action_ar": "اختر دورات تتناسب مع الصعوبة ولكنها قابلة للإدارة.",
+    "related_guide_slug": "manageable-course-load-guide",
+    "id": "bs-048",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "Burned Out / Average GPA Student"
+    ],
+    "match_stages": [
+      "Any Stage"
+    ],
+    "match_goals": [
+      "Confidence & Hidden Opportunities"
+    ],
+    "title_en": "The Hidden Talent",
+    "title_ar": "الكفاءة المخفية",
+    "trap_en": "Many students believe they lack hidden talents.",
+    "trap_ar": "يعتقد الكثير من الطلاب خطأً أنهم لا يمتلكون مواهب مخفية.",
+    "early_action_en": "Identify your unique strengths and interests early.",
+    "early_action_ar": "اكتشف نقاط قوتك الفريدة واهتماماتك المميزة مبكراً.",
+    "related_guide_slug": "how-to-find-your-hidden-talents",
+    "id": "bs-049",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "Burned Out / Average GPA Student"
+    ],
+    "match_stages": [
+      "Any Stage"
+    ],
+    "match_goals": [
+      "Confidence & Hidden Opportunities"
+    ],
+    "title_en": "The Unexpected Success",
+    "title_ar": "النجاح غير المتوقع",
+    "trap_en": "Success is often unexpected, especially for those who doubt their abilities.",
+    "trap_ar": "النجاح عادةً ما يكون غير متوقع، خاصة للذين يشككون في قدراتهم.",
+    "early_action_en": "Surprise yourself with small successes.",
+    "early_action_ar": "احضِ نجاحات صغيرة تفاجئ نفسك بها.",
+    "related_guide_slug": "how-to-surprise-yourself-with-success",
+    "id": "bs-050",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "Burned Out / Average GPA Student"
+    ],
+    "match_stages": [
+      "Any Stage"
+    ],
+    "match_goals": [
+      "Confidence & Hidden Opportunities"
+    ],
+    "title_en": "The Hidden Opportunity",
+    "title_ar": "فرصة مخفية",
+    "trap_en": "Opportunities are everywhere, but we often miss them due to our preconceptions.",
+    "trap_ar": "الفرص موجودة في كل مكان، لكننا نغفل عنها غالبًا بسبب تصوراتنا السابقة.",
+    "early_action_en": "Look for opportunities where you least expect them.",
+    "early_action_ar": "ابحث عن الفرص في الأماكن التي تقلل منها توقعاتك.",
+    "related_guide_slug": "how-to-find-opportunities-where-you-least-expect-them",
+    "id": "bs-051",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "high",
+    "match_systems": [
+      "Burned Out / Average GPA Student"
+    ],
+    "match_stages": [
+      "Any Stage"
+    ],
+    "match_goals": [
+      "Confidence & Hidden Opportunities"
+    ],
+    "title_en": "The Power of Persistence",
+    "title_ar": "قوة الاستمرارية",
+    "trap_en": "Persistence can lead to breakthroughs that others might overlook.",
+    "trap_ar": "الاستمرارية يمكن أن تؤدي إلى تفوق قد يغفله الآخرون.",
+    "early_action_en": "Persistently pursue your goals despite setbacks.",
+    "early_action_ar": "اسع باستمرار نحو تحقيق أهدافك بغض النظر عن العقبات.",
+    "related_guide_slug": "how-persistence-can-help-you-reach-your-goals",
+    "id": "bs-052",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)"
+  },
+  {
+    "priority": "medium",
+    "match_systems": [
+      "Burned Out / Average GPA Student"
+    ],
+    "match_stages": [
+      "Any Stage"
+    ],
+    "match_goals": [
+      "Confidence & Hidden Opportunities"
+    ],
+    "title_en": "The Blind Spot",
+    "title_ar": "النقطة العمياء",
+    "trap_en": "We all have blind spots that prevent us from seeing our true potential.",
+    "trap_ar": "نحن جميعاً لدينا نقاط عمياء تمنعنا من رؤية إمكاناتنا الحقيقية.",
+    "early_action_en": "Identify and address your blind spots.",
+    "early_action_ar": "اكتشف وحل نقاط العمياء لديك.",
+    "related_guide_slug": "how-to-identify-and-address-your-blind-spots",
+    "id": "bs-053",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "priority": "critical",
+    "match_systems": [
+      "Burned Out / Average GPA Student"
+    ],
+    "match_stages": [
+      "Any Stage"
+    ],
+    "match_goals": [
+      "Confidence & Hidden Opportunities"
+    ],
+    "title_en": "The Hidden Potential",
+    "title_ar": "الإمكانيات المخفية",
+    "trap_en": "Your hidden potential is just waiting to be discovered.",
+    "trap_ar": "إمكانياتك المخفية تنتظر فقط لكي تكتشفها.",
+    "early_action_en": "Explore your hidden potential through new experiences.",
+    "early_action_ar": "استكشف إمكانياتك المخفية من خلال تجارب جديدة.",
+    "related_guide_slug": "how-to-explore-your-hidden-potential",
+    "id": "bs-054",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  }
+]

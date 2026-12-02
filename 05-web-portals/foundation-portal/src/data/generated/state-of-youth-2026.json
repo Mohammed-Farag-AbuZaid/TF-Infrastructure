@@ -1,0 +1,1558 @@
+{
+  "corpus_stats": {
+    "messages": 533789,
+    "threads": 100549,
+    "sources": 12,
+    "unique_urls": 53645,
+    "verified_alive_urls": 2841,
+    "rag_chunks": 118432,
+    "guides_count": 14,
+    "myths_count": 74,
+    "blind_spots_count": 54
+  },
+  "narrative": {
+    "headline_en": "Shift from Academic Competitions to Workforce Readiness: Egyptian Student Dynamics (2020-2026)",
+    "headline_ar": "تحول من المسابقات الأكاديمية إلى الجاهزية لسوق العمل: ديناميكيات مجتمعات الطلاب المصريين (2020-2026)",
+    "executive_summary_en": "Analysis of over 100,000 student interactions between 2020 and 2026 reveals a massive expansion of the Egyptian digital student community, growing from 237 posts in 2020 to nearly 40,000 in 2026. The data highlights a strategic pivot among Egyptian youth from academic/STEM competitions (such as ISEF and NASA Space Apps) toward immediate market-driven skills, functional foreign languages (German A1-B2 and English for call centers), local summer internships, and everyday Generative AI integration (ChatGPT, NotebookLM).",
+    "executive_summary_ar": "يكشف تحليل أكثر من 100 ألف تفاعل للمصريين بين عامي 2020 و2026 عن توسع هائل في المجتمعات الطلابية الرقمية، حيث ارتفع حجم النشاط من 237 مشاركة في 2020 إلى زهاء 40 ألفاً في 2026. وتظهر البيانات تحولاً استراتيجياً بين الشباب المصري من المسابقات الأكاديمية (مثل ISEF وNASA Space Apps) نحو المهارات العملية المطلوبة مباشرة في سوق العمل، واكتساب اللغات الأجنبية الوظيفية (الألمانية والإنجليزية الموجهة للعمل بمراكز الاتصال)، والتدريب الصيفي الميداني، والتكامل مع أدوات الذكاء الاصطناعي التوليدي.",
+    "surging_themes": [
+      {
+        "theme_en": "Workforce-Oriented Language Learning (German & B2 English)",
+        "theme_ar": "تعلم اللغات الموجه لسوق العمل (الألمانية والإنجليزية التوظيفية)",
+        "growth_note": "German language learning expanded 4.28x in share, while Call Center/B2 English preparation grew 5.09x as students seek immediate income sources."
+      },
+      {
+        "theme_en": "Practical Summer Internships & Field Experience",
+        "theme_ar": "التدريب الصيفي الميداني والخبرة العملية",
+        "growth_note": "General summer internship discussion surged 3.87x, driven by demand for hands-on experience in Egypt's market."
+      },
+      {
+        "theme_en": "Generative AI & Productivity Tools Integration",
+        "theme_ar": "دمج أدوات الذكاء الاصطناعي والتوليدي في الدراسة",
+        "growth_note": "Adoption of LLMs (ChatGPT, Gemini, NotebookLM) grew 1.67x as students utilize AI for automated research and study workflows."
+      }
+    ],
+    "top_bottlenecks_en": [
+      "Decline in engagement with national/international STEM competitions (ISEF fell to 0.15x relative share; NASA Space Apps to 0.28x).",
+      "Financial and operational friction in high-cost standardized testing (IELTS/SAT share dropped to 0.46x).",
+      "Saturation and reduced student focus on basic, introductory programming courses (CS50 share dropped to 0.57x) in favor of domain-specific fields."
+    ],
+    "top_bottlenecks_ar": [
+      "تراجع الاهتمام بالمسابقات الأكاديمية والعلمية الدولية (انخفضت حصة مسابقة ISEF إلى 0.15x وNASA Space Apps إلى 0.28x).",
+      "العقبات التمويلية والتنفيذية المرتبطة باختبارات الكفاءة المرتفعة التكلفة (انخفضت حصة آيلتس وسات إلى 0.46x).",
+      "تشبع الطلاب ومحدودية الفائدة المباشرة من كورسات البرمجة التمهيدية العامة (انخفضت حصة CS50 إلى 0.57x) لصالح التخصصات التطبيقية."
+    ],
+    "recommendations_for_educators_ar": [
+      "ربط المناهج الجامعية بمتطلبات التوظيف السريع عبر إدماج مهارات اللغات التطبيقية وتأهيل الطلاب لوظائف الخدمات اللغوية والدولية.",
+      "توسيع الشراكات المؤسسية لتوفير فرص تدريب صيفي ميداني داخل مصر لتقليل الفجوة بين الأكاديميا وسوق العمل.",
+      "دمج أدوات الذكاء الاصطناعي التوليدي (مثل NotebookLM وChatGPT) في العملية التعليمية كمهارات دراسية أساسية بدلاً من حظرها.",
+      "إعادة هيكلة الدعم الخاص بالمسابقات البحثية والأكاديمية لربطها بفرص تمويل وتطبيق عملي تجذب اهتمام الطلاب."
+    ]
+  },
+  "charts": {
+    "year_breakdown": {
+      "2020": 237,
+      "2021": 1227,
+      "2022": 998,
+      "2023": 7288,
+      "2024": 27311,
+      "2025": 31026,
+      "2026": 39274
+    },
+    "top_topic_trends": [
+      {
+        "topic_id": 0,
+        "keywords": [
+          "english",
+          "b1",
+          "httpstmeaskshbabbtsadshbab494829",
+          "speaking",
+          "listening",
+          "british",
+          "british council",
+          "council"
+        ],
+        "total_docs": 3059,
+        "year_counts": {
+          "2020": 11,
+          "2021": 22,
+          "2022": 25,
+          "2023": 118,
+          "2024": 678,
+          "2025": 990,
+          "2026": 1215
+        },
+        "share_2023_pct": 1.619,
+        "share_2026_pct": 3.094,
+        "share_growth_23_to_26x": 1.91
+      },
+      {
+        "topic_id": 1,
+        "keywords": [
+          "cs50",
+          "html",
+          "oop",
+          "java",
+          "css",
+          "python",
+          "web",
+          "solving"
+        ],
+        "total_docs": 1373,
+        "year_counts": {
+          "2020": 34,
+          "2021": 13,
+          "2022": 14,
+          "2023": 122,
+          "2024": 420,
+          "2025": 397,
+          "2026": 373
+        },
+        "share_2023_pct": 1.674,
+        "share_2026_pct": 0.95,
+        "share_growth_23_to_26x": 0.57
+      },
+      {
+        "topic_id": 2,
+        "keywords": [
+          "20241107",
+          "20240417",
+          "httpstmeaskshbabbtsadshbab",
+          "20231225",
+          "uc42350ad16",
+          "u181d2885f8 20231225",
+          "sbs",
+          "httpsshbabbtsadshbabcom"
+        ],
+        "total_docs": 1157,
+        "year_counts": {
+          "2020": 9,
+          "2021": 12,
+          "2022": 24,
+          "2023": 72,
+          "2024": 429,
+          "2025": 270,
+          "2026": 341
+        },
+        "share_2023_pct": 0.988,
+        "share_2026_pct": 0.868,
+        "share_growth_23_to_26x": 0.88
+      },
+      {
+        "topic_id": 3,
+        "keywords": [
+          "httpstmeaskshbabbtsadshbab463074",
+          "httpstmeaskshbabbtsadshbab473568",
+          "httpstmeaskshbabbtsadshbab319419",
+          "httpstmeaskshbabbtsadshbab451014",
+          "httpstmeaskshbabbtsadshbab316884",
+          "httpstmeaskshbabbtsadshbab451014 httpstmeaskshbabbtsadshbab463074",
+          "httpstmeaskshbabbtsadshbab250820",
+          "httpstmeaskshbabbtsadshbab397726"
+        ],
+        "total_docs": 972,
+        "year_counts": {
+          "2021": 2,
+          "2022": 1,
+          "2023": 24,
+          "2024": 150,
+          "2025": 270,
+          "2026": 525
+        },
+        "share_2023_pct": 0.329,
+        "share_2026_pct": 1.337,
+        "share_growth_23_to_26x": 4.06
+      },
+      {
+        "topic_id": 4,
+        "keywords": [
+          "ielts",
+          "act",
+          "sat",
+          "toefl",
+          "ielts toefl",
+          "reading",
+          "listening",
+          "practice"
+        ],
+        "total_docs": 940,
+        "year_counts": {
+          "2020": 1,
+          "2021": 53,
+          "2022": 19,
+          "2023": 109,
+          "2024": 236,
+          "2025": 253,
+          "2026": 269
+        },
+        "share_2023_pct": 1.496,
+        "share_2026_pct": 0.685,
+        "share_growth_23_to_26x": 0.46
+      },
+      {
+        "topic_id": 5,
+        "keywords": [
+          "gpt",
+          "lm",
+          "chat",
+          "chat gpt",
+          "notebook",
+          "gemini",
+          "chatgpt",
+          "notebook lm"
+        ],
+        "total_docs": 909,
+        "year_counts": {
+          "2020": 3,
+          "2021": 2,
+          "2022": 1,
+          "2023": 42,
+          "2024": 181,
+          "2025": 301,
+          "2026": 379
+        },
+        "share_2023_pct": 0.576,
+        "share_2026_pct": 0.965,
+        "share_growth_23_to_26x": 1.67
+      },
+      {
+        "topic_id": 6,
+        "keywords": [
+          "content",
+          "join",
+          "team",
+          "club",
+          "pr",
+          "graphic",
+          "media",
+          "committee"
+        ],
+        "total_docs": 843,
+        "year_counts": {
+          "2020": 3,
+          "2021": 10,
+          "2022": 3,
+          "2023": 81,
+          "2024": 366,
+          "2025": 237,
+          "2026": 143
+        },
+        "share_2023_pct": 1.111,
+        "share_2026_pct": 0.364,
+        "share_growth_23_to_26x": 0.33
+      },
+      {
+        "topic_id": 7,
+        "keywords": [
+          "httpsshbabbtsadshbabcominternships",
+          "internships",
+          "internship",
+          "57",
+          "57357",
+          "httpstmeaskshbabbtsadshbab540933",
+          "20260522",
+          "20250718"
+        ],
+        "total_docs": 829,
+        "year_counts": {
+          "2021": 1,
+          "2022": 1,
+          "2023": 39,
+          "2024": 157,
+          "2025": 203,
+          "2026": 428
+        },
+        "share_2023_pct": 0.535,
+        "share_2026_pct": 1.09,
+        "share_growth_23_to_26x": 2.04
+      },
+      {
+        "topic_id": 8,
+        "keywords": [
+          "support",
+          "please",
+          "connect",
+          "plz",
+          "u1fce65e803",
+          "u60a19b08c3",
+          "u5432586435",
+          "u7d3fc923c2"
+        ],
+        "total_docs": 779,
+        "year_counts": {
+          "2022": 1,
+          "2023": 59,
+          "2024": 386,
+          "2025": 186,
+          "2026": 147
+        },
+        "share_2023_pct": 0.81,
+        "share_2026_pct": 0.374,
+        "share_growth_23_to_26x": 0.46
+      },
+      {
+        "topic_id": 9,
+        "keywords": [
+          "internship",
+          "summer internship",
+          "exposure",
+          "summer",
+          "egypt",
+          "experience",
+          "internship program",
+          "handson"
+        ],
+        "total_docs": 728,
+        "year_counts": {
+          "2021": 5,
+          "2023": 19,
+          "2024": 55,
+          "2025": 253,
+          "2026": 396
+        },
+        "share_2023_pct": 0.261,
+        "share_2026_pct": 1.008,
+        "share_growth_23_to_26x": 3.87
+      },
+      {
+        "topic_id": 10,
+        "keywords": [
+          "20260802",
+          "u34c4a0bb82",
+          "20260731",
+          "cs",
+          "20231207",
+          "20260819",
+          "20260730",
+          "20240331"
+        ],
+        "total_docs": 721,
+        "year_counts": {
+          "2020": 2,
+          "2021": 1,
+          "2023": 34,
+          "2024": 153,
+          "2025": 214,
+          "2026": 317
+        },
+        "share_2023_pct": 0.467,
+        "share_2026_pct": 0.807,
+        "share_growth_23_to_26x": 1.73
+      },
+      {
+        "topic_id": 11,
+        "keywords": [
+          "20250226",
+          "20261201",
+          "uc15f695799",
+          "20241031",
+          "20260211",
+          "20250124",
+          "u181d2885f8 20241031",
+          "20250914"
+        ],
+        "total_docs": 709,
+        "year_counts": {
+          "2021": 2,
+          "2023": 6,
+          "2024": 93,
+          "2025": 278,
+          "2026": 330
+        },
+        "share_2023_pct": 0.082,
+        "share_2026_pct": 0.84,
+        "share_growth_23_to_26x": 10.21
+      },
+      {
+        "topic_id": 12,
+        "keywords": [
+          "graphic",
+          "design",
+          "photoshop",
+          "httpstmeaskshbabbtsadshbab502077",
+          "graphic design",
+          "httpstmeaskshbabbtsadshbab331183",
+          "designer",
+          "adobe"
+        ],
+        "total_docs": 681,
+        "year_counts": {
+          "2020": 4,
+          "2021": 9,
+          "2022": 2,
+          "2023": 42,
+          "2024": 202,
+          "2025": 199,
+          "2026": 223
+        },
+        "share_2023_pct": 0.576,
+        "share_2026_pct": 0.568,
+        "share_growth_23_to_26x": 0.99
+      },
+      {
+        "topic_id": 13,
+        "keywords": [
+          "httpstmeaskshbabbtsadshbab394959",
+          "httpstmeaskshbabbtsadshbab310997",
+          "httpstmeaskshbabbtsadshbab395786",
+          "httpstmeaskshbabbtsadshbab394959 httpstmeaskshbabbtsadshbab395786",
+          "a1",
+          "german",
+          "ud615c8026c",
+          "httpstmeaskshbabbtsadshbab252038"
+        ],
+        "total_docs": 666,
+        "year_counts": {
+          "2021": 3,
+          "2022": 3,
+          "2023": 14,
+          "2024": 133,
+          "2025": 190,
+          "2026": 323
+        },
+        "share_2023_pct": 0.192,
+        "share_2026_pct": 0.822,
+        "share_growth_23_to_26x": 4.28
+      },
+      {
+        "topic_id": 14,
+        "keywords": [
+          "20241217",
+          "u181d2885f8 20241217",
+          "20241217 u181d2885f8",
+          "ucc81a81417 20241217",
+          "20241217 ucc81a81417",
+          "20240705",
+          "20241217 u05073edb46",
+          "u05073edb46 20241217"
+        ],
+        "total_docs": 662,
+        "year_counts": {
+          "2020": 4,
+          "2022": 3,
+          "2023": 89,
+          "2024": 314,
+          "2025": 123,
+          "2026": 129
+        },
+        "share_2023_pct": 1.221,
+        "share_2026_pct": 0.328,
+        "share_growth_23_to_26x": 0.27
+      },
+      {
+        "topic_id": 15,
+        "keywords": [
+          "20241212",
+          "20260612",
+          "u96daadeacc",
+          "u181d2885f8 20240514",
+          "u181d2885f8 20260403",
+          "20260403",
+          "ufb61976ec2",
+          "20261122"
+        ],
+        "total_docs": 623,
+        "year_counts": {
+          "2020": 1,
+          "2022": 2,
+          "2023": 7,
+          "2024": 112,
+          "2025": 158,
+          "2026": 343
+        },
+        "share_2023_pct": 0.096,
+        "share_2026_pct": 0.873,
+        "share_growth_23_to_26x": 9.09
+      },
+      {
+        "topic_id": 16,
+        "keywords": [
+          "u7983caec4e",
+          "20260801",
+          "pharmacy",
+          "20250923",
+          "20250724",
+          "20250731",
+          "u83ebb75b27",
+          "20260501"
+        ],
+        "total_docs": 602,
+        "year_counts": {
+          "2021": 1,
+          "2023": 9,
+          "2024": 91,
+          "2025": 211,
+          "2026": 290
+        },
+        "share_2023_pct": 0.123,
+        "share_2026_pct": 0.738,
+        "share_growth_23_to_26x": 5.98
+      },
+      {
+        "topic_id": 17,
+        "keywords": [
+          "20260703",
+          "u064e262bf1",
+          "ua0da5d8ebc",
+          "20240422",
+          "20250314",
+          "20241224",
+          "u181d2885f8 20260703",
+          "20250523"
+        ],
+        "total_docs": 588,
+        "year_counts": {
+          "2021": 2,
+          "2022": 4,
+          "2023": 17,
+          "2024": 124,
+          "2025": 174,
+          "2026": 267
+        },
+        "share_2023_pct": 0.233,
+        "share_2026_pct": 0.68,
+        "share_growth_23_to_26x": 2.91
+      },
+      {
+        "topic_id": 18,
+        "keywords": [
+          "financial aid",
+          "coursera",
+          "aid",
+          "financial",
+          "udemy",
+          "20240325",
+          "httpswwwm3aarfcom",
+          "httpswwwedraakorg"
+        ],
+        "total_docs": 585,
+        "year_counts": {
+          "2020": 4,
+          "2021": 5,
+          "2022": 3,
+          "2023": 40,
+          "2024": 197,
+          "2025": 142,
+          "2026": 194
+        },
+        "share_2023_pct": 0.549,
+        "share_2026_pct": 0.494,
+        "share_growth_23_to_26x": 0.9
+      },
+      {
+        "topic_id": 19,
+        "keywords": [
+          "biology",
+          "physics",
+          "bowl",
+          "biology bowl",
+          "olympiad",
+          "international biology",
+          "anatomy",
+          "round"
+        ],
+        "total_docs": 573,
+        "year_counts": {
+          "2020": 1,
+          "2021": 40,
+          "2022": 18,
+          "2023": 73,
+          "2024": 132,
+          "2025": 199,
+          "2026": 110
+        },
+        "share_2023_pct": 1.002,
+        "share_2026_pct": 0.28,
+        "share_growth_23_to_26x": 0.28
+      },
+      {
+        "topic_id": 20,
+        "keywords": [
+          "ue96c77f76c",
+          "20240113",
+          "20260121 ue96c77f76c",
+          "u5106aa27af 20240113",
+          "ue96c77f76c 20260121",
+          "ue96c77f76c 20250414",
+          "ue96c77f76c 20261201",
+          "ue96c77f76c 20260211"
+        ],
+        "total_docs": 554,
+        "year_counts": {
+          "2023": 7,
+          "2024": 101,
+          "2025": 171,
+          "2026": 275
+        },
+        "share_2023_pct": 0.096,
+        "share_2026_pct": 0.7,
+        "share_growth_23_to_26x": 7.29
+      },
+      {
+        "topic_id": 21,
+        "keywords": [
+          "udemyc0ursesdaily",
+          "udemyc0ursesdaily httpstmeudemyc0ursesdaily",
+          "u105ec94167",
+          "httpstmeudemyc0ursesdaily",
+          "httpstmeudemyc0ursesdaily uc8ace30170",
+          "course",
+          "beginners",
+          "complete"
+        ],
+        "total_docs": 523,
+        "year_counts": {
+          "2020": 1,
+          "2021": 44,
+          "2023": 69,
+          "2024": 394,
+          "2025": 12,
+          "2026": 3
+        },
+        "share_2023_pct": 0.947,
+        "share_2026_pct": 0.008,
+        "share_growth_23_to_26x": 0.01
+      },
+      {
+        "topic_id": 22,
+        "keywords": [
+          "scholar",
+          "research",
+          "essay",
+          "pubmed",
+          "scientific",
+          "scientific research",
+          "paper",
+          "academic writing"
+        ],
+        "total_docs": 467,
+        "year_counts": {
+          "2021": 7,
+          "2022": 4,
+          "2023": 43,
+          "2024": 99,
+          "2025": 121,
+          "2026": 193
+        },
+        "share_2023_pct": 0.59,
+        "share_2026_pct": 0.491,
+        "share_growth_23_to_26x": 0.83
+      },
+      {
+        "topic_id": 23,
+        "keywords": [
+          "20261109",
+          "20261007",
+          "uaf1abee240",
+          "20261001",
+          "20261125",
+          "20261031",
+          "20260328",
+          "20261118"
+        ],
+        "total_docs": 464,
+        "year_counts": {
+          "2020": 3,
+          "2021": 1,
+          "2022": 2,
+          "2023": 16,
+          "2024": 64,
+          "2025": 125,
+          "2026": 253
+        },
+        "share_2023_pct": 0.22,
+        "share_2026_pct": 0.644,
+        "share_growth_23_to_26x": 2.93
+      },
+      {
+        "topic_id": 24,
+        "keywords": [
+          "ue48b1dd06a",
+          "20260819",
+          "20260823",
+          "20250730",
+          "20260812",
+          "20260810",
+          "u1e9abfa329",
+          "20260802"
+        ],
+        "total_docs": 454,
+        "year_counts": {
+          "2023": 2,
+          "2024": 58,
+          "2025": 137,
+          "2026": 257
+        },
+        "share_2023_pct": 0.027,
+        "share_2026_pct": 0.654,
+        "share_growth_23_to_26x": 23.85
+      },
+      {
+        "topic_id": 26,
+        "keywords": [
+          "marketing",
+          "digital marketing",
+          "digital",
+          "httpstmeaskshbabbtsadshbab501296",
+          "httpstmeaskshbabbtsadshbab461422",
+          "hubspot",
+          "seo",
+          "garage"
+        ],
+        "total_docs": 451,
+        "year_counts": {
+          "2020": 1,
+          "2021": 4,
+          "2022": 2,
+          "2023": 28,
+          "2024": 106,
+          "2025": 133,
+          "2026": 177
+        },
+        "share_2023_pct": 0.384,
+        "share_2026_pct": 0.451,
+        "share_growth_23_to_26x": 1.17
+      },
+      {
+        "topic_id": 25,
+        "keywords": [
+          "ai automation",
+          "automation",
+          "machine learning",
+          "machine",
+          "learning",
+          "ai ai",
+          "generative ai",
+          "generative"
+        ],
+        "total_docs": 451,
+        "year_counts": {
+          "2020": 1,
+          "2021": 4,
+          "2022": 2,
+          "2023": 37,
+          "2024": 85,
+          "2025": 129,
+          "2026": 193
+        },
+        "share_2023_pct": 0.508,
+        "share_2026_pct": 0.491,
+        "share_growth_23_to_26x": 0.97
+      },
+      {
+        "topic_id": 27,
+        "keywords": [
+          "20241229",
+          "20241230",
+          "20240220",
+          "20240118",
+          "20250110",
+          "20240119",
+          "uea1a76f39f",
+          "u58c9321ab4"
+        ],
+        "total_docs": 440,
+        "year_counts": {
+          "2021": 1,
+          "2022": 2,
+          "2023": 32,
+          "2024": 178,
+          "2025": 123,
+          "2026": 104
+        },
+        "share_2023_pct": 0.439,
+        "share_2026_pct": 0.265,
+        "share_growth_23_to_26x": 0.6
+      },
+      {
+        "topic_id": 28,
+        "keywords": [
+          "20231207",
+          "20240110",
+          "20240423",
+          "20240319",
+          "20250802",
+          "20240223",
+          "20231208",
+          "20241223"
+        ],
+        "total_docs": 435,
+        "year_counts": {
+          "2020": 1,
+          "2023": 14,
+          "2024": 139,
+          "2025": 127,
+          "2026": 154
+        },
+        "share_2023_pct": 0.192,
+        "share_2026_pct": 0.392,
+        "share_growth_23_to_26x": 2.04
+      },
+      {
+        "topic_id": 30,
+        "keywords": [
+          "isef",
+          "20240104",
+          "u0b325f2439 20240104",
+          "20240624",
+          "u3c6f1eddff",
+          "20240104 u0b325f2439",
+          "u7ed3548ab9",
+          "20241126"
+        ],
+        "total_docs": 432,
+        "year_counts": {
+          "2021": 4,
+          "2022": 29,
+          "2023": 72,
+          "2024": 108,
+          "2025": 160,
+          "2026": 59
+        },
+        "share_2023_pct": 0.988,
+        "share_2026_pct": 0.15,
+        "share_growth_23_to_26x": 0.15
+      },
+      {
+        "topic_id": 29,
+        "keywords": [
+          "20231215",
+          "20240114",
+          "20240112",
+          "20240123",
+          "20240412",
+          "20231215 u6aa460269c",
+          "u6aa460269c 20231215",
+          "u6af19392f7 20260530"
+        ],
+        "total_docs": 432,
+        "year_counts": {
+          "2020": 1,
+          "2021": 5,
+          "2022": 7,
+          "2023": 33,
+          "2024": 142,
+          "2025": 109,
+          "2026": 135
+        },
+        "share_2023_pct": 0.453,
+        "share_2026_pct": 0.344,
+        "share_growth_23_to_26x": 0.76
+      },
+      {
+        "topic_id": 31,
+        "keywords": [
+          "call center",
+          "call",
+          "httpstmeaskshbabbtsadshbab399940",
+          "httpstmeaskshbabbtsadshbab463074",
+          "center",
+          "httpstmeaskshbabbtsadshbab229441",
+          "httpstmeaskshbabbtsadshbab473568",
+          "b2"
+        ],
+        "total_docs": 426,
+        "year_counts": {
+          "2023": 9,
+          "2024": 63,
+          "2025": 107,
+          "2026": 247
+        },
+        "share_2023_pct": 0.123,
+        "share_2026_pct": 0.629,
+        "share_growth_23_to_26x": 5.09
+      },
+      {
+        "topic_id": 32,
+        "keywords": [
+          "httpstmeaskshbabbtsadshbab509062",
+          "httpstmeaskshbabbtsadshbab339483",
+          "20250921",
+          "httpstmeaskshbabbtsadshbab289197",
+          "20240910",
+          "20250609",
+          "httpstmeaskshbabbtsadshbab320521",
+          "uf2d3af8c9c 20250921"
+        ],
+        "total_docs": 423,
+        "year_counts": {
+          "2020": 1,
+          "2021": 2,
+          "2023": 11,
+          "2024": 102,
+          "2025": 132,
+          "2026": 175
+        },
+        "share_2023_pct": 0.151,
+        "share_2026_pct": 0.446,
+        "share_growth_23_to_26x": 2.95
+      },
+      {
+        "topic_id": 33,
+        "keywords": [
+          "httpstmeaskshbabbtsadshbab543124",
+          "httpstmeaskshbabbtsadshbab506355",
+          "httpstmeaskshbabbtsadshbab643132",
+          "httpstmeaskshbabbtsadshbab565589",
+          "httpstmeaskshbabbtsadshbab595960",
+          "httpstmeaskshbabbtsadshbab623430",
+          "httpstmeaskshbabbtsadshbab527505",
+          "httpstmeaskshbabbtsadshbab662348"
+        ],
+        "total_docs": 417,
+        "year_counts": {
+          "2023": 5,
+          "2024": 12,
+          "2025": 81,
+          "2026": 319
+        },
+        "share_2023_pct": 0.069,
+        "share_2026_pct": 0.812,
+        "share_growth_23_to_26x": 11.84
+      },
+      {
+        "topic_id": 34,
+        "keywords": [
+          "20231225",
+          "20251121",
+          "20240105",
+          "20240104",
+          "20231224",
+          "20250109",
+          "20241220",
+          "20231226"
+        ],
+        "total_docs": 398,
+        "year_counts": {
+          "2021": 4,
+          "2022": 6,
+          "2023": 48,
+          "2024": 121,
+          "2025": 136,
+          "2026": 83
+        },
+        "share_2023_pct": 0.659,
+        "share_2026_pct": 0.211,
+        "share_growth_23_to_26x": 0.32
+      },
+      {
+        "topic_id": 35,
+        "keywords": [
+          "medstem",
+          "20230603",
+          "powered",
+          "shadowing",
+          "20240310",
+          "20260316",
+          "girls",
+          "uf93e28a8d8"
+        ],
+        "total_docs": 398,
+        "year_counts": {
+          "2021": 28,
+          "2022": 13,
+          "2023": 55,
+          "2024": 108,
+          "2025": 126,
+          "2026": 68
+        },
+        "share_2023_pct": 0.755,
+        "share_2026_pct": 0.173,
+        "share_growth_23_to_26x": 0.23
+      },
+      {
+        "topic_id": 36,
+        "keywords": [
+          "20240506",
+          "20240504",
+          "20241107",
+          "uae2090fb65",
+          "20250617",
+          "ue9dc5084ae",
+          "20250619",
+          "20240710"
+        ],
+        "total_docs": 395,
+        "year_counts": {
+          "2023": 2,
+          "2024": 86,
+          "2025": 137,
+          "2026": 170
+        },
+        "share_2023_pct": 0.027,
+        "share_2026_pct": 0.433,
+        "share_growth_23_to_26x": 15.77
+      },
+      {
+        "topic_id": 37,
+        "keywords": [
+          "57357",
+          "57",
+          "20240709",
+          "20240712",
+          "20250714",
+          "16 35",
+          "u181d2885f8 20240712",
+          "20250625"
+        ],
+        "total_docs": 390,
+        "year_counts": {
+          "2022": 1,
+          "2023": 13,
+          "2024": 93,
+          "2025": 132,
+          "2026": 151
+        },
+        "share_2023_pct": 0.178,
+        "share_2026_pct": 0.384,
+        "share_growth_23_to_26x": 2.16
+      },
+      {
+        "topic_id": 38,
+        "keywords": [
+          "ue94b8f2285 20260310",
+          "shbabbtsadshbab",
+          "httpstmeaskshbabbtsadshbab",
+          "20260729",
+          "20231228",
+          "ua09ac969c8 20231228",
+          "u79002465ec 20260729",
+          "20260729 u79002465ec"
+        ],
+        "total_docs": 384,
+        "year_counts": {
+          "2020": 4,
+          "2021": 3,
+          "2022": 1,
+          "2023": 10,
+          "2024": 48,
+          "2025": 134,
+          "2026": 184
+        },
+        "share_2023_pct": 0.137,
+        "share_2026_pct": 0.469,
+        "share_growth_23_to_26x": 3.41
+      },
+      {
+        "topic_id": 39,
+        "keywords": [
+          "nasa",
+          "nasa space",
+          "space",
+          "space apps",
+          "apps",
+          "20230814",
+          "apps challenge",
+          "20241002"
+        ],
+        "total_docs": 377,
+        "year_counts": {
+          "2021": 6,
+          "2022": 27,
+          "2023": 59,
+          "2024": 78,
+          "2025": 117,
+          "2026": 90
+        },
+        "share_2023_pct": 0.81,
+        "share_2026_pct": 0.229,
+        "share_growth_23_to_26x": 0.28
+      }
+    ],
+    "top_hashtags": [
+      {
+        "tag": "شباب_بتساعد_شباب",
+        "count": 3927
+      },
+      {
+        "tag": "BrightScholarship",
+        "count": 122
+      },
+      {
+        "tag": "FullyFunded",
+        "count": 116
+      },
+      {
+        "tag": "studyabroad",
+        "count": 113
+      },
+      {
+        "tag": "Students",
+        "count": 101
+      },
+      {
+        "tag": "Scholarship",
+        "count": 100
+      },
+      {
+        "tag": "study",
+        "count": 94
+      },
+      {
+        "tag": "InternationalStudents",
+        "count": 90
+      },
+      {
+        "tag": "InternationalScholarships",
+        "count": 88
+      },
+      {
+        "tag": "Daily_Reminder",
+        "count": 80
+      },
+      {
+        "tag": "وزارة_الشباب_والرياضة",
+        "count": 67
+      },
+      {
+        "tag": "منقول",
+        "count": 62
+      },
+      {
+        "tag": "شباببتساعدشباب",
+        "count": 62
+      },
+      {
+        "tag": "NA",
+        "count": 48
+      },
+      {
+        "tag": "مبادرة_خطوة",
+        "count": 48
+      },
+      {
+        "tag": "ع",
+        "count": 47
+      },
+      {
+        "tag": "عًّـوًّنٍُّ",
+        "count": 45
+      },
+      {
+        "tag": "MT",
+        "count": 44
+      },
+      {
+        "tag": "ScholarshipsCorner",
+        "count": 41
+      },
+      {
+        "tag": "جربت_تشتغل",
+        "count": 34
+      }
+    ]
+  },
+  "trends": {
+    "total_clean_docs": 101599,
+    "clustered_docs": 63084,
+    "topic_count": 250,
+    "theme_distribution": {
+      "theme_01_ielts_english": 13984,
+      "theme_02_scholarships_funding": 6885,
+      "theme_03_cv_internships_career": 8592,
+      "theme_04_research_competitions_stem": 3539,
+      "theme_05_egypt_logistics_traps": 317,
+      "theme_06_programming_freelancing": 4491,
+      "theme_07_burnout_mindset": 3644,
+      "theme_08_emerging_unknown_unknowns": 14421
+    },
+    "theme_by_year": {
+      "theme_01_ielts_english": {
+        "2020": 47,
+        "2021": 116,
+        "2022": 78,
+        "2023": 863,
+        "2024": 3207,
+        "2025": 4240,
+        "2026": 5433
+      },
+      "theme_02_scholarships_funding": {
+        "2020": 15,
+        "2021": 92,
+        "2022": 115,
+        "2023": 639,
+        "2024": 1942,
+        "2025": 1956,
+        "2026": 2126
+      },
+      "theme_03_cv_internships_career": {
+        "2020": 9,
+        "2021": 88,
+        "2022": 84,
+        "2023": 645,
+        "2024": 2099,
+        "2025": 2587,
+        "2026": 3080
+      },
+      "theme_04_research_competitions_stem": {
+        "2020": 4,
+        "2021": 80,
+        "2022": 109,
+        "2023": 466,
+        "2024": 897,
+        "2025": 942,
+        "2026": 1041
+      },
+      "theme_05_egypt_logistics_traps": {
+        "2023": 11,
+        "2024": 51,
+        "2025": 84,
+        "2026": 171
+      },
+      "theme_06_programming_freelancing": {
+        "2020": 11,
+        "2021": 20,
+        "2022": 30,
+        "2023": 291,
+        "2024": 1020,
+        "2025": 1311,
+        "2026": 1808
+      },
+      "theme_07_burnout_mindset": {
+        "2020": 6,
+        "2021": 3,
+        "2022": 6,
+        "2023": 109,
+        "2024": 718,
+        "2025": 1030,
+        "2026": 1772
+      },
+      "theme_08_emerging_unknown_unknowns": {
+        "2020": 19,
+        "2021": 72,
+        "2022": 59,
+        "2023": 571,
+        "2024": 3436,
+        "2025": 4442,
+        "2026": 5822
+      }
+    },
+    "top_25_topics": [
+      {
+        "topic_id": 0,
+        "doc_count": 2468,
+        "theme": "theme_01_ielts_english",
+        "keywords": [
+          "english",
+          "b1",
+          "speaking",
+          "listening",
+          "zamerican",
+          "bbc"
+        ]
+      },
+      {
+        "topic_id": 1,
+        "doc_count": 1897,
+        "theme": "theme_08_emerging_unknown_unknowns",
+        "keywords": [
+          "his",
+          "egyptians",
+          "33",
+          "body",
+          "unless",
+          "keep going"
+        ]
+      },
+      {
+        "topic_id": 2,
+        "doc_count": 1100,
+        "theme": "theme_08_emerging_unknown_unknowns",
+        "keywords": [
+          "area",
+          "speakers",
+          "byf",
+          "summit",
+          "talks",
+          "stage"
+        ]
+      },
+      {
+        "topic_id": 3,
+        "doc_count": 1093,
+        "theme": "theme_02_scholarships_funding",
+        "keywords": [
+          "coursera",
+          "financial aid",
+          "aid",
+          "financial",
+          "edx",
+          "udemy"
+        ]
+      },
+      {
+        "topic_id": 4,
+        "doc_count": 1056,
+        "theme": "theme_02_scholarships_funding",
+        "keywords": [
+          "sbs",
+          "admins",
+          "expert",
+          "member",
+          "shrouk",
+          "expert member"
+        ]
+      },
+      {
+        "topic_id": 5,
+        "doc_count": 731,
+        "theme": "theme_06_programming_freelancing",
+        "keywords": [
+          "cs",
+          "cs cs",
+          "computer",
+          "computer science",
+          "ai cs",
+          "science cs"
+        ]
+      },
+      {
+        "topic_id": 6,
+        "doc_count": 681,
+        "theme": "theme_08_emerging_unknown_unknowns",
+        "keywords": [
+          "27 28",
+          "32",
+          "190",
+          "45 46",
+          "41",
+          "30 31"
+        ]
+      },
+      {
+        "topic_id": 7,
+        "doc_count": 662,
+        "theme": "theme_08_emerging_unknown_unknowns",
+        "keywords": [
+          "1600",
+          "80",
+          "60",
+          "88",
+          "65",
+          "62"
+        ]
+      },
+      {
+        "topic_id": 8,
+        "doc_count": 647,
+        "theme": "theme_01_ielts_english",
+        "keywords": [
+          "funded",
+          "fully funded",
+          "apply link",
+          "fully",
+          "scholarship",
+          "coverage"
+        ]
+      },
+      {
+        "topic_id": 9,
+        "doc_count": 633,
+        "theme": "theme_01_ielts_english",
+        "keywords": [
+          "depi",
+          "business english",
+          "2025 2025",
+          "coaching",
+          "freelancing",
+          "90"
+        ]
+      },
+      {
+        "topic_id": 10,
+        "doc_count": 626,
+        "theme": "theme_08_emerging_unknown_unknowns",
+        "keywords": [
+          "jpg",
+          "teachers",
+          "130",
+          "arabic",
+          "mp3",
+          "13 10"
+        ]
+      },
+      {
+        "topic_id": 11,
+        "doc_count": 619,
+        "theme": "theme_01_ielts_english",
+        "keywords": [
+          "freelance",
+          "data entry",
+          "upwork",
+          "part time",
+          "entry",
+          "indeed"
+        ]
+      },
+      {
+        "topic_id": 12,
+        "doc_count": 613,
+        "theme": "theme_02_scholarships_funding",
+        "keywords": [
+          "cv cv",
+          "ats",
+          "cv ats",
+          "pdf cv",
+          "hr cv",
+          "word"
+        ]
+      },
+      {
+        "topic_id": 13,
+        "doc_count": 575,
+        "theme": "theme_07_burnout_mindset",
+        "keywords": [
+          "digital detox",
+          "detox",
+          "list",
+          "50 10",
+          "pomodoro",
+          "study"
+        ]
+      },
+      {
+        "topic_id": 14,
+        "doc_count": 556,
+        "theme": "theme_01_ielts_english",
+        "keywords": [
+          "ielts",
+          "ielts ielts",
+          "toefl",
+          "ielts toefl",
+          "tofel",
+          "listening"
+        ]
+      },
+      {
+        "topic_id": 15,
+        "doc_count": 556,
+        "theme": "theme_08_emerging_unknown_unknowns",
+        "keywords": [
+          "graphic",
+          "graphic design",
+          "design",
+          "adobe",
+          "photoshop",
+          "illustrator"
+        ]
+      },
+      {
+        "topic_id": 16,
+        "doc_count": 554,
+        "theme": "theme_07_burnout_mindset",
+        "keywords": [
+          "nursing",
+          "icu",
+          "280",
+          "275",
+          "bls",
+          "soft skills"
+        ]
+      },
+      {
+        "topic_id": 17,
+        "doc_count": 534,
+        "theme": "theme_03_cv_internships_career",
+        "keywords": [
+          "pharmacy",
+          "clinical",
+          "epsf",
+          "cosmetics",
+          "pharmacology",
+          "pharmaceutical"
+        ]
+      },
+      {
+        "topic_id": 18,
+        "doc_count": 533,
+        "theme": "theme_08_emerging_unknown_unknowns",
+        "keywords": [
+          "lm",
+          "notebook",
+          "notebook lm",
+          "notebooklm",
+          "pdf pdf",
+          "word"
+        ]
+      },
+      {
+        "topic_id": 19,
+        "doc_count": 526,
+        "theme": "theme_06_programming_freelancing",
+        "keywords": [
+          "ai ai",
+          "ai automation",
+          "automation",
+          "automation ai",
+          "claude",
+          "chatgpt"
+        ]
+      },
+      {
+        "topic_id": 20,
+        "doc_count": 501,
+        "theme": "theme_02_scholarships_funding",
+        "keywords": [
+          "app lab",
+          "lab",
+          "app",
+          "tomorrows leaders",
+          "tomorrows",
+          "90"
+        ]
+      },
+      {
+        "topic_id": 21,
+        "doc_count": 488,
+        "theme": "theme_01_ielts_english",
+        "keywords": [
+          "translate",
+          "translator",
+          "translation",
+          "reverso",
+          "ted",
+          "ted ted"
+        ]
+      },
+      {
+        "topic_id": 22,
+        "doc_count": 488,
+        "theme": "theme_04_research_competitions_stem",
+        "keywords": [
+          "scholar",
+          "research",
+          "scientific research",
+          "pubmed",
+          "scientific",
+          "paper"
+        ]
+      },
+      {
+        "topic_id": 23,
+        "doc_count": 449,
+        "theme": "theme_03_cv_internships_career",
+        "keywords": [
+          "isef",
+          "sciences",
+          "engineering fair",
+          "isf",
+          "poster",
+          "science engineering"
+        ]
+      },
+      {
+        "topic_id": 24,
+        "doc_count": 444,
+        "theme": "theme_06_programming_freelancing",
+        "keywords": [
+          "dell",
+          "hp",
+          "core",
+          "ram",
+          "intel",
+          "256"
+        ]
+      }
+    ]
+  }
+}

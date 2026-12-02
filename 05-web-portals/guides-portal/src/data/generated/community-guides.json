@@ -1,0 +1,785 @@
+[
+  {
+    "slug": "ielts-complete-playbook",
+    "serial": "GD-07",
+    "category": "English Proficiency",
+    "estimated_duration": "8–12 Weeks",
+    "title_en": "IELTS Complete Zero-to-Band-7.5+ Playbook (Egypt)",
+    "title_ar": "الدليل الشامل لإتقان IELTS من الصفر حتى 7.5+ في مصر",
+    "summary_en": "This playbook is designed for Egyptian students aiming to improve their IELTS scores from beginner to advanced levels within two months, focusing on listening, reading, writing, and speaking skills.",
+    "summary_ar": "هذه الدليل المتكامل مصمم للمستمعين المصريين الذين يرغبون في تحسين مستوياتهم في اختبار IELTS من المستويات الأساسية إلى المستويات المتقدمة خلال شهرين، concentrating على مهارات الاستماع والقراءة والكتابة والحديث.",
+    "steps_en": [
+      "Allocate at least 4 hours daily to study IELTS-related materials.",
+      "Practice speaking by describing your day and hobbies every day.",
+      "Focus on grammar and vocabulary to enhance your language proficiency.",
+      "Improve your listening skills through various resources like podcasts and news.",
+      "Read extensively to improve your reading comprehension and vocabulary.",
+      "Practice writing essays and letters to refine your writing skills.",
+      "Manage your time effectively during the exam to avoid stress.",
+      "Seek feedback from a tutor to identify areas for improvement."
+    ],
+    "steps_ar": [
+      "خصص وقتًا لااقل من 4 ساعات يوميًا للدراسة في المواد ذات الصلة بـ IELTS.",
+      "تدريب yourself on speaking by describing your day and your hobbies every day.",
+      "تركيز على الجغرافية والكلام لتحسين مهارات اللغة الخاصة بك.",
+      "تحسين مهارات الاستماع من خلال موارد مختلفة مثل القصص الصوتية والأخبار.",
+      "قراءة بشكل كبير لتحسين فهمك للقراءة واسعة النطاق والكلام.",
+      "تدريب على الكتابة للأوراق والأوراق لتحسين مهارات الكتابة الخاصة بك.",
+      "إدارة الوقت بشكل فعال أثناء الاختبار لتجنب التوتر.",
+      "طلب الردود من معلم لتحديد الأماكن التي تحتاج إلى تحسين."
+    ],
+    "common_pitfalls_en": [
+      "Overlooking the importance of time management during the exam.",
+      "Not practicing enough to feel comfortable with the test format.",
+      "Focusing too much on one skill while neglecting others.",
+      "Not using authentic materials to prepare for the exam."
+    ],
+    "common_pitfalls_ar": [
+      "تجاهل أهمية إدارة الوقت أثناء الاختبار.",
+      "عدم ممارسة كافية لكي تشعر بالراحة مع شكل الاختبار.",
+      "تركيز بشكل كبير على مهارة واحدة بينما تتجاهل الأخرى.",
+      "عدم استخدام مواد حقيقية لاستعداد الاختبار."
+    ],
+    "unknown_unknowns_en": [
+      "Effective time management techniques.",
+      "Strategies for overcoming test anxiety.",
+      "Advanced strategies for improving speaking skills.",
+      "Less known resources for IELTS preparation."
+    ],
+    "unknown_unknowns_ar": [
+      "تقنيات فعالة لإدارة الوقت.",
+      "استراتيجيات لتجاوز القلق أثناء الاختبار.",
+      "استراتيجيات متقدمة لتحسين مهارات الحديث.",
+      "موارد غير معروفة لاستعداد IELTS."
+    ],
+    "top_verified_resources": [
+      "https://ieltsliz.com/ielts-band-score",
+      "https://ielts.org/",
+      "https://ielts-up.com/reading/academic-reading-sample-1.3.html"
+    ],
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "slug": "toefl-det-free-prep",
+    "serial": "GD-08",
+    "category": "English Proficiency",
+    "estimated_duration": "4–8 Weeks",
+    "title_en": "TOEFL iBT & Duolingo English Test (DET) Budget Strategy",
+    "title_ar": "استراتيجية TOEFL iBT واختبار دولينجو DET بأقل تكلفة",
+    "summary_en": "This playbook aims to help Egyptian students improve their TOEFL iBT and Duolingo English Test scores while keeping costs low, focusing on listening, grammar, speaking, and developing digital skills.",
+    "summary_ar": "هذه الخطة البرمجية تهدف إلى مساعدة الطلاب المصريين على تحسين أداءهم في اختبارات TOEFL iBT وDuolingo English Test مع الحفاظ على التكاليف، concentrating على الاستماع، الجغرافيا، التواصل، وتطوير المهارات الرقمية.",
+    "steps_en": [
+      "Join free English courses at AUC to start your journey.",
+      "Take advantage of the 'Digital Egypt Youth Initiative' program.",
+      "Utilize Duolingo for additional practice and learning.",
+      "Practice speaking by describing yourself and your interests daily.",
+      "Consider enrolling in online courses through Coursera.",
+      "Use Google Drive for additional resources and materials."
+    ],
+    "steps_ar": [
+      "اشترك في دورات اللغة الإنجليزية المجانية في الجامعة الأمريكية.",
+      "استفد من برنامج \"أشبال مصر الرقمية\".",
+      "استخدم Duolingo لتحسين مهاراتك.",
+      "استخدم الأدوات اليومية لتحسين مهاراتك اللغوية.",
+      "استفد من دورات عبر الإنترنت على Coursera.",
+      "استخدم ملفات Google Drive للحصول على موارد إضافية."
+    ],
+    "common_pitfalls_en": [
+      "Overcommitting time and resources.",
+      "Ignoring feedback from teachers.",
+      "Not setting clear goals.",
+      "Falling into old habits."
+    ],
+    "common_pitfalls_ar": [
+      "الالتزام بوقت وموارد غير ضروري.",
+      "تجاهل النصائح من المعلمين.",
+      "عدم تحديد الأهداف بشكل واضح.",
+      "الانغماس في العادات القديمة."
+    ],
+    "unknown_unknowns_en": [
+      "Hidden strategies for success.",
+      "Less known resources.",
+      "Tips for effective studying."
+    ],
+    "unknown_unknowns_ar": [
+      "أسرار ناجحة غير معروفة.",
+      "مصادر غير معروفة.",
+      "نصائح للاستذكار الفعال."
+    ],
+    "top_verified_resources": [
+      "https://www.aucegypt.edu/academics/free-english-courses",
+      "https://drive.google.com/drive/folders/1lGhzAfFppEnOBQFGUX7iDN4v_0wezLku",
+      "https://ieltsliz.com/ielts-band-score",
+      "https://www.coursera.org/courses?query=english",
+      "https://drive.google.com/drive/mobile/folders/1Pw-ttY0HdUyPT1zWXJH1Iz3s_Cj-MD5L"
+    ],
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "slug": "fully-funded-scholarships-egypt",
+    "serial": "GD-09",
+    "category": "Scholarships & Aid",
+    "estimated_duration": "6–12 Months",
+    "title_en": "Fully Funded International Scholarships Roadmap (UG & Grad)",
+    "title_ar": "خارطة طريق المنح الدولية الممولة بالكامل لطلاب مصر",
+    "summary_en": "This playbook outlines fully funded international scholarships for undergraduate and graduate studies, including major programs like the Onsi Sawiris Undergraduate Scholarship. It also includes tips on avoiding common pitfalls and provides verified resources for further information.",
+    "summary_ar": "هذه الخطة العملية تشمل المنح الدولية الممولة بالكامل للدراسات الجامعية والدراسات العليا، بما في ذلك البرامج الكبرى مثل منحة أساور ساويرس للطلاب الجامعيين. كما تتضمن نصائح لتجنب الأخطاء الشائعة وتوفر موارد موثوقة للحصول على معلومات إضافية.",
+    "steps_en": [
+      "Visit the official websites of the universities offering the scholarships for detailed information.",
+      "Ensure your eligibility criteria are met by checking the requirements listed on the scholarship website.",
+      "Prepare all required documents and transcripts well in advance as specified by the scholarship program.",
+      "Submit your application before the deadline to avoid missing out on the opportunity.",
+      "Follow up with the scholarship office regularly to ensure your application is progressing smoothly.",
+      "Consider reaching out to the scholarship administrator for any additional questions or clarifications needed.",
+      "Review the terms and conditions of the scholarship carefully to understand what is expected of you.",
+      "Stay updated with the latest news and changes regarding the scholarship programs through official channels."
+    ],
+    "steps_ar": [
+      "زيارة صفحات الجامعات الرسمية التي تقدم المنح للحصول على معلومات مفصلة.",
+      "تأكد من استيفائك لمعايير الأهلية من خلال مراجعة الشروط المحددة على موقع المنحة.",
+      "تحضير جميع الوثائق المطلوبة وكشوف المرتبات أو الدرجات مبكراً كما هو محدد من قبل برنامج المنحة.",
+      "تقديم طلبك قبل الموعد النهائي لتجنب تفويت الفرصة.",
+      "التواصل مع مكتب المنحة بشكل منتظم للتأكد من أن طلبك يسير بشكل صحيح.",
+      "الاستفسار عن أي أسئلة إضافية أو توضيحات مطلوبة من مسؤولي المنحة.",
+      "راجع شروط وأحكام المنحة بدقة لفهم ما يُتوقع منك تماماً.",
+      "احرص على متابعة أحدث الأخبار والتحديثات المتعلقة ببرامج المنح عبر القنوات الرسمية."
+    ],
+    "common_pitfalls_en": [
+      "Not reading the eligibility criteria carefully.",
+      "Submitting incomplete applications.",
+      "Neglecting to submit all required documents.",
+      "Failing to follow up with the scholarship office after submission."
+    ],
+    "common_pitfalls_ar": [
+      "عدم قراءة معايير الأهلية بعناية.",
+      "تقديم طلبات غير كاملة.",
+      "الإهمال في تقديم جميع المستندات المطلوبة.",
+      "الفشل في متابعة مكتب المنحة بعد تقديم الطلب."
+    ],
+    "unknown_unknowns_en": [
+      "The availability of new scholarships each year.",
+      "Changes in eligibility criteria over time.",
+      "Potential issues with visa requirements and local regulations.",
+      "Unexpected administrative delays in the nomination process."
+    ],
+    "unknown_unknowns_ar": [
+      "إمكانية توفر منح دراسية جديدة كل عام.",
+      "التغييرات المحتملة في معايير الأهلية بمرور الوقت.",
+      "المشكلات المحتملة المتعلقة بمتطلبات التأشيرة واللوائح المحلية.",
+      "التأخيرات الإدارية غير المتوقعة في عملية الترشيح."
+    ],
+    "top_verified_resources": [
+      "https://www.onsisawirisscholarship.org/undergraduate-scholarship/",
+      "https://brightscholarship.com/tag/germany/",
+      "https://www.notion.so/204e4b44daad8062bddecdbaaf4a0fc6?v=204e4b44daad8170ad7c000c638fa9c1&source=copy_link",
+      "https://www.notion.so/1cbe4b44daad802090f0d0c5bf1b7a23?v=1cbe4b44daad80118a3e000c9e1a82df&pvs=4",
+      "https://www.notion.so/1e4e4b44daad8083bafbe40846fc199c?v=1e4e4b44daad81ecaffb000c5465e3ce"
+    ],
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)"
+  },
+  {
+    "slug": "low-gpa-thanaweya-azhar-aid",
+    "serial": "GD-10",
+    "category": "Scholarships & Aid",
+    "estimated_duration": "6–9 Months",
+    "title_en": "Scholarships for Average GPA, Thanaweya Amma & Al-Azhar Students",
+    "title_ar": "مسارات المنح لطلاب الثانوية العامة والأزهر والمجموع المتوسط",
+    "summary_en": "This playbook aims to guide average GPA and Thanaweya Amma students towards scholarships, focusing on opportunities at universities and the Al-Azhar institution. It includes resources and tips for academic advancement.",
+    "summary_ar": "هذه المسار تعليمي يهدف إلى مساعدة طلاب المجموع المتوسط وثانوية العامة على الحصول على منح دراسية، ويستهدف فرص التعليم العالي وأكاديمية الأزهر. يتضمن هذا المسار موارد ونصائح لتطوير الذات وتحقيق الأهداف الأكاديمية.",
+    "steps_en": [
+      "Review the FEMpower Summit for guidance and inspiration.",
+      "Engage with the SBS group for advice and networking opportunities.",
+      "Explore opportunities through the Onsi Sawiris Scholarship Program.",
+      "Consult the American University in Cairo's scholarship page for options.",
+      "Research and apply for scholarships at the American University in Cairo.",
+      "Seek guidance from the Turkish Scholarship website for international opportunities."
+    ],
+    "steps_ar": [
+      "راجع فعالية FEMpower Summit للحصول على الدعم والإلهام.",
+      "تفاعل مع الجروب SBS للحصول على المشورة والفرص للاتصال.",
+      "استكشف الفرص من خلال برنامج المنح المالية لحسن صاوي.",
+      "استشر صفحة المنح الدراسية في الجامعة الأمريكية في القاهرة.",
+      "بحث واستمارة التقديم للمنح الدراسية في الجامعة الأمريكية في القاهرة.",
+      "استشر الموقع الرسمي للمنح التركية للحصول على فرص خارجية"
+    ],
+    "common_pitfalls_en": [
+      "Ignoring the importance of English proficiency.",
+      "Overlooking the need for a clear career path.",
+      "Failing to take advantage of available resources.",
+      "Not understanding the application process."
+    ],
+    "common_pitfalls_ar": [
+      "تجاهل أهمية مستوى الإنجليزية.",
+      "تجاهل الحاجة إلى مسار محدد للعمل.",
+      "عدم الاستفادة من الموارد المتاحة.",
+      "عدم فهم عملية التقديم."
+    ],
+    "unknown_unknowns_en": [
+      "The best way to start your search for scholarships.",
+      "How to effectively network within the SBS community.",
+      "Understanding the nuances of the Onsi Sawiris Scholarship Program.",
+      "Navigating the application process for international scholarships."
+    ],
+    "unknown_unknowns_ar": [
+      "الطريقة الأمثل لبدء البحث عن المنح الدراسية.",
+      "كيفية التواصل الفعال داخل مجتمع SBS.",
+      "فهم التفاصيل الدقيقة لبرنامج المنح المالية لحسن صاوي.",
+      "navigate the عملية التقديم للمنح الدراسية الدولية."
+    ],
+    "top_verified_resources": [
+      "https://www.onsisawirisscholarship.org/undergraduate-scholarship/",
+      "https://www.aucegypt.edu/admissions/scholarships",
+      "https://www.turkiyeburslari.gov.tr"
+    ],
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "slug": "ats-cv-linkedin-students",
+    "serial": "GD-11",
+    "category": "Career & Skills",
+    "estimated_duration": "2–3 Weeks",
+    "title_en": "First ATS CV, Project Portfolio & LinkedIn for Egyptian Students",
+    "title_ar": "بناء أول CV احترافي متوافق مع ATS وملف LinkedIn للطلاب",
+    "summary_en": "This playbook provides a comprehensive guide for Egyptian students to create their first ATS CV, project portfolio, and LinkedIn profile, covering skills development, career opportunities, and practical steps.",
+    "summary_ar": "هذه المذكرة القصيرة تقدم نصيحة شاملة لطلاب مصر لإنشاء أول CV متوافق مع ATS وملف مشروع وملف LinkedIn، بما في ذلك تطوير المهارات وفرص العمل وخطوات عملية.",
+    "steps_en": [
+      "Identify your target industry and job roles you're interested in.",
+      "Research and identify relevant online courses and resources.",
+      "Start building your LinkedIn profile with a professional headshot and summary.",
+      "Create a project portfolio showcasing your skills and achievements.",
+      "Tailor your CV to ATS systems by including keywords and formatting it correctly.",
+      "Apply for internships and part-time jobs to gain experience and build your network.",
+      "Participate in local competitions and hackathons to enhance your CV.",
+      "Network with professionals through social media and attend industry events."
+    ],
+    "steps_ar": [
+      "تحديد الوظائف والمهن التي ترغب فيها في indutry المستهدفة.",
+      "بحث وتحديد الموارد التعليمية والموارد المناسبة عبر الإنترنت.",
+      "إنشاء ملف LinkedIn بوجه مهني يحتوي على صورة شخصية وملخص.",
+      "إنشاء ملف مشروع يظهر مهاراتك وإنجازاتك.",
+      "تقديم CV لتستجيب لبرامج ATS من خلال استخدام الكلمات المفتاحية والFormatting الصحيح.",
+      "تقديم طلبات التوظيف الشاغرة والوظائف الجزئية للحصول على الخبرة وبناء شبكتك.",
+      "مشاركة في المسابقات المحلية والهاكاثونات لتحسين ملفك.",
+      "الاتصال ب professionals من خلال وسائل التواصل الاجتماعي وحضور المؤتمرات الصناعية."
+    ],
+    "common_pitfalls_en": [
+      "Ignoring ATS system requirements",
+      "Overloading your CV with too much information",
+      "Using generic language instead of tailored content",
+      "Failing to update your LinkedIn profile regularly"
+    ],
+    "common_pitfalls_ar": [
+      "تجاهل متطلبات نظام ATS",
+      "إضافة معلومات زائدة في CV",
+      "استخدام اللغة العامة بدلاً من المحتوى المخصص",
+      "عدم تحديث ملف LinkedIn بشكل منتظم"
+    ],
+    "unknown_unknowns_en": [
+      "Hidden job market opportunities",
+      "Less known online learning platforms",
+      "Internship and job placement services"
+    ],
+    "unknown_unknowns_ar": [
+      "فرص عمل غير ملموسة",
+      "موارد تعليمية عبر الإنترنت غير معروفة",
+      "خدمات التوظيف والPlacement"
+    ],
+    "top_verified_resources": [
+      "https://www.classcentral.com/course/linkedin-learning-learning-arduino-interfacing-with-hardware-30405",
+      "https://www.classcentral.com/course/linkedin-learning-arduino-prototyping-29479",
+      "https://www.classcentral.com/course/linkedin-learning-learning-arduino-interfacing-with-analog-devices-30404",
+      "https://drive.google.com/drive/folders/1cHT9x_jShr3mYb58ziD_FxCeeDjtWYie?usp=sharing"
+    ],
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "slug": "internships-youth-summits",
+    "serial": "GD-12",
+    "category": "Career & Skills",
+    "estimated_duration": "8–16 Weeks",
+    "title_en": "Landing Internships, Summer Research & Global Youth Summits",
+    "title_ar": "دليل الحصول على التدريبات الصيفية والمنح البحثية والقمم الشبابية",
+    "summary_en": "This playbook offers guidance on securing internships, summer research opportunities, and youth summits through engaging events like the FEMpower Summit. It also provides scholarships and resources to help students navigate their career paths.",
+    "summary_ar": "هذه الدليل يوفر استراتجيات لاستلام التدريبات الصيفية، فرص البحث، والقمم الشبابية من خلال الأحداث مثل فيمفورم سينت. كما يقدم المنح والموارد التي تساعد طلاب الجامعة في تطوير مسارهم المهني.",
+    "steps_en": [
+      "Join the FEMpower Summit to gain insights and support in facing challenges and exploring opportunities.",
+      "Engage with peers and share experiences to find internship and research positions.",
+      "Research and apply for scholarships such as the University of Auckland and University of Camerino.",
+      "Explore online platforms like Upwork, Fiverr, and Instagram to find freelance graphic design jobs."
+    ],
+    "steps_ar": [
+      "انضم إلى فيمفورم سينت للحصول على المشورة ودعم في مواجهة التحديات وفتح الفرص.",
+      "تفاعل مع زملائك ومشاركة Experiences لتحديد الوظائف الصيفية والبحثية.",
+      "بحث وتقديم للمنح مثل منحة جامعة أوكسفورد و منحة جامعة كامبريدج.",
+      "استكشف منصات مثل Upwork، Fiverr، وInstagram للعثور على وظائف تصميم جرافيك مستقلة."
+    ],
+    "common_pitfalls_en": [
+      "Not knowing what field is suitable for you.",
+      "Overlooking opportunities due to lack of information.",
+      "Starting without a clear plan.",
+      "Ignoring online platforms for job opportunities."
+    ],
+    "common_pitfalls_ar": [
+      "عدم معرفة مجال مناسب لك.",
+      "تجاهل الفرص بسبب قلة المعلومات.",
+      "بدء العمل بدون خطة واضحة.",
+      "تجاهل منصات الإنترنت للفرص الوظيفية."
+    ],
+    "unknown_unknowns_en": [
+      "Networking within your university.",
+      "Exploring online platforms for freelance work.",
+      "Understanding the application process for scholarships.",
+      "Developing a personal brand online."
+    ],
+    "unknown_unknowns_ar": [
+      "الاتصال بالطلاب داخل الجامعة.",
+      "استكشاف منصات الإنترنت للعمل المستقل.",
+      "فهم عملية التقديم للمنح.",
+      "تطوير شخصية رقمية خاصة."
+    ],
+    "top_verified_resources": [
+      "https://drive.google.com/drive/folders/1lGhzAfFppEnOBQFGUX7iDN4v_0wezLku",
+      "https://ieltsliz.com/ielts-band-score",
+      "https://ielts.org/",
+      "https://www.studying-in-germany.org/scholarships/"
+    ],
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "slug": "scientific-research-isef",
+    "serial": "GD-13",
+    "category": "Research & STEM",
+    "estimated_duration": "12 Weeks",
+    "title_en": "Scientific Research, Cold-Emailing Mentors & Regeneron ISEF",
+    "title_ar": "البحث العلمي للطلاب ومراسلة المشرفين والتأهل لمسابقة ISEF",
+    "summary_en": "This playbook guides students through the process of starting a scientific research journey, cold-emailing mentors, and preparing for the Regeneron ISEF competition. It covers essential courses, skills, and resources.",
+    "summary_ar": "هذه القاموس يوضح كيفية بدء رحلة البحث العلمي، مراسلة المشرفين، وتحضير المشاركة في مسابقة Regeneron ISEF. يشمل ذلك دورات أساسية، مهارات، وموارد موثوقة.",
+    "steps_en": [
+      "Choose a course on General Chemistry to strengthen your foundational knowledge.",
+      "Enroll in Basic Pharmacology to understand drug sciences.",
+      "Take Medical Terminology to comprehend medical terminology.",
+      "Study Anatomy & Physiology to understand human body and drug effects.",
+      "Read scientific research papers in reputable journals.",
+      "Start learning about scientific research by understanding its basics.",
+      "Develop a research plan and set clear goals.",
+      "Join online communities and forums to stay updated."
+    ],
+    "steps_ar": [
+      "اختر دورة في الكيمياء العامة لتعزيز الأساسيات.",
+      "انضم إلى دورة في علم الأدوية لفهم العلوم الدوائية.",
+      "انضم إلى دورة في لغة الأطباء لفهم المصطلحات الطبية.",
+      "استكشف دورات في التشريح والطب للتفهم الكامل للجسم البشري والتأثيرات الدوائية.",
+      "اقرأ أبحاثًا علمية في المجلات المتخصصة.",
+      "بدأت في تعلم البحث العلمي من خلال فهم أسسه.",
+      "develop خطة البحث وتحديد الأهداف واضحة.",
+      "انضم إلى منتديات عبر الإنترنت لمواكبة التطورات."
+    ],
+    "common_pitfalls_en": [
+      "Not setting clear goals.",
+      "Overlooking the importance of mentorship.",
+      "Failing to read scientific literature.",
+      "Ignoring the need for continuous learning."
+    ],
+    "common_pitfalls_ar": [
+      "عدم تحديد الأهداف الواضحة.",
+      "تجاهل أهمية المرشدين.",
+      "فشل في قراءة الأبحاث العلمية.",
+      "تجاهل الحاجة المستمرة للتعلم."
+    ],
+    "unknown_unknowns_en": [
+      "Understanding the application process for ISEF.",
+      "Identifying potential mentors.",
+      "Preparing for the interview.",
+      "Managing time effectively during preparation."
+    ],
+    "unknown_unknowns_ar": [
+      "فهم عملية التسجيل في ISEF.",
+      "تحديد المرشدين المحتملين.",
+      "التحضير للمقابلة.",
+      "إدارة الوقت بشكل فعال أثناء التحضير."
+    ],
+    "top_verified_resources": [
+      "https://www.coursera.org/learn/research-methods",
+      "https://www.coursera.org/learn/sciwrite",
+      "https://core.ac.uk/",
+      "https://pubmed.ncbi.nlm.nih.gov/"
+    ],
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "slug": "olympiads-competitive-programming",
+    "serial": "GD-14",
+    "category": "Olympiads & Tech",
+    "estimated_duration": "4–6 Months",
+    "title_en": "EOI, ICPC, Codeforces & International Science Olympiads",
+    "title_ar": "الأولمبياد العلمي والبرمجة التنافسية للمصريين EOI و ICPC",
+    "summary_en": "This playbook covers essential resources and steps for participating in EOI, ICPC, Codeforces, and international science olympiads. It includes Python courses, tips on starting programming, and details on the EOCS competition.",
+    "summary_ar": "هذه الوثيقة التوجيهية تغطي الموارد الأساسية والخطوات اللازمة للمشاركة في الأولمبياد العلمي المصري، ICPC، Codeforces، والأولمبياد العلمي الدولي. تتضمن دورات بايثون، نصائح حول بدء البرمجة، وتفاصيل الأولمبياد EOCS.",
+    "steps_en": [
+      "Choose a reliable online platform to start learning Python.",
+      "Participate in the first stage of the Python course, focusing on basics.",
+      "Join Codeforces contests to practice problem-solving skills.",
+      "Register for the International Biology Bowl (IBB) if interested in biology."
+    ],
+    "steps_ar": [
+      "اختر منصة عبر الإنترنت موثوقة لبدء تعلم بايثون.",
+      "انضم إلى المرحلة الأولى من دورات بايثون، التركيز على الأساسيات.",
+      "انضم إلى مسابقات Codeforces لتحسين مهارات حل المشكلات.",
+      "التسجيل في مسابقة International Biology Bowl (IBB) إذا كنت مهتمًا بعلم الأحياء."
+    ],
+    "common_pitfalls_en": [
+      "Focusing too much on syntax without understanding logic.",
+      "Not practicing enough to improve.",
+      "Overlooking the importance of teamwork in competitions.",
+      "Ignoring the need for continuous learning."
+    ],
+    "common_pitfalls_ar": [
+      "تركيز زائد على السطرة دون فهم المنطق.",
+      "عدم ممارسة كافية لتحسين.",
+      "تجاهل أهمية العمل الجماعي في المسابقات.",
+      "تجاهل الحاجة المستمرة للتعلم."
+    ],
+    "unknown_unknowns_en": [
+      "Understanding the importance of foundational knowledge.",
+      "Developing effective study habits.",
+      "Mastering time management skills.",
+      "Building a strong support network."
+    ],
+    "unknown_unknowns_ar": [
+      "فهم أهمية المعرفة الأساسية.",
+      "تطوير أنماط التعلم الفعالة.",
+      "التحكم في مهارات الوقت.",
+      "بناء شبكة دعم قوية."
+    ],
+    "top_verified_resources": [
+      "https://docs.google.com/document/u/1/d/e/2PACX-1vTQ7paESyoeOs_4WMsWxxzEDstOK7NBwrs7DdKhxadq_OnsqtMM3RdOVVrtU7fMMwtrIUP7QZKxPQbY/pub",
+      "https://www.youtube.com/@ThoHuynhOfficial/playlists?view=50&sort=dd&shelf_id=2",
+      "https://codeforces.com/",
+      "https://codeforces.com/group/MWSDmqGsZm/contests"
+    ],
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "slug": "cs-ai-self-study-roadmap",
+    "serial": "GD-15",
+    "category": "Olympiads & Tech",
+    "estimated_duration": "6 Months",
+    "title_en": "Computer Science, Software Engineering & AI Self-Study Track",
+    "title_ar": "مسار التعلم الذاتي لعلوم الحاسب والبرمجة والذكاء الاصطناعي",
+    "summary_en": "This playbook offers a comprehensive guide for students interested in Computer Science, Software Engineering, and AI self-study, covering resources, opportunities, and practical steps to achieve their goals.",
+    "summary_ar": "تقدم هذه الوثيقة دليلاً شاملاً للطلاب المهتمين بالتعلم الذاتي في مجالات علوم الحاسب، هندسة البرمجيات، والذكاء الاصطناعي، وتغطي الموارد والفرص والخطوات العملية لتحقيق أهدافهم.",
+    "steps_en": [
+      "Explore online platforms like Coursera and edX for foundational courses in Python, data structures, and algorithms.",
+      "Join programming communities and open-source projects to connect with peers and mentors.",
+      "Participate in local and international hackathons to gain practical experience and build your portfolio.",
+      "Build personal software projects or AI models to apply the concepts you learn."
+    ],
+    "steps_ar": [
+      "استكشف منصات التعلم عبر الإنترنت مثل Coursera للحصول على دورات أساسية في بايثون وهياكل البيانات.",
+      "انضم إلى مجتمعات البرمجة ومشاريع المصدر المفتوح للتواصل مع زملائك والموجهين.",
+      "شارك في الهاكاثونات المحلية والدولية لتكتسب خبرة عملية وتبني معرض أعمالك.",
+      "قم ببناد مشاريع برمجية شخصية أو نماذج ذكاء اصطناعي لتطبيق المفاهيم التي تتعلمها."
+    ],
+    "common_pitfalls_en": [
+      "Tutorial hell: watching endless tutorials without building projects.",
+      "Skipping the fundamentals of computer science and mathematics.",
+      "Not seeking feedback or participating in technical communities early on.",
+      "Burnout caused by unrealistic daily studying expectations."
+    ],
+    "common_pitfalls_ar": [
+      "الوقوع في فخ الدروس التوجيهية ومشاهدة الشروحات بلا توقف دون بناء مشاريع.",
+      "تخطي أساسيات علوم الحاسب والرياضيات الانتقال السريع للتطبيقات.",
+      "عدم طلب التقييم المستمر أو المشاركة في المجتمعات التقنية مبكراً.",
+      "الإرهاق الناتج عن توقعات دراسية يومية غير واقعية."
+    ],
+    "unknown_unknowns_en": [
+      "The importance of version control and Git workflows in professional software development.",
+      "How open-source contributions can substitute for traditional internships early in your career.",
+      "The hidden value of writing technical documentation and blogs while learning."
+    ],
+    "unknown_unknowns_ar": [
+      "أهمية أنظمة التحكم في الإصدارات وخطوط عمل Git في تطوير البرمجيات الاحترافي.",
+      "كيف يمكن للمساهمة في المشاريع مفتوحة المصدر أن تعوض التدريبات العملية التقليدية في بداية مسيرتك.",
+      "القيمة الخفية لكتابة التوثيق التقني والمدونات أثناء مرحلة التعلم."
+    ],
+    "top_verified_resources": [
+      "https://www.coursera.org/specializations/python",
+      "https://opportunitiescorners.com/nextgen2030-youth-ai-summit-riyadh/",
+      "https://www.moe.gov.sa/ar/education/ResidentsAndvisitors/Pages/PublicUniversitiesScholarships.aspx"
+    ],
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)"
+  },
+  {
+    "slug": "freelancing-usd-banking-egypt",
+    "serial": "GD-16",
+    "category": "Career & Finance",
+    "estimated_duration": "4–8 Weeks",
+    "title_en": "Freelancing, Remote Work & Payment/USD Banking Logistics in Egypt",
+    "title_ar": "العمل الحر والاستقبال البنكي والدفع الدولي للطلاب في مصر",
+    "summary_en": "This playbook offers a comprehensive guide for Egyptian students on freelancing, remote work, and payment/banking logistics in Egypt, including free courses, internship opportunities, and practical tips.",
+    "summary_ar": "هذه المذكرة الإرشادية توفر توجيهًا متكاملًا لطلاب مصر حول العمل الحر والاستقبال البنكي والدفع الدولي في مصر، بما في ذلك دورات مجانية، فرص التدريب، ونصائح عملية.",
+    "steps_en": [
+      "Explore platforms for free courses and unlimited access to online education.",
+      "Apply for special promotional offers to get discounted or free months of premium learning platforms.",
+      "Participate in international development and knowledge foundation programs for skill development.",
+      "Sign up for microtasking platforms to earn income through small digital projects.",
+      "Look for online freelance jobs that match your current skill level, such as customer service or data entry.",
+      "Engage in banking and financial literacy training programs to understand local payment routing."
+    ],
+    "steps_ar": [
+      "استكشف منصات الدورات المجانية والحصول على وصول غير محدود للتعليم عبر الإنترنت.",
+      "تقدم بطلب للعروض الترويجية الخاصة للحصول على أشهر مجانية أو مخفضة في منصات التعلم المتميزة.",
+      "شارك في برامج التنمية الدولية ومؤسسات المعرفة لتطوير مهاراتك.",
+      "سجل في منصات المهام المصغرة لكسب الدخل من خلال المشاريع الرقمية الصغيرة.",
+      "ابحث عن وظائف العمل الحر عبر الإنترنت التي تتناسب مع مستوى مهاراتك الحالي، مثل خدمة العملاء أو إدخال البيانات.",
+      "انخرط في برامج التدريب على الثقافة المصرفية والمالية لفهم آليات تحويل الأموال المحلية."
+    ],
+    "common_pitfalls_en": [
+      "Overlooking the importance of language skills for online jobs.",
+      "Not understanding the nuances of local banking and USD receipt systems.",
+      "Underestimating the value of networking and mentorship.",
+      "Failing to manage foreign currency finances effectively."
+    ],
+    "common_pitfalls_ar": [
+      "تجاهل أهمية مهارات اللغة للوظائف عبر الإنترنت.",
+      "عدم فهم تفاصيل النظام المصرفي المحلي وأنظمة استلام العملات الأجنبية.",
+      "التقليل من قيمة بناء شبكة العلاقات والإرشاد المهني.",
+      "الفشل في إدارة الشؤون المالية بالعملة الأجنبية بشكل فعال."
+    ],
+    "unknown_unknowns_en": [
+      "The hidden tax and compliance regulations for freelancers receiving foreign currency.",
+      "The impact of banking intermediary fees on international wire transfers.",
+      "The importance of building a strong personal brand online for long-term client acquisition.",
+      "The role of continuous upskilling in sustaining career growth in global markets."
+    ],
+    "unknown_unknowns_ar": [
+      "اللوائح الضريبية وقواعد الامتثال الخفية للمستقلين الذين يتلقون العملات الأجنبية.",
+      "تأثير رسوم الوساطة المصرفية على التحويلات المالية الدولية.",
+      "أهمية بناء علامة تجارية شخصية قوية عبر الإنترنت لاستقطاب العملاء على المدى الطويل.",
+      "دور التطوير المستمر للعملاء في الحفاظ على النمو المهني في الأسواق العالمية."
+    ],
+    "top_verified_resources": [
+      "https://www.coursera.org/courseraplus/special/onedollar-nov-2023",
+      "https://www.unesco.org/ar/prizes/sharjah"
+    ],
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)"
+  },
+  {
+    "slug": "egypt-bureaucracy-military-visas",
+    "serial": "GD-17",
+    "category": "Egypt Logistics",
+    "estimated_duration": "Ongoing Checklist",
+    "title_en": "Egyptian Bureaucracy Survival: Military Deferment, Transcripts & Visas",
+    "title_ar": "دليل التعامل مع التجنيد وتصاريح السفر وتوثيق الشهادات في مصر",
+    "summary_en": "This playbook provides essential guidance on navigating Egyptian bureaucracy for military deferment, visa applications, and academic transcripts, tailored for Egyptian students.",
+    "summary_ar": "يقدم هذا الدليل الاستراتيجي المساعدة اللازمة للتعامل مع التحديات الإدارية في مصر المتعلقة بالتجنيد، واستخراج تصاريح السفر، وتوثيق الشهادات الأكاديمية، مصمم خصيصًا للطلاب المصريين.",
+    "steps_en": [
+      "Verify your military service status and required deferment documents at the local recruitment office.",
+      "Collect official university enrollment certificates and have them properly stamped and attested.",
+      "Submit your paperwork for travel permits well in advance of any planned international travel.",
+      "Check all specific visa requirements and documentation needed for your destination country.",
+      "Keep physical and digital copies of all vital government documents in secure locations.",
+      "Follow up regularly with administrative offices to ensure your paperwork is being processed."
+    ],
+    "steps_ar": [
+      "التحقق من موقفك التجنيدي والأوراق المطلوبة لتأجيل الخدمة العسكرية في منطقة التجنيد التابع لها.",
+      "جمع شهادات القيد الجامعية الرسمية وختمها وتوثيقها بشكل صحيح من الجهات المختصة.",
+      "تقديم أوراق استخراج تصاريح السفر قبل موعد السفر الدولي بوقت كافٍ.",
+      "مراجعة متطلبات التأشيرة المحددة والمستندات اللازمة للبلد المسافر إليه.",
+      "الاحتفاظ بنسخ ورقية ورقمية لجميع المستندات الحكومية الحيوية في أماكن آمنة.",
+      "المتابعة بانتظام مع المكاتب الإدارية لضمان إتمام معالجة أوراقك."
+    ],
+    "common_pitfalls_en": [
+      "Waiting until the last minute to handle military service papers or travel permits.",
+      "Failing to check the expiration dates on national IDs and passports.",
+      "Not making certified copies of important academic transcripts and certificates.",
+      "Ignoring updated bureaucratic regulations and procedural changes."
+    ],
+    "common_pitfalls_ar": [
+      "الانتظار حتى اللحظة الأخيرة لإنهاء أوراق التجنيد أو تصاريح السفر.",
+      "عدم التحقق من تواريخ الصلاحية على بطاقات الرقم القومي وجوازات السفر.",
+      "عدم عمل نسخ موثقة للشهادات الأكاديمية والنصوص المهمة.",
+      "تجاهل اللوائح الإدارية المحدثة والتغيرات في الإجراءات."
+    ],
+    "unknown_unknowns_en": [
+      "Unannounced changes in administrative fees and document requirements at government offices.",
+      "Additional security clearances required for traveling to certain countries.",
+      "Specific local university clearance steps needed before obtaining official transcripts."
+    ],
+    "unknown_unknowns_ar": [
+      "التغييرات غير المعلنة في الرسوم الإدارية ومتطلبات المستندات في المصالح الحكومية.",
+      "الموافقات الأمنية الإضافية المطلوبة للسفر إلى بعض الدول.",
+      "خطوات إخلاء الطرف الجامعية المحددة اللازمة قبل استخراج النصوص الرسمية."
+    ],
+    "top_verified_resources": [
+      "https://www.amideast.org/egypt/develop-a-skill/soft-skills/stem-center-programs-sponsored-by-boeing"
+    ],
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)"
+  },
+  {
+    "slug": "medical-pharmacy-engineering-paths",
+    "serial": "GD-18",
+    "category": "Academic Tracks",
+    "estimated_duration": "6–12 Months",
+    "title_en": "Global Tracks for Medicine, Pharmacy & Engineering Students in Egypt",
+    "title_ar": "المسارات العالمية والمعادلات لطلاب الطب والصيدلة والهندسة بمصر",
+    "summary_en": "This playbook provides guidance for Egyptian medicine, pharmacy, and engineering students on academic tracks, scholarships, and university applications. It includes tips on choosing the right university and courses, as well as advice on preparing for exams and securing funding.",
+    "summary_ar": "هذه الدليل يوفر النصائح لطلاب الطب والصيدلة والهندسة المصريين حول المسارات الأكاديمية، المنح، وأعمال الجامعة. يتضمن هذا الدليل نصائح حول اختيار الجامعات المناسبة والبرامج، وكذلك نصائح حول الاستعداد للفروض وكسب التمويل.",
+    "steps_en": [
+      "Research universities and programs that align with your career goals.",
+      "Prepare for standardized tests like TOEFL or IELTS if required.",
+      "Apply for scholarships and grants to reduce financial burden.",
+      "Join study groups and seek help from professors for exam preparation.",
+      "Network with professionals in your field of interest for internships and job opportunities."
+    ],
+    "steps_ar": [
+      "بحث الجامعات والبرامج التي تتوافق مع أهدافك المهنية.",
+      "التحضير للمستويات الدولية مثل TOEFL أو IELTS إذا لزم الأمر.",
+      "تقديم المنح والمنح للحد من العبء المالي.",
+      "الانضمام إلى Grupps دراسية وطلب المساعدة من-professors للاستعداد للفروض.",
+      "الاتصال بالمهنيين في مجالك المهنى للحصول على فرص العمل والتدريب."
+    ],
+    "common_pitfalls_en": [
+      "Ignoring the importance of standardized tests.",
+      "Not seeking help when needed.",
+      "Overlooking the importance of networking.",
+      "Failing to apply for scholarships and grants."
+    ],
+    "common_pitfalls_ar": [
+      "تجاهل أهمية المستويات الدولية.",
+      "عدم طلب المساعدة عند الحاجة.",
+      "تجاهل أهمية التواصل.",
+      "فشل في تقديم المنح والمنح."
+    ],
+    "unknown_unknowns_en": [
+      "Hidden scholarship opportunities.",
+      "Less known university programs.",
+      "Internship and job opportunities within the field."
+    ],
+    "unknown_unknowns_ar": [
+      "فرص المنح الخفية.",
+      "برامج الجامعات غير المعروفة.",
+      "فرص العمل والتدريب داخل المجال."
+    ],
+    "top_verified_resources": [
+      "https://sakscholarship.org/",
+      "https://docs.google.com/document/u/1/d/e/2PACX-1vTQ7paESyoeOs_4WMsWxxzEDstOK7NBwrs7DdKhxadq_OnsqtMM3RdOVVrtU7fMMwtrIUP7QZKxPQbY/pub",
+      "https://unescoalfozanprize.org/ar/call-for-applications-and-nominations-unesco-al-fozan-international-prize-for-the-promotion-of-young-scientists-in-stem/",
+      "https://apply.unescoalfozanprize.org/login"
+    ],
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "slug": "burnout-rejection-mindset",
+    "serial": "GD-19",
+    "category": "Student Wellbeing",
+    "estimated_duration": "Resilience Playbook",
+    "title_en": "Overcoming Burnout, Comparison Anxiety & Scholarship Rejection",
+    "title_ar": "التعامل مع الاحتراق النفسي والمقارنة وتجاوز الرفض في المسابقات والمنح",
+    "summary_en": "This playbook aims to guide students through strategies to overcome burnout, comparison anxiety, and scholarship rejection by providing actionable steps, avoiding common pitfalls, and highlighting valuable resources.",
+    "summary_ar": "يهدف هذا الدليل إلى مساعدة الطلاب على التعامل مع الاحتراق النفسي، والمقارنة، وتجاوز الرفض في المسابقات والمنح من خلال تقديم خطوات عملية، وتجنب الأخطاء الشائعة، وتقديم موارد قيمة.",
+    "steps_en": [
+      "Identify personal triggers that lead to burnout and develop coping mechanisms.",
+      "Set realistic goals and prioritize self-care activities.",
+      "Engage in regular physical activity and maintain a balanced diet.",
+      "Seek support from peers, mentors, or professional counselors when needed.",
+      "Practice mindfulness and stress-reduction techniques such as meditation and deep breathing exercises.",
+      "Develop a growth mindset and focus on continuous learning and improvement.",
+      "Stay informed about mental health resources and support services available on campus.",
+      "Utilize online platforms and resources for academic and personal development."
+    ],
+    "steps_ar": [
+      "تحديد العوامل التي تؤدي إلى الاحتراق النفسي وتطوير استراتيجيات التعامل معها.",
+      "imposition مناهج هدفية وتحديد أولويات الصحة النفسية.",
+      "الانخراط في نشاطات رياضية منتظم واحترام التوازن الغذائي.",
+      "الحصول على الدعم من زملاء دراسة، معلمين، أو مختصين نفسيين عند الحاجة.",
+      "تطبيق التأمل والتقنيات التي تساعد على تخفيف التوتر مثل التأمل والتنفس العميق.",
+      "تطوير نظرية النمو وتركيز على التعلم المستمر والتحسين.",
+      "البقاء على اطلاع على الموارد والدعم النفسي المتاحة على الجامعة.",
+      "استخدام المنصات الالكترونية والموارد لتطوير الذات والدراسية."
+    ],
+    "common_pitfalls_en": [
+      "Overlooking the importance of self-care and mental health.",
+      "Comparing oneself to others excessively.",
+      "Neglecting academic responsibilities due to focusing too much on personal issues.",
+      "Lack of time management skills leading to increased stress and burnout."
+    ],
+    "common_pitfalls_ar": [
+      "تجاهل أهمية الصحة النفسية والرعاية الذاتية.",
+      "المقارنة الزائدة مع الآخرين.",
+      "الهروب من المسؤوليات الأكاديمية بسبب التركيز على المشاكل الشخصية.",
+      "قصور في مهارات إدارة الوقت يؤدي إلى زيادة التوتر والاحتراق النفسي."
+    ],
+    "unknown_unknowns_en": [
+      "Incorporating technology into mental health practices.",
+      "The impact of social media on mental well-being.",
+      "The role of community support in overcoming challenges.",
+      "Understanding the long-term effects of academic pressure on mental health."
+    ],
+    "unknown_unknowns_ar": [
+      "الإدخال في الصحة النفسية من خلال استخدام التكنولوجيا.",
+      "تأثير مواقع التواصل الاجتماعي على الصحة النفسية.",
+      "دور الدعم المجتمعي في تجاوز التحديات.",
+      "فهم آثار الضغط الأكاديمي على المدى الطويل على الصحة النفسية."
+    ],
+    "top_verified_resources": [
+      "https://jackson.yale.edu/international-leadership-center/climate/",
+      "https://apply.worldfellows.yale.edu/apply/?sr=b774ea14-6b88-48a9-aa82-f89013dfe255",
+      "https://www.aucegypt.edu/ar/admissions/scholarships/USAIDscholars"
+    ],
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+    "slug": "hidden-unknown-unknowns-vault",
+    "serial": "GD-20",
+    "category": "Unknown Unknowns",
+    "estimated_duration": "Quick Wins",
+    "title_en": "Hidden Perks: Fee Waivers, Free Software, Micro-Grants & Cold Emails",
+    "title_ar": "الفرص والمزايا الخفية: أكواد الإعفاء والمنح الصغيرة وبريد الطلاب الجامعي",
+    "summary_en": "Discover hidden perks like fee waivers, free software, micro-grants, and cold emails that can significantly benefit your academic journey. Learn how to leverage your university email effectively and explore additional resources.",
+    "summary_ar": "اكتشف الفرص الخفية مثل الإعفاءات من الرسوم، البرامج المجانية، المنح الصغيرة، وأيميل الطلاب الذي يمكن أن يكون له تأثير كبير على حياتك الأكاديمية. اكتشف كيفية استغلال أيميل الجامعة بشكل فعال واطلع على الموارد المتاحة.",
+    "steps_en": [
+      "Register for the university email to access hidden benefits.",
+      "Use the university email to apply for scholarships and grants.",
+      "Cold email professors and departments for potential opportunities.",
+      "Explore free online courses and resources through university portals."
+    ],
+    "steps_ar": [
+      "سجل لنفسك أيميل الجامعة للحصول على الفوائد الخفية.",
+      "استخدم أيميل الجامعة للتقديم للمنح والفرص.",
+      "ارسل بريد إلكتروني صامت إلى الأساتذة وال departements للحصول على فرص.",
+      "اطلع على الدورات المجانية عبر الإنترنت من خلال منصات الجامعة"
+    ],
+    "common_pitfalls_en": [
+      "Not knowing how to use the university email.",
+      "Ignoring the importance of cold emailing.",
+      "Overlooking free online resources.",
+      "Failing to register for scholarships and grants."
+    ],
+    "common_pitfalls_ar": [
+      "عدم معرفة كيفية استخدام أيميل الجامعة.",
+      "تجاهل أهمية البريد الإلكتروني الصامت.",
+      "تجاهل الموارد المجانية عبر الإنترنت.",
+      "فشل في التقديم للمنح والفرص"
+    ],
+    "unknown_unknowns_en": [
+      "Fee waivers and discounts not advertised.",
+      "Free software and tools available.",
+      "Micro-grants and small scholarships.",
+      "Cold emailing professors and departments."
+    ],
+    "unknown_unknowns_ar": [
+      "إعفاءات من الرسوم والخصومات غير معلنة.",
+      "برامج وتقنيات مجانية متاحة.",
+      "المنح الصغيرة والمنح الصغيرة.",
+      "ارسال بريد إلكتروني صامت إلى الأساتذة وال departements"
+    ],
+    "top_verified_resources": [
+      "https://www.opportunitiesforyouth.org/",
+      "https://github.com/ossu/computer-science",
+      "https://youtube.com/@salmasalah7940?si=GXfKQbrShgtCv5WK",
+      "https://www.youtube.com/playlist?list=PLYyqC4bNbCIeCHLTRtwdLpQvle_zIavZ-"
+    ],
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+  }
+]

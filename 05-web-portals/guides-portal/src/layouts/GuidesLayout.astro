@@ -11,10 +11,19 @@ export interface Props {
 
 const {
   title,
-  description = 'Interactive research roadmaps for ISEF, EOI & Physics Olympiads, global university admissions, and STEM capstone engineering across Egypt.',
+  description = 'Interactive research roadmaps, Bilingual Blind-Spot Radar, Myth Busters, and Verified Resource Vault for Egyptian STEM and university students.',
   backHref,
   backLabel,
 } = Astro.props;
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const navItems = [
+  { label: 'Workbooks', href: '/' },
+  { label: 'Blind-Spot Radar', href: '/blind-spots' },
+  { label: 'Myth Busters', href: '/myths' },
+  { label: 'Resource Vault', href: '/vault' },
+  { label: 'Ask AI', href: '/ask' },
+];
 
 const faviconSvg = encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1B365D"/><rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E"/><path d="M6.8 9.5h11.4v2.7h-4.2V23h-3V12.2H6.8V9.5zm10.8 0H25v2.7h-4.4v2.9h3.8v2.6h-3.8V23h-3V9.5z" fill="#FFFFFF"/></svg>`
@@ -52,7 +61,7 @@ const structuredData = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
@@ -60,7 +69,7 @@ const structuredData = {
   <body class="min-h-screen bg-tf-canvas text-tf-ink antialiased flex flex-col">
     <div class="w-full max-w-[1160px] mx-auto px-4 sm:px-6 pt-6">
       <div class="pb-5 border-b border-tf-border flex flex-wrap items-center justify-between gap-4">
-        <a href={backHref || 'https://guides.tfunions.com'} class="flex items-center gap-3">
+        <a href={backHref || '/'} class="flex items-center gap-3">
           <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="rounded-[7px] shrink-0">
             <rect width="32" height="32" rx="7" fill="#1B365D" />
             <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E" />
@@ -72,6 +81,24 @@ const structuredData = {
             </span>
           </div>
         </a>
+
+        <nav class="flex flex-wrap items-center gap-1.5 bg-tf-sunken border border-tf-border p-1 rounded-lg" aria-label="Guides Hub">
+          {navItems.map((item) => {
+            const isActive = pathname === item.href || (item.href === '/' && pathname.startsWith('/guides'));
+            return (
+              <a
+                href={item.href}
+                class={`px-3 py-1.5 rounded-[6px] text-[12.5px] font-medium transition ${
+                  isActive
+                    ? 'bg-tf-surface text-tf-ink font-semibold border border-tf-border shadow-[0_1px_1px_rgb(22_26_34/0.04)]'
+                    : 'text-tf-muted hover:text-tf-ink'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
 
         <div class="flex flex-wrap items-center gap-4">
           <a
@@ -96,7 +123,7 @@ const structuredData = {
 
     <footer class="tf-eco-footer bg-tf-surface">
       <div class="max-w-[1160px] mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
-        <span>TF Guides — Academic &amp; Research Workbooks</span>
+        <span>TF Guides — Academic &amp; Community Intelligence Workbooks</span>
         <div class="flex flex-wrap items-center gap-5">
           <a href="https://www.tfunions.com">Foundation</a>
           <a href="https://news.tfunions.com">News</a>
@@ -109,10 +136,10 @@ const structuredData = {
     </footer>
 
     <nav class="tf-mobile-dock" aria-label="Mobile quick navigation">
-      <a href="https://www.tfunions.com">Home</a>
-      <a href="/" class="is-active" aria-current="page">Learn</a>
-      <a href="https://www.tfunions.com/volunteer">Act</a>
-      <a href="https://auth.tfunions.com/?redirect_to=https://guides.tfunions.com">Me</a>
+      <a href="/">Workbooks</a>
+      <a href="/blind-spots">Radar</a>
+      <a href="/myths">Myths</a>
+      <a href="/ask">Ask AI</a>
     </nav>
 
     <script src="/js/tf-chrome.js?v=20261126b" defer></script>

@@ -1,0 +1,127 @@
+---
+import GuidesLayout from '../layouts/GuidesLayout.astro';
+import vaultRaw from '../data/generated/verified-vault.json';
+
+const vault = vaultRaw as { stats: { audited: number; alive: number; dead: number; blocked_or_bot: number }; items: any[] };
+const catNames: Record<string, string> = {
+  scholarship_edu: 'Scholarships & Portals',
+  google_drive: 'Google Drives & Packs',
+  courses_mooc: 'Free MOOCs',
+  github_tech: 'GitHub & Coding',
+  docs_notion: 'Docs & Wikis',
+  youtube: 'YouTube Playlists',
+};
+const cats = Array.from(new Set(vault.items.map((x) => x.category)));
+const vaultJson = JSON.stringify(vault.items);
+---
+<GuidesLayout title="0%-Dead-Link Verified Resource Vault — TF Guides" backHref="/" backLabel="All workbooks">
+  <main class="max-w-[1160px] mx-auto px-4 sm:px-6 mt-7 mb-16">
+    <div class="pb-6 border-b border-tf-border flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-[66ch]">
+        <div class="tf-ledger-line !mt-0 !mb-3">
+          <span class="tf-ledger-line__label">HTTP Live-Probed Registry</span>
+        </div>
+        <h1 class="font-display text-[clamp(1.75rem,3.2vw,2.45rem)] font-bold leading-[1.12] text-tf-ink">
+          Verified Resource Vault
+        </h1>
+        <p class="mt-2 text-[15px] leading-[1.65] text-tf-muted">
+          Ranked from 53,645 community URLs by peer recommendations and automatically verified with HTTP liveness probes. Dead and broken links are quarantined automatically.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-[12px] font-mono">
+        <span class="tf-serial-chip">{Number(vault.stats.alive || 0).toLocaleString()} Verified Alive</span>
+        <span class="px-2.5 py-1 rounded-full bg-tf-sunken border border-tf-border text-tf-muted">{Number(vault.stats.dead || 0).toLocaleString()} Dead Quarantined</span>
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-1.5 p-1 bg-tf-sunken border border-tf-border rounded-lg" id="vault-cats">
+        <button type="button" data-cat="All" class="vc-btn px-3 py-1.5 rounded-[6px] text-[12.5px] font-semibold bg-tf-surface text-tf-ink border border-tf-border">
+          Top {vault.items.length} Alive
+        </button>
+        {cats.map((c) => (
+          <button type="button" data-cat={c} class="vc-btn px-3 py-1.5 rounded-[6px] text-[12.5px] font-medium text-tf-muted hover:text-tf-ink">
+            {catNames[c] || c}
+          </button>
+        ))}
+      </div>
+
+      <div class="relative w-full sm:w-[290px]">
+        <input id="vault-search" type="search" placeholder="Search domain, title, topic..." class="w-full h-10 pl-3 pr-9 rounded-tf-input bg-tf-surface border border-tf-border text-[13.5px] focus:border-tf-brand focus:outline-none" />
+        <kbd class="hidden sm:inline-block absolute right-2.5 top-2.5 px-1.5 py-0.5 text-[11px] font-mono text-tf-muted bg-tf-sunken border border-tf-border rounded">/</kbd>
+      </div>
+    </div>
+
+    <div class="mt-5 bg-tf-surface border border-tf-border rounded-tf-card overflow-hidden">
+      <div id="vault-rows" class="divide-y divide-tf-sunken"></div>
+    </div>
+  </main>
+
+  <script type="application/json" id="vault-json" set:html={vaultJson}></script>
+  <script is:inline>
+    const items = JSON.parse(document.getElementById('vault-json').textContent || '[]');
+    let activeCat = 'All';
+    let q = '';
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const ql = q.toLowerCase();
+      const list = items.filter((it) => {
+        const mCat = activeCat === 'All' || it.category === activeCat;
+        const hay = `${it.page_title} ${it.domain} ${it.url} ${it.sample_context}`.toLowerCase();
+        return mCat && (!ql || hay.includes(ql));
+      });
+
+      const wrap = document.getElementById('vault-rows');
+      if (list.length === 0) {
+        wrap.innerHTML = '<div class="p-10 text-center text-tf-muted">No verified resources match your filter.</div>';
+        return;
+      }
+
+      wrap.innerHTML = list.slice(0, 150).map((it, idx) => `
+        <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="block p-4 sm:p-5 hover:bg-tf-canvas/60 transition">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 text-[11.5px] font-mono">
+                <span class="tf-serial-chip">№ ${String(idx + 1).padStart(2, '0')}</span>
+                <span class="font-semibold text-tf-accent-text">${esc(it.domain)}</span>
+                <span class="text-tf-muted">${Number(it.mention_count)}x peer mentions</span>
+              </div>
+              <div class="font-display text-[16px] font-semibold text-tf-ink mt-1.5 truncate">${esc(it.page_title || it.domain)}</div>
+              ${it.sample_context ? `<p class="text-[13px] text-tf-muted mt-1 line-clamp-2">${esc(it.sample_context)}</p>` : ''}
+            </div>
+            <span class="shrink-0 h-8 px-3 inline-flex items-center rounded-tf-input bg-tf-canvas border border-tf-border text-[12px] font-medium text-tf-brand">
+              Open ↗
+            </span>
+          </div>
+        </a>`).join('');
+    }
+
+    document.querySelectorAll('#vault-cats .vc-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#vault-cats .vc-btn').forEach((b) => {
+          b.className = 'vc-btn px-3 py-1.5 rounded-[6px] text-[12.5px] font-medium text-tf-muted hover:text-tf-ink';
+        });
+        btn.className = 'vc-btn px-3 py-1.5 rounded-[6px] text-[12.5px] font-semibold bg-tf-surface text-tf-ink border border-tf-border';
+        activeCat = btn.getAttribute('data-cat');
+        render();
+      });
+    });
+
+    document.getElementById('vault-search')?.addEventListener('input', (e) => {
+      q = e.target.value.trim();
+      render();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement?.tagName !== 'INPUT') {
+        e.preventDefault();
+        document.getElementById('vault-search')?.focus();
+      }
+    });
+
+    render();
+  </script>
+</GuidesLayout>

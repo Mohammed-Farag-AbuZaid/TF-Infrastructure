@@ -1,34 +1,47 @@
 ---
 import GuidesLayout from '../layouts/GuidesLayout.astro';
+import { ALL_GUIDES, ALL_CATEGORIES } from '../data/guides';
 
-const categories = ['Research & ISEF', 'Olympiads', 'Global Admissions', 'Engineering'] as const;
+const serializedStatic = JSON.stringify(ALL_GUIDES);
 ---
-<GuidesLayout title="TF Guides — Academic & Research Workbooks">
-  <main class="max-w-[1160px] mx-auto px-4 sm:px-6 mt-7 mb-16 grid grid-cols-1 lg:grid-cols-[310px_1fr] gap-6 items-start">
+<GuidesLayout title="TF Guides — Bilingual Workbooks & Student Intelligence">
+  <main id="guides-root" class="max-w-[1160px] mx-auto px-4 sm:px-6 mt-7 mb-16 grid grid-cols-1 lg:grid-cols-[310px_1fr] gap-6 items-start">
     <aside class="bg-tf-surface border border-tf-border rounded-tf-card p-6 lg:sticky lg:top-8 shadow-[0_1px_2px_rgb(22_26_34/0.04)]">
-      <div data-tf-copy="guides.eyebrow" class="pl-2.5 border-l-2 border-tf-accent text-[12.5px] text-tf-muted font-medium">
-        Curatorial STEM syllabus
+      <div class="flex items-center justify-between gap-2">
+        <div data-tf-copy="guides.eyebrow" class="pl-2.5 border-l-2 border-tf-accent text-[12.5px] text-tf-muted font-medium">
+          Curatorial &amp; Peer Syllabus
+        </div>
+        <div class="inline-flex p-0.5 bg-tf-sunken border border-tf-border rounded-lg" role="group" aria-label="Language switch">
+          <button type="button" id="lang-en" class="lang-btn px-2.5 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border">EN</button>
+          <button type="button" id="lang-ar" class="lang-btn px-2.5 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink">عربي</button>
+        </div>
       </div>
-      <h1 data-tf-copy="guides.headline" class="font-display text-[27px] leading-[1.1] mt-2.5 text-tf-ink">Research and Olympiad roadmaps</h1>
+
+      <h1 data-tf-copy="guides.headline" class="font-display text-[26px] leading-[1.12] mt-3 text-tf-ink">
+        Research, scholarship &amp; career playbooks
+      </h1>
       <p data-tf-copy="guides.subtitle" class="text-[13.5px] leading-[1.6] text-tf-muted mt-2.5">
-        Structured playbooks authored by mentors and alumni. Check off milestones locally as you advance.
+        Combining mentor STEM roadmaps with real solutions distilled from 533,789 Egyptian student messages. Check off milestones locally as you go.
       </p>
 
-      <input
-        id="guide-search"
-        data-tf-copy="guides.search_placeholder"
-        type="search"
-        placeholder="Search topic or skill..."
-        aria-label="Search guides"
-        class="w-full h-10 px-3 rounded-tf-input mt-4 bg-tf-sunken/60 border border-tf-border text-tf-ink placeholder-tf-subtle text-[14px] focus:bg-tf-surface focus:border-tf-brand focus:outline-none"
-      />
+      <div class="relative mt-4">
+        <input
+          id="guide-search"
+          data-tf-copy="guides.search_placeholder"
+          type="search"
+          placeholder="Search topic or skill..."
+          aria-label="Search guides"
+          class="w-full h-10 pl-3 pr-10 rounded-tf-input bg-tf-sunken/60 border border-tf-border text-tf-ink placeholder-tf-subtle text-[14px] focus:bg-tf-surface focus:border-tf-brand focus:outline-none"
+        />
+        <kbd class="hidden sm:inline-block absolute right-2.5 top-2.5 px-1.5 py-0.5 text-[11px] font-mono text-tf-muted bg-tf-surface border border-tf-border rounded">/</kbd>
+      </div>
 
       <div class="mt-3.5 flex flex-col gap-1 p-1 bg-tf-sunken border border-tf-border-strong rounded-tf-card" id="cat-tabs">
-        <button type="button" class="tab-btn active w-full text-left px-3 py-2 rounded-[7px] text-[13px] font-semibold bg-tf-surface text-tf-ink border border-tf-border" data-cat="All">
-          All workbooks
+        <button type="button" class="tab-btn active w-full text-start px-3 py-2 rounded-[7px] text-[13px] font-semibold bg-tf-surface text-tf-ink border border-tf-border" data-cat="All">
+          All workbooks ({ALL_GUIDES.length})
         </button>
-        {categories.map((cat) => (
-          <button type="button" class="tab-btn w-full text-left px-3 py-2 rounded-[7px] text-[13px] font-medium text-tf-muted hover:text-tf-ink" data-cat={cat}>
+        {ALL_CATEGORIES.map((cat) => (
+          <button type="button" class="tab-btn w-full text-start px-3 py-2 rounded-[7px] text-[13px] font-medium text-tf-muted hover:text-tf-ink" data-cat={cat}>
             {cat}
           </button>
         ))}
@@ -45,21 +58,72 @@ const categories = ['Research & ISEF', 'Olympiads', 'Global Admissions', 'Engine
       </div>
     </aside>
 
-    <section class="bg-tf-surface border border-tf-border rounded-tf-card overflow-hidden shadow-[0_1px_2px_rgb(22_26_34/0.04)]">
-      <div class="px-6 py-4 bg-tf-sunken border-b border-tf-border flex items-center justify-between gap-3">
-        <strong data-tf-copy="guides.list_heading" class="font-display text-[18px] text-tf-ink">Active roadmaps &amp; checklists</strong>
-        <span class="font-mono text-[12px] text-tf-muted" id="guide-visible-count">0 workbooks</span>
-      </div>
+    <div class="space-y-5">
+      <!-- Companion Intelligence Hub Bar (Calm Editorial Strip) -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3" aria-label="Intelligence tools">
+        <a href="/blind-spots" class="group bg-tf-surface border border-tf-border hover:border-tf-brand rounded-tf-card p-4 transition">
+          <div class="flex items-center justify-between text-[12px] font-mono text-tf-signal">
+            <span>№ 01</span><span>Diagnostic</span>
+          </div>
+          <h2 class="font-display text-[15.5px] font-semibold text-tf-ink mt-1.5 group-hover:text-tf-brand transition">5-Tap Blind-Spot Radar</h2>
+          <p class="text-[12.5px] text-tf-muted mt-1 leading-snug">Uncover hidden traps &amp; generate your A4 yearly blueprint.</p>
+        </a>
+        <a href="/myths" class="group bg-tf-surface border border-tf-border hover:border-tf-brand rounded-tf-card p-4 transition">
+          <div class="flex items-center justify-between text-[12px] font-mono text-tf-accent-text">
+            <span>№ 02</span><span>Consensus</span>
+          </div>
+          <h2 class="font-display text-[15.5px] font-semibold text-tf-ink mt-1.5 group-hover:text-tf-brand transition">Myth vs. Reality Wiki</h2>
+          <p class="text-[12.5px] text-tf-muted mt-1 leading-snug">Misconceptions debunked from 12,000+ Egyptian students.</p>
+        </a>
+        <a href="/vault" class="group bg-tf-surface border border-tf-border hover:border-tf-brand rounded-tf-card p-4 transition">
+          <div class="flex items-center justify-between text-[12px] font-mono text-tf-accent-text">
+            <span>№ 03</span><span>0% Dead</span>
+          </div>
+          <h2 class="font-display text-[15.5px] font-semibold text-tf-ink mt-1.5 group-hover:text-tf-brand transition">Verified Resource Vault</h2>
+          <p class="text-[12.5px] text-tf-muted mt-1 leading-snug">Live-checked courses, drives, scholarship &amp; prep portals.</p>
+        </a>
+        <a href="/ask" class="group bg-tf-surface border border-tf-border hover:border-tf-brand rounded-tf-card p-4 transition">
+          <div class="flex items-center justify-between text-[12px] font-mono text-tf-brand">
+            <span>№ 04</span><span>AR + EN</span>
+          </div>
+          <h2 class="font-display text-[15.5px] font-semibold text-tf-ink mt-1.5 group-hover:text-tf-brand transition">Ask TF Advisor (RAG)</h2>
+          <p class="text-[12.5px] text-tf-muted mt-1 leading-snug">Cited answers blending official rules with peer reality.</p>
+        </a>
+      </section>
 
-      <div id="guides-grid" class="divide-y divide-tf-sunken">
-        <div class="p-10 text-center text-tf-muted">Loading study guides...</div>
-      </div>
-    </section>
+      <section class="bg-tf-surface border border-tf-border rounded-tf-card overflow-hidden shadow-[0_1px_2px_rgb(22_26_34/0.04)]">
+        <div class="px-6 py-4 bg-tf-sunken border-b border-tf-border flex items-center justify-between gap-3">
+          <strong data-tf-copy="guides.list_heading" class="font-display text-[18px] text-tf-ink">Active roadmaps &amp; playbooks</strong>
+          <span class="font-mono text-[12px] text-tf-muted" id="guide-visible-count">{ALL_GUIDES.length} workbooks</span>
+        </div>
+
+        <div id="guides-grid" class="divide-y divide-tf-sunken">
+          {ALL_GUIDES.map((g, idx) => (
+            <div class="guide-row p-5 sm:p-6 grid grid-cols-1 md:grid-cols-[1fr_210px] gap-5 items-center hover:bg-tf-canvas/60 transition cursor-pointer" data-id={g.id} tabindex="0" role="button">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-[12px]">
+                  <span class="tf-serial-chip">№ {g.serial || `GD-${String(idx + 1).padStart(2, '0')}`}</span>
+                  <span class="font-semibold text-tf-accent-text">{g.category}</span>
+                  <span class="font-mono bg-tf-sunken border border-tf-border-strong px-2 py-0.5 rounded-tf-input text-tf-muted font-medium">{g.level}</span>
+                </div>
+                <h2 class="font-display text-[19px] font-semibold text-tf-ink mt-2 leading-[1.3]">{g.title}</h2>
+                <p class="text-[13.5px] leading-[1.6] text-tf-muted mt-1.5 max-w-[64ch]">{g.summary}</p>
+              </div>
+              <div class="flex flex-col items-stretch md:items-end gap-2">
+                <a href={`/guides/${g.id}`} class="px-3.5 py-2 rounded-tf-input bg-tf-canvas text-tf-ink text-[12.5px] font-medium border border-tf-border text-center hover:border-tf-brand transition">
+                  Open full playbook →
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
   </main>
 
   <!-- Inline Interactive Workbook Reader Modal -->
   <div id="guide-modal" class="hidden fixed inset-0 bg-black/45 z-50 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="gm-title">
-    <div class="w-full max-w-[640px] max-h-[85vh] flex flex-col bg-tf-surface border border-tf-border rounded-tf-card overflow-hidden shadow-xl">
+    <div id="gm-card" class="w-full max-w-[680px] max-h-[86vh] flex flex-col bg-tf-surface border border-tf-border rounded-tf-card overflow-hidden shadow-xl">
       <div class="px-6 py-4 bg-tf-canvas border-b border-tf-border flex items-start justify-between gap-3">
         <div>
           <div id="gm-meta" class="font-mono text-[12px] font-semibold text-tf-accent-text"></div>
@@ -70,8 +134,9 @@ const categories = ['Research & ISEF', 'Olympiads', 'Global Admissions', 'Engine
       <div class="p-6 overflow-y-auto space-y-4">
         <p id="gm-summary" class="text-[14px] leading-[1.65] text-tf-muted"></p>
         <div id="gm-steps-wrap" class="space-y-2"></div>
-        <div id="gm-ext-wrap" class="hidden pt-3 border-t border-tf-border flex justify-end">
-          <a id="gm-ext-link" href="#" target="_blank" rel="noopener noreferrer" class="h-9 px-4 inline-flex items-center rounded-tf-input bg-tf-brand text-white text-[13px] font-medium">
+        <div id="gm-ext-wrap" class="pt-3 border-t border-tf-border flex flex-wrap justify-between items-center gap-3">
+          <a id="gm-page-link" href="#" class="text-[13px] font-semibold text-tf-brand hover:underline">Open dedicated full guide &amp; pitfalls →</a>
+          <a id="gm-ext-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden h-9 px-4 inline-flex items-center rounded-tf-input bg-tf-brand text-white text-[13px] font-medium">
             Open external resource →
           </a>
         </div>
@@ -79,14 +144,19 @@ const categories = ['Research & ISEF', 'Olympiads', 'Global Admissions', 'Engine
     </div>
   </div>
 
+  <script type="application/json" id="static-guides-json" set:html={serializedStatic}></script>
   <script is:inline>
     const STORAGE_KEY = 'tf_guides_progress_v1';
     let progress = {};
     try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
 
-    let allGuides = [];
+    let staticGuides = [];
+    try { staticGuides = JSON.parse(document.getElementById('static-guides-json')?.textContent || '[]'); } catch {}
+
+    let allGuides = [...staticGuides];
     let activeCat = 'All';
     let searchQuery = '';
+    let uiLang = 'en';
 
     function esc(s) {
       return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -107,10 +177,7 @@ const categories = ['Research & ISEF', 'Olympiads', 'Global Admissions', 'Engine
     function parseSteps(g) {
       if (Array.isArray(g.steps)) return g.steps.filter(Boolean);
       if (typeof g.stepsJson === 'string' && g.stepsJson.trim()) {
-        try {
-          const p = JSON.parse(g.stepsJson);
-          if (Array.isArray(p)) return p.filter(Boolean).map(String);
-        } catch {}
+        try { const p = JSON.parse(g.stepsJson); if (Array.isArray(p)) return p.filter(Boolean).map(String); } catch {}
       }
       if (typeof g.stepsText === 'string' && g.stepsText.trim()) {
         return g.stepsText.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
@@ -122,7 +189,7 @@ const categories = ['Research & ISEF', 'Olympiads', 'Global Admissions', 'Engine
       let totalSteps = 0;
       let totalDone = 0;
       allGuides.forEach((g) => {
-        const steps = g.steps || [];
+        const steps = (uiLang === 'ar' && g.stepsAr?.length) ? g.stepsAr : (g.steps || []);
         const arr = progress[g.id] || [];
         totalSteps += steps.length;
         totalDone += steps.filter((_, i) => Boolean(arr[i])).length;
@@ -130,61 +197,61 @@ const categories = ['Research & ISEF', 'Olympiads', 'Global Admissions', 'Engine
       const pct = totalSteps ? Math.round((totalDone / totalSteps) * 100) : 0;
       const countEl = document.getElementById('overall-count');
       const fillEl = document.getElementById('overall-fill');
-      if (countEl) countEl.textContent = `${totalDone} / ${totalSteps} steps`;
+      if (countEl) countEl.textContent = `${totalDone} / ${totalSteps} ${uiLang === 'ar' ? 'خطوة' : 'steps'}`;
       if (fillEl) fillEl.style.width = `${pct}%`;
     }
 
     function render() {
       const grid = document.getElementById('guides-grid');
+      const isAr = uiLang === 'ar';
+      const root = document.getElementById('guides-root');
+      if (root) root.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+
       const filtered = allGuides.filter((g) => {
         const matchCat = activeCat === 'All' || g.category === activeCat;
         const q = searchQuery.toLowerCase();
-        const hay = `${g.title} ${g.summary || ''} ${g.category || ''}`.toLowerCase();
+        const hay = `${g.title} ${g.titleAr || ''} ${g.summary || ''} ${g.summaryAr || ''} ${g.category || ''}`.toLowerCase();
         return matchCat && (!q || hay.includes(q));
       });
 
       const vis = document.getElementById('guide-visible-count');
-      if (vis) vis.textContent = `${filtered.length} workbook${filtered.length === 1 ? '' : 's'}`;
-
-      if (allGuides.length === 0) {
-        grid.innerHTML = '<div data-tf-copy="guides.empty_state" class="p-10 text-center text-tf-muted">No study guides published yet. Add guides from TF Dashboard.</div>';
-        syncProgressTotals();
-        return;
-      }
+      if (vis) vis.textContent = isAr ? `${filtered.length} دليل` : `${filtered.length} workbook${filtered.length === 1 ? '' : 's'}`;
 
       if (filtered.length === 0) {
-        grid.innerHTML = '<div class="p-10 text-center text-tf-muted">No workbooks match your filter.</div>';
+        grid.innerHTML = `<div class="p-10 text-center text-tf-muted">${isAr ? 'لا توجد أدلة مطابقة للبحث.' : 'No workbooks match your filter.'}</div>`;
         syncProgressTotals();
         return;
       }
 
       grid.innerHTML = filtered.map((g, idx) => {
-        const steps = g.steps || [];
+        const title = (isAr && g.titleAr) ? g.titleAr : g.title;
+        const summary = (isAr && g.summaryAr) ? g.summaryAr : (g.summary || '');
+        const steps = (isAr && g.stepsAr?.length) ? g.stepsAr : (g.steps || []);
         const arr = progress[g.id] || [];
         const done = steps.filter((_, i) => Boolean(arr[i])).length;
         const pct = steps.length ? Math.round((done / steps.length) * 100) : 0;
         return `
-          <div class="guide-row p-5 sm:p-6 grid grid-cols-1 md:grid-cols-[1fr_200px] gap-5 items-center hover:bg-tf-canvas/60 transition cursor-pointer" data-id="${esc(g.id)}" tabindex="0" role="button">
+          <div class="guide-row p-5 sm:p-6 grid grid-cols-1 md:grid-cols-[1fr_210px] gap-5 items-center hover:bg-tf-canvas/60 transition cursor-pointer" data-id="${esc(g.id)}" tabindex="0" role="button">
             <div>
               <div class="flex flex-wrap items-center gap-2 text-[12px]">
                 <span class="tf-serial-chip">№ ${esc(g.serial || ('GD-' + String(idx + 1).padStart(2, '0')))}</span>
                 <span class="font-semibold text-tf-accent-text">${esc(g.category || 'Study Guide')}</span>
                 <span class="font-mono bg-tf-sunken border border-tf-border-strong px-2 py-0.5 rounded-tf-input text-tf-muted font-medium">${esc(g.level || 'Guide')}</span>
               </div>
-              <h2 class="font-display text-[19px] font-semibold text-tf-ink mt-2 leading-[1.3]">${esc(g.title)}</h2>
-              <p class="text-[13.5px] leading-[1.6] text-tf-muted mt-1.5 max-w-[64ch]">${esc(g.summary || '')}</p>
+              <h2 class="font-display text-[19px] font-semibold text-tf-ink mt-2 leading-[1.3]">${esc(title)}</h2>
+              <p class="text-[13.5px] leading-[1.6] text-tf-muted mt-1.5 max-w-[64ch]">${esc(summary)}</p>
             </div>
             <div class="flex flex-col items-stretch md:items-end gap-2">
               ${steps.length ? `
                 <div class="w-full flex justify-between text-[12px] text-tf-muted font-medium">
-                  <span>${done}/${steps.length} milestones</span>
+                  <span>${done}/${steps.length} ${isAr ? 'خطوة' : 'milestones'}</span>
                   <span class="font-mono text-tf-accent-text">${pct}%</span>
                 </div>
                 <div class="w-full h-1.5 bg-tf-sunken rounded-full overflow-hidden">
                   <div class="h-full bg-tf-accent" style="width: ${pct}%;"></div>
                 </div>` : ''}
               <span class="px-3.5 py-2 rounded-tf-input bg-tf-canvas text-tf-ink text-[12.5px] font-medium border border-tf-border text-center">
-                Open workbook →
+                ${isAr ? 'عرض الدليل ←' : 'Open playbook →'}
               </span>
             </div>
           </div>`;
@@ -204,14 +271,18 @@ const categories = ['Research & ISEF', 'Olympiads', 'Global Admissions', 'Engine
     function openGuide(id) {
       const g = allGuides.find((x) => x.id === id);
       if (!g) return;
-      document.getElementById('gm-meta').textContent = `${g.serial || 'GD'} · ${g.category || 'Study Guide'} · ${g.level || ''}`;
-      document.getElementById('gm-title').textContent = g.title;
-      document.getElementById('gm-summary').textContent = g.summary || '';
+      const isAr = uiLang === 'ar';
+      const card = document.getElementById('gm-card');
+      if (card) card.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+
+      document.getElementById('gm-meta').textContent = `${g.serial || 'GD'} · ${g.category || 'Guide'} · ${g.level || ''}`;
+      document.getElementById('gm-title').textContent = (isAr && g.titleAr) ? g.titleAr : g.title;
+      document.getElementById('gm-summary').textContent = (isAr && g.summaryAr) ? g.summaryAr : (g.summary || '');
 
       const wrap = document.getElementById('gm-steps-wrap');
-      const steps = g.steps || [];
+      const steps = (isAr && g.stepsAr?.length) ? g.stepsAr : (g.steps || []);
       if (steps.length === 0) {
-        wrap.innerHTML = '<div class="text-[13px] text-tf-subtle">No checklist milestones listed on this guide yet.</div>';
+        wrap.innerHTML = `<div class="text-[13px] text-tf-subtle">${isAr ? 'لا توجد خطوات مضافة بعد.' : 'No checklist milestones listed on this guide yet.'}</div>`;
       } else {
         const arr = progress[g.id] || [];
         wrap.innerHTML = steps.map((txt, i) => `
@@ -230,14 +301,24 @@ const categories = ['Research & ISEF', 'Olympiads', 'Global Admissions', 'Engine
         });
       }
 
-      const extWrap = document.getElementById('gm-ext-wrap');
+      const pageLink = document.getElementById('gm-page-link');
+      const isStatic = staticGuides.some((sg) => sg.id === g.id);
+      if (pageLink) {
+        if (isStatic) {
+          pageLink.href = `/guides/${encodeURIComponent(g.id)}`;
+          pageLink.classList.remove('hidden');
+        } else {
+          pageLink.classList.add('hidden');
+        }
+      }
+
       const extLink = document.getElementById('gm-ext-link');
       const ext = safeUrl(g.url);
-      if (ext && ext.startsWith('http')) {
+      if (extLink && ext && ext.startsWith('http')) {
         extLink.href = ext;
-        extWrap.classList.remove('hidden');
-      } else {
-        extWrap.classList.add('hidden');
+        extLink.classList.remove('hidden');
+      } else if (extLink) {
+        extLink.classList.add('hidden');
       }
 
       const modal = document.getElementById('guide-modal');
@@ -257,14 +338,31 @@ const categories = ['Research & ISEF', 'Olympiads', 'Global Admissions', 'Engine
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeGuide();
+      if (e.key === '/' && document.activeElement?.tagName !== 'INPUT') {
+        e.preventDefault();
+        document.getElementById('guide-search')?.focus();
+      }
     });
+
+    function setLang(lang) {
+      uiLang = lang;
+      const bEn = document.getElementById('lang-en');
+      const bAr = document.getElementById('lang-ar');
+      if (bEn && bAr) {
+        bEn.className = lang === 'en' ? 'lang-btn px-2.5 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border' : 'lang-btn px-2.5 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink';
+        bAr.className = lang === 'ar' ? 'lang-btn px-2.5 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border' : 'lang-btn px-2.5 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink';
+      }
+      render();
+    }
+    document.getElementById('lang-en')?.addEventListener('click', () => setLang('en'));
+    document.getElementById('lang-ar')?.addEventListener('click', () => setLang('ar'));
 
     document.querySelectorAll('#cat-tabs .tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#cat-tabs .tab-btn').forEach((b) => {
-          b.className = 'tab-btn w-full text-left px-3 py-2 rounded-[7px] text-[13px] font-medium text-tf-muted hover:text-tf-ink';
+          b.className = 'tab-btn w-full text-start px-3 py-2 rounded-[7px] text-[13px] font-medium text-tf-muted hover:text-tf-ink';
         });
-        btn.className = 'tab-btn active w-full text-left px-3 py-2 rounded-[7px] text-[13px] font-semibold bg-tf-surface text-tf-ink border border-tf-border';
+        btn.className = 'tab-btn active w-full text-start px-3 py-2 rounded-[7px] text-[13px] font-semibold bg-tf-surface text-tf-ink border border-tf-border';
         activeCat = btn.getAttribute('data-cat');
         render();
       });
@@ -275,25 +373,28 @@ const categories = ['Research & ISEF', 'Olympiads', 'Global Admissions', 'Engine
       render();
     });
 
+    render();
+
+    // Non-blocking merge with optional Firestore published workbooks
     (async () => {
       try {
         const res = await fetch('https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/guides?pageSize=200', { cache: 'no-store' });
         if (res.ok) {
           const json = await res.json();
-          const list = [];
+          const byId = new Map(staticGuides.map((g) => [g.id, g]));
           (json.documents || []).forEach((d) => {
             const o = { id: d.name.split('/').pop() };
             const f = d.fields || {};
             Object.keys(f).forEach((k) => { o[k] = decodeFsVal(f[k]); });
             if (!o.archived && o.title) {
               o.steps = parseSteps(o);
-              list.push(o);
+              if (!byId.has(o.id)) byId.set(o.id, o);
             }
           });
-          allGuides = list;
+          allGuides = Array.from(byId.values());
+          render();
         }
       } catch {}
-      render();
     })();
   </script>
 </GuidesLayout>
