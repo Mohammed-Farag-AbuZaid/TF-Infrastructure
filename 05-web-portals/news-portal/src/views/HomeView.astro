@@ -53,28 +53,64 @@ const ld = {
       <button data-tf-copy={`${pk}.search_btn`} type="submit" class="h-12 px-5 rounded-tf-card bg-tf-brand hover:bg-tf-brand-hover text-white text-[14px] font-semibold transition">{t(lang, 'search.title')}</button>
     </form>
 
-    <p data-open-wrap class="mt-4 text-[13px] text-tf-muted">
+    <p data-open-wrap class="mt-4 flex flex-wrap items-center gap-2 text-[13px] text-tf-muted">
       <span class="tf-serial-chip"><span data-open-count="__all">{totalOpen}</span> {t(lang, 'home.open')}</span>
+      <a href={href(lang, '/calendar')} class="h-8 px-3 inline-flex items-center rounded-tf-pill bg-tf-accent-soft border border-tf-accent-border hover:border-tf-brand text-[12.5px] font-semibold text-tf-accent-text transition">
+        {lang === 'ar' ? 'تقويم الاستعداد للمنح (40 برنامجاً) ←' : '12-Month Prep Calendar (40 programs) →'}
+      </a>
+      <a href="https://guides.tfunions.com/ask" class="h-8 px-3 inline-flex items-center rounded-tf-pill bg-tf-surface border border-tf-border hover:border-tf-brand text-[12.5px] font-semibold text-tf-brand transition">
+        {lang === 'ar' ? 'اسأل المستشار الذكي (عربي / إنجليزي) ←' : 'Ask Bilingual AI Advisor →'}
+      </a>
     </p>
   </section>
 
-  <section class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="Browse">
+  <section class="mt-10 bg-tf-surface border border-tf-border rounded-tf-card divide-y divide-tf-border" aria-label="Core Intelligence Tools">
     {cards.map((c, idx) => (
-      <a href={href(lang, c.path)} class="group block bg-tf-surface border border-tf-border hover:border-tf-brand rounded-tf-card p-6 transition">
-        <div class="flex items-center justify-between">
-          <span class="tf-serial-chip">№ {c.n}</span>
-          {c.section && (
-            <span data-open-wrap class="text-[12.5px] text-tf-muted"><span data-open-count={c.section} class="font-mono font-semibold text-tf-accent-text">{openBy[c.section] ?? 0}</span> {t(lang, 'home.open')}</span>
-          )}
+      <a href={href(lang, c.path)} class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 hover:bg-[#FAF9F6] transition">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5">
+            <span class="tf-serial-chip">№ {c.n}</span>
+            {c.section && (
+              <span data-open-wrap class="text-[12.5px] text-tf-muted"><span data-open-count={c.section} class="font-mono font-semibold text-tf-accent-text">{openBy[c.section] ?? 0}</span> {t(lang, 'home.open')}</span>
+            )}
+          </div>
+          <h2 data-tf-copy={`${pk}.card_${idx}_title`} class="font-display text-[20px] font-semibold mt-2 leading-snug group-hover:text-tf-brand transition">{c.title}</h2>
+          <p data-tf-copy={`${pk}.card_${idx}_desc`} class="mt-1 text-[14px] leading-[1.55] text-tf-muted max-w-[66ch]">{c.d}</p>
         </div>
-        <h2 data-tf-copy={`${pk}.card_${idx}_title`} class="font-display text-[22px] font-semibold mt-4 leading-snug group-hover:text-tf-brand transition">{c.title}</h2>
-        <p data-tf-copy={`${pk}.card_${idx}_desc`} class="mt-1.5 text-[14px] leading-[1.6] text-tf-muted">{c.d}</p>
-        <span class="mt-4 inline-block text-[13px] font-medium text-tf-brand">{lang === 'ar' ? '←' : '→'}</span>
+        <span class="shrink-0 text-[13px] font-semibold text-tf-brand">{lang === 'ar' ? 'افتح القسم ←' : 'Explore →'}</span>
       </a>
     ))}
+    <a href={href(lang, '/calendar')} class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 hover:bg-[#FAF9F6] transition">
+      <div class="min-w-0">
+        <span class="tf-serial-chip">№ 05</span>
+        <h2 class="font-display text-[20px] font-semibold mt-2 leading-snug group-hover:text-tf-brand transition">
+          {lang === 'ar' ? 'التقويم التنبؤي للاستعداد للمنح' : 'Predictive 12-Month Prep Calendar'}
+        </h2>
+        <p class="mt-1 text-[14px] leading-[1.55] text-tf-muted max-w-[66ch]">
+          {lang === 'ar'
+            ? 'اعرف متى تبدأ تجهيز الأيلتس والمقالات قبل فتح باب التقديم الرسمي بـ 40 برنامجاً سنوياً.'
+            : 'See when preparation triggers (IELTS, essays, MOFA attestations) versus when 40 annual scholarships peak.'}
+        </p>
+      </div>
+      <span class="shrink-0 text-[13px] font-semibold text-tf-brand">{lang === 'ar' ? 'عرض التقويم ←' : 'Open calendar →'}</span>
+    </a>
+    <a href="https://guides.tfunions.com/ask" class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 hover:bg-[#FAF9F6] transition">
+      <div class="min-w-0">
+        <span class="tf-serial-chip">№ 06</span>
+        <h2 class="font-display text-[20px] font-semibold mt-2 leading-snug group-hover:text-tf-brand transition">
+          {lang === 'ar' ? 'المستشار الذكي باللغتين ونقاط العمى للمصريين' : 'Bilingual AI Advisor & Egyptian Blind Spots'}
+        </h2>
+        <p class="mt-1 text-[14px] leading-[1.55] text-tf-muted max-w-[66ch]">
+          {lang === 'ar'
+            ? 'ابحث في 118,432 رسالة مجتمعية وأدلة رسمية وتجنب أكثر الأخطاء شيوعاً للطلاب المصريين.'
+            : 'Query 118,432 community posts and official pages with grounded 4-tier citations and hidden blocker warnings.'}
+        </p>
+      </div>
+      <span class="shrink-0 text-[13px] font-semibold text-tf-brand">{lang === 'ar' ? 'اسأل الآن ←' : 'Ask Advisor →'}</span>
+    </a>
   </section>
 
-  <section class="mt-10 flex flex-wrap gap-2" aria-label="Sections">
+  <section class="mt-8 flex flex-wrap gap-2" aria-label="Sections">
     {SECTIONS.map((s) => (
       <a href={href(lang, s.route)} class="h-9 px-3.5 inline-flex items-center rounded-tf-pill bg-tf-surface border border-tf-border hover:border-tf-brand text-[13px] font-medium transition">
         {lang === 'ar' ? SECTION_TITLES_AR[s.id].title : s.title}
@@ -86,8 +122,8 @@ const ld = {
     <a href={href(lang, '/must-know')} class="h-9 px-3.5 inline-flex items-center rounded-tf-pill bg-tf-surface border border-tf-border hover:border-tf-brand text-[13px] font-medium transition">
       {t(lang, 'must.title')}
     </a>
-    <a href={href(lang, '/calendar')} class="h-9 px-3.5 inline-flex items-center rounded-tf-pill bg-tf-accent-soft border border-tf-accent-border hover:border-tf-brand text-[13px] font-medium text-tf-accent-text transition">
-      {lang === 'ar' ? 'تقويم الاستعداد للمنح' : 'Predictive Prep Calendar'}
+    <a href="https://guides.tfunions.com/blind-spots" class="h-9 px-3.5 inline-flex items-center rounded-tf-pill bg-[#FBF6EE] border border-[#EBD4B0] hover:border-tf-brand text-[13px] font-medium text-[#92400E] transition">
+      {lang === 'ar' ? 'نقاط العمى والمشاكل الشائعة' : 'Egyptian Application Blind Spots'}
     </a>
   </section>
 
