@@ -139,7 +139,7 @@ const faviconSvg = encodeURIComponent(
       }
     </style>
   </head>
-  <body class="min-h-screen bg-tf-canvas text-tf-ink antialiased selection:bg-[#2563EB]/15 selection:text-tf-ink flex flex-col">
+  <body class="min-h-screen bg-tf-canvas text-tf-ink antialiased selection:bg-[#0F294A]/15 selection:text-tf-ink flex flex-col">
     <!-- Sticky Translucent Top Chrome -->
     <div class="tf-top-shell" role="banner">
       <div class="tf-nav-wrap">
@@ -182,7 +182,7 @@ const faviconSvg = encodeURIComponent(
                     aria-current={isActive ? 'page' : undefined}
                     class={
                       isActive
-                        ? 'px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-tf-interactive bg-tf-interactive-soft whitespace-nowrap'
+                        ? 'px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-tf-brand bg-tf-brand-soft whitespace-nowrap'
                         : 'px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70 transition whitespace-nowrap'
                     }
                   >
@@ -257,7 +257,7 @@ const faviconSvg = encodeURIComponent(
                   aria-current={isActive ? 'page' : undefined}
                   class={
                     isActive
-                      ? 'block px-3 py-2 rounded-lg text-[13px] font-semibold text-tf-interactive bg-tf-interactive-soft border border-tf-interactive-border'
+                      ? 'block px-3 py-2 rounded-lg text-[13px] font-semibold text-tf-brand bg-tf-brand-soft'
                       : 'block px-3 py-2 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70'
                   }
                 >
@@ -270,7 +270,7 @@ const faviconSvg = encodeURIComponent(
             <a href="https://auth.tfunions.com/?redirect_to=https://www.tfunions.com" class="px-3 py-2 rounded-lg bg-tf-band border border-tf-border text-center font-medium text-tf-ink">
               {isAr ? 'تسجيل الدخول' : 'Sign in'}
             </a>
-            <a href="https://auth.tfunions.com/?mode=register&redirect_to=https://www.tfunions.com" class="px-3 py-2 rounded-lg bg-tf-interactive text-center font-medium text-white">
+            <a href="https://auth.tfunions.com/?mode=register&redirect_to=https://www.tfunions.com" class="px-3 py-2 rounded-lg bg-tf-brand text-center font-medium text-white">
               {isAr ? 'إنشاء حساب' : 'Create account'}
             </a>
           </div>
@@ -379,7 +379,7 @@ const faviconSvg = encodeURIComponent(
       </a>
     </nav>
 
-    <script src="/js/tf-chrome.js?v=20261202v3" defer></script>
+    <script src="/js/tf-chrome.js?v=20261202v31" defer></script>
 
     <script is:inline>
       (function () {

@@ -1,37 +1,37 @@
-/* GENERATED FILE — DO NOT EDIT DIRECTLY. Source: packages/tokens/tokens.json (3.0.0) */
+/* GENERATED FILE — DO NOT EDIT DIRECTLY. Source: packages/tokens/tokens.json (3.1.0) */
 :root {
   color-scheme: light dark;
   --tf-canvas: #FFFFFF;
   --tf-surface: #FFFFFF;
-  --tf-surface-band: #F4F6F9;
-  --tf-surface-sunken: #EDF1F7;
+  --tf-surface-band: #F7F8FA;
+  --tf-surface-sunken: #F1F3F6;
   --tf-surface-dark: #0B1220;
-  --tf-surface-dark-card: #131E33;
-  --tf-border: #E2E8F0;
-  --tf-border-strong: #CBD5E1;
+  --tf-surface-dark-card: #121B2E;
+  --tf-border: #E5E7EB;
+  --tf-border-strong: #D1D5DB;
   --tf-text: #0F172A;
-  --tf-text-muted: #475569;
-  --tf-text-subtle: #64748B;
+  --tf-text-muted: #4B5563;
+  --tf-text-subtle: #6B7280;
   --tf-brand: #0F294A;
   --tf-brand-hover: #0A1D36;
-  --tf-brand-soft: #EFF6FF;
-  --tf-interactive: #2563EB;
-  --tf-interactive-hover: #1D4ED8;
-  --tf-interactive-soft: #EFF6FF;
-  --tf-interactive-border: #BFDBFE;
+  --tf-brand-soft: #F1F5F9;
+  --tf-interactive: #0F294A;
+  --tf-interactive-hover: #1E3A5F;
+  --tf-interactive-soft: #F1F5F9;
+  --tf-interactive-border: #CBD5E1;
   --tf-accent: #059669;
   --tf-accent-text: #047857;
-  --tf-accent-soft: #ECFDF5;
-  --tf-accent-border: #A7F3D0;
-  --tf-signal: #D97706;
-  --tf-signal-soft: #FFFBEB;
-  --tf-signal-border: #FDE68A;
+  --tf-accent-soft: #F1F5F9;
+  --tf-accent-border: #E5E7EB;
+  --tf-signal: #B45309;
+  --tf-signal-soft: #F7F8FA;
+  --tf-signal-border: #E5E7EB;
   --tf-danger: #DC2626;
   --tf-danger-soft: #FEF2F2;
-  --tf-roadmap-required: #2563EB;
-  --tf-roadmap-optional: #059669;
+  --tf-roadmap-required: #0F294A;
+  --tf-roadmap-optional: #64748B;
   --tf-gov-active: #059669;
-  --tf-gov-forming: #D97706;
+  --tf-gov-forming: #94A3B8;
   /* Backward-compatible semantic aliases */
   --tf-well: var(--tf-surface-sunken);
   --tf-ink: var(--tf-text);
@@ -41,8 +41,8 @@
   --tf-teal: var(--tf-accent);
   --tf-ochre: var(--tf-signal);
   /* Typography */
-  --tf-font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-  --tf-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --tf-font-display: 'Bricolage Grotesque', 'Readex Pro', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --tf-font-body: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --tf-font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --tf-font-arabic-display: 'Readex Pro', 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --tf-font-arabic-body: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -67,23 +67,23 @@
 
 [data-theme='dark'] {
   --tf-canvas: #0B1220;
-  --tf-surface: #131E33;
-  --tf-surface-band: #111A2E;
-  --tf-surface-sunken: #0E1729;
+  --tf-surface: #121B2E;
+  --tf-surface-band: #0F172A;
+  --tf-surface-sunken: #0B1324;
   --tf-surface-dark: #070C17;
-  --tf-surface-dark-card: #111B30;
-  --tf-border: #1E2D4A;
+  --tf-surface-dark-card: #121B2E;
+  --tf-border: #1E293B;
   --tf-border-strong: #334155;
   --tf-text: #F8FAFC;
   --tf-text-muted: #94A3B8;
   --tf-text-subtle: #64748B;
-  --tf-brand: #60A5FA;
-  --tf-brand-hover: #93C5FD;
-  --tf-brand-soft: #172554;
-  --tf-interactive: #3B82F6;
-  --tf-interactive-hover: #60A5FA;
-  --tf-interactive-soft: #172554;
-  --tf-interactive-border: #1E40AF;
+  --tf-brand: #E2E8F0;
+  --tf-brand-hover: #FFFFFF;
+  --tf-brand-soft: #1E293B;
+  --tf-interactive: #93C5FD;
+  --tf-interactive-hover: #BFDBFE;
+  --tf-interactive-soft: #1E293B;
+  --tf-interactive-border: #334155;
   --tf-accent: #10B981;
   --tf-accent-text: #34D399;
   --tf-accent-soft: #064E3B;
@@ -93,32 +93,32 @@
   --tf-signal-border: #78350F;
   --tf-danger: #F87171;
   --tf-danger-soft: #450A0A;
-  --tf-roadmap-required: #60A5FA;
-  --tf-roadmap-optional: #34D399;
+  --tf-roadmap-required: #93C5FD;
+  --tf-roadmap-optional: #94A3B8;
   --tf-gov-active: #10B981;
-  --tf-gov-forming: #F59E0B;
+  --tf-gov-forming: #64748B;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --tf-canvas: #0B1220;
-    --tf-surface: #131E33;
-    --tf-surface-band: #111A2E;
-    --tf-surface-sunken: #0E1729;
+    --tf-surface: #121B2E;
+    --tf-surface-band: #0F172A;
+    --tf-surface-sunken: #0B1324;
     --tf-surface-dark: #070C17;
-    --tf-surface-dark-card: #111B30;
-    --tf-border: #1E2D4A;
+    --tf-surface-dark-card: #121B2E;
+    --tf-border: #1E293B;
     --tf-border-strong: #334155;
     --tf-text: #F8FAFC;
     --tf-text-muted: #94A3B8;
     --tf-text-subtle: #64748B;
-    --tf-brand: #60A5FA;
-    --tf-brand-hover: #93C5FD;
-    --tf-brand-soft: #172554;
-    --tf-interactive: #3B82F6;
-    --tf-interactive-hover: #60A5FA;
-    --tf-interactive-soft: #172554;
-    --tf-interactive-border: #1E40AF;
+    --tf-brand: #E2E8F0;
+    --tf-brand-hover: #FFFFFF;
+    --tf-brand-soft: #1E293B;
+    --tf-interactive: #93C5FD;
+    --tf-interactive-hover: #BFDBFE;
+    --tf-interactive-soft: #1E293B;
+    --tf-interactive-border: #334155;
     --tf-accent: #10B981;
     --tf-accent-text: #34D399;
     --tf-accent-soft: #064E3B;
@@ -128,10 +128,10 @@
     --tf-signal-border: #78350F;
     --tf-danger: #F87171;
     --tf-danger-soft: #450A0A;
-    --tf-roadmap-required: #60A5FA;
-    --tf-roadmap-optional: #34D399;
+    --tf-roadmap-required: #93C5FD;
+    --tf-roadmap-optional: #94A3B8;
     --tf-gov-active: #10B981;
-    --tf-gov-forming: #F59E0B;
+    --tf-gov-forming: #64748B;
   }
 }
 

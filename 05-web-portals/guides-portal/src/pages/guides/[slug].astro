@@ -37,20 +37,21 @@ const courseJsonLd = JSON.stringify({
       <!-- High-Contrast Deep Navy Dark Flagship Banner -->
       <div class="bg-[#0B1220] text-white p-6 sm:p-8 border-b border-white/10">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="font-mono text-[11.5px] font-semibold px-2.5 py-0.5 rounded-full bg-[#064E3B] border border-[#065F46] text-[#34D399]">№ {guide.serial}</span>
-            <span class="font-mono text-[12px] font-semibold text-[#60A5FA]">{guide.category} · {guide.level}</span>
+          <div class="flex flex-wrap items-center gap-2 font-mono text-[12px] text-slate-400">
+            <span class="text-white font-semibold">№ {guide.serial}</span>
+            <span>·</span>
+            <span>{guide.category} · {guide.level}</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
             <!-- roadmap.sh Tree / Checklist View Switcher -->
-            <div class="inline-flex p-0.5 bg-[#131E33] border border-white/15 rounded-lg" role="group" aria-label="View mode">
+            <div class="inline-flex p-0.5 bg-[#121B2E] border border-white/15 rounded-lg" role="group" aria-label="View mode">
               <button
                 type="button"
                 id="view-tree-btn"
                 data-i18n-en="Roadmap Tree"
                 data-i18n-ar="خريطة المسار"
-                class="px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-[#2563EB] text-white cursor-pointer"
+                class="px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-white text-[#0F172A] cursor-pointer"
               >Roadmap Tree</button>
               <button
                 type="button"
@@ -389,8 +390,8 @@ const courseJsonLd = JSON.stringify({
       treePanel?.classList.toggle('hidden', !isTree);
       listPanel?.classList.toggle('hidden', isTree);
       if (treeBtn && listBtn) {
-        treeBtn.className = isTree ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-[#2563EB] text-white cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-slate-300 hover:text-white cursor-pointer';
-        listBtn.className = !isTree ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-[#2563EB] text-white cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-slate-300 hover:text-white cursor-pointer';
+        treeBtn.className = isTree ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-white text-[#0F172A] cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-slate-300 hover:text-white cursor-pointer';
+        listBtn.className = !isTree ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-white text-[#0F172A] cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-slate-300 hover:text-white cursor-pointer';
       }
     }
     treeBtn?.addEventListener('click', () => setViewMode('tree'));

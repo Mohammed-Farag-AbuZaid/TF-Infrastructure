@@ -2,20 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Open Ledger" backLabel="TF Unions" backHref="/" fullBleed={true}>
-  <!-- Crisp White Treasury Header + HCB Public Audit Hero -->
-  <section class="tf-band-white py-8 sm:py-12">
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-6">
+  <!-- Crisp White Treasury Header + Public Audit Hero -->
+  <section class="tf-band-white py-10 sm:py-12">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <div data-tf-copy="ledger.eyebrow" class="inline-block ps-2.5 border-s-2 border-tf-accent text-[13px] font-medium text-tf-muted">
-              Financial accountability registry
-            </div>
-            <span data-tf-copy="ledger.open_badge" class="px-2.5 py-0.5 rounded-full bg-tf-accent-soft border border-tf-accent-border text-[11.5px] font-semibold text-tf-accent-text">
-              100% Open Finances · Public Audit
-            </span>
-          </div>
-          <h1 data-tf-copy="ledger.headline" class="font-display mt-2.5 text-[30px] sm:text-[40px] font-bold leading-[1.08] tracking-[-0.025em] text-tf-ink">
+          <p data-tf-copy="ledger.eyebrow" class="font-mono text-[12px] text-tf-muted">
+            Financial accountability registry · 100% Public Audit
+          </p>
+          <h1 data-tf-copy="ledger.headline" class="font-display mt-2 text-[30px] sm:text-[40px] font-bold leading-[1.08] tracking-[-0.025em] text-tf-ink">
             Open financial ledger
           </h1>
           <p data-tf-copy="ledger.subtitle" class="mt-2.5 text-[15px] leading-[1.65] text-tf-muted max-w-[640px]">
@@ -40,17 +35,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <a
             data-tf-copy="ledger.support_cta"
             href="/support"
-            class="h-9 px-4 inline-flex items-center gap-1 rounded-lg bg-tf-interactive hover:bg-tf-interactive-hover text-white text-[13px] font-semibold transition"
+            class="h-9 px-4 inline-flex items-center gap-1 rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-semibold transition"
           >
             <span>Support TF Unions</span> <span class="tf-arrow" aria-hidden="true">→</span>
           </a>
         </div>
       </div>
 
-      <!-- Dark #0B1220 HCB Efficiency & Trust Banner -->
-      <div class="rounded-2xl p-5 sm:p-6 bg-[#0B1220] text-white border border-white/10 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <!-- Dark #0B1220 Efficiency & Trust Banner (Calm 1-Level) -->
+      <div class="rounded-2xl p-6 sm:p-7 bg-[#0B1220] text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="space-y-1">
-          <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#34D399]">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">
             Zero Commercial Overhead · Self-Hosted Student Stack
           </div>
           <div class="font-display text-[20px] sm:text-[22px] font-bold text-white">
@@ -60,56 +55,56 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             All 8 portals, SSO identity, and student databases run cleanly on free/self-hosted architecture — keeping operations 100% ad-free and accountable.
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <a href="https://verify.tfunions.com/" class="h-10 px-4 inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[13px] font-semibold transition">
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href="https://verify.tfunions.com/" class="h-10 px-4 inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-slate-100 text-[#0F172A] text-[13px] font-semibold transition">
             <span>Verify a certificate</span> <span class="tf-arrow" aria-hidden="true">→</span>
           </a>
-          <a href="/charter" class="h-10 px-4 inline-flex items-center gap-1.5 rounded-xl bg-[#131E33] hover:bg-white/10 border border-white/15 text-[#60A5FA] text-[13px] font-semibold transition">
+          <a href="/charter" class="h-10 px-4 inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[13px] font-semibold transition">
             <span>Read Non-Profit Charter</span> <span class="tf-arrow" aria-hidden="true">→</span>
           </a>
         </div>
       </div>
 
-      <!-- Elevated Treasury Card & Telemetry Chart -->
-      <div class="tf-bento-card p-6 sm:p-7 bg-tf-surface">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="col-span-2 lg:col-span-1 bg-tf-band border border-tf-border-strong rounded-xl p-4">
-            <div data-tf-copy="ledger.metric_reserve_label" class="text-[12px] font-medium text-tf-muted">Current balance</div>
-            <div id="metric-reserve" class="font-mono mt-1 text-[24px] font-bold text-tf-interactive">0 EGP</div>
-          </div>
-          <div class="bg-tf-band border border-tf-border rounded-xl p-4">
-            <div data-tf-copy="ledger.metric_inflows_label" class="text-[12px] text-tf-muted">Total raised</div>
-            <div id="metric-inflows" class="font-mono mt-1 text-[22px] font-semibold text-tf-accent-text">0 EGP</div>
-          </div>
-          <div class="bg-tf-band border border-tf-border rounded-xl p-4">
-            <div data-tf-copy="ledger.metric_outflows_label" class="text-[12px] text-tf-muted">Total spent</div>
-            <div id="metric-outflows" class="font-mono mt-1 text-[22px] font-semibold text-tf-ink">0 EGP</div>
-          </div>
-          <div class="bg-tf-accent-soft border border-tf-accent-border rounded-xl p-4">
-            <div data-tf-copy="ledger.metric_saas_label" class="text-[12px] text-tf-accent-text font-medium">Commercial SaaS spend</div>
-            <div data-tf-copy="ledger.metric_saas_val" class="font-mono mt-1 text-[22px] font-bold text-tf-accent-text">$0 / mo</div>
-          </div>
+      <!-- Borderless 4-Metric Typographic Stat Row + Single 1-Level Chart Card -->
+      <div class="pt-4 pb-2 border-t border-tf-border grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div data-tf-copy="ledger.metric_reserve_label" class="text-[12.5px] text-tf-muted">Current balance</div>
+          <div id="metric-reserve" class="font-mono mt-1 text-[26px] sm:text-[28px] font-bold text-tf-brand">0 EGP</div>
         </div>
+        <div>
+          <div data-tf-copy="ledger.metric_inflows_label" class="text-[12.5px] text-tf-muted">Total raised</div>
+          <div id="metric-inflows" class="font-mono mt-1 text-[26px] sm:text-[28px] font-bold text-tf-accent-text">0 EGP</div>
+        </div>
+        <div>
+          <div data-tf-copy="ledger.metric_outflows_label" class="text-[12.5px] text-tf-muted">Total spent</div>
+          <div id="metric-outflows" class="font-mono mt-1 text-[26px] sm:text-[28px] font-bold text-tf-ink">0 EGP</div>
+        </div>
+        <div>
+          <div data-tf-copy="ledger.metric_saas_label" class="text-[12.5px] text-tf-muted">Commercial SaaS spend</div>
+          <div data-tf-copy="ledger.metric_saas_val" class="font-mono mt-1 text-[26px] sm:text-[28px] font-bold text-tf-ink">$0 / mo</div>
+        </div>
+      </div>
 
-        <div class="tf-ledger-line">
-          <span class="tf-ledger-line__label">№ 01 · Treasury Ratio</span>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <p data-tf-copy="ledger.chart_caption" class="text-[13px] text-tf-muted">Direct-labeled comparison of verified inflows, server infrastructure expenses, and net reserve.</p>
-          <span class="tf-stamp">Live Firestore Ledger</span>
+      <div class="bg-tf-surface border border-tf-border rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="font-mono text-[11.5px] text-tf-subtle">№ 01 · Treasury Ratio</span>
+            <p data-tf-copy="ledger.chart_caption" class="text-[13.5px] text-tf-muted mt-0.5">Direct-labeled comparison of verified inflows, server infrastructure expenses, and net reserve.</p>
+          </div>
+          <span class="font-mono text-[11.5px] text-tf-muted">Live Firestore Ledger</span>
         </div>
         <svg id="ledger-bar-chart" viewBox="0 0 680 132" class="w-full h-auto block" role="img" aria-label="Treasury inflows, outflows, and net reserve chart">
-          <text x="0" y="24" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#475569">Total raised</text>
+          <text x="0" y="24" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#4B5563">Total raised</text>
           <rect id="bar-inflows" x="148" y="10" width="0" height="20" rx="5" fill="#059669" />
           <text id="lbl-inflows" x="158" y="25" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#047857">0 EGP</text>
 
-          <text x="0" y="66" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#475569">Total spent</text>
-          <rect id="bar-outflows" x="148" y="52" width="0" height="20" rx="5" fill="#0F294A" />
+          <text x="0" y="66" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#4B5563">Total spent</text>
+          <rect id="bar-outflows" x="148" y="52" width="0" height="20" rx="5" fill="#64748B" />
           <text id="lbl-outflows" x="158" y="67" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#0F172A">0 EGP</text>
 
-          <text x="0" y="108" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#475569">Current balance</text>
-          <rect id="bar-reserve" x="148" y="94" width="0" height="20" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 3" />
-          <text id="lbl-reserve" x="158" y="109" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#2563EB">0 EGP</text>
+          <text x="0" y="108" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#4B5563">Current balance</text>
+          <rect id="bar-reserve" x="148" y="94" width="0" height="20" rx="5" fill="#F1F5F9" stroke="#0F294A" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text id="lbl-reserve" x="158" y="109" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#0F294A">0 EGP</text>
         </svg>
 
         <div id="category-breakdown-wrap" class="hidden mt-6 pt-5 border-t border-tf-border space-y-2.5">
@@ -117,7 +112,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <span class="font-semibold text-tf-ink">Spending by category</span>
             <span id="cat-breakdown-total" class="font-mono text-tf-muted"></span>
           </div>
-          <div id="cat-breakdown-bar" class="h-3 w-full rounded-full overflow-hidden flex bg-tf-band border border-tf-border"></div>
+          <div id="cat-breakdown-bar" class="h-2.5 w-full rounded-full overflow-hidden flex bg-tf-band"></div>
           <div id="cat-breakdown-legend" class="flex flex-wrap gap-x-4 gap-y-1.5 text-[12px] text-tf-muted"></div>
         </div>
       </div>
@@ -127,15 +122,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <!-- Tinted Searchable Audit Trail Band -->
   <section class="tf-band-tinted py-8 sm:py-12">
     <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
-      <div class="tf-bento-card bg-tf-surface">
-    <div class="px-6 py-4 bg-[#EAE8E1] border-b border-[#DFDDD6] space-y-3">
+      <div class="bg-tf-surface border border-tf-border rounded-2xl overflow-hidden">
+    <div class="px-6 py-4 bg-tf-band border-b border-tf-border space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap gap-1">
-          <button type="button" data-ledger-filter="all" class="ledger-tab active px-3.5 py-1.5 rounded-lg text-[12px] font-medium bg-white text-[#161A22] border border-[#DFDDD6] shadow-[0_1px_1px_rgba(22,26,34,0.04)] transition">All transactions</button>
-          <button type="button" data-ledger-filter="inflow" class="ledger-tab px-3.5 py-1.5 rounded-lg text-[12px] font-medium text-[#525866] hover:text-[#161A22] border border-transparent transition">Raised (+)</button>
-          <button type="button" data-ledger-filter="outflow" class="ledger-tab px-3.5 py-1.5 rounded-lg text-[12px] font-medium text-[#525866] hover:text-[#161A22] border border-transparent transition">Spent (-)</button>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-ledger-filter="all" class="ledger-tab active px-3.5 py-1.5 rounded-lg text-[12.5px] font-semibold bg-tf-brand text-white transition cursor-pointer">All transactions</button>
+          <button type="button" data-ledger-filter="inflow" class="ledger-tab px-3.5 py-1.5 rounded-lg text-[12.5px] font-medium text-tf-muted hover:text-tf-ink transition cursor-pointer">Raised (+)</button>
+          <button type="button" data-ledger-filter="outflow" class="ledger-tab px-3.5 py-1.5 rounded-lg text-[12.5px] font-medium text-tf-muted hover:text-tf-ink transition cursor-pointer">Spent (-)</button>
         </div>
-        <span id="ledger-status-label" class="font-code text-[12px] text-[#525866]">Loading ledger...</span>
+        <span id="ledger-status-label" class="font-code text-[12px] text-tf-muted">Loading ledger...</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-[1fr_220px] gap-2.5">
@@ -143,12 +138,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           id="ledger-search"
           type="search"
           placeholder="Search memo, contributor, vendor, channel..."
-          class="h-9 px-3 rounded-lg bg-white border border-[#DFDDD6] text-[13px] text-[#161A22] focus:border-[#1B365D] focus:outline-none"
+          class="h-9 px-3 rounded-lg bg-tf-surface border border-tf-border text-[13px] text-tf-ink focus:border-tf-brand focus:outline-none"
         />
         <select
           id="ledger-cat-filter"
           aria-label="Filter by category"
-          class="h-9 px-3 rounded-lg bg-white border border-[#DFDDD6] text-[13px] text-[#161A22] focus:border-[#1B365D] focus:outline-none"
+          class="h-9 px-3 rounded-lg bg-tf-surface border border-tf-border text-[13px] text-tf-ink focus:border-tf-brand focus:outline-none"
         >
           <option value="all">All categories</option>
           <option value="Donations">Donations</option>

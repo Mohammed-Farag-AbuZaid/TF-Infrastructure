@@ -21,525 +21,394 @@ const cleanOpps = (rawOpps as RawOpp[])
 
 const nowMs = Date.now();
 const futureOpps = cleanOpps.filter((o) => !o.deadline || Date.parse(o.deadline) >= nowMs);
-const pool = futureOpps.length >= 4 ? futureOpps : cleanOpps;
+const pool = futureOpps.length >= 3 ? futureOpps : cleanOpps;
+const previewOpps = pool.slice(0, 3);
 
-const heroOpp = pool[0] || {
-  id: 'non-trivial',
-  title: 'Non-Trivial Research Fellowship',
-  category: 'بحث علمي',
-  deadline: null,
-};
-
-const bentoOpps = pool.slice(1, 4);
-
-function formatPillDateAr(deadline?: string | null): { text: string; tone: 'soon' | 'open' } {
-  if (!deadline) return { text: 'متاح ومفتوح', tone: 'open' };
+function formatDeadlineAr(deadline?: string | null): { text: string; soon: boolean } {
+  if (!deadline) return { text: 'تقديم مفتوح', soon: false };
   const ms = Date.parse(deadline);
-  if (Number.isNaN(ms)) return { text: 'تقديم مفتوح', tone: 'open' };
+  if (Number.isNaN(ms)) return { text: 'متاح الآن', soon: false };
   const days = Math.ceil((ms - nowMs) / 86400000);
-  if (days >= 0 && days <= 14) return { text: `يغلق خلال ${days} يوم`, tone: 'soon' };
-  return { text: deadline.slice(0, 10), tone: 'open' };
+  if (days >= 0 && days <= 14) return { text: `باقي ${days} يوم`, soon: true };
+  return { text: deadline.slice(0, 10), soon: false };
 }
 
-const heroOppDate = formatPillDateAr(heroOpp.deadline);
-
-const tracksAr = [
-  'ثانوية عامة',
-  'مدارس STEM',
-  'IGCSE',
-  'دبلومة أمريكية',
-  'أزهر',
-  'إعدادي',
-  'جامعة',
-];
-
 const kpisAr = [
-  { num: '27', label: 'محافظة مصرية', sub: 'فصول وحلقات دراسة محلية' },
-  { num: '1,500+', label: 'فرصة ومنحة موثّقة', sub: 'منح، أولمبياد وتدريبات' },
-  { num: '118K+', label: 'وحدة معرفة RAG', sub: 'لوائح رسمية + تجارب طلابية' },
-  { num: '100%', label: 'سجل مالي مفتوح', sub: 'مصروفات SaaS تجارية صفرية' },
+  { num: '27', label: 'محافظة مصرية' },
+  { num: '1,500+', label: 'فرصة ومنحة موثّقة' },
+  { num: '118K+', label: 'مرجع وبيانات موثّقة' },
+  { num: '$0/mo', label: 'مصروفات SaaS تجارية' },
 ];
 
-const roadmapPreviewNodesAr = [
-  { label: 'فكرة البحث وISEF', short: 'قراءة ١٥+ ورقة بحثية', req: true },
-  { label: 'مراجعة الأدبيات', short: 'الفرضية واستمارات SRC', req: true },
-  { label: 'التجربة والبيانات', short: 'اختبارات إحصائية دقيقة', req: true },
-  { label: 'كتابة الورقة واللوحة', short: 'الرسوم والعرض', req: false },
-  { label: 'مناقشة التحكيم', short: 'عرض دقيقتين والأسئلة', req: false },
+const roadmapStepsAr = [
+  { label: 'فكرة البحث العلمي وISEF', meta: 'فحص ١٥+ ورقة بحثية' },
+  { label: 'مراجعة الأدبيات واستمارات SRC', meta: 'صياغة الفرضيات الدقيقة' },
+  { label: 'التجارب المنضبطة وتحليل البيانات', meta: 'اختبارات إحصائية موثّقة' },
+  { label: 'كتابة الورقة ومناقشة التحكيم', meta: 'هيكل الملصق والعرض' },
 ];
 ---
 <BaseLayout title="الرئيسية" lang="ar" altPath="/" fullBleed={true}>
-  <!-- BAND 1 (Crisp #FFFFFF): 2-Column Split Hero + Live Student Command Center -->
-  <section class="tf-band-white pt-10 sm:pt-14 pb-12">
+  <!-- BAND 1 (#FFFFFF): Calm Centered Hero + Borderless Metric Row -->
+  <section class="tf-band-white pt-16 sm:pt-24 pb-14 sm:pb-16">
     <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div class="lg:col-span-6 min-w-0">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tf-interactive-soft border border-tf-interactive-border text-tf-interactive text-[12px] font-semibold">
-            <span class="w-1.5 h-1.5 rounded-full bg-tf-accent" aria-hidden="true"></span>
-            <span>اتحاد طلابي مستقل في ٢٧ محافظة</span>
-          </div>
+      <div class="max-w-[760px] mx-auto text-center">
+        <p class="font-mono text-[12px] text-tf-muted">
+          اتحاد طلابي مستقل · ٢٧ محافظة مصرية
+        </p>
 
-          <h1
-            data-tf-copy="home_ar.headline"
-            class="font-display font-bold text-tf-ink leading-[1.16] mt-4"
-            style="font-size: clamp(30px, 4.1vw, 46px);"
+        <h1
+          data-tf-copy="home_ar.headline"
+          class="font-display font-bold text-tf-ink leading-[1.16] mt-4"
+          style="font-size: clamp(32px, 4.2vw, 48px);"
+        >
+          بوابتك للبحث العلمي، الأولمبياد، والقبول الجامعي العالمي.
+        </h1>
+
+        <p data-tf-copy="home_ar.subtitle" class="mt-5 text-[16.5px] sm:text-[17.5px] leading-[1.75] text-tf-muted max-w-[58ch] mx-auto">
+          بإدارة طلابية ومجاني ١٠٠٪ بدون إعلانات — استكشف المنح الموثّقة، خرائط البحث العلمي التفاعلية، فصول المحافظات، وسجلّاً مالياً مفتوحاً.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <a
+            data-tf-copy="home_ar.cta_primary"
+            href="https://news.tfunions.com/ar/"
+            class="h-11 px-6 inline-flex items-center gap-2 rounded-xl bg-tf-brand hover:bg-tf-brand-hover text-white text-[14px] font-semibold transition"
           >
-            بوابتك للبحث العلمي، الأولمبياد، والقبول الجامعي العالمي.
-          </h1>
-
-          <p data-tf-copy="home_ar.subtitle" class="mt-4 text-[16px] leading-[1.72] text-tf-muted max-w-[54ch]">
-            بإدارة طلابية ومجاني ١٠٠٪ بدون إعلانات — استكشف المنح الموثّقة، خرائط البحث العلمي التفاعلية، فصول المحافظات، وسجلّاً مالياً مفتوحاً.
-          </p>
-
-          <div class="mt-5 pt-4 border-t border-tf-border flex flex-wrap items-center gap-1.5" aria-label="المسارات الدراسية">
-            <span data-tf-copy="home_ar.inclusivity_lead" class="text-[12px] font-semibold text-tf-accent-text me-1">
-              مفتوح لطلاب:
-            </span>
-            {tracksAr.map((track) => (
-              <span class="px-2.5 py-0.5 rounded-full bg-tf-band border border-tf-border text-[11.5px] font-medium text-tf-ink">
-                {track}
-              </span>
-            ))}
-          </div>
-
-          <div class="mt-7 flex flex-wrap items-center gap-3.5">
-            <a
-              data-tf-copy="home_ar.cta_primary"
-              href="https://news.tfunions.com/ar/"
-              class="h-11 px-5 inline-flex items-center gap-2 rounded-xl bg-tf-interactive hover:bg-tf-interactive-hover text-white text-[14px] font-semibold shadow-sm transition"
-            >
-              <span>تصفّح المنح والفرص</span>
-              <span class="tf-arrow" aria-hidden="true">→</span>
-            </a>
-            <a
-              data-tf-copy="home_ar.cta_secondary"
-              href="https://guides.tfunions.com/"
-              class="h-11 px-5 inline-flex items-center gap-1.5 rounded-xl bg-tf-surface border border-tf-border-strong hover:border-tf-interactive text-[14px] font-semibold text-tf-ink transition"
-            >
-              <span>استكشف الأدلة والمسارات</span>
-              <span class="tf-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
+            <span>تصفّح المنح والفرص</span>
+            <span class="tf-arrow" aria-hidden="true">→</span>
+          </a>
+          <a
+            data-tf-copy="home_ar.cta_secondary"
+            href="https://guides.tfunions.com/"
+            class="h-11 px-6 inline-flex items-center gap-1.5 rounded-xl bg-tf-surface border border-tf-border-strong hover:border-tf-brand text-[14px] font-semibold text-tf-ink transition"
+          >
+            <span>استكشف الأدلة والمسارات</span>
+            <span class="tf-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
 
-        <!-- Right 6 cols: Live Student Command Center (AR RTL) -->
-        <div class="lg:col-span-6 min-w-0">
-          <div class="tf-bento-card p-4 sm:p-5 bg-tf-surface">
-            <div class="flex items-center justify-between gap-2 pb-3 border-b border-tf-border">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="flex gap-1" aria-hidden="true">
-                  <span class="w-2.5 h-2.5 rounded-full bg-tf-danger/70"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-tf-signal/80"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-tf-accent"></span>
-                </span>
-                <span class="font-mono text-[11.5px] font-semibold text-tf-muted truncate">tfunions.com · مركز قيادة الطالب</span>
-              </div>
-              <span class="px-2 py-0.5 rounded-full bg-tf-accent-soft border border-tf-accent-border text-[10.5px] font-mono font-semibold text-tf-accent-text shrink-0">
-                مباشر
-              </span>
-            </div>
-
-            <button
-              type="button"
-              data-tf-cmd-open
-              class="mt-3.5 w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-tf-sunken border border-tf-border hover:border-tf-interactive text-start transition cursor-pointer group"
-            >
-              <span class="flex items-center gap-2 text-[13px] text-tf-muted group-hover:text-tf-ink truncate min-w-0">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-tf-interactive" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-                <span class="truncate">ابحث في المنح، الـ ٢٧ محافظة، أو تحقق من شهادة TFU-…</span>
-              </span>
-              <kbd dir="ltr" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-tf-surface border border-tf-border-strong text-tf-muted shrink-0">Ctrl K</kbd>
-            </button>
-
-            <div class="mt-3.5 p-3.5 rounded-xl bg-tf-surface border border-tf-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-tf-muted">
-                  <span class="w-2 h-2 rounded-full bg-tf-signal shrink-0" aria-hidden="true"></span>
-                  <span class="font-semibold text-tf-signal">أقرب موعد نهائي</span>
-                  <span class="truncate">· {heroOpp.category || 'فرصة'}</span>
-                </div>
-                <div class="font-display text-[15px] font-semibold text-tf-ink truncate mt-1">
-                  {heroOpp.title}
-                </div>
-              </div>
-              <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
-                <span class={`font-mono text-[11px] font-semibold px-2 py-1 rounded-full border ${heroOppDate.tone === 'soon' ? 'bg-tf-signal-soft border-tf-signal-border text-tf-signal' : 'bg-tf-accent-soft border-tf-accent-border text-tf-accent-text'}`}>
-                  {heroOppDate.text}
-                </span>
-                <a href={`https://news.tfunions.com/opportunity/${heroOpp.id}`} class="h-8 px-2.5 inline-flex items-center rounded-lg bg-tf-brand text-white text-[12px] font-medium hover:bg-tf-brand-hover transition">
-                  فتح <span class="tf-arrow ms-1" aria-hidden="true">→</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="mt-3.5 p-3.5 rounded-xl bg-tf-band border border-tf-border">
-              <div class="flex items-center justify-between gap-2 text-[12px]">
-                <span class="font-semibold text-tf-ink">متابعة جاهزيتك للموسم الثاني</span>
-                <a href="https://guides.tfunions.com/guides/isef-blueprint" class="font-mono text-[11.5px] font-semibold text-tf-interactive hover:underline">
-                  <span id="hero-prog-label-ar">0 / 5</span> خطوات <span class="tf-arrow" aria-hidden="true">→</span>
-                </a>
-              </div>
-              <div class="mt-2 h-1.5 w-full rounded-full bg-tf-surface border border-tf-border overflow-hidden">
-                <div id="hero-prog-fill-ar" class="h-full bg-tf-accent transition-all duration-200" style="width: 0%;"></div>
-              </div>
-              <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-tf-muted">
-                <span>اضغط على أي خطوة في الخريطة بالأسفل لحفظ تقدّمك</span>
-                <span class="font-mono text-tf-accent-text">حفظ محلي فوري</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p data-tf-copy="home_ar.inclusivity_line" class="mt-7 text-[13.5px] text-tf-subtle leading-relaxed">
+          مفتوح لطلاب الثانوية العامة، مدارس STEM، IGCSE، الدبلومة الأمريكية، الأزهر، الإعدادية، والجامعات
+        </p>
       </div>
 
-      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div class="mt-14 pt-10 border-t border-tf-border grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
         {kpisAr.map((k) => (
-          <div class="tf-kpi-tile bg-tf-band/60">
-            <div dir="ltr" class="font-display font-bold text-[26px] sm:text-[30px] leading-none tracking-[-0.02em] text-tf-ink font-mono text-end">{k.num}</div>
-            <div class="text-[13px] font-semibold text-tf-ink mt-1.5">{k.label}</div>
-            <div class="text-[11.5px] text-tf-muted mt-0.5">{k.sub}</div>
+          <div>
+            <div dir="ltr" class="font-display font-bold text-[30px] sm:text-[34px] leading-none tracking-[-0.025em] text-tf-ink font-mono">{k.num}</div>
+            <div class="text-[13.5px] text-tf-muted mt-2">{k.label}</div>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- BAND 2 (Tinted #F4F6F9): Asymmetric 12-Col Bento Grid (AR) -->
-  <section class="tf-band-tinted py-12 sm:py-16" aria-label="أدوات ومنصات الاتحاد">
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-6">
+  <!-- BAND 2 (#F7F8FA): 4 Core Platforms in Clean 2x2 Grid -->
+  <section class="tf-band-tinted py-14 sm:py-20" aria-label="منصات الاتحاد الرئيسية">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span class="font-mono text-[11.5px] font-semibold text-tf-interactive">منظومة متكاملة لطلاب مصر</span>
+          <p class="font-mono text-[12px] text-tf-muted">المنصات الرئيسية</p>
           <h2 class="font-display text-[26px] sm:text-[32px] font-bold text-tf-ink mt-1">
-            أدوات تفاعلية مصمّمة لنتائج حقيقية.
+            أربع أدوات متخصصة مصممة للطلاب في مصر.
           </h2>
         </div>
-        <a href="/divisions" class="text-[13.5px] font-semibold text-tf-interactive hover:underline shrink-0">
+        <a href="/divisions" class="text-[14px] font-semibold text-tf-brand hover:underline shrink-0">
           استعرض كل الأقسام <span class="tf-arrow" aria-hidden="true">→</span>
         </a>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- BENTO 1 (7 cols): Interactive Roadmap Tree Preview -->
-        <article class="lg:col-span-7 tf-bento-card p-5 sm:p-6 flex flex-col justify-between gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- CARD 1: TF News -->
+        <article class="bg-tf-surface border border-tf-border rounded-2xl p-8 sm:p-10 flex flex-col justify-between gap-7 min-w-0">
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tf-interactive-soft border border-tf-interactive-border text-[11.5px] font-semibold text-tf-interactive">
-                TF Guides · مسارات تفاعلية
-              </span>
-              <span class="font-mono text-[11.5px] text-tf-accent-text font-semibold" id="bento-roadmap-pct-ar">دليل ISEF</span>
+            <div class="flex items-center gap-2 text-[12.5px] font-mono text-tf-muted">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-tf-brand shrink-0" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>TF News · رادار المنح والمواعيد</span>
             </div>
-            <h3 data-tf-copy="home_ar.dest_1_title" class="font-display text-[22px] font-bold text-tf-ink mt-3">
-              خرائط البحث العلمي والأولمبياد خطوة بخطوة
-            </h3>
-            <p data-tf-copy="home_ar.dest_1_desc" class="text-[14px] leading-[1.7] text-tf-muted mt-1.5 max-w-[58ch]">
-              مسار مرئي يوضّح المراحل الأساسية والخطوات الإضافية — اضغط على أي مرحلة لتحديد إنجازك مباشرة.
-            </p>
-          </div>
-
-          <div class="tf-preview-well p-4 space-y-3">
-            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-tf-muted">
-              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tf-interactive"></span> أساسي</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tf-accent"></span> إضافي موصى به</span>
-              <span class="ms-auto text-tf-accent-text font-semibold">معاينة تفاعلية</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
-              {roadmapPreviewNodesAr.map((node, idx) => (
-                <button
-                  type="button"
-                  data-rm-idx={idx}
-                  aria-pressed="false"
-                  class="bento-rm-node flex items-start gap-2.5 p-2.5 rounded-lg bg-tf-surface border border-tf-border hover:border-tf-interactive text-start transition cursor-pointer"
-                >
-                  <span class={`rm-check w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 text-[11px] font-bold transition ${node.req ? 'border-tf-interactive text-tf-interactive' : 'border-tf-accent text-tf-accent'}`}>
-                    {idx + 1}
-                  </span>
-                  <span class="min-w-0">
-                    <span class="block text-[12.5px] font-semibold text-tf-ink truncate">{node.label}</span>
-                    <span class="block text-[11px] text-tf-muted truncate">{node.short}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between pt-1 text-[13px] font-semibold">
-            <a href="https://guides.tfunions.com/guides/isef-blueprint" class="text-tf-interactive hover:underline">
-              افتح مسار ISEF التفاعلي <span class="tf-arrow" aria-hidden="true">→</span>
-            </a>
-            <a href="https://guides.tfunions.com/" class="text-tf-muted hover:text-tf-ink transition">كل المسارات</a>
-          </div>
-        </article>
-
-        <!-- BENTO 2 (5 cols): TF News Linear Triage -->
-        <article class="lg:col-span-5 tf-bento-card p-5 sm:p-6 flex flex-col justify-between gap-4">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tf-signal-soft border border-tf-signal-border text-[11.5px] font-semibold text-tf-signal">
-                TF News · فرز المواعيد
-              </span>
-              <span dir="ltr" class="font-mono text-[11px] text-tf-subtle">J / K · Enter</span>
-            </div>
-            <h3 data-tf-copy="home_ar.dest_0_title" class="font-display text-[21px] font-bold text-tf-ink mt-3">
+            <h3 data-tf-copy="home_ar.dest_0_title" class="font-display text-[22px] font-bold text-tf-ink mt-3">
               رادار المنح الدراسية والقبول الجامعي
             </h3>
-            <p data-tf-copy="home_ar.dest_0_desc" class="text-[13.5px] leading-[1.7] text-tf-muted mt-1.5">
+            <p data-tf-copy="home_ar.dest_0_desc" class="text-[14.5px] leading-[1.7] text-tf-muted mt-2">
               تصفّح المنح والمسابقات الموثّقة ومسارات الجامعات بمواعيد إغلاق دقيقة وبدون أي روابط منتهية.
             </p>
           </div>
 
-          <div class="tf-preview-well divide-y divide-tf-border">
-            {bentoOpps.map((o) => {
-              const p = formatPillDateAr(o.deadline);
+          <div class="border-t border-tf-border divide-y divide-tf-border">
+            {previewOpps.map((o) => {
+              const dl = formatDeadlineAr(o.deadline);
               return (
-                <a href={`https://news.tfunions.com/opportunity/${o.id}`} class="flex items-center justify-between gap-2.5 px-3.5 py-3 hover:bg-tf-surface transition min-w-0">
+                <a href={`https://news.tfunions.com/opportunity/${o.id}`} class="py-3.5 flex items-center justify-between gap-4 hover:text-tf-brand transition min-w-0 group">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class={`w-2 h-2 rounded-full shrink-0 ${p.tone === 'soon' ? 'bg-tf-signal' : 'bg-tf-accent'}`} aria-hidden="true"></span>
-                    <div class="min-w-0">
-                      <div class="text-[13px] font-semibold text-tf-ink truncate">{o.title}</div>
-                      <div class="text-[11px] text-tf-muted truncate">{o.category || 'برنامج'} · {o.topic || 'جميع المسارات'}</div>
-                    </div>
+                    <span class={`w-1.5 h-1.5 rounded-full shrink-0 ${dl.soon ? 'bg-tf-signal' : 'bg-tf-accent'}`} aria-hidden="true"></span>
+                    <span class="text-[14px] font-medium text-tf-ink group-hover:text-tf-brand truncate">{o.title}</span>
                   </div>
-                  <span class={`font-mono text-[10.5px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${p.tone === 'soon' ? 'bg-tf-signal-soft border-tf-signal-border text-tf-signal' : 'bg-tf-accent-soft border-tf-accent-border text-tf-accent-text'}`}>
-                    {p.text}
-                  </span>
+                  <span class={`font-mono text-[12px] shrink-0 ${dl.soon ? 'text-tf-signal font-semibold' : 'text-tf-muted'}`}>{dl.text}</span>
                 </a>
               );
             })}
           </div>
 
-          <div class="flex items-center justify-between text-[13px] font-semibold">
-            <a href="https://news.tfunions.com/ar/calendar" class="text-tf-interactive hover:underline">
-              تقويم ١٢ شهراً للاستعداد <span class="tf-arrow" aria-hidden="true">→</span>
+          <div>
+            <a href="https://news.tfunions.com/ar/" class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-tf-brand hover:underline">
+              <span>تصفّح المنح والفرص</span>
+              <span class="tf-arrow" aria-hidden="true">→</span>
             </a>
-            <a href="https://news.tfunions.com/ar/" class="text-tf-muted hover:text-tf-ink">كل الفرص</a>
           </div>
         </article>
 
-        <!-- BENTO 3 (5 cols): TF Connect Geographic Map -->
-        <article class="lg:col-span-5 tf-bento-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+        <!-- CARD 2: TF Guides -->
+        <article class="bg-tf-surface border border-tf-border rounded-2xl p-8 sm:p-10 flex flex-col justify-between gap-7 min-w-0">
           <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tf-accent-soft border border-tf-accent-border text-[11.5px] font-semibold text-tf-accent-text">
-                TF Connect · ٢٧ محافظة
+            <div class="flex items-center justify-between gap-2 text-[12.5px] font-mono text-tf-muted">
+              <span class="inline-flex items-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-tf-brand shrink-0" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>TF Guides · الأدلة التفاعلية</span>
               </span>
-              <span id="home-chapter-badge-ar" class="font-mono text-[11.5px] font-semibold text-tf-ink">جارٍ التحديث…</span>
+              <span id="bento-roadmap-pct-ar">دليل ISEF</span>
             </div>
-            <h3 data-tf-copy="home_ar.dest_2_title" class="font-display text-[21px] font-bold text-tf-ink mt-3">
+            <h3 data-tf-copy="home_ar.dest_1_title" class="font-display text-[22px] font-bold text-tf-ink mt-3">
+              خرائط البحث العلمي والأولمبياد خطوة بخطوة
+            </h3>
+            <p data-tf-copy="home_ar.dest_1_desc" class="text-[14.5px] leading-[1.7] text-tf-muted mt-2">
+              مسارات إرشادية واضحة تفصل بين المراحل الأساسية والخطوات الموصى بها مع حفظ تقدّمك محلياً.
+            </p>
+          </div>
+
+          <div class="border-t border-tf-border divide-y divide-tf-border" id="bento-roadmap-nodes-ar">
+            {roadmapStepsAr.map((step, idx) => (
+              <button
+                type="button"
+                data-rm-idx={idx}
+                aria-pressed="false"
+                class="bento-rm-node w-full py-3 flex items-center justify-between gap-3 text-start cursor-pointer group"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="rm-check w-5 h-5 rounded-full border border-tf-border-strong text-tf-muted flex items-center justify-center shrink-0 text-[11px] font-mono transition">
+                    {idx + 1}
+                  </span>
+                  <span class="text-[14px] font-medium text-tf-ink group-hover:text-tf-brand truncate">{step.label}</span>
+                </div>
+                <span class="text-[12px] text-tf-subtle hidden sm:inline shrink-0">{step.meta}</span>
+              </button>
+            ))}
+          </div>
+
+          <div>
+            <a href="https://guides.tfunions.com/" class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-tf-brand hover:underline">
+              <span>افتح الأدلة التفاعلية</span>
+              <span class="tf-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- CARD 3: TF Connect -->
+        <article class="bg-tf-surface border border-tf-border rounded-2xl p-8 sm:p-10 flex flex-col justify-between gap-6 min-w-0">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[12.5px] font-mono text-tf-muted">
+              <span class="inline-flex items-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-tf-brand shrink-0" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>TF Connect · ٢٧ محافظة</span>
+              </span>
+              <span id="home-chapter-badge-ar">٢٧ محافظة مفتوحة</span>
+            </div>
+            <h3 data-tf-copy="home_ar.dest_2_title" class="font-display text-[22px] font-bold text-tf-ink mt-3">
               فصول المحافظات وحلقات الدراسة
             </h3>
-            <p data-tf-copy="home_ar.dest_2_desc" class="text-[13.5px] leading-[1.7] text-tf-muted mt-1.5">
-              حرّك المؤشر أو اضغط على أي محافظة على خريطة مصر لمعرفة الفروع النشطة أو تأسيس فرع جديد.
+            <p data-tf-copy="home_ar.dest_2_desc" class="text-[14.5px] leading-[1.7] text-tf-muted mt-2">
+              استكشف حلقات الدراسة النشطة عبر خريطة مصر كاملة أو أسّس الفرع الطلابي الأول في محافظتك.
             </p>
           </div>
 
-          <div class="tf-preview-well p-3">
-            <EgyptMapSvg lang="ar" mapId="home-bento-map-ar" compact={true} />
-          </div>
+          <EgyptMapSvg lang="ar" mapId="home-bento-map-ar" compact={true} />
 
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div class="flex items-center gap-2.5">
-              <div class="flex -space-x-2 rtl:space-x-reverse" aria-hidden="true">
-                <span class="w-7 h-7 rounded-full bg-tf-brand text-white text-[10.5px] font-bold flex items-center justify-center ring-2 ring-tf-surface">MF</span>
-                <span class="w-7 h-7 rounded-full bg-tf-interactive text-white text-[10.5px] font-bold flex items-center justify-center ring-2 ring-tf-surface">MA</span>
-                <span class="w-7 h-7 rounded-full bg-tf-accent text-white text-[10.5px] font-bold flex items-center justify-center ring-2 ring-tf-surface">Z</span>
-                <span class="w-7 h-7 rounded-full bg-tf-sunken border border-tf-border text-tf-ink text-[10px] font-mono font-semibold flex items-center justify-center ring-2 ring-tf-surface">+27</span>
-              </div>
-              <span class="text-[12px] text-tf-muted">منسقو المحافظات</span>
-            </div>
-            <a href="https://connect.tfunions.com/" class="text-[13px] font-semibold text-tf-interactive hover:underline">
-              خريطة المحافظات الـ ٢٧ <span class="tf-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- BENTO 4 (7 cols): Bilingual AI Advisor -->
-        <article class="lg:col-span-7 tf-bento-card p-5 sm:p-6 flex flex-col justify-between gap-4">
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tf-brand-soft border border-tf-interactive-border text-[11.5px] font-semibold text-tf-brand">
-                ذكاء TF · المستشار الذكي باللغتين
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full bg-tf-accent-soft border border-tf-accent-border font-mono text-[11px] font-semibold text-tf-accent-text">
-                118,432 وحدة معرفة موثّقة
-              </span>
-            </div>
-            <h3 data-tf-copy="home_ar.dest_3_title" class="font-display text-[22px] font-bold text-tf-ink mt-3">
-              اسأل بالعربية أو الإنجليزية بإجابات موثّقة بالمصادر
-            </h3>
-            <p data-tf-copy="home_ar.dest_3_desc" class="text-[14px] leading-[1.7] text-tf-muted mt-1.5 max-w-[58ch]">
-              يدمج اللوائح الجامعية الرسمية مع خلاصة 533,789 رسالة طلابية لكشف النقاط العمياء قبل التقديم.
-            </p>
-          </div>
-
-          <div class="tf-preview-well p-4 space-y-3">
-            <div class="flex justify-end">
-              <div class="max-w-[90%] sm:max-w-[78%] px-3.5 py-2.5 rounded-2xl rounded-te-sm bg-tf-brand text-white text-[13px] leading-[1.68] shadow-sm">
-                هل أقدر أقدم على منحة CSS Profile من مدرسة حكومي أو STEM من غير كارت دولاري؟
-              </div>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-tf-surface border border-tf-border space-y-2 shadow-sm">
-              <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono">
-                <span class="px-2 py-0.5 rounded-full bg-tf-accent-soft border border-tf-accent-border text-tf-accent-text font-semibold">✓ لائحة رسمية</span>
-                <span class="px-2 py-0.5 rounded-full bg-tf-interactive-soft border border-tf-interactive-border text-tf-interactive font-semibold">خبرة طلابية</span>
-                <span class="text-tf-subtle">يشمل تحذير النقاط العمياء</span>
-              </div>
-              <p class="text-[12.5px] leading-[1.7] text-tf-ink">
-                <strong>نعم — الإعفاء المالي متاح بدون كارت دولاري.</strong> راسل مكتب المساعدات المالية بالجامعة قبل الموعد بـ ٣ أسابيع لطلب كود الإعفاء أو بديل ISFAA، واجمع مستندات الدخل المترجمة في ملف PDF موحّد.
-              </p>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 text-[13px] font-semibold">
-            <a href="https://guides.tfunions.com/ask" class="text-tf-interactive hover:underline">
-              اسأل المستشار الذكي الآن <span class="tf-arrow" aria-hidden="true">→</span>
-            </a>
-            <a href="https://guides.tfunions.com/blind-spots" class="text-tf-accent-text hover:underline">
-              رادار النقاط العمياء <span class="tf-arrow" aria-hidden="true">→</span>
+            <a href="https://connect.tfunions.com/" class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-tf-brand hover:underline">
+              <span>خريطة المحافظات الـ ٢٧</span>
+              <span class="tf-arrow" aria-hidden="true">→</span>
             </a>
           </div>
         </article>
 
-        <!-- BENTO 5 (12 cols): Open Financial Ledger & Verification (AR) -->
-        <article class="lg:col-span-12 tf-bento-card p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-5 min-w-0 space-y-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tf-accent-soft border border-tf-accent-border text-[11.5px] font-semibold text-tf-accent-text">
-                تدقيق مالي علني ١٠٠٪
+        <!-- CARD 4: Open Financial Ledger -->
+        <article class="bg-tf-surface border border-tf-border rounded-2xl p-8 sm:p-10 flex flex-col justify-between gap-7 min-w-0">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[12.5px] font-mono text-tf-muted">
+              <span class="inline-flex items-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-tf-brand shrink-0" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <span>السجل المالي المفتوح · شفافية ١٠٠٪</span>
               </span>
-              <span dir="ltr" class="font-mono text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-tf-brand text-white">
-                $0 / mo SaaS
-              </span>
+              <span dir="ltr" id="home-ledger-summary-ar">$0/mo SaaS</span>
             </div>
-
-            <h3 data-tf-copy="home_ar.dest_5_title" class="font-display text-[22px] sm:text-[24px] font-bold text-tf-ink">
-              السجل المالي المفتوح والتحقق الفوري من الشهادات
+            <h3 data-tf-copy="home_ar.dest_5_title" class="font-display text-[22px] font-bold text-tf-ink mt-3">
+              السجل المالي المفتوح وتوثيق الشهادات
             </h3>
-            <p data-tf-copy="home_ar.dest_5_desc" class="text-[14px] leading-[1.7] text-tf-muted">
-              إدارة تطوعية ١٠٠٪ على بنية تحتية ذاتية بدون أي اشتراكات SaaS تجارية — كل إيصال أو معاملة مالية وشهادة تطوع قابلة للتحقق العلني.
+            <p data-tf-copy="home_ar.dest_5_desc" class="text-[14.5px] leading-[1.7] text-tf-muted mt-2">
+              مشروع تطوّعي بالكامل بتكلفة SaaS تجارية صفرية — كل إيصال ومصروف منشور علناً وكل شهادة قابلة للتحقق الفوري.
             </p>
+          </div>
 
-            <div class="pt-2 flex flex-wrap items-center gap-3">
-              <a href="/transparency" class="h-10 px-4 inline-flex items-center gap-1.5 rounded-xl bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-semibold transition">
-                <span>افحص السجل المالي</span>
-                <span class="tf-arrow" aria-hidden="true">→</span>
-              </a>
-              <a href="https://verify.tfunions.com/" class="h-10 px-4 inline-flex items-center gap-1.5 rounded-xl bg-tf-surface border border-tf-border-strong hover:border-tf-interactive text-tf-ink text-[13px] font-semibold transition">
-                <span>تحقّق من شهادة</span>
-                <span class="tf-arrow" aria-hidden="true">→</span>
-              </a>
+          <div id="home-ledger-rows-ar" class="border-t border-tf-border divide-y divide-tf-border">
+            <div class="py-3.5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-tf-accent shrink-0" aria-hidden="true"></span>
+                <span class="text-[14px] font-medium text-tf-ink truncate">مراجعة مالية مفتوحة ١٠٠٪</span>
+              </div>
+              <span class="font-mono text-[12px] text-tf-muted shrink-0">مباشر</span>
+            </div>
+            <div class="py-3.5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-tf-accent shrink-0" aria-hidden="true"></span>
+                <span class="text-[14px] font-medium text-tf-ink truncate">بنية استضافة وتوثيق ذاتية التشغيل</span>
+              </div>
+              <span dir="ltr" class="font-mono text-[12px] text-tf-ink font-semibold shrink-0">$0 / mo</span>
+            </div>
+            <div class="py-3.5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-tf-accent shrink-0" aria-hidden="true"></span>
+                <span class="text-[14px] font-medium text-tf-ink truncate">التحقق العلني من أرقام الشهادات</span>
+              </div>
+              <span dir="ltr" class="font-mono text-[12px] text-tf-muted shrink-0">verify.tfunions.com</span>
             </div>
           </div>
 
-          <div class="lg:col-span-7 tf-preview-well p-4 min-w-0">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-tf-border text-[12px]">
-              <span class="font-mono font-semibold text-tf-ink">خزانة اتحاد طلاب مصر · تدفق التدقيق المباشر</span>
-              <span class="font-mono text-[11px] text-tf-accent-text font-semibold" id="home-ledger-summary-ar">إيصالات موثّقة</span>
-            </div>
-
-            <div id="home-ledger-rows-ar" class="divide-y divide-tf-border text-[13px]">
-              <div class="py-2.5 flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="font-medium text-tf-ink truncate">استضافة المنصات الثمانية ونظام الدخول الموحّد</div>
-                  <div class="text-[11px] font-mono text-tf-muted truncate">البنية التحتية · تطوع طلابي كامل</div>
-                </div>
-                <span dir="ltr" class="font-mono text-[12px] font-semibold px-2 py-0.5 rounded bg-tf-accent-soft text-tf-accent-text shrink-0">$0 / mo</span>
-              </div>
-              <div class="py-2.5 flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="font-medium text-tf-ink truncate">سجل الإيصالات المباشر من Firestore</div>
-                  <div class="text-[11px] font-mono text-tf-muted truncate">جارٍ تحميل المعاملات الموثّقة…</div>
-                </div>
-                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-tf-surface border border-tf-border text-tf-muted shrink-0">مباشر</span>
-              </div>
-            </div>
+          <div>
+            <a href="/transparency" class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-tf-brand hover:underline">
+              <span>مراجعة السجل المالي</span>
+              <span class="tf-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- BAND 3 (Deep Navy Dark Band #0B1220) -->
-  <section class="tf-band-dark py-12 sm:py-16" aria-label="عن الاتحاد والمكتب المباشر">
+  <!-- BAND 3 (#FFFFFF): Clean 2-Column Bilingual Advisor Spotlight -->
+  <section class="tf-band-white py-14 sm:py-20" aria-label="المستشار الذكي باللغتين">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-5 min-w-0">
+        <p class="font-mono text-[12px] text-tf-muted">
+          TF Intelligence · 118,432 مرجعاً موثّقاً
+        </p>
+        <h2 data-tf-copy="home_ar.dest_3_title" class="font-display text-[26px] sm:text-[32px] font-bold text-tf-ink mt-2 leading-tight">
+          اسأل بالعامية المصرية أو الإنجليزية واحصل على إجابة موثّقة.
+        </h2>
+        <p data-tf-copy="home_ar.dest_3_desc" class="text-[15px] leading-[1.72] text-tf-muted mt-3">
+          يدمج اللوائح الرسمية مع ٥٣٣٬٧٨٩ تجربة طلابية لاكتشاف الثغرات المخفية مثل ترجمة الأوراق والإعفاءات المالية قبل التقديم.
+        </p>
+        <div class="mt-6">
+          <a href="https://guides.tfunions.com/ask" class="h-11 px-5 inline-flex items-center gap-2 rounded-xl bg-tf-brand hover:bg-tf-brand-hover text-white text-[14px] font-semibold transition">
+            <span>اسأل المستشار الذكي</span>
+            <span class="tf-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 min-w-0 bg-tf-band rounded-2xl p-6 sm:p-8 space-y-5">
+        <div class="flex justify-start">
+          <div
+            dir="rtl"
+            lang="ar"
+            style="font-family: var(--tf-font-arabic-body);"
+            class="max-w-[92%] sm:max-w-[82%] px-4 py-3 rounded-xl bg-tf-brand text-white text-[14px] leading-[1.75]"
+          >
+            هل أقدر أقدم على منحة CSS Profile لو مدرسة حكومي أو STEM من غير حساب دولاري؟
+          </div>
+        </div>
+
+        <div class="pt-5 border-t border-tf-border space-y-2.5">
+          <div class="flex items-center gap-2 text-[12px] font-mono text-tf-muted">
+            <span class="w-1.5 h-1.5 rounded-full bg-tf-accent shrink-0" aria-hidden="true"></span>
+            <span>لائحة رسمية · إجماع الطلاب · تحذير نقاط العمى</span>
+          </div>
+          <p class="text-[14px] leading-[1.75] text-tf-ink">
+            <strong>نعم — الإعفاءات المالية لا تتطلب كارت بنكي دولاري.</strong> اطلب كود Fee Waiver من مكتب المساعدات المالية بالجامعة قبل الموعد بـ ٣ أسابيع، واجمع ترجمة مفردات المرتب والمستندات في ملف PDF واحد.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 4 (#0B1220): Calm Dark Band (Union Operations) -->
+  <section class="tf-band-dark py-14 sm:py-16" aria-label="عمليات الاتحاد والتقرير">
     <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-7 border-b border-white/10">
         <div>
-          <span class="font-mono text-[11.5px] font-semibold text-[#34D399]">عمليات الاتحاد والأبحاث الميدانية</span>
+          <p class="font-mono text-[11.5px] text-slate-400">عمليات الاتحاد والبحث الميداني</p>
           <h2 class="font-display text-[26px] sm:text-[32px] font-bold text-white mt-1">
-            تطوّر بشفافية كاملة منذ الموسم الأول وحتى الموسم الثاني.
+            شفافية طلابية كاملة عبر الموسم الأول والموسم الثاني.
           </h2>
         </div>
-        <a href="/desk" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#60A5FA] hover:text-white transition shrink-0">
-          <span>افتح المكتب المباشر</span>
+        <a href="/desk" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#93C5FD] hover:text-white transition shrink-0">
+          <span>افتح مكتب الاتحاد المباشر</span>
           <span class="tf-arrow" aria-hidden="true">→</span>
         </a>
       </div>
 
       <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
-        <a href="/desk" class="tf-dark-card p-6 flex flex-col justify-between gap-4 group">
+        <a href="/desk" class="tf-dark-card p-7 flex flex-col justify-between gap-4 group">
           <div>
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#34D399]">
+            <div class="flex items-center justify-between font-mono text-[11px] text-slate-400">
+              <span class="inline-flex items-center gap-1.5 text-slate-200">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]" aria-hidden="true"></span>
-                مباشر الآن
+                بث مباشر
               </span>
-              <span class="font-mono text-[11px] text-slate-400">№ 01</span>
+              <span>№ 01</span>
             </div>
-            <h3 data-tf-copy="home_ar.dest_4_title" class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#60A5FA] transition">
-              المكتب المباشر وحاضنة الأفكار
+            <h3 data-tf-copy="home_ar.dest_4_title" class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#93C5FD] transition">
+              مكتب الاتحاد وقائمة الأفكار
             </h3>
-            <p data-tf-copy="home_ar.dest_4_desc" class="text-[13.5px] leading-[1.7] text-slate-300 mt-2">
-              متابعة فورية للمواعيد النهائية المفتوحة، فصول المحافظات قيد التأسيس، ومقترحات الأدوات الطلابية.
+            <p data-tf-copy="home_ar.dest_4_desc" class="text-[13.5px] leading-[1.68] text-slate-300 mt-2">
+              متابعة فورية لأقرب المنح الدراسية، فصول المحافظات قيد التأسيس، ومقترحات الأدوات الطلابية.
             </p>
           </div>
-          <span class="text-[13px] font-semibold text-[#60A5FA]">
-            استعرض المتابعة المباشرة <span class="tf-arrow" aria-hidden="true">→</span>
+          <span class="text-[13px] font-semibold text-[#93C5FD]">
+            متابعة التحديثات <span class="tf-arrow" aria-hidden="true">→</span>
           </span>
         </a>
 
-        <a href="/team" class="tf-dark-card p-6 flex flex-col justify-between gap-4 group">
+        <a href="/team" class="tf-dark-card p-7 flex flex-col justify-between gap-4 group">
           <div>
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[11px] text-[#60A5FA]">الموسم ١ ← الموسم ٢</span>
-              <span class="font-mono text-[11px] text-slate-400">121 عضواً</span>
+            <div class="flex items-center justify-between font-mono text-[11px] text-slate-400">
+              <span>الموسم ١ ← الموسم ٢</span>
+              <span>121 عضواً</span>
             </div>
-            <h3 class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#60A5FA] transition">
-              دليل الفريق والخط الزمني التفاعلي
+            <h3 class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#93C5FD] transition">
+              دليل الفريق والتسلسل الزمني
             </h3>
-            <p class="text-[13.5px] leading-[1.7] text-slate-300 mt-2">
-              تتبّع رحلة الاتحاد منذ يوليو 2025 بمشاركة 118 قائداً طلابياً وانضمام زين كأول مهندس أنظمة ذكاء اصطناعي.
+            <p class="text-[13.5px] leading-[1.68] text-slate-300 mt-2">
+              تتبّع مسيرة الاتحاد من التأسيس في يوليو ٢٠٢٥ إلى ١١٨ قائداً في الموسم الأول ونواة الموسم الثاني بمشاركة Zain AI.
             </p>
           </div>
-          <span class="text-[13px] font-semibold text-[#60A5FA]">
-            استكشف هيكل الفريق <span class="tf-arrow" aria-hidden="true">→</span>
+          <span class="text-[13px] font-semibold text-[#93C5FD]">
+            استعرض شجرة الفريق <span class="tf-arrow" aria-hidden="true">→</span>
           </span>
         </a>
 
-        <a href="/ar/report-2026" class="tf-dark-card p-6 flex flex-col justify-between gap-4 group">
+        <a href="/report-2026" class="tf-dark-card p-7 flex flex-col justify-between gap-4 group">
           <div>
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[11px] text-[#F59E0B]">تقرير رصد 2026</span>
-              <span class="font-mono text-[11px] text-slate-400">2020–2026</span>
+            <div class="flex items-center justify-between font-mono text-[11px] text-slate-400">
+              <span>تقرير ميداني</span>
+              <span>2020–2026</span>
             </div>
-            <h3 class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#60A5FA] transition">
-              تقرير حالة الشباب المصري 2026
+            <h3 class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#93C5FD] transition">
+              مرصد الشباب المصري ٢٠٢٦
             </h3>
-            <p class="text-[13.5px] leading-[1.7] text-slate-300 mt-2">
-              تحليل ميداني عبر 533,789 رسالة طلابية ومؤشرات المنح والبحث العلمي وفحص الروابط.
+            <p class="text-[13.5px] leading-[1.68] text-slate-300 mt-2">
+              تحليل واقعي عبر ٥٣٣٬٧٨٩ رسالة مجتمعية، فحص الروابط المعطّلة، وأبرز العوائق أمام المتقدمين.
             </p>
           </div>
-          <span class="text-[13px] font-semibold text-[#60A5FA]">
-            اقرأ التقرير الكامل <span class="tf-arrow" aria-hidden="true">→</span>
+          <span class="text-[13px] font-semibold text-[#93C5FD]">
+            قراءة التقرير السنوي <span class="tf-arrow" aria-hidden="true">→</span>
           </span>
         </a>
       </div>
 
       <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-[13px] text-slate-300">
-        <span>هل ترغب في المساهمة في هندسة المنصات أو قيادة فرع محافظتك؟</span>
-        <div class="flex flex-wrap items-center gap-4 font-semibold">
-          <a href="/volunteer" class="text-[#34D399] hover:underline">تطوّع في الموسم الثاني <span class="tf-arrow" aria-hidden="true">→</span></a>
-          <a href="/ideas" class="text-white hover:text-[#60A5FA] transition">حاضنة الأفكار</a>
+        <span>هل ترغب في المساهمة في هندسة الموسم الثاني، قيادة الفروع، أو كتابة الأدلة؟</span>
+        <div class="flex flex-wrap items-center gap-5 font-semibold">
+          <a href="/volunteer" class="text-white hover:text-[#93C5FD] transition">تطوّع في الموسم الثاني <span class="tf-arrow" aria-hidden="true">→</span></a>
+          <a href="/ideas" class="text-slate-300 hover:text-white transition">حاضنة الأفكار</a>
           <a href="/charter" class="text-slate-300 hover:text-white transition">الميثاق غير الهادف للربح</a>
         </div>
       </div>
@@ -553,7 +422,7 @@ const roadmapPreviewNodesAr = [
       let progress = {};
       try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
 
-      function renderHeroRoadmapSyncAr() {
+      function renderRoadmapChecklistAr() {
         const arr = Array.isArray(progress[GUIDE_ID]) ? progress[GUIDE_ID] : [];
         let done = 0;
         document.querySelectorAll('.bento-rm-node').forEach((btn) => {
@@ -561,22 +430,18 @@ const roadmapPreviewNodesAr = [
           const checked = Boolean(arr[i]);
           if (checked) done++;
           btn.setAttribute('aria-pressed', String(checked));
-          btn.classList.toggle('bg-tf-accent-soft', checked);
-          btn.classList.toggle('border-tf-accent-border', checked);
           const badge = btn.querySelector('.rm-check');
           if (badge) {
             badge.textContent = checked ? '✓' : String(i + 1);
-            badge.classList.toggle('bg-tf-accent', checked);
+            badge.classList.toggle('bg-tf-brand', checked);
+            badge.classList.toggle('border-tf-brand', checked);
             badge.classList.toggle('text-white', checked);
+            badge.classList.toggle('border-tf-border-strong', !checked);
+            badge.classList.toggle('text-tf-muted', !checked);
           }
         });
-        const pct = Math.round((done / 5) * 100);
-        const hLbl = document.getElementById('hero-prog-label-ar');
-        const hFill = document.getElementById('hero-prog-fill-ar');
         const bLbl = document.getElementById('bento-roadmap-pct-ar');
-        if (hLbl) hLbl.textContent = `${done} / 5`;
-        if (hFill) hFill.style.width = `${pct}%`;
-        if (bLbl) bLbl.textContent = `دليل ISEF · ${done}/5 (${pct}%)`;
+        if (bLbl) bLbl.textContent = done > 0 ? `دليل ISEF · ${done}/4` : 'دليل ISEF';
       }
 
       document.querySelectorAll('.bento-rm-node').forEach((btn) => {
@@ -585,11 +450,11 @@ const roadmapPreviewNodesAr = [
           if (!Array.isArray(progress[GUIDE_ID])) progress[GUIDE_ID] = [];
           progress[GUIDE_ID][i] = !progress[GUIDE_ID][i];
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch {}
-          renderHeroRoadmapSyncAr();
+          renderRoadmapChecklistAr();
         });
       });
 
-      renderHeroRoadmapSyncAr();
+      renderRoadmapChecklistAr();
 
       function esc(s) {
         return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -621,7 +486,7 @@ const roadmapPreviewNodesAr = [
         const rowsEl = document.getElementById('home-ledger-rows-ar');
         const sumEl = document.getElementById('home-ledger-summary-ar');
         if (sumEl) {
-          sumEl.textContent = lDocs.length ? `${lDocs.length} إيصال موثّق · $0 SaaS` : 'مفتوح ١٠٠٪ · $0 SaaS';
+          sumEl.textContent = lDocs.length ? `${lDocs.length} إيصال موثّق · $0/mo SaaS` : '$0/mo SaaS';
         }
         if (rowsEl && lDocs.length > 0) {
           rowsEl.innerHTML = lDocs.slice(0, 3).map((e) => {
@@ -629,12 +494,12 @@ const roadmapPreviewNodesAr = [
             const title = e.memo || e.donorOrVendor || 'معاملة مالية موثّقة';
             const amt = `${isOut ? '-' : '+'}${Number(e.amountEgp || 0).toLocaleString('en-US')} EGP`;
             return `
-              <div class="py-2.5 flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="font-medium text-tf-ink truncate">${esc(title)}</div>
-                  <div class="text-[11px] font-mono text-tf-muted truncate">${esc(e.txDate || '2026')} · ${esc(e.category || (isOut ? 'تشغيل' : 'تبرعات'))} · موثّق</div>
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full ${isOut ? 'bg-tf-muted' : 'bg-tf-accent'} shrink-0" aria-hidden="true"></span>
+                  <span class="text-[14px] font-medium text-tf-ink truncate">${esc(title)}</span>
                 </div>
-                <span dir="ltr" class="font-mono text-[12px] font-semibold px-2 py-0.5 rounded shrink-0 ${isOut ? 'bg-tf-surface border border-tf-border text-tf-ink' : 'bg-tf-accent-soft border border-tf-accent-border text-tf-accent-text'}">${esc(amt)}</span>
+                <span dir="ltr" class="font-mono text-[12px] font-semibold shrink-0 ${isOut ? 'text-tf-muted' : 'text-tf-accent-text'}">${esc(amt)}</span>
               </div>`;
           }).join('');
         }

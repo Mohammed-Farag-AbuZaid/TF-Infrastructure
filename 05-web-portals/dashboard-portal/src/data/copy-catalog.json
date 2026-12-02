@@ -160,12 +160,6 @@
         "def": "بإدارة طلابية ومجاني ١٠٠٪ بدون إعلانات — استكشف المنح الموثّقة، خرائط البحث العلمي التفاعلية، فصول المحافظات، وسجلّاً مالياً مفتوحاً."
       },
       {
-        "key": "inclusivity_lead",
-        "label": "Inclusivity Lead",
-        "kind": "p",
-        "def": "مفتوح لطلاب:"
-      },
-      {
         "key": "cta_primary",
         "label": "Cta Primary",
         "kind": "btn",
@@ -178,16 +172,10 @@
         "def": "استكشف الأدلة والمسارات →"
       },
       {
-        "key": "dest_1_title",
-        "label": "Card 2 Title",
-        "kind": "h2",
-        "def": "خرائط البحث العلمي والأولمبياد خطوة بخطوة"
-      },
-      {
-        "key": "dest_1_desc",
-        "label": "Card 2 Desc",
+        "key": "inclusivity_line",
+        "label": "Inclusivity Line",
         "kind": "p",
-        "def": "مسار مرئي يوضّح المراحل الأساسية والخطوات الإضافية — اضغط على أي مرحلة لتحديد إنجازك مباشرة."
+        "def": "مفتوح لطلاب الثانوية العامة، مدارس STEM، IGCSE، الدبلومة الأمريكية، الأزهر، الإعدادية، والجامعات"
       },
       {
         "key": "dest_0_title",
@@ -202,6 +190,18 @@
         "def": "تصفّح المنح والمسابقات الموثّقة ومسارات الجامعات بمواعيد إغلاق دقيقة وبدون أي روابط منتهية."
       },
       {
+        "key": "dest_1_title",
+        "label": "Card 2 Title",
+        "kind": "h2",
+        "def": "خرائط البحث العلمي والأولمبياد خطوة بخطوة"
+      },
+      {
+        "key": "dest_1_desc",
+        "label": "Card 2 Desc",
+        "kind": "p",
+        "def": "مسارات إرشادية واضحة تفصل بين المراحل الأساسية والخطوات الموصى بها مع حفظ تقدّمك محلياً."
+      },
+      {
         "key": "dest_2_title",
         "label": "Card 3 Title",
         "kind": "h2",
@@ -211,43 +211,43 @@
         "key": "dest_2_desc",
         "label": "Card 3 Desc",
         "kind": "p",
-        "def": "حرّك المؤشر أو اضغط على أي محافظة على خريطة مصر لمعرفة الفروع النشطة أو تأسيس فرع جديد."
-      },
-      {
-        "key": "dest_3_title",
-        "label": "Card 4 Title",
-        "kind": "h2",
-        "def": "اسأل بالعربية أو الإنجليزية بإجابات موثّقة بالمصادر"
-      },
-      {
-        "key": "dest_3_desc",
-        "label": "Card 4 Desc",
-        "kind": "p",
-        "def": "يدمج اللوائح الجامعية الرسمية مع خلاصة 533,789 رسالة طلابية لكشف النقاط العمياء قبل التقديم."
+        "def": "استكشف حلقات الدراسة النشطة عبر خريطة مصر كاملة أو أسّس الفرع الطلابي الأول في محافظتك."
       },
       {
         "key": "dest_5_title",
         "label": "Card 6 Title",
         "kind": "h2",
-        "def": "السجل المالي المفتوح والتحقق الفوري من الشهادات"
+        "def": "السجل المالي المفتوح وتوثيق الشهادات"
       },
       {
         "key": "dest_5_desc",
         "label": "Card 6 Desc",
         "kind": "p",
-        "def": "إدارة تطوعية ١٠٠٪ على بنية تحتية ذاتية بدون أي اشتراكات SaaS تجارية — كل إيصال أو معاملة مالية وشهادة تطوع قابلة للتحقق العلني."
+        "def": "مشروع تطوّعي بالكامل بتكلفة SaaS تجارية صفرية — كل إيصال ومصروف منشور علناً وكل شهادة قابلة للتحقق الفوري."
+      },
+      {
+        "key": "dest_3_title",
+        "label": "Card 4 Title",
+        "kind": "h2",
+        "def": "اسأل بالعامية المصرية أو الإنجليزية واحصل على إجابة موثّقة."
+      },
+      {
+        "key": "dest_3_desc",
+        "label": "Card 4 Desc",
+        "kind": "p",
+        "def": "يدمج اللوائح الرسمية مع ٥٣٣٬٧٨٩ تجربة طلابية لاكتشاف الثغرات المخفية مثل ترجمة الأوراق والإعفاءات المالية قبل التقديم."
       },
       {
         "key": "dest_4_title",
         "label": "Card 5 Title",
         "kind": "h2",
-        "def": "المكتب المباشر وحاضنة الأفكار"
+        "def": "مكتب الاتحاد وقائمة الأفكار"
       },
       {
         "key": "dest_4_desc",
         "label": "Card 5 Desc",
         "kind": "p",
-        "def": "متابعة فورية للمواعيد النهائية المفتوحة، فصول المحافظات قيد التأسيس، ومقترحات الأدوات الطلابية."
+        "def": "متابعة فورية لأقرب المنح الدراسية، فصول المحافظات قيد التأسيس، ومقترحات الأدوات الطلابية."
       }
     ]
   },
@@ -609,13 +609,7 @@
         "key": "subtitle",
         "label": "Subtitle",
         "kind": "p",
-        "def": "Student-run, verified, and 100% ad-free — navigate scholarships, interactive STEM roadmaps, governorate study chapters, and open finances in one workspace."
-      },
-      {
-        "key": "inclusivity_lead",
-        "label": "Inclusivity Lead",
-        "kind": "p",
-        "def": "Open to:"
+        "def": "Student-run, verified, and 100% ad-free — navigate scholarships, interactive research roadmaps, governorate study chapters, and open finances in one calm ecosystem."
       },
       {
         "key": "cta_primary",
@@ -630,16 +624,10 @@
         "def": "Explore roadmaps →"
       },
       {
-        "key": "dest_1_title",
-        "label": "Card 2 Title",
-        "kind": "h2",
-        "def": "Step-by-step ISEF, Olympiad & research roadmaps"
-      },
-      {
-        "key": "dest_1_desc",
-        "label": "Card 2 Desc",
+        "key": "inclusivity_line",
+        "label": "Inclusivity Line",
         "kind": "p",
-        "def": "Visual node-tree paths distinguishing core milestones from bonus moves — tap any node below to mark your progress live."
+        "def": "Open to Thanaweya Amma, STEM, IGCSE, American Diploma, Al-Azhar, Preparatory & University"
       },
       {
         "key": "dest_0_title",
@@ -651,7 +639,19 @@
         "key": "dest_0_desc",
         "label": "Card 1 Desc",
         "kind": "p",
-        "def": "Zero expired spam. Filter verified STEM scholarships, competitions, and Egyptian admission pathways with countdown precision."
+        "def": "Filter verified STEM scholarships, competitions, and Egyptian university pathways with clear eligibility and zero expired spam."
+      },
+      {
+        "key": "dest_1_title",
+        "label": "Card 2 Title",
+        "kind": "h2",
+        "def": "Step-by-step ISEF, Olympiad & research roadmaps"
+      },
+      {
+        "key": "dest_1_desc",
+        "label": "Card 2 Desc",
+        "kind": "p",
+        "def": "Structured milestone paths distinguishing core requirements from bonus steps — save your checklist progress locally as you go."
       },
       {
         "key": "dest_2_title",
@@ -663,31 +663,31 @@
         "key": "dest_2_desc",
         "label": "Card 3 Desc",
         "kind": "p",
-        "def": "Hover or tap any governorate on the map to explore active STEM circles or launch a new local chapter."
-      },
-      {
-        "key": "dest_3_title",
-        "label": "Card 4 Title",
-        "kind": "h2",
-        "def": "Ask grounded questions in Arabic or English"
-      },
-      {
-        "key": "dest_3_desc",
-        "label": "Card 4 Desc",
-        "kind": "p",
-        "def": "Combines official university bylaws with 533,789 Egyptian student experiences to expose hidden blind spots before you apply."
+        "def": "Find local STEM study circles across all 27 Egyptian governorates or propose a new chapter at your school or university."
       },
       {
         "key": "dest_5_title",
         "label": "Card 6 Title",
         "kind": "h2",
-        "def": "Open financial ledger & instant credential trust"
+        "def": "Open financial ledger & credential trust"
       },
       {
         "key": "dest_5_desc",
         "label": "Card 6 Desc",
         "kind": "p",
-        "def": "100% volunteer-run on zero-cost self-hosted infrastructure — every contribution receipt and expense publishes live, and every volunteer certificate is publicly verifiable."
+        "def": "100% volunteer-run on zero-cost self-hosted infrastructure — every verified receipt publishes live, and every certificate is auditable."
+      },
+      {
+        "key": "dest_3_title",
+        "label": "Card 4 Title",
+        "kind": "h2",
+        "def": "Ask grounded questions in Arabic or English."
+      },
+      {
+        "key": "dest_3_desc",
+        "label": "Card 4 Desc",
+        "kind": "p",
+        "def": "Combines official university bylaws with 533,789 Egyptian student experiences to catch hidden fee-waiver, translation, and bureaucracy traps before you apply."
       },
       {
         "key": "dest_4_title",
@@ -825,13 +825,7 @@
         "key": "eyebrow",
         "label": "Eyebrow",
         "kind": "p",
-        "def": "Financial accountability registry"
-      },
-      {
-        "key": "open_badge",
-        "label": "Open Badge",
-        "kind": "p",
-        "def": "100% Open Finances · Public Audit"
+        "def": "Financial accountability registry · 100% Public Audit"
       },
       {
         "key": "headline",
@@ -1738,16 +1732,10 @@
     "rtl": false,
     "fields": [
       {
-        "key": "propose_cta",
-        "label": "Propose Cta",
-        "kind": "btn",
-        "def": "Launch chapter →"
-      },
-      {
         "key": "eyebrow",
         "label": "Eyebrow",
         "kind": "p",
-        "def": "27 Egyptian governorates · Open Collective Network"
+        "def": "27 Egyptian governorates · Student Chapter Network"
       },
       {
         "key": "headline",

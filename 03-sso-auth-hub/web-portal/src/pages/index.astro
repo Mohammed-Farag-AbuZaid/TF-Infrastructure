@@ -35,40 +35,40 @@ const faviconSvg = encodeURIComponent(
       .font-code { font-family: var(--tf-font-mono); font-variant-numeric: tabular-nums; }
     </style>
   </head>
-  <body class="min-h-screen bg-[#F4F6F9] text-[#0F172A] antialiased grid grid-cols-1 lg:grid-cols-12">
-    <!-- Left 5 Cols: Deep Navy Dark Showcase Column (Brilliant + Linear Inspired) -->
+  <body class="min-h-screen bg-[#F7F8FA] text-[#0F172A] antialiased grid grid-cols-1 lg:grid-cols-12">
+    <!-- Left 5 Cols: Deep Navy Dark Showcase Column -->
     <aside class="lg:col-span-5 bg-[#0B1220] text-[#F8FAFC] p-7 sm:p-11 hidden lg:flex lg:flex-col justify-between border-b lg:border-b-0 lg:border-e border-white/10">
       <div>
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
             <a href="https://www.tfunions.com" class="flex items-center gap-2.5 group">
               <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="rounded-[8px] shrink-0">
-                <rect width="32" height="32" rx="7" fill="#1E3A8A" />
-                <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#10B981" />
+                <rect width="32" height="32" rx="7" fill="#0F294A" />
+                <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#059669" />
                 <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
               </svg>
               <span class="font-display text-[19px] font-bold text-white block leading-none">TF Passport</span>
             </a>
             <div data-tf-switcher>
-              <button type="button" data-tf-switcher-btn class="h-8 px-2.5 rounded-lg border border-white/15 bg-[#131E33] text-slate-200 hover:border-[#60A5FA] text-[12px] font-semibold inline-flex items-center gap-1.5 cursor-pointer" aria-label="Switch TF Unions portal">
+              <button type="button" data-tf-switcher-btn class="h-8 px-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 text-[12px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition" aria-label="Switch TF Unions portal">
                 <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.5"/><circle cx="8" cy="3" r="1.5"/><circle cx="13" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="8" cy="13" r="1.5"/><circle cx="13" cy="13" r="1.5"/></svg>
                 <span>Apps</span>
               </button>
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button type="button" data-passport-lang class="h-8 px-2.5 rounded-lg border border-white/15 bg-[#131E33] text-[12px] font-semibold text-white hover:border-[#60A5FA] inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+            <button type="button" data-passport-lang style="font-family: var(--tf-font-arabic-body);" class="h-8 px-2.5 rounded-lg text-[12px] font-semibold text-white hover:bg-white/10 inline-flex items-center gap-1.5 cursor-pointer shrink-0 transition">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               <span data-lang-lbl>العربية</span>
             </button>
-            <a id="back-link" href="https://www.tfunions.com" class="text-[12.5px] font-medium text-[#60A5FA] hover:text-white hover:underline whitespace-nowrap shrink-0">
+            <a id="back-link" href="https://www.tfunions.com" class="text-[12.5px] font-medium text-[#93C5FD] hover:text-white hover:underline whitespace-nowrap shrink-0">
               <span class="tf-arrow" aria-hidden="true">←</span> <span data-i18n-en="Return to portal" data-i18n-ar="العودة للموقع">Return to portal</span>
             </a>
           </div>
         </div>
 
         <div class="mt-14 lg:mt-16">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#064E3B] border border-[#065F46] text-[#34D399] text-[12px] font-semibold mb-4" data-i18n-en="Free for every Egyptian student" data-i18n-ar="مجاني لكل طالب في مصر">
+          <div class="font-mono text-[12px] text-slate-400 mb-3" data-i18n-en="Free for every Egyptian student" data-i18n-ar="مجاني لكل طالب في مصر">
             Free for every Egyptian student
           </div>
           <h1 class="font-display text-[32px] sm:text-[38px] font-bold leading-[1.1] tracking-[-0.025em] text-white" data-i18n-en="One account across every TF Unions service." data-i18n-ar="حساب واحد لجميع خدمات ومنصات TF Unions.">
@@ -78,19 +78,19 @@ const faviconSvg = encodeURIComponent(
             Sign in once with your TF Passport or Google account to unlock scholarship alerts, interactive roadmap trees, governorate study circles, and certificate verification.
           </p>
 
-          <!-- Brilliant-Style Dark Quick Goal Preview -->
-          <div class="mt-8 p-4 rounded-xl bg-[#131E33] border border-white/15 space-y-2.5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#34D399]" data-i18n-en="What are you aiming for first?" data-i18n-ar="ما هدفك الأول معنا؟">
+          <!-- Calm Quick Goal Preview -->
+          <div class="mt-8 p-4 rounded-xl bg-[#121B2E] border border-white/10 space-y-2.5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400" data-i18n-en="What are you aiming for first?" data-i18n-ar="ما هدفك الأول معنا؟">
               What are you aiming for first?
             </div>
             <div class="grid grid-cols-1 gap-2" id="passport-goal-pills">
-              <button type="button" data-goal="opportunities" data-i18n-en="Scholarships & Admissions (TF News)" data-i18n-ar="المنح والقبول الجامعي (TF News)" class="passport-goal-btn text-start px-3 py-2.5 rounded-lg bg-[#2563EB] border border-[#60A5FA] text-[12.5px] font-semibold text-white cursor-pointer transition">
+              <button type="button" data-goal="opportunities" data-i18n-en="Scholarships & Admissions (TF News)" data-i18n-ar="المنح والقبول الجامعي (TF News)" class="passport-goal-btn text-start px-3 py-2.5 rounded-lg bg-[#1E293B] border border-white/30 text-[12.5px] font-semibold text-white cursor-pointer transition">
                 Scholarships &amp; Admissions (TF News)
               </button>
-              <button type="button" data-goal="roadmaps" data-i18n-en="Research & Olympiad Roadmaps (TF Guides)" data-i18n-ar="خرائط البحث العلمي والأولمبياد (TF Guides)" class="passport-goal-btn text-start px-3 py-2.5 rounded-lg bg-[#0B1220]/70 border border-white/15 text-[12.5px] font-medium text-slate-300 hover:text-white cursor-pointer transition">
+              <button type="button" data-goal="roadmaps" data-i18n-en="Research & Olympiad Roadmaps (TF Guides)" data-i18n-ar="خرائط البحث العلمي والأولمبياد (TF Guides)" class="passport-goal-btn text-start px-3 py-2.5 rounded-lg bg-transparent border border-white/10 text-[12.5px] font-medium text-slate-300 hover:text-white cursor-pointer transition">
                 Research &amp; Olympiad Roadmaps (TF Guides)
               </button>
-              <button type="button" data-goal="chapters" data-i18n-en="Local Study Circles (27 Govs · TF Connect)" data-i18n-ar="حلقات الدراسة بالمحافظات الـ ٢٧ (TF Connect)" class="passport-goal-btn text-start px-3 py-2.5 rounded-lg bg-[#0B1220]/70 border border-white/15 text-[12.5px] font-medium text-slate-300 hover:text-white cursor-pointer transition">
+              <button type="button" data-goal="chapters" data-i18n-en="Local Study Circles (27 Govs · TF Connect)" data-i18n-ar="حلقات الدراسة بالمحافظات الـ ٢٧ (TF Connect)" class="passport-goal-btn text-start px-3 py-2.5 rounded-lg bg-transparent border border-white/10 text-[12.5px] font-medium text-slate-300 hover:text-white cursor-pointer transition">
                 Local Study Circles (27 Govs · TF Connect)
               </button>
             </div>
@@ -100,12 +100,12 @@ const faviconSvg = encodeURIComponent(
 
       <div class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-[12px] text-slate-400">
         <span>Firebase Auth unified SSO</span>
-        <a href="https://docs.tfunions.com#account" class="text-[#60A5FA] font-medium hover:underline">SSO Documentation <span class="tf-arrow" aria-hidden="true">→</span></a>
+        <a href="https://docs.tfunions.com#account" class="text-[#93C5FD] font-medium hover:underline">SSO Documentation <span class="tf-arrow" aria-hidden="true">→</span></a>
       </div>
     </aside>
 
     <!-- Right 7 Cols: Tinted Surface + Elevated White Auth Sheet -->
-    <main class="lg:col-span-7 p-4 sm:p-10 lg:p-14 flex items-center justify-center bg-[#F4F6F9]">
+    <main class="lg:col-span-7 p-4 sm:p-10 lg:p-14 flex items-center justify-center bg-[#F7F8FA]">
       <div class="w-full max-w-[460px]">
         <!-- Compact Inline Mobile Brand Row (no sticky top bar) -->
         <div class="lg:hidden flex items-center justify-between gap-2 mb-4 px-1">
@@ -124,7 +124,7 @@ const faviconSvg = encodeURIComponent(
           </div>
           <div class="flex items-center gap-2">
             <button type="button" data-passport-lang class="tf-lang-btn !h-8 !px-2"><span data-lang-lbl>العربية</span></button>
-            <a id="mobile-back-link" href="https://www.tfunions.com" class="text-[12.5px] font-medium text-[#2563EB] hover:underline">
+            <a id="mobile-back-link" href="https://www.tfunions.com" class="text-[12.5px] font-medium text-[#0F294A] hover:underline whitespace-nowrap">
               <span class="tf-arrow" aria-hidden="true">←</span> Return
             </a>
           </div>
@@ -165,14 +165,14 @@ const faviconSvg = encodeURIComponent(
         </section>
 
         <!-- Primary Crisp White Auth Sheet -->
-        <section class="bg-white border border-[#DFDDD6] rounded-xl p-5 sm:p-9 shadow-[0_1px_3px_rgba(22,26,34,0.05)]">
-          <div class="flex items-center justify-between gap-3 pb-4 border-b border-[#DFDDD6]">
+        <section class="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-9">
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-[#E5E7EB]">
             <div>
-              <h2 id="form-title" data-i18n-en="Welcome back" data-i18n-ar="مرحباً بعودتك" class="font-display text-[23px] sm:text-[26px] font-bold text-[#161A22] leading-tight">
+              <h2 id="form-title" data-i18n-en="Welcome back" data-i18n-ar="مرحباً بعودتك" class="font-display text-[23px] sm:text-[26px] font-bold text-[#0F172A] leading-tight">
                 Welcome back
               </h2>
-              <p id="form-subtitle" class="mt-1 text-[13px] sm:text-[13.5px] text-[#525866]">
-                <span data-i18n-en="Continue to" data-i18n-ar="المتابعة إلى">Continue to</span> <span id="target-service-name" class="font-code text-[#0B5F58] font-medium">www.tfunions.com</span>
+              <p id="form-subtitle" class="mt-1 text-[13px] sm:text-[13.5px] text-[#4B5563]">
+                <span data-i18n-en="Continue to" data-i18n-ar="المتابعة إلى">Continue to</span> <span id="target-service-name" class="font-code text-[#0F294A] font-semibold">www.tfunions.com</span>
               </p>
             </div>
           </div>
@@ -206,14 +206,14 @@ const faviconSvg = encodeURIComponent(
             </div>
           </div>
 
-          <!-- Soft Stone Segmented Switch -->
-          <div class="grid grid-cols-2 p-1 bg-[#EAE8E1] border border-[#DCD9D0] rounded-lg">
+          <!-- Soft Slate Segmented Switch -->
+          <div class="grid grid-cols-2 p-1 bg-[#F1F3F6] border border-[#E5E7EB] rounded-lg">
             <button
               id="tab-signin"
               type="button"
               data-i18n-en="Sign in"
               data-i18n-ar="تسجيل الدخول"
-              class="py-2 px-3 text-[13px] font-medium rounded-md bg-white text-[#161A22] border border-[#DFDDD6] shadow-[0_1px_1px_rgba(22,26,34,0.04)] transition"
+              class="py-2 px-3 text-[13px] font-medium rounded-md bg-white text-[#0F172A] border border-[#E5E7EB] transition"
             >
               Sign in
             </button>
@@ -222,7 +222,7 @@ const faviconSvg = encodeURIComponent(
               type="button"
               data-i18n-en="Create account"
               data-i18n-ar="إنشاء حساب جديد"
-              class="py-2 px-3 text-[13px] font-medium rounded-md text-[#525866] border border-transparent hover:text-[#161A22] transition"
+              class="py-2 px-3 text-[13px] font-medium rounded-md text-[#4B5563] border border-transparent hover:text-[#0F172A] transition"
             >
               Create account
             </button>
@@ -238,7 +238,7 @@ const faviconSvg = encodeURIComponent(
                 placeholder="Full name"
                 data-i18n-placeholder-en="Full name"
                 data-i18n-placeholder-ar="الاسم بالكامل"
-                class="w-full h-10 px-3.5 rounded-lg bg-[#EAE8E1]/60 text-[14px] text-[#161A22] placeholder-[#767D8C] border border-[#DFDDD6] focus:border-[#1B365D] focus:bg-white focus:outline-none transition"
+                class="w-full h-10 px-3.5 rounded-lg bg-[#F7F8FA] text-[14px] text-[#0F172A] placeholder-[#6B7280] border border-[#E5E7EB] focus:border-[#0F294A] focus:bg-white focus:outline-none transition"
               />
               <input
                 id="phone"
@@ -246,12 +246,12 @@ const faviconSvg = encodeURIComponent(
                 placeholder="WhatsApp / Phone (+20)"
                 data-i18n-placeholder-en="WhatsApp / Phone (+20)"
                 data-i18n-placeholder-ar="واتساب / الهاتف (+20)"
-                class="w-full h-10 px-3.5 rounded-lg bg-[#EAE8E1]/60 text-[14px] text-[#161A22] placeholder-[#767D8C] border border-[#DFDDD6] focus:border-[#1B365D] focus:bg-white focus:outline-none transition"
+                class="w-full h-10 px-3.5 rounded-lg bg-[#F7F8FA] text-[14px] text-[#0F172A] placeholder-[#6B7280] border border-[#E5E7EB] focus:border-[#0F294A] focus:bg-white focus:outline-none transition"
               />
               <div class="grid grid-cols-2 gap-3">
                 <select
                   id="governorate"
-                  class="w-full h-10 px-3 rounded-lg bg-[#EAE8E1]/60 text-[13.5px] text-[#161A22] border border-[#DFDDD6] focus:border-[#1B365D] focus:bg-white focus:outline-none transition"
+                  class="w-full h-10 px-3 rounded-lg bg-[#F7F8FA] text-[13.5px] text-[#0F172A] border border-[#E5E7EB] focus:border-[#0F294A] focus:bg-white focus:outline-none transition"
                 >
                   <option value="Cairo">Cairo</option>
                   <option value="Giza">Giza</option>
@@ -269,7 +269,7 @@ const faviconSvg = encodeURIComponent(
                 </select>
                 <select
                   id="educationSystem"
-                  class="w-full h-10 px-3 rounded-lg bg-[#EAE8E1]/60 text-[13.5px] text-[#161A22] border border-[#DFDDD6] focus:border-[#1B365D] focus:bg-white focus:outline-none transition"
+                  class="w-full h-10 px-3 rounded-lg bg-[#F7F8FA] text-[13.5px] text-[#0F172A] border border-[#E5E7EB] focus:border-[#0F294A] focus:bg-white focus:outline-none transition"
                 >
                   <option value="STEM">STEM School</option>
                   <option value="Thanaweya_Amma">Thanaweya Amma</option>
@@ -285,11 +285,11 @@ const faviconSvg = encodeURIComponent(
                 placeholder="School / STEM Chapter (e.g., Maadi STEM School)"
                 data-i18n-placeholder-en="School / STEM Chapter (e.g., Maadi STEM School)"
                 data-i18n-placeholder-ar="المدرسة / الكلية"
-                class="w-full h-10 px-3.5 rounded-lg bg-[#EAE8E1]/60 text-[14px] text-[#161A22] placeholder-[#767D8C] border border-[#DFDDD6] focus:border-[#1B365D] focus:bg-white focus:outline-none transition"
+                class="w-full h-10 px-3.5 rounded-lg bg-[#F7F8FA] text-[14px] text-[#0F172A] placeholder-[#6B7280] border border-[#E5E7EB] focus:border-[#0F294A] focus:bg-white focus:outline-none transition"
               />
               <select
                 id="gradeOrYear"
-                class="w-full h-10 px-3 rounded-lg bg-[#EAE8E1]/60 text-[13.5px] text-[#161A22] border border-[#DFDDD6] focus:border-[#1B365D] focus:bg-white focus:outline-none transition"
+                class="w-full h-10 px-3 rounded-lg bg-[#F7F8FA] text-[13.5px] text-[#0F172A] border border-[#E5E7EB] focus:border-[#0F294A] focus:bg-white focus:outline-none transition"
               >
                 <option value="Prep_3">Prep 3</option>
                 <option value="G10">Grade 10</option>
@@ -308,7 +308,7 @@ const faviconSvg = encodeURIComponent(
               placeholder="Email address"
               data-i18n-placeholder-en="Email address"
               data-i18n-placeholder-ar="البريد الإلكتروني"
-              class="w-full h-10 px-3.5 rounded-lg bg-[#EAE8E1]/60 text-[14px] text-[#161A22] placeholder-[#767D8C] border border-[#DFDDD6] focus:border-[#1B365D] focus:bg-white focus:outline-none transition"
+              class="w-full h-10 px-3.5 rounded-lg bg-[#F7F8FA] text-[14px] text-[#0F172A] placeholder-[#6B7280] border border-[#E5E7EB] focus:border-[#0F294A] focus:bg-white focus:outline-none transition"
             />
 
             <div class="relative">
@@ -321,14 +321,14 @@ const faviconSvg = encodeURIComponent(
                 placeholder="Password (min 6 characters)"
                 data-i18n-placeholder-en="Password (min 6 characters)"
                 data-i18n-placeholder-ar="كلمة المرور (٦ أحرف على الأقل)"
-                class="w-full h-10 ps-3.5 pe-16 rounded-lg bg-[#EAE8E1]/60 text-[14px] text-[#161A22] placeholder-[#767D8C] border border-[#DFDDD6] focus:border-[#1B365D] focus:bg-white focus:outline-none transition"
+                class="w-full h-10 ps-3.5 pe-16 rounded-lg bg-[#F7F8FA] text-[14px] text-[#0F172A] placeholder-[#6B7280] border border-[#E5E7EB] focus:border-[#0F294A] focus:bg-white focus:outline-none transition"
               />
               <button
                 id="toggle-pw"
                 type="button"
                 data-i18n-en="Show"
                 data-i18n-ar="عرض"
-                class="absolute end-3 top-1/2 -translate-y-1/2 px-2 py-1 text-[12px] font-medium text-[#525866] hover:text-[#1B365D]"
+                class="absolute end-3 top-1/2 -translate-y-1/2 px-2 py-1 text-[12px] font-medium text-[#4B5563] hover:text-[#0F294A]"
               >
                 Show
               </button>
@@ -340,7 +340,7 @@ const faviconSvg = encodeURIComponent(
                 type="button"
                 data-i18n-en="Forgot password?"
                 data-i18n-ar="نسيت كلمة المرور؟"
-                class="text-[12.5px] font-medium text-[#1B365D] hover:underline"
+                class="text-[12.5px] font-medium text-[#0F294A] hover:underline"
               >
                 Forgot password?
               </button>
@@ -352,7 +352,7 @@ const faviconSvg = encodeURIComponent(
                 type="submit"
                 data-i18n-en="Sign in"
                 data-i18n-ar="تسجيل الدخول"
-                class="w-full h-10 rounded-lg bg-[#1B365D] hover:bg-[#132847] text-white font-medium text-[14px] transition disabled:opacity-60"
+                class="w-full h-10 rounded-lg bg-[#0F294A] hover:bg-[#0A1D36] text-white font-medium text-[14px] transition disabled:opacity-60"
               >
                 Sign in
               </button>
@@ -725,8 +725,8 @@ const faviconSvg = encodeURIComponent(
       });
 
       let isRegisterMode = new URLSearchParams(window.location.search).get('mode') === 'register';
-      const activeTabCls = 'py-2 px-3 text-[13px] font-medium rounded-md bg-white text-[#161A22] border border-[#DFDDD6] shadow-[0_1px_1px_rgba(22,26,34,0.04)] transition';
-      const inactiveTabCls = 'py-2 px-3 text-[13px] font-medium rounded-md text-[#525866] border border-transparent hover:text-[#161A22] transition';
+      const activeTabCls = 'py-2 px-3 text-[13px] font-medium rounded-md bg-white text-[#0F172A] border border-[#E5E7EB] transition';
+      const inactiveTabCls = 'py-2 px-3 text-[13px] font-medium rounded-md text-[#4B5563] border border-transparent hover:text-[#0F172A] transition';
 
       function applyMode() {
         const isAr = document.documentElement.lang === 'ar';
@@ -937,8 +937,8 @@ const faviconSvg = encodeURIComponent(
           document.querySelectorAll('.passport-goal-btn').forEach(function (btn) {
             var on = btn.getAttribute('data-goal') === selectedGoal;
             btn.className = on
-              ? 'passport-goal-btn text-start px-3 py-2.5 rounded-lg bg-[#2563EB] border border-[#60A5FA] text-[12.5px] font-semibold text-white cursor-pointer transition'
-              : 'passport-goal-btn text-start px-3 py-2.5 rounded-lg bg-[#0B1220]/70 border border-white/15 text-[12.5px] font-medium text-slate-300 hover:text-white cursor-pointer transition';
+              ? 'passport-goal-btn text-start px-3 py-2.5 rounded-lg bg-[#1E293B] border border-white/30 text-[12.5px] font-semibold text-white cursor-pointer transition'
+              : 'passport-goal-btn text-start px-3 py-2.5 rounded-lg bg-transparent border border-white/10 text-[12.5px] font-medium text-slate-300 hover:text-white cursor-pointer transition';
           });
           var rec = document.getElementById('recommended-goal-cta');
           var cfg = GOAL_MAP[selectedGoal] || GOAL_MAP.opportunities;
@@ -979,6 +979,6 @@ const faviconSvg = encodeURIComponent(
         syncGoalUi();
       })();
     </script>
-    <script src="/js/tf-chrome.js?v=20261202v3" defer></script>
+    <script src="/js/tf-chrome.js?v=20261202v31" defer></script>
   </body>
 </html>

@@ -30,9 +30,9 @@ const orgJsonLd = JSON.stringify({
     <section class="tf-band-white py-10 sm:py-12 border-b border-tf-border">
       <div class="max-w-[1160px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-6 space-y-4">
-          <div data-tf-copy="connect.eyebrow" data-i18n-en="27 Egyptian governorates · Hack Club & Open Collective inspired" data-i18n-ar="٢٧ محافظة مصرية · فصول وحلقات دراسة محلية" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tf-accent-soft border border-tf-accent-border text-[12px] font-semibold text-tf-accent-text">
-            27 Egyptian governorates · Open Collective Network
-          </div>
+          <p data-tf-copy="connect.eyebrow" data-i18n-en="27 Egyptian governorates · Student Chapter Network" data-i18n-ar="٢٧ محافظة مصرية · شبكة الفروع الطلابية" class="font-mono text-[12px] text-tf-muted">
+            27 Egyptian governorates · Student Chapter Network
+          </p>
 
           <h1 data-tf-copy="connect.headline" data-i18n-en="Student chapters & study circles across all of Egypt." data-i18n-ar="فصول طلابية وحلقات دراسة في جميع محافظات مصر الـ ٢٧." class="font-display text-[32px] sm:text-[40px] font-bold leading-[1.08] tracking-[-0.025em] text-tf-ink">
             Student chapters &amp; study circles across all of Egypt.
@@ -43,7 +43,7 @@ const orgJsonLd = JSON.stringify({
           </p>
 
           <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <select id="gov-filter" class="w-full h-10 px-3 rounded-xl bg-tf-sunken border border-tf-border text-tf-ink text-[13.5px] font-medium focus:bg-tf-surface focus:border-tf-interactive focus:outline-none">
+            <select id="gov-filter" class="w-full h-10 px-3 rounded-xl bg-tf-band border border-tf-border text-tf-ink text-[13.5px] font-medium focus:bg-tf-surface focus:border-tf-brand focus:outline-none">
               <option value="All">All 27 Governorates</option>
               {GOVERNORATES.map((g) => (
                 <option value={g}>{g}</option>
@@ -55,18 +55,18 @@ const orgJsonLd = JSON.stringify({
               data-tf-copy="connect.search_placeholder"
               type="search"
               placeholder="Search governorate, chapter, focus..."
-              class="w-full h-10 px-3 rounded-xl bg-tf-sunken border border-tf-border text-tf-ink placeholder-tf-subtle text-[13.5px] focus:bg-tf-surface focus:border-tf-interactive focus:outline-none"
+              class="w-full h-10 px-3 rounded-xl bg-tf-band border border-tf-border text-tf-ink placeholder-tf-subtle text-[13.5px] focus:bg-tf-surface focus:border-tf-brand focus:outline-none"
             />
           </div>
         </div>
 
         <div class="lg:col-span-6">
-          <div class="tf-bento-card p-4 sm:p-5 bg-tf-band">
-            <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-tf-border text-[12px]">
+          <div class="bg-tf-band rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-tf-border text-[12px]">
               <span class="font-mono font-semibold text-tf-ink" data-i18n-en="Geographic Network Map" data-i18n-ar="الخريطة الجغرافية للفروع">Geographic Network Map</span>
               <div class="flex items-center gap-3 text-[11px] font-mono text-tf-muted">
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tf-gov-active"></span> Active</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tf-gov-forming"></span> Open to launch</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-tf-gov-active"></span> Active</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-tf-gov-forming"></span> Open to launch</span>
               </div>
             </div>
             <EgyptMapSvg lang="en" mapId="connect-hero-map" />
@@ -75,10 +75,10 @@ const orgJsonLd = JSON.stringify({
       </div>
     </section>
 
-    <!-- BAND 2 (#F4F6F9): 27-Governorate Atlas Grid & Open Collective Chapter Cards -->
-    <section class="tf-band-tinted py-10 sm:py-12">
+    <!-- BAND 2 (#F7F8FA): 27-Governorate Atlas Grid & Open Chapter Cards -->
+    <section class="tf-band-tinted py-10 sm:py-14">
       <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-6">
-        <div class="tf-bento-card p-5 sm:p-6 bg-tf-surface">
+        <div class="bg-tf-surface border border-tf-border rounded-2xl p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-tf-border">
             <h2 class="font-display text-[19px] font-bold text-tf-ink" data-i18n-en="Browse all 27 Egyptian governorates" data-i18n-ar="تصفّح المحافظات الـ ٢٧">
               Browse all 27 Egyptian governorates
@@ -91,8 +91,8 @@ const orgJsonLd = JSON.stringify({
                   data-i18n-en={reg.label}
                   data-i18n-ar={reg.labelAr}
                   class={idx === 0
-                    ? 'reg-btn px-3 py-1 rounded-full text-[12px] font-semibold bg-tf-interactive text-white cursor-pointer transition'
-                    : 'reg-btn px-3 py-1 rounded-full text-[12px] font-medium bg-tf-band border border-tf-border text-tf-muted hover:text-tf-ink cursor-pointer transition'}
+                    ? 'reg-btn px-3 py-1 rounded-lg text-[12px] font-semibold bg-tf-brand text-white cursor-pointer transition'
+                    : 'reg-btn px-3 py-1 rounded-lg text-[12px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-band cursor-pointer transition'}
                 >
                   {reg.label}
                 </button>
@@ -103,17 +103,17 @@ const orgJsonLd = JSON.stringify({
           <div id="gov-atlas-grid" class="pt-4 tf-gov-grid"></div>
         </div>
 
-        <div class="tf-bento-card bg-tf-surface">
-          <div class="px-5 sm:px-6 py-4 bg-tf-sunken border-b border-tf-border flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-tf-surface border border-tf-border rounded-2xl overflow-hidden">
+          <div class="px-5 sm:px-6 py-4 bg-tf-band border-b border-tf-border flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
               <strong data-tf-copy="connect.list_heading" data-i18n-en="Chapters & regional launchpads" data-i18n-ar="الفروع ومنصات التأسيس" class="font-display text-[18px] text-tf-ink">
                 Chapters &amp; regional launchpads
               </strong>
-              <span class="font-mono text-[12px] text-tf-accent-text font-semibold" id="connect-count">Loading…</span>
+              <span class="font-mono text-[12px] text-tf-muted font-medium" id="connect-count">Loading…</span>
             </div>
 
-            <div class="flex flex-wrap gap-1 p-1 bg-tf-surface border border-tf-border rounded-lg" id="type-tabs">
-              <button type="button" class="tab-btn active px-2.5 py-1 rounded-md text-[12px] font-semibold bg-tf-interactive-soft text-tf-interactive cursor-pointer" data-type="All">All</button>
+            <div class="flex flex-wrap gap-1" id="type-tabs">
+              <button type="button" class="tab-btn active px-2.5 py-1 rounded-md text-[12px] font-semibold bg-tf-surface text-tf-brand cursor-pointer" data-type="All">All</button>
               <button type="button" class="tab-btn px-2.5 py-1 rounded-md text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer" data-type="School Chapter">Chapters</button>
               <button type="button" class="tab-btn px-2.5 py-1 rounded-md text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer" data-type="Project Guild">Guilds</button>
               <button type="button" class="tab-btn px-2.5 py-1 rounded-md text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer" data-type="Research Lab">Labs</button>
@@ -131,7 +131,7 @@ const orgJsonLd = JSON.stringify({
     <section class="tf-band-dark py-12">
       <div class="max-w-[1160px] mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="max-w-[640px]">
-          <span class="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-[#34D399]">Student-Led Grassroots Network</span>
+          <p class="font-mono text-[11.5px] uppercase tracking-wider text-slate-400">Student-Led Grassroots Network</p>
           <h2 class="font-display text-[26px] sm:text-[32px] font-bold text-white mt-1.5" data-i18n-en="Don’t see a circle near your school? Launch one." data-i18n-ar="لا تجد حلقة دراسية في مدرستك أو جامعتك؟ أسّس واحدة الآن.">
             Don’t see a circle near your school? Launch one.
           </h2>
@@ -140,7 +140,7 @@ const orgJsonLd = JSON.stringify({
           </p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
-          <a href="/propose" class="h-11 px-5 inline-flex items-center gap-1.5 rounded-xl bg-tf-interactive hover:bg-tf-interactive-hover text-white text-[14px] font-semibold transition">
+          <a href="/propose" class="h-11 px-5 inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-slate-100 text-[#0F172A] text-[14px] font-semibold transition">
             <span data-i18n-en="Propose a study group" data-i18n-ar="قدّم مقترح فرع جديد">Propose a study group</span> <span class="tf-arrow" aria-hidden="true">→</span>
           </a>
           <a href="https://www.tfunions.com/volunteer" class="h-11 px-5 inline-flex items-center rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[14px] font-semibold transition" data-i18n-en="Volunteer as Lead" data-i18n-ar="تطوّع كمنسّق">
@@ -229,12 +229,12 @@ const orgJsonLd = JSON.stringify({
         const halo = pin.querySelector('.pin-halo');
         const isSelected = activeGov === gName;
         if (dot) {
-          dot.setAttribute('fill', cnt > 0 ? '#059669' : '#D97706');
-          dot.setAttribute('r', isSelected ? '6.2' : (cnt > 0 ? '4.8' : '3.8'));
+          dot.setAttribute('fill', cnt > 0 ? '#059669' : '#94A3B8');
+          dot.setAttribute('r', isSelected ? '6' : (cnt > 0 ? '4.5' : '3.8'));
         }
         if (halo) {
-          halo.setAttribute('fill', cnt > 0 ? '#059669' : '#D97706');
-          halo.setAttribute('fill-opacity', isSelected ? '0.35' : (cnt > 0 ? '0.2' : '0.12'));
+          halo.setAttribute('fill', cnt > 0 ? '#059669' : '#94A3B8');
+          halo.setAttribute('fill-opacity', isSelected ? '0.3' : (cnt > 0 ? '0.18' : '0.12'));
         }
         if (!pin.dataset.bound) {
           pin.dataset.bound = '1';
@@ -357,21 +357,18 @@ const orgJsonLd = JSON.stringify({
       }
 
       grid.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${filtered.map((it, idx) => `
-        <article class="chapter-row p-5 rounded-xl bg-tf-band border border-tf-border hover:border-tf-interactive flex flex-col justify-between gap-4 cursor-pointer transition" data-id="${esc(it.id)}" tabindex="0" role="button">
+        <article class="chapter-row p-5 rounded-xl bg-tf-surface border border-tf-border hover:border-tf-border-strong flex flex-col justify-between gap-4 cursor-pointer transition" data-id="${esc(it.id)}" tabindex="0" role="button">
           <div>
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="tf-serial-chip">№ ${esc(it.serial || ('CH-' + String(idx + 1).padStart(2, '0')))}</span>
-                <span class="px-2 py-0.5 rounded-full bg-tf-accent-soft border border-tf-accent-border text-tf-accent-text text-[11px] font-semibold">${esc(it.type)}</span>
-              </div>
-              <span class="bg-tf-surface border border-tf-border px-2.5 py-0.5 rounded-full text-tf-ink text-[11.5px] font-medium">${esc(it.gov)}</span>
+            <div class="flex items-center justify-between gap-2 text-[11.5px] font-mono text-tf-subtle">
+              <span>№ ${esc(it.serial || ('CH-' + String(idx + 1).padStart(2, '0')))} · ${esc(it.type)}</span>
+              <span class="text-tf-ink font-medium">${esc(it.gov)}</span>
             </div>
-            <h3 class="font-display text-[19px] font-bold text-tf-ink mt-3">${esc(it.name)}</h3>
+            <h3 class="font-display text-[19px] font-bold text-tf-ink mt-2.5">${esc(it.name)}</h3>
             <p class="text-[13.5px] leading-[1.6] text-tf-muted mt-1.5">${esc(it.desc)}</p>
           </div>
           <div class="pt-3 border-t border-tf-border flex items-center justify-between gap-3">
-            <span class="text-[12px] font-medium text-tf-accent-text">${esc(it.focus || 'Student Network')}</span>
-            <span class="text-[12.5px] font-semibold text-tf-interactive">${isAr ? 'انضم وتفاصيل ←' : 'Inspect & join →'}</span>
+            <span class="text-[12px] text-tf-muted">${esc(it.focus || 'Student Network')}</span>
+            <span class="text-[12.5px] font-semibold text-tf-brand">${isAr ? 'انضم وتفاصيل ←' : 'Inspect & join →'}</span>
           </div>
         </article>
       `).join('')}</div>`;
@@ -421,7 +418,7 @@ const orgJsonLd = JSON.stringify({
         document.querySelectorAll('#type-tabs .tab-btn').forEach((b) => {
           b.className = 'tab-btn px-2.5 py-1 rounded-md text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer';
         });
-        btn.className = 'tab-btn active px-2.5 py-1 rounded-md text-[12px] font-semibold bg-tf-interactive-soft text-tf-interactive cursor-pointer';
+        btn.className = 'tab-btn active px-2.5 py-1 rounded-md text-[12px] font-semibold bg-tf-surface text-tf-brand cursor-pointer';
         activeType = btn.getAttribute('data-type');
         render();
       });
@@ -430,9 +427,9 @@ const orgJsonLd = JSON.stringify({
     document.querySelectorAll('#region-tabs .reg-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#region-tabs .reg-btn').forEach((b) => {
-          b.className = 'reg-btn px-3 py-1 rounded-full text-[12px] font-medium bg-tf-band border border-tf-border text-tf-muted hover:text-tf-ink cursor-pointer transition';
+          b.className = 'reg-btn px-3 py-1 rounded-lg text-[12px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-band cursor-pointer transition';
         });
-        btn.className = 'reg-btn px-3 py-1 rounded-full text-[12px] font-semibold bg-tf-interactive text-white cursor-pointer transition';
+        btn.className = 'reg-btn px-3 py-1 rounded-lg text-[12px] font-semibold bg-tf-brand text-white cursor-pointer transition';
         activeRegion = btn.getAttribute('data-region') || 'All';
         renderAtlas();
       });
