@@ -6,5 +6,5 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  integrations: [tailwind({ applyBaseStyles: false })],
+  integrations: [tailwind()],
 });
