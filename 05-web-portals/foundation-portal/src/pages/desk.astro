@@ -1,80 +1,112 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import rawOpps from '../../../news-portal/src/data/generated/opportunities.json';
+
+interface RawOpp {
+  id: string;
+  title?: string;
+  category?: string;
+  section?: string;
+  deadline?: string | null;
+}
+
+const curatedSeed = (rawOpps as RawOpp[])
+  .filter((o) => o && o.title && !o.title.includes('???'))
+  .sort((a, b) => {
+    const da = a.deadline ? Date.parse(a.deadline) : Number.MAX_SAFE_INTEGER;
+    const db = b.deadline ? Date.parse(b.deadline) : Number.MAX_SAFE_INTEGER;
+    return da - db;
+  })
+  .slice(0, 8)
+  .map((o) => ({
+    id: o.id,
+    title: o.title,
+    category: o.category || o.section || 'Opportunity',
+    deadline: o.deadline || 'Rolling',
+    url: `https://news.tfunions.com/opportunity/${o.id}`,
+  }));
+
+const seedJson = JSON.stringify(curatedSeed).replace(/</g, '\\u003c');
 ---
 <BaseLayout title="Live Union Desk" backLabel="Home" backHref="/">
-  <section class="mt-8 max-w-[760px]">
-    <div data-tf-copy="desk.eyebrow" class="inline-block pl-2.5 border-l-2 border-[#0F766E] text-[13px] font-medium text-[#525866]">
+  <section class="mt-8 max-w-[820px]">
+    <div data-tf-copy="desk.eyebrow" class="inline-block ps-2.5 border-s-2 border-tf-accent text-[13px] font-medium text-tf-muted">
       Real-time ecosystem feed
     </div>
-    <h1 data-tf-copy="desk.headline" class="font-display mt-2 text-[30px] sm:text-[36px] font-bold tracking-[-0.025em] text-[#161A22]">
+    <h1 data-tf-copy="desk.headline" class="font-display mt-2 text-[30px] sm:text-[36px] font-bold tracking-[-0.025em] text-tf-ink">
       Live union desk
     </h1>
-    <p data-tf-copy="desk.subtitle" class="mt-2 text-[14.5px] text-[#525866]">
-      Inspect synchronized opportunity deadlines, active governorate chapters, and live treasury balance snapshots.
+    <p data-tf-copy="desk.subtitle" class="mt-2 text-[14.5px] text-tf-muted">
+      Inspect synchronized opportunity deadlines, 27-governorate chapter coverage, and live treasury snapshots.
     </p>
 
-    <div class="mt-6 bg-white border border-[#DFDDD6] rounded-xl p-6 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
+    <div class="mt-6 bg-tf-surface border border-tf-border rounded-tf-card p-6 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-[#0F766E]" aria-hidden="true"></span>
-          <span class="font-display text-[17px] font-semibold text-[#161A22]">Live status</span>
+          <span class="w-2 h-2 rounded-full bg-tf-accent" aria-hidden="true"></span>
+          <span class="font-display text-[17px] font-semibold text-tf-ink">Live status</span>
         </div>
-        <span data-tf-copy="desk.season_badge" class="font-code text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-[#EAE8E1] text-[#525866] border border-[#DCD9D0]">
-          Season 2
+        <span data-tf-copy="desk.season_badge" class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-tf-sunken text-tf-muted border border-tf-border-strong">
+          Season 2 · 2026
         </span>
       </div>
 
-      <div class="mt-4 p-1 bg-[#EAE8E1] border border-[#DCD9D0] rounded-lg grid grid-cols-3 gap-1">
-        <button type="button" data-desk="deadlines" class="desk-tab py-2 px-3 rounded-md text-[13px] font-medium bg-white text-[#161A22] border border-[#DFDDD6] shadow-[0_1px_1px_rgba(22,26,34,0.04)] transition">
+      <div class="mt-4 p-1 bg-tf-sunken border border-tf-border-strong rounded-lg grid grid-cols-3 gap-1">
+        <button type="button" data-desk="deadlines" class="desk-tab py-2 px-3 rounded-md text-[13px] font-medium bg-tf-surface text-tf-ink border border-tf-border shadow-[0_1px_1px_rgba(22,26,34,0.04)] transition">
           Deadlines
         </button>
-        <button type="button" data-desk="chapters" class="desk-tab py-2 px-3 rounded-md text-[13px] font-medium text-[#525866] hover:text-[#161A22] border border-transparent transition">
+        <button type="button" data-desk="chapters" class="desk-tab py-2 px-3 rounded-md text-[13px] font-medium text-tf-muted hover:text-tf-ink border border-transparent transition">
           Chapters
         </button>
-        <button type="button" data-desk="ledger" class="desk-tab py-2 px-3 rounded-md text-[13px] font-medium text-[#525866] hover:text-[#161A22] border border-transparent transition">
+        <button type="button" data-desk="ledger" class="desk-tab py-2 px-3 rounded-md text-[13px] font-medium text-tf-muted hover:text-tf-ink border border-transparent transition">
           Treasury
         </button>
       </div>
 
-      <div id="desk-deadlines" class="desk-pane mt-5 divide-y divide-[#EAE8E1]">
-        <div class="py-6 text-[13.5px] text-[#767D8C] text-center">Loading live opportunities...</div>
+      <div id="desk-deadlines" class="desk-pane mt-5">
+        <div class="py-6 text-[13.5px] text-tf-subtle text-center">Loading live opportunities...</div>
       </div>
 
-      <div id="desk-chapters" class="desk-pane hidden mt-5 divide-y divide-[#EAE8E1]">
-        <div class="py-6 text-[13.5px] text-[#767D8C] text-center">Loading active chapters...</div>
+      <div id="desk-chapters" class="desk-pane hidden mt-5">
+        <div class="py-6 text-[13.5px] text-tf-subtle text-center">Loading regional chapters...</div>
       </div>
 
       <div id="desk-ledger" class="desk-pane hidden mt-5 space-y-3.5">
-        <div class="p-4 rounded-lg bg-[#F3F2EE] border border-[#DFDDD6] grid grid-cols-3 gap-3 text-center">
+        <div class="p-4 rounded-lg bg-tf-canvas border border-tf-border grid grid-cols-3 gap-3 text-center">
           <div>
-            <div class="text-[11.5px] text-[#767D8C]">Inflows</div>
-            <div id="home-ledger-in" class="font-code text-[15px] font-semibold text-[#0B5F58] mt-0.5">0 EGP</div>
+            <div class="text-[11.5px] text-tf-subtle">Inflows</div>
+            <div id="home-ledger-in" class="font-mono text-[15px] font-semibold text-tf-accent-text mt-0.5">0 EGP</div>
           </div>
           <div>
-            <div class="text-[11.5px] text-[#767D8C]">Outflows</div>
-            <div id="home-ledger-out" class="font-code text-[15px] font-semibold text-[#161A22] mt-0.5">0 EGP</div>
+            <div class="text-[11.5px] text-tf-subtle">Outflows</div>
+            <div id="home-ledger-out" class="font-mono text-[15px] font-semibold text-tf-ink mt-0.5">0 EGP</div>
           </div>
           <div>
-            <div class="text-[11.5px] text-[#767D8C]">Reserve</div>
-            <div id="home-ledger-net" class="font-code text-[15px] font-semibold text-[#1B365D] mt-0.5">0 EGP</div>
+            <div class="text-[11.5px] text-tf-subtle">Reserve</div>
+            <div id="home-ledger-net" class="font-mono text-[15px] font-semibold text-tf-brand mt-0.5">0 EGP</div>
           </div>
         </div>
-        <div data-tf-copy="desk.ledger_note" class="text-[13.5px] text-[#525866] leading-[1.6]">
-          100% of verified contributions support infrastructure and student academic access. Inspect transaction records publicly on the Open Ledger.
+        <div class="p-3.5 rounded-lg bg-tf-accent-soft border border-tf-accent-border text-[13px] text-tf-accent-text">
+          <strong>100% volunteer-run · $0 commercial SaaS overhead.</strong> Self-hosted student infrastructure keeps every EGP focused directly on admissions access.
+        </div>
+        <div data-tf-copy="desk.ledger_note" class="text-[13.5px] text-tf-muted leading-[1.6]">
+          Every verified contribution inflow and infrastructure expense is audited publicly on the Open Financial Ledger, alongside instant certificate verification on TF Verify.
         </div>
       </div>
 
-      <div class="mt-6 pt-4 border-t border-[#DFDDD6] flex items-center justify-between text-[13px]">
-        <a id="desk-footer-link" href="https://news.tfunions.com" class="font-medium text-[#1B365D] hover:underline">
-          Browse scholarships &amp; deadlines →
+      <div class="mt-6 pt-4 border-t border-tf-border flex flex-wrap items-center justify-between gap-3 text-[13px]">
+        <a id="desk-footer-link" href="https://news.tfunions.com/" class="font-medium text-tf-brand hover:underline">
+          Browse scholarships &amp; deadlines <span class="tf-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/transparency" class="text-[#767D8C] hover:text-[#161A22] font-medium transition">
-          Audit ledger
-        </a>
+        <div class="flex items-center gap-4">
+          <a href="/ideas" class="text-tf-muted hover:text-tf-ink font-medium transition">Ideas backlog</a>
+          <a href="/transparency" class="text-tf-muted hover:text-tf-ink font-medium transition">Audit ledger</a>
+        </div>
       </div>
     </div>
   </section>
 
+  <script type="application/json" id="desk-news-seed" set:html={seedJson}></script>
   <script is:inline>
     function esc(str) {
       return String(str ?? '')
@@ -106,10 +138,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       });
     }
 
+    function urgencyBadge(rawDeadline) {
+      if (!rawDeadline || rawDeadline === 'Rolling') {
+        return { text: 'Rolling', cls: 'tf-urgency-pill tf-urgency-pill--open' };
+      }
+      const ms = Date.parse(rawDeadline);
+      if (Number.isNaN(ms)) {
+        return { text: String(rawDeadline), cls: 'tf-urgency-pill' };
+      }
+      const days = Math.ceil((ms - Date.now()) / 86400000);
+      if (days < 0) return { text: 'Closed · Cycle Watch', cls: 'tf-urgency-pill' };
+      if (days === 0) return { text: 'Closes today', cls: 'tf-urgency-pill tf-urgency-pill--soon' };
+      if (days <= 14) return { text: `Closes in ${days}d`, cls: 'tf-urgency-pill tf-urgency-pill--soon' };
+      return { text: rawDeadline.slice(0, 10), cls: 'tf-urgency-pill tf-urgency-pill--open' };
+    }
+
     const footerLinks = {
-      deadlines: { text: 'Browse scholarships & deadlines →', href: 'https://news.tfunions.com' },
-      chapters: { text: 'Browse all regional chapters →', href: 'https://connect.tfunions.com' },
-      ledger: { text: 'Open full audit trail →', href: '/transparency' },
+      deadlines: { text: 'Browse all scholarships & calendar →', href: 'https://news.tfunions.com/calendar' },
+      chapters: { text: 'Explore all 27 Egyptian governorates →', href: 'https://connect.tfunions.com/' },
+      ledger: { text: 'Open full audit trail & verify →', href: '/transparency' },
     };
     const deskFooterLink = document.getElementById('desk-footer-link');
 
@@ -117,9 +164,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       btn.addEventListener('click', () => {
         const desk = btn.getAttribute('data-desk');
         document.querySelectorAll('.desk-tab').forEach((b) => {
-          b.className = 'desk-tab py-2 px-3 rounded-md text-[13px] font-medium text-[#525866] hover:text-[#161A22] border border-transparent transition';
+          b.className = 'desk-tab py-2 px-3 rounded-md text-[13px] font-medium text-tf-muted hover:text-tf-ink border border-transparent transition';
         });
-        btn.className = 'desk-tab py-2 px-3 rounded-md text-[13px] font-medium bg-white text-[#161A22] border border-[#DFDDD6] shadow-[0_1px_1px_rgba(22,26,34,0.04)] transition';
+        btn.className = 'desk-tab py-2 px-3 rounded-md text-[13px] font-medium bg-tf-surface text-tf-ink border border-tf-border shadow-[0_1px_1px_rgba(22,26,34,0.04)] transition';
         document.querySelectorAll('.desk-pane').forEach((p) => p.classList.add('hidden'));
         const pane = document.getElementById('desk-' + desk);
         if (pane) pane.classList.remove('hidden');
@@ -131,6 +178,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     });
 
     (async () => {
+      let newsSeed = [];
+      try {
+        newsSeed = JSON.parse(document.getElementById('desk-news-seed')?.textContent || '[]');
+      } catch {}
+
       const [opps, chapters, ledger] = await Promise.all([
         fetchFsCol('opportunities', 30).catch(() => []),
         fetchFsCol('chapters', 30).catch(() => []),
@@ -138,33 +190,58 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       ]);
 
       const oppsEl = document.getElementById('desk-deadlines');
-      const liveOpps = opps.filter((o) => !o.archived).slice(0, 6);
+      const seenTitles = new Set();
+      const mergedOpps = [];
+      [...opps.filter((o) => !o.archived), ...newsSeed].forEach((o) => {
+        const key = String(o.title || '').trim().toLowerCase();
+        if (!key || seenTitles.has(key)) return;
+        seenTitles.add(key);
+        mergedOpps.push(o);
+      });
+      const shownOpps = mergedOpps.slice(0, 7);
+
       if (oppsEl) {
-        oppsEl.innerHTML = liveOpps.length === 0
-          ? '<div class="py-6 text-[13.5px] text-[#767D8C] text-center">No live announcements added yet.</div>'
-          : liveOpps.map((o) => `
-            <a href="${esc(o.url || 'https://news.tfunions.com')}" class="py-3.5 flex items-center justify-between gap-3 hover:bg-[#F3F2EE]/70 px-2.5 -mx-2.5 rounded-lg transition group">
-              <div class="min-w-0">
-                <div class="text-[12px] font-medium text-[#0B5F58]">${esc(o.category || 'Opportunity')}</div>
-                <div class="text-[14px] font-medium text-[#161A22] group-hover:text-[#1B365D] truncate mt-0.5">${esc(o.title)}</div>
-              </div>
-              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-[#EAE8E1] border border-[#DCD9D0] text-[#525866] shrink-0">${esc(o.deadline || 'Open')}</span>
-            </a>`).join('');
+        oppsEl.innerHTML = shownOpps.length === 0
+          ? `<div class="tf-empty-card">
+               <div class="tf-empty-card__title">Upcoming admissions cycle opens continuously</div>
+               <p class="tf-empty-card__desc">Browse all 40 annual scholarships and competition windows tracked in the 12-Month Prep Calendar.</p>
+               <div class="tf-empty-card__actions">
+                 <a href="https://news.tfunions.com/calendar" class="h-9 px-4 inline-flex items-center rounded-lg bg-tf-brand text-white text-[13px] font-medium">Open 12-Month Calendar →</a>
+               </div>
+             </div>`
+          : `<div class="divide-y divide-tf-sunken">${shownOpps.map((o) => {
+              const badge = urgencyBadge(o.deadline);
+              return `
+                <a href="${esc(o.url || 'https://news.tfunions.com')}" class="tf-triage-row py-3.5 px-2.5 -mx-2.5 rounded-lg flex items-center justify-between gap-3 group">
+                  <div class="min-w-0">
+                    <div class="text-[12px] font-medium text-tf-accent-text">${esc(o.category || 'Opportunity')}</div>
+                    <div class="text-[14px] font-medium text-tf-ink group-hover:text-tf-brand truncate mt-0.5">${esc(o.title)}</div>
+                  </div>
+                  <span class="${badge.cls} shrink-0">${esc(badge.text)}</span>
+                </a>`;
+            }).join('')}</div>`;
       }
 
       const chEl = document.getElementById('desk-chapters');
       const liveCh = chapters.filter((c) => !c.archived).slice(0, 6);
       if (chEl) {
         chEl.innerHTML = liveCh.length === 0
-          ? '<div class="py-6 text-[13.5px] text-[#767D8C] text-center">No regional chapters published yet.</div>'
-          : liveCh.map((c) => `
-            <a href="https://connect.tfunions.com" class="py-3.5 flex items-center justify-between hover:bg-[#F3F2EE]/70 px-2.5 -mx-2.5 rounded-lg transition">
+          ? `<div class="tf-empty-card">
+               <div class="tf-empty-card__title">27 Egyptian governorates open for student chapters</div>
+               <p class="tf-empty-card__desc">Regional chapters and study circles are currently forming across Egypt. Coordinate a study circle at your school or university, or browse the 27-governorate atlas.</p>
+               <div class="tf-empty-card__actions">
+                 <a href="https://connect.tfunions.com/propose" class="h-9 px-4 inline-flex items-center rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition">Launch your governorate chapter →</a>
+                 <a href="https://connect.tfunions.com/" class="h-9 px-4 inline-flex items-center rounded-lg bg-tf-surface border border-tf-border hover:border-tf-brand text-tf-ink text-[13px] font-medium transition">Explore 27-Gov Atlas</a>
+               </div>
+             </div>`
+          : `<div class="divide-y divide-tf-sunken">${liveCh.map((c) => `
+            <a href="https://connect.tfunions.com/?gov=${encodeURIComponent(c.gov || '')}" class="py-3.5 flex items-center justify-between hover:bg-tf-canvas px-2.5 -mx-2.5 rounded-lg transition">
               <div>
-                <div class="text-[14px] font-medium text-[#161A22]">${esc(c.name)}</div>
-                <div class="text-[12.5px] text-[#767D8C]">${esc(c.focus || c.type || '')}</div>
+                <div class="text-[14px] font-medium text-tf-ink">${esc(c.name)}</div>
+                <div class="text-[12.5px] text-tf-subtle">${esc(c.focus || c.type || '')}</div>
               </div>
-              <span class="text-[11.5px] font-medium px-2.5 py-0.5 rounded bg-[#EAE8E1] text-[#525866]">${esc(c.gov || 'Egypt')}</span>
-            </a>`).join('');
+              <span class="text-[11.5px] font-medium px-2.5 py-0.5 rounded bg-tf-sunken text-tf-muted">${esc(c.gov || 'Egypt')}</span>
+            </a>`).join('')}</div>`;
       }
 
       let inf = 0; let out = 0;

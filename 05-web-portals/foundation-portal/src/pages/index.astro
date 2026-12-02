@@ -1,84 +1,125 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+const tracks = [
+  'Thanaweya Amma',
+  'STEM',
+  'IGCSE',
+  'American Diploma',
+  'Al-Azhar',
+  'Preparatory',
+  'University',
+];
+
 const destinations = [
   {
-    title: 'Divisions & platforms',
-    desc: 'Access TF News admissions, TF Guides research roadmaps, TF Connect chapters, and STEM Shop.',
-    href: '/divisions',
+    title: 'Scholarships & global admissions',
+    desc: 'Browse verified scholarships, competitions, internships, and Egyptian & international university admissions routes.',
+    href: 'https://news.tfunions.com/',
   },
   {
-    title: 'Live union desk',
-    desc: 'Inspect active opportunity deadlines, regional governorate chapters, and treasury snapshots.',
-    href: '/desk',
+    title: 'ISEF, Olympiad & research roadmaps',
+    desc: 'Interactive step-by-step roadmaps with local progress tracking, Blind-Spot Radar, Myth Busters, and verified resources.',
+    href: 'https://guides.tfunions.com/',
   },
   {
-    title: 'Team & chapters',
-    desc: 'Trace Season 1 history from July 2025, meet our AI systems engineer Zain, or browse active Season 2 leads and alumni.',
-    href: '/team',
-  },
-  {
-    title: 'Open ledger & charter',
-    desc: 'Verify public EGP inflows and outflows, read the non-profit charter, or submit chapter ideas.',
-    href: '/transparency',
+    title: '27-Governorate chapters & study circles',
+    desc: 'Explore active local study circles across Egypt or launch a new student chapter in your governorate.',
+    href: 'https://connect.tfunions.com/',
   },
   {
     title: 'Ask Bilingual AI Advisor & Radar',
-    desc: 'Query 118,432 verified official & peer knowledge chunks in Arabic or English, expose blind spots, and export A4 PDFs.',
+    desc: 'Query 118,432 verified official & peer knowledge chunks in Arabic or English and export A4 yearly blueprints.',
     href: 'https://guides.tfunions.com/ask',
   },
   {
-    title: 'State of Egyptian Youth 2026',
-    desc: 'Empirical observatory across 533,789 student messages, verified dead-link audits, and surging 2020–2026 trends.',
-    href: '/report-2026',
+    title: 'Live union desk & student ideas',
+    desc: 'Inspect upcoming opportunity deadlines, governorate coverage, and vote on open-source student tools.',
+    href: '/desk',
+  },
+  {
+    title: 'Open financial ledger & charter',
+    desc: 'Audit every EGP raised and spent, verify credentials on TF Verify, and read our ad-free non-profit charter.',
+    href: '/transparency',
   },
 ];
 ---
-<BaseLayout title="Home">
-  <section class="pt-12 sm:pt-20 pb-10 max-w-[680px]">
+<BaseLayout title="Home" altPath="/">
+  <section class="pt-10 sm:pt-16 pb-8 max-w-[740px]">
     <h1
       data-tf-copy="home.headline"
-      class="font-display font-bold text-[#161A22] leading-[1.08] tracking-[-0.03em]"
+      class="font-display font-bold text-tf-ink leading-[1.08] tracking-[-0.03em]"
       style="font-size: clamp(32px, 4.2vw, 48px);"
     >
-      Egypt’s student union for STEM research and global admissions.
+      Egypt’s student union for global admissions, STEM research &amp; study circles.
     </h1>
 
-    <p data-tf-copy="home.subtitle" class="mt-4 text-[16px] leading-[1.65] text-[#525866]">
-      Independent and student-run across all 27 governorates — verified admission data, research roadmaps, local chapters, and an open ledger.
+    <p data-tf-copy="home.subtitle" class="mt-4 text-[16px] leading-[1.65] text-tf-muted">
+      Independent and student-run across all 27 governorates — verified scholarship timelines, interactive roadmaps, local chapters, and an open financial ledger.
     </p>
 
-    <div class="mt-8 flex flex-wrap items-center gap-5">
+    <!-- 7-Track Inclusivity Signal -->
+    <div class="mt-5 pt-4 border-t border-tf-border/80 flex flex-wrap items-center gap-1.5" aria-label="Eligible educational tracks">
+      <span data-tf-copy="home.inclusivity_lead" class="text-[12.5px] font-semibold text-tf-accent-text me-1.5">
+        Free &amp; open to every student:
+      </span>
+      {tracks.map((track) => (
+        <span class="px-2.5 py-0.5 rounded-full bg-tf-surface border border-tf-border text-[12px] font-medium text-tf-ink">
+          {track}
+        </span>
+      ))}
+    </div>
+
+    <div class="mt-7 flex flex-wrap items-center gap-4">
       <a
         data-tf-copy="home.cta_primary"
-        href="https://news.tfunions.com"
-        class="h-10 px-5 inline-flex items-center rounded-lg bg-[#1B365D] hover:bg-[#132847] text-white text-[14px] font-medium transition"
+        href="https://news.tfunions.com/"
+        class="h-10 px-5 inline-flex items-center rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[14px] font-medium transition"
       >
         Browse opportunities
       </a>
       <a
         data-tf-copy="home.cta_secondary"
-        href="https://verify.tfunions.com"
-        class="text-[14px] font-medium text-[#1B365D] hover:underline"
+        href="https://guides.tfunions.com/"
+        class="h-10 px-4 inline-flex items-center gap-1.5 rounded-lg bg-tf-surface border border-tf-border hover:border-tf-brand text-[14px] font-medium text-tf-ink transition"
       >
-        Verify a certificate →
+        <span>Explore guides &amp; roadmaps</span>
+        <span class="tf-arrow" aria-hidden="true">→</span>
+      </a>
+      <a
+        href="https://connect.tfunions.com/"
+        class="text-[13.5px] font-medium text-tf-brand hover:underline"
+      >
+        Join your governorate chapter <span class="tf-arrow" aria-hidden="true">→</span>
       </a>
     </div>
   </section>
 
-  <section class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+  <section class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8" aria-label="Student outcomes">
     {destinations.map((item, idx) => (
-      <a href={item.href} class="group block border-t border-[#DFDDD6] pt-5">
+      <a href={item.href} class="group block border-t border-tf-border pt-5">
         <div class="flex items-center justify-between gap-3">
-          <h2 data-tf-copy={`home.dest_${idx}_title`} class="font-display text-[19px] font-semibold text-[#161A22] group-hover:text-[#1B365D] transition">
+          <h2 data-tf-copy={`home.dest_${idx}_title`} class="font-display text-[19px] font-semibold text-tf-ink group-hover:text-tf-brand transition">
             {item.title}
           </h2>
-          <span class="text-[#767D8C] group-hover:text-[#1B365D] group-hover:translate-x-0.5 transition-all">→</span>
+          <span class="tf-arrow text-tf-subtle group-hover:text-tf-brand group-hover:translate-x-0.5 transition-all" aria-hidden="true">→</span>
         </div>
-        <p data-tf-copy={`home.dest_${idx}_desc`} class="mt-1.5 text-[14px] leading-[1.6] text-[#525866]">
+        <p data-tf-copy={`home.dest_${idx}_desc`} class="mt-1.5 text-[14px] leading-[1.6] text-tf-muted">
           {item.desc}
         </p>
       </a>
     ))}
+  </section>
+
+  <!-- Union Story & Research Strip (separated calmly from core student actions) -->
+  <section class="mt-14 pt-6 border-t border-tf-border flex flex-wrap items-center justify-between gap-4 text-[13px]">
+    <div class="text-tf-muted">
+      <strong class="font-semibold text-tf-ink">Behind the union:</strong> 100% volunteer-run, $0 commercial SaaS overhead across Season 1 &amp; Season 2.
+    </div>
+    <div class="flex flex-wrap items-center gap-5 font-medium">
+      <a href="/team" class="text-tf-brand hover:underline">Team &amp; Season 1–2 timeline <span class="tf-arrow" aria-hidden="true">→</span></a>
+      <a href="/report-2026" class="text-tf-brand hover:underline">State of Youth 2026 Report <span class="tf-arrow" aria-hidden="true">→</span></a>
+      <a href="/volunteer" class="text-tf-accent-text hover:underline">Volunteer with us <span class="tf-arrow" aria-hidden="true">→</span></a>
+    </div>
   </section>
 </BaseLayout>

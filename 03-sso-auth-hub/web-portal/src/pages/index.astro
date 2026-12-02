@@ -26,42 +26,74 @@ const faviconSvg = encodeURIComponent(
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <style is:global>
-      body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
-      .font-display { font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif; }
-      .font-code { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+      body { font-family: var(--tf-font-body); }
+      .font-display { font-family: var(--tf-font-display); }
+      .font-code { font-family: var(--tf-font-mono); font-variant-numeric: tabular-nums; }
     </style>
   </head>
   <body class="min-h-screen bg-[#F3F2EE] text-[#161A22] antialiased grid grid-cols-1 lg:grid-cols-12">
     <!-- Left 5 Cols: Calm Airy Identity Column (Desktop only so phones go straight to auth) -->
     <aside class="lg:col-span-5 bg-white p-7 sm:p-11 hidden lg:flex lg:flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#DFDDD6]">
       <div>
-        <div class="flex items-center justify-between gap-4">
-          <a href="https://www.tfunions.com" class="flex items-center gap-3 group">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="rounded-[7px] shrink-0">
-              <rect width="32" height="32" rx="7" fill="#1B365D" />
-              <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E" />
-              <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
-            </svg>
-            <div>
-              <span class="font-display text-[19px] font-bold text-[#161A22] block leading-none">TF Unions</span>
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <a href="https://www.tfunions.com" class="flex items-center gap-2.5 group">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="rounded-[7px] shrink-0">
+                <rect width="32" height="32" rx="7" fill="#1B365D" />
+                <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E" />
+                <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
+              </svg>
+              <span class="font-display text-[19px] font-bold text-[#161A22] block leading-none">TF Passport</span>
+            </a>
+            <div data-tf-switcher>
+              <button type="button" data-tf-switcher-btn class="tf-switcher-btn" aria-label="Switch TF Unions portal">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.5"/><circle cx="8" cy="3" r="1.5"/><circle cx="13" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="8" cy="13" r="1.5"/><circle cx="13" cy="13" r="1.5"/></svg>
+                <span>Apps</span>
+              </button>
             </div>
-          </a>
-          <a id="back-link" href="https://www.tfunions.com" class="text-[12.5px] font-medium text-[#1B365D] hover:underline">
-            ← Return to portal
-          </a>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button type="button" data-passport-lang class="h-8 px-2.5 rounded-lg border border-[#DFDDD6] bg-[#F3F2EE] text-[12px] font-medium text-[#525866] hover:text-[#161A22] cursor-pointer">
+              عربي
+            </button>
+            <a id="back-link" href="https://www.tfunions.com" class="text-[12.5px] font-medium text-[#1B365D] hover:underline">
+              <span class="tf-arrow" aria-hidden="true">←</span> <span data-i18n-en="Return to portal" data-i18n-ar="العودة للموقع">Return to portal</span>
+            </a>
+          </div>
         </div>
 
-        <div class="mt-16 lg:mt-24">
-          <h1 class="font-display text-[32px] sm:text-[38px] font-bold leading-[1.08] tracking-[-0.025em] text-[#161A22]">
+        <div class="mt-16 lg:mt-20">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#EDF7F5] border border-[#BCE3DC] text-[#0B5F58] text-[12px] font-medium mb-4" data-i18n-en="Free for every Egyptian student" data-i18n-ar="مجاني لكل طالب في مصر">
+            Free for every Egyptian student
+          </div>
+          <h1 class="font-display text-[32px] sm:text-[38px] font-bold leading-[1.08] tracking-[-0.025em] text-[#161A22]" data-i18n-en="One account across every TF Unions service." data-i18n-ar="حساب واحد لجميع خدمات ومنصات TF Unions.">
             One account across every TF Unions service.
           </h1>
-          <p class="mt-4 text-[14.5px] leading-[1.62] text-[#525866] max-w-[420px]">
-            Sign in once with your TF Passport or Google account to access curated scholarship lists, personal roadmap progress, study circles, and certificate verification across all TF Unions apps.
+          <p class="mt-4 text-[14.5px] leading-[1.65] text-[#525866] max-w-[420px]" data-i18n-en="Sign in once with your TF Passport or Google account to unlock scholarship alerts, interactive roadmap trees, governorate study circles, and certificate verification." data-i18n-ar="سجّل دخولك مرة واحدة للوصول إلى تنبيهات المنح، خرائط المسارات التفاعلية، فصول المحافظات الـ ٢٧، والتحقق من الشهادات.">
+            Sign in once with your TF Passport or Google account to unlock scholarship alerts, interactive roadmap trees, governorate study circles, and certificate verification.
           </p>
+
+          <!-- Brilliant-Style Quick Portal Goal Preview -->
+          <div class="mt-8 p-4 rounded-xl bg-[#F3F2EE] border border-[#DFDDD6] space-y-2.5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0B5F58]" data-i18n-en="What are you aiming for first?" data-i18n-ar="ما هدفك الأول معنا؟">
+              What are you aiming for first?
+            </div>
+            <div class="grid grid-cols-1 gap-1.5" id="passport-goal-pills">
+              <button type="button" data-goal="opportunities" class="passport-goal-btn text-start px-3 py-2 rounded-lg bg-white border border-[#1B365D] text-[12.5px] font-medium text-[#161A22] cursor-pointer transition">
+                🎯 Scholarships &amp; Admissions (TF News)
+              </button>
+              <button type="button" data-goal="roadmaps" class="passport-goal-btn text-start px-3 py-2 rounded-lg bg-white/70 border border-[#DFDDD6] text-[12.5px] font-medium text-[#525866] hover:text-[#161A22] cursor-pointer transition">
+                🧭 Research &amp; Olympiad Roadmaps (TF Guides)
+              </button>
+              <button type="button" data-goal="chapters" class="passport-goal-btn text-start px-3 py-2 rounded-lg bg-white/70 border border-[#DFDDD6] text-[12.5px] font-medium text-[#525866] hover:text-[#161A22] cursor-pointer transition">
+                📍 Local Study Circles (27 Govs · TF Connect)
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -75,18 +107,26 @@ const faviconSvg = encodeURIComponent(
     <main class="lg:col-span-7 p-4 sm:p-10 lg:p-14 flex items-center justify-center">
       <div class="w-full max-w-[460px]">
         <!-- Compact Inline Mobile Brand Row (no sticky top bar) -->
-        <div class="lg:hidden flex items-center justify-between gap-3 mb-4 px-1">
-          <a href="https://www.tfunions.com" class="flex items-center gap-2.5">
-            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="rounded-[7px] shrink-0">
-              <rect width="32" height="32" rx="7" fill="#1B365D" />
-              <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E" />
-              <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
-            </svg>
-            <span class="font-display text-[17px] font-bold text-[#161A22]">TF Passport</span>
-          </a>
-          <a id="mobile-back-link" href="https://www.tfunions.com" class="text-[12.5px] font-medium text-[#1B365D] hover:underline">
-            ← Return
-          </a>
+        <div class="lg:hidden flex items-center justify-between gap-2 mb-4 px-1">
+          <div class="flex items-center gap-2">
+            <a href="https://www.tfunions.com" class="flex items-center gap-2">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="rounded-[7px] shrink-0">
+                <rect width="32" height="32" rx="7" fill="#1B365D" />
+                <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E" />
+                <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
+              </svg>
+              <span class="font-display text-[17px] font-bold text-[#161A22]">TF Passport</span>
+            </a>
+            <div data-tf-switcher>
+              <button type="button" data-tf-switcher-btn class="tf-switcher-btn" aria-label="Switch TF Unions portal">Apps</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-passport-lang class="h-7 px-2 rounded border border-[#DFDDD6] bg-white text-[11.5px] font-medium text-[#525866]">عربي</button>
+            <a id="mobile-back-link" href="https://www.tfunions.com" class="text-[12.5px] font-medium text-[#1B365D] hover:underline">
+              <span class="tf-arrow" aria-hidden="true">←</span> Return
+            </a>
+          </div>
         </div>
         <!-- Active Session Banner -->
         <section id="active-session-card" class="hidden mb-5 bg-white border border-[#0B5F58]/40 rounded-xl p-6 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
@@ -118,8 +158,8 @@ const faviconSvg = encodeURIComponent(
             </button>
           </div>
           <div class="mt-4 flex flex-wrap gap-2 text-[12.5px]">
-            <a id="continue-portal-btn" href="https://www.tfunions.com" class="px-3 py-1.5 rounded-lg bg-[#1B365D] text-white font-medium hover:bg-[#132847] transition">Continue to portal →</a>
-            <a href="https://news.tfunions.com" class="px-3 py-1.5 rounded-lg bg-[#F3F2EE] border border-[#DFDDD6] font-medium text-[#161A22] hover:border-[#1B365D]/40 transition">Open TF News →</a>
+            <a id="continue-portal-btn" href="https://www.tfunions.com" class="px-3 py-1.5 rounded-lg bg-[#1B365D] text-white font-medium hover:bg-[#132847] transition">Continue to portal <span class="tf-arrow" aria-hidden="true">→</span></a>
+            <a id="recommended-goal-cta" href="https://news.tfunions.com" class="px-3 py-1.5 rounded-lg bg-[#F3F2EE] border border-[#DFDDD6] font-medium text-[#161A22] hover:border-[#1B365D]/40 transition">Open TF News <span class="tf-arrow" aria-hidden="true">→</span></a>
           </div>
         </section>
 
@@ -852,6 +892,59 @@ const faviconSvg = encodeURIComponent(
         }
       });
     </script>
-    <script src="/js/tf-chrome.js" defer></script>
+    <script is:inline>
+      (function () {
+        var GOAL_MAP = {
+          opportunities: { href: 'https://news.tfunions.com/', en: 'Open Scholarships (TF News) →', ar: 'افتح المنح والفرص ←' },
+          roadmaps: { href: 'https://guides.tfunions.com/', en: 'Open Roadmap Trees (TF Guides) →', ar: 'افتح خرائط المسارات ←' },
+          chapters: { href: 'https://connect.tfunions.com/', en: 'Explore 27-Gov Chapters (TF Connect) →', ar: 'استكشف فصول المحافظات ←' },
+        };
+        var pLang = 'en';
+        var selectedGoal = 'opportunities';
+        try { selectedGoal = localStorage.getItem('tf_student_goal_v1') || 'opportunities'; } catch {}
+
+        function syncGoalUi() {
+          document.querySelectorAll('.passport-goal-btn').forEach(function (btn) {
+            var on = btn.getAttribute('data-goal') === selectedGoal;
+            btn.className = on
+              ? 'passport-goal-btn text-start px-3 py-2 rounded-lg bg-white border border-[#1B365D] text-[12.5px] font-semibold text-[#161A22] cursor-pointer transition'
+              : 'passport-goal-btn text-start px-3 py-2 rounded-lg bg-white/70 border border-[#DFDDD6] text-[12.5px] font-medium text-[#525866] hover:text-[#161A22] cursor-pointer transition';
+          });
+          var rec = document.getElementById('recommended-goal-cta');
+          var cfg = GOAL_MAP[selectedGoal] || GOAL_MAP.opportunities;
+          if (rec) {
+            rec.href = cfg.href;
+            rec.textContent = pLang === 'ar' ? cfg.ar : cfg.en;
+          }
+        }
+
+        document.querySelectorAll('.passport-goal-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedGoal = btn.getAttribute('data-goal') || 'opportunities';
+            try { localStorage.setItem('tf_student_goal_v1', selectedGoal); } catch {}
+            syncGoalUi();
+          });
+        });
+
+        document.querySelectorAll('[data-passport-lang]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            pLang = pLang === 'en' ? 'ar' : 'en';
+            document.documentElement.lang = pLang;
+            document.documentElement.dir = pLang === 'ar' ? 'rtl' : 'ltr';
+            document.querySelectorAll('[data-passport-lang]').forEach(function (b) {
+              b.textContent = pLang === 'ar' ? 'EN' : 'عربي';
+            });
+            document.querySelectorAll('[data-i18n-en]').forEach(function (el) {
+              var val = el.getAttribute(pLang === 'ar' ? 'data-i18n-ar' : 'data-i18n-en');
+              if (val) el.textContent = val;
+            });
+            syncGoalUi();
+          });
+        });
+
+        syncGoalUi();
+      })();
+    </script>
+    <script src="/js/tf-chrome.js?v=20261202" defer></script>
   </body>
 </html>

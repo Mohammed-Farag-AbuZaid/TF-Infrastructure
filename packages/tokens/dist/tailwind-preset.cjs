@@ -1,4 +1,4 @@
-// GENERATED FILE — DO NOT EDIT DIRECTLY. Source: packages/tokens/tokens.json (2.0.0)
+// GENERATED FILE — DO NOT EDIT DIRECTLY. Source: packages/tokens/tokens.json (2.1.0)
 module.exports = {
   theme: {
     extend: {
@@ -23,6 +23,10 @@ module.exports = {
           'signal-soft': 'var(--tf-signal-soft)',
           danger: 'var(--tf-danger)',
           'danger-soft': 'var(--tf-danger-soft)',
+          'roadmap-required': 'var(--tf-roadmap-required)',
+          'roadmap-optional': 'var(--tf-roadmap-optional)',
+          'gov-active': 'var(--tf-gov-active)',
+          'gov-forming': 'var(--tf-gov-forming)',
         },
       },
       fontFamily: {

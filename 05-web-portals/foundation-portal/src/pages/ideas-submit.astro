@@ -2,22 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Propose an Idea" backLabel="Ideas Backlog" backHref="/ideas">
-  <section class="mt-8 max-w-[640px] bg-white border border-[#DFDDD6] rounded-xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
-    <div class="inline-block pl-2.5 border-l-2 border-[#0F766E] text-[13px] font-medium text-[#525866]">
+  <section class="mt-8 max-w-[640px] bg-tf-surface border border-tf-border rounded-tf-card p-6 sm:p-8 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
+    <div class="inline-block ps-2.5 border-s-2 border-tf-accent text-[13px] font-medium text-tf-muted">
       Student proposal composer
     </div>
-    <h1 class="font-display mt-2.5 text-[28px] sm:text-[32px] font-bold leading-[1.1] tracking-[-0.025em] text-[#161A22]">
+    <h1 class="font-display mt-2.5 text-[28px] sm:text-[32px] font-bold leading-[1.1] tracking-[-0.025em] text-tf-ink">
       Propose a student utility
     </h1>
-    <p class="mt-2.5 text-[14.5px] leading-[1.6] text-[#525866]">
-      Propose open-source student utilities, scholarship filters, or research guides. Top-upvoted proposals move into the engineering build queue.
+    <p class="mt-2.5 text-[14.5px] leading-[1.6] text-tf-muted">
+      Propose open-source student utilities, scholarship filters, or research guides. Top proposals move directly into the engineering build queue.
     </p>
 
     <div id="idea-alert" class="hidden mt-5 px-4 py-3 rounded-lg border text-[13.5px] font-medium"></div>
 
-    <form id="idea-form" class="mt-6 space-y-4 pt-5 border-t border-[#DFDDD6]">
+    <form id="idea-form" class="mt-6 space-y-4 pt-5 border-t border-tf-border">
       <div>
-        <label for="idea-title" class="block text-[13px] font-medium text-[#161A22] mb-1.5">Proposal title</label>
+        <label for="idea-title" class="block text-[13px] font-medium text-tf-ink mb-1.5">Proposal title</label>
         <input
           id="idea-title"
           type="text"
@@ -25,26 +25,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           minlength="4"
           maxlength="160"
           placeholder="Concise tool or feature title"
-          class="w-full h-10 px-3.5 rounded-lg bg-[#EAE8E1]/60 text-[14px] text-[#161A22] placeholder-[#767D8C] border border-[#DFDDD6] focus:border-[#1B365D] focus:bg-white focus:outline-none transition"
+          class="w-full h-10 px-3.5 rounded-lg bg-tf-sunken/60 text-[14px] text-tf-ink placeholder-tf-subtle border border-tf-border focus:border-tf-brand focus:bg-tf-surface focus:outline-none transition"
         />
       </div>
       <div>
-        <label for="idea-desc" class="block text-[13px] font-medium text-[#161A22] mb-1.5">Problem &amp; student benefit</label>
+        <label for="idea-desc" class="block text-[13px] font-medium text-tf-ink mb-1.5">Problem &amp; student benefit</label>
         <textarea
           id="idea-desc"
           rows="5"
           required
           minlength="10"
           maxlength="4000"
-          placeholder="What concrete problem does this solve for STEM or university applicants?"
-          class="w-full p-3.5 rounded-lg bg-[#EAE8E1]/60 text-[14px] text-[#161A22] placeholder-[#767D8C] border border-[#DFDDD6] focus:border-[#1B365D] focus:bg-white focus:outline-none transition"
+          placeholder="What concrete problem does this solve for Egyptian high school or university students?"
+          class="w-full p-3.5 rounded-lg bg-tf-sunken/60 text-[14px] text-tf-ink placeholder-tf-subtle border border-tf-border focus:border-tf-brand focus:bg-tf-surface focus:outline-none transition"
         ></textarea>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-        <a href="/ideas" class="text-[13px] font-medium text-[#525866] hover:text-[#161A22]">← Back to backlog</a>
+        <a href="/ideas" class="text-[13px] font-medium text-tf-muted hover:text-tf-ink"><span class="tf-arrow" aria-hidden="true">←</span> Back to backlog</a>
         <button
           type="submit"
-          class="h-10 px-6 rounded-lg bg-[#1B365D] hover:bg-[#132847] text-white font-medium text-[14px] transition"
+          class="h-10 px-6 rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white font-medium text-[14px] transition cursor-pointer"
         >
           Publish proposal
         </button>
@@ -62,13 +62,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       return id;
     }
 
+    const params = new URLSearchParams(window.location.search);
+    const presetTitle = params.get('preset');
+    const presetDesc = params.get('desc');
+    if (presetTitle) document.getElementById('idea-title').value = presetTitle;
+    if (presetDesc) document.getElementById('idea-desc').value = presetDesc;
+
     const form = document.getElementById('idea-form');
     const alertBox = document.getElementById('idea-alert');
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       alertBox.textContent = 'Publishing proposal...';
-      alertBox.className = 'mt-5 px-4 py-3 rounded-lg bg-[#EAE8E1] border border-[#DFDDD6] text-[#161A22] text-[13.5px] font-medium';
+      alertBox.className = 'mt-5 px-4 py-3 rounded-lg bg-tf-sunken border border-tf-border text-tf-ink text-[13.5px] font-medium';
       alertBox.classList.remove('hidden');
       try {
         const res = await fetch('https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/ideas', {
@@ -89,11 +95,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         if (!res.ok) throw new Error('Publish failed');
         window.tfTrack?.('idea_submit', { service: 'Foundation_Portal' });
         alertBox.textContent = 'Idea published live to the Student Idea Incubator.';
-        alertBox.className = 'mt-5 px-4 py-3 rounded-lg bg-[#EDF7F5] border border-[#BCE3DC] text-[#0B5F58] text-[13.5px] font-medium';
+        alertBox.className = 'mt-5 px-4 py-3 rounded-lg bg-tf-accent-soft border border-tf-accent-border text-tf-accent-text text-[13.5px] font-medium';
         form.reset();
       } catch {
         alertBox.textContent = 'Could not submit idea. Ensure title (4+ chars) and description (10+ chars) are filled cleanly.';
-        alertBox.className = 'mt-5 px-4 py-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[13.5px] font-medium';
+        alertBox.className = 'mt-5 px-4 py-3 rounded-lg bg-tf-danger-soft border border-tf-danger/30 text-tf-danger text-[13.5px] font-medium';
       }
     });
   </script>

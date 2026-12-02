@@ -7,7 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <div data-tf-copy="ledger.eyebrow" class="inline-block pl-2.5 border-l-2 border-[#0F766E] text-[13px] font-medium text-[#525866]">
+          <div data-tf-copy="ledger.eyebrow" class="inline-block ps-2.5 border-s-2 border-tf-accent text-[13px] font-medium text-[#525866]">
             Financial accountability registry
           </div>
           <span data-tf-copy="ledger.open_badge" class="px-2.5 py-0.5 rounded-full bg-[#EDF7F5] border border-[#BCE3DC] text-[11.5px] font-medium text-[#0B5F58]">
@@ -63,6 +63,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="bg-[#F3F2EE] border border-[#DFDDD6] rounded-lg p-4">
         <div data-tf-copy="ledger.metric_saas_label" class="text-[12px] text-[#767D8C]">Commercial SaaS spend</div>
         <div data-tf-copy="ledger.metric_saas_val" class="font-code mt-1 text-[22px] font-semibold text-[#161A22]">$0 / mo</div>
+      </div>
+    </div>
+
+    <!-- HCB / Open Collective Efficiency Context & Trust Links -->
+    <div id="ledger-efficiency-banner" class="mt-4 p-4 rounded-lg bg-[#EDF7F5]/75 border border-[#BCE3DC] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px]">
+      <div class="text-[#0B5F58]">
+        <strong>100% volunteer-run · $0 commercial SaaS overhead.</strong> All 8 web portals, SSO, and databases run on free-tier &amp; self-hosted student infrastructure. Every EGP inflow or server receipt clears publicly below.
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0 font-medium">
+        <a href="https://verify.tfunions.com" class="text-[#1B365D] hover:underline whitespace-nowrap">Verify a certificate <span class="tf-arrow" aria-hidden="true">→</span></a>
+        <a href="/charter" class="text-[#0B5F58] hover:underline whitespace-nowrap">Read Charter <span class="tf-arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
 
@@ -333,10 +344,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       }
 
       if (filtered.length === 0) {
-        const emptyMsg = allEntries.length === 0
-          ? 'No verified financial entries recorded yet.'
-          : 'No transactions match your current filter.';
-        tbody.innerHTML = `<tr><td colspan="6" data-tf-copy="ledger.empty_state" class="py-10 px-6 text-center text-[#767D8C]">${esc(emptyMsg)}</td></tr>`;
+        if (allEntries.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="p-6">
+            <div class="tf-empty-card">
+              <div class="tf-empty-card__title" data-tf-copy="ledger.empty_state">Zero-overhead bootstrap phase (0 EGP transacted)</div>
+              <p class="tf-empty-card__desc">Because 100% of engineering, mentoring, and hosting is volunteer-powered at $0 commercial SaaS cost, no funds have needed to be spent yet. Every future contribution or receipt will publish here with CSV/JSON exports.</p>
+              <div class="tf-empty-card__actions">
+                <a href="/support" class="h-9 px-4 inline-flex items-center rounded-lg bg-[#1B365D] text-white text-[13px] font-medium">Support infrastructure →</a>
+                <a href="https://verify.tfunions.com" class="h-9 px-4 inline-flex items-center rounded-lg bg-white border border-[#DFDDD6] text-[#161A22] text-[13px] font-medium">Verify a certificate</a>
+              </div>
+            </div>
+          </td></tr>`;
+        } else {
+          tbody.innerHTML = `<tr><td colspan="6" data-tf-copy="ledger.empty_state" class="py-10 px-6 text-center text-[#767D8C]">No transactions match your current filter.</td></tr>`;
+        }
         return;
       }
 

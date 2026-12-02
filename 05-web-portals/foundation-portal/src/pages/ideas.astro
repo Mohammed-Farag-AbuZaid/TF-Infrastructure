@@ -2,50 +2,50 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Ideas Backlog" backLabel="Home" backHref="/">
-  <section class="mt-8 bg-white border border-[#DFDDD6] rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(22,26,34,0.04)] max-w-[920px]">
-    <div class="p-6 sm:p-7 border-b border-[#DFDDD6] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <section class="mt-8 bg-tf-surface border border-tf-border rounded-tf-card overflow-hidden shadow-[0_1px_2px_rgba(22,26,34,0.04)] max-w-[920px]">
+    <div class="p-6 sm:p-7 border-b border-tf-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <div data-tf-copy="ideas.eyebrow" class="inline-block pl-2.5 border-l-2 border-[#0F766E] text-[13px] font-medium text-[#525866]">
+        <div data-tf-copy="ideas.eyebrow" class="inline-block ps-2.5 border-s-2 border-tf-accent text-[13px] font-medium text-tf-muted">
           Community engineering backlog
         </div>
-        <h1 data-tf-copy="ideas.headline" class="font-display mt-2 text-[28px] sm:text-[32px] font-bold text-[#161A22] tracking-[-0.02em]">
+        <h1 data-tf-copy="ideas.headline" class="font-display mt-2 text-[28px] sm:text-[32px] font-bold text-tf-ink tracking-[-0.02em]">
           Student Idea Incubator
         </h1>
-        <p data-tf-copy="ideas.subtitle" class="text-[14px] text-[#525866] mt-1">
+        <p data-tf-copy="ideas.subtitle" class="text-[14px] text-tf-muted mt-1">
           Browse and vote on open-source student tools, scholarship filters, and study resources.
         </p>
       </div>
       <div class="flex items-center gap-2.5 shrink-0">
-        <span id="ideas-count" class="font-code text-[12px] font-medium text-[#0B5F58] bg-[#EDF7F5] border border-[#BCE3DC] px-3 py-1.5 rounded-lg">
+        <span id="ideas-count" class="font-mono text-[12px] font-medium text-tf-accent-text bg-tf-accent-soft border border-tf-accent-border px-3 py-1.5 rounded-lg">
           0 proposals
         </span>
         <a
           data-tf-copy="ideas.cta_propose"
           href="/ideas-submit"
-          class="h-9 px-4 inline-flex items-center rounded-lg bg-[#1B365D] hover:bg-[#132847] text-white text-[13px] font-medium transition"
+          class="h-9 px-4 inline-flex items-center gap-1.5 rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition"
         >
-          Propose an idea →
+          <span>Propose an idea</span> <span class="tf-arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
 
-    <div class="px-6 py-3 bg-[#EAE8E1] border-b border-[#DFDDD6] flex flex-wrap items-center justify-between gap-3">
+    <div class="px-6 py-3 bg-tf-sunken border-b border-tf-border flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap gap-1" id="idea-filters">
-        <button type="button" data-status="all" class="idea-filter active px-3 py-1.5 rounded-lg text-[12px] font-medium bg-white text-[#161A22] border border-[#DFDDD6] shadow-[0_1px_1px_rgba(22,26,34,0.04)] transition">All</button>
-        <button type="button" data-status="open" class="idea-filter px-3 py-1.5 rounded-lg text-[12px] font-medium text-[#525866] hover:text-[#161A22] border border-transparent transition">Open</button>
-        <button type="button" data-status="planned" class="idea-filter px-3 py-1.5 rounded-lg text-[12px] font-medium text-[#525866] hover:text-[#161A22] border border-transparent transition">Planned</button>
+        <button type="button" data-status="all" class="idea-filter active px-3 py-1.5 rounded-lg text-[12px] font-medium bg-tf-surface text-tf-ink border border-tf-border shadow-[0_1px_1px_rgba(22,26,34,0.04)] transition">All</button>
+        <button type="button" data-status="open" class="idea-filter px-3 py-1.5 rounded-lg text-[12px] font-medium text-tf-muted hover:text-tf-ink border border-transparent transition">Open</button>
+        <button type="button" data-status="planned" class="idea-filter px-3 py-1.5 rounded-lg text-[12px] font-medium text-tf-muted hover:text-tf-ink border border-transparent transition">Planned</button>
       </div>
       <input
         id="idea-search"
         data-tf-copy="ideas.search_placeholder"
         type="search"
         placeholder="Filter proposals..."
-        class="w-full sm:w-56 h-8 px-3 rounded-lg bg-white border border-[#DFDDD6] text-[12.5px] text-[#161A22] placeholder-[#767D8C] focus:border-[#1B365D] focus:outline-none"
+        class="w-full sm:w-56 h-8 px-3 rounded-lg bg-tf-surface border border-tf-border text-[12.5px] text-tf-ink placeholder-tf-subtle focus:border-tf-brand focus:outline-none"
       />
     </div>
 
-    <div class="divide-y divide-[#EAE8E1]" id="ideas-list">
-      <div class="p-10 text-center text-[14px] text-[#767D8C]">Loading proposals...</div>
+    <div class="divide-y divide-tf-sunken" id="ideas-list">
+      <div class="p-10 text-center text-[14px] text-tf-subtle">Loading proposals...</div>
     </div>
   </section>
 
@@ -76,6 +76,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     let statusFilter = 'all';
     let searchTerm = '';
 
+    const starterPrompts = [
+      { title: 'Scholarship deadline SMS & Telegram alert', desc: 'Send automated 7-day countdown reminders for Egyptian undergraduate scholarships.' },
+      { title: 'Thanaweya Amma to Computer Science roadmap', desc: 'Step-by-step Arabic & English CS foundation roadmap for public high school students.' },
+      { title: 'Offline PDF study pack generator for governorates', desc: 'Bundle verified resource links and practice checklists for low-bandwidth regions.' },
+    ];
+
     function renderList() {
       const q = searchTerm.toLowerCase();
       const filtered = cachedIdeas.filter((it) => {
@@ -90,23 +96,56 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       }
 
       if (filtered.length === 0) {
-        listEl.innerHTML = '<div data-tf-copy="ideas.empty_state" class="p-10 text-center text-[14px] text-[#767D8C]">No proposals submitted yet.</div>';
+        const isFiltered = cachedIdeas.length > 0;
+        listEl.innerHTML = isFiltered
+          ? `<div class="p-8">
+               <div class="tf-empty-card">
+                 <div class="tf-empty-card__title">No proposals match "${esc(searchTerm || statusFilter)}"</div>
+                 <p class="tf-empty-card__desc">Clear your filter or turn this idea into a live community proposal.</p>
+                 <div class="tf-empty-card__actions">
+                   <a href="/ideas-submit" class="h-9 px-4 inline-flex items-center rounded-lg bg-tf-brand text-white text-[13px] font-medium">Propose an idea →</a>
+                 </div>
+               </div>
+             </div>`
+          : `<div class="p-6 sm:p-8">
+               <div class="tf-empty-card">
+                 <div class="tf-empty-card__title" data-tf-copy="ideas.empty_state">Shape what TF Unions builds next</div>
+                 <p class="tf-empty-card__desc">No public proposals are queued in this filter yet. Pick a starter prompt below to pre-fill a proposal in seconds, or pitch your own tool or study roadmap.</p>
+                 <div class="mt-4 flex flex-wrap justify-center gap-2">
+                   ${starterPrompts.map((sp) => `
+                     <a href="/ideas-submit?preset=${encodeURIComponent(sp.title)}&desc=${encodeURIComponent(sp.desc)}" class="px-3 py-1.5 rounded-full bg-tf-surface border border-tf-border hover:border-tf-brand text-[12px] font-medium text-tf-ink transition">
+                       + ${esc(sp.title)}
+                     </a>
+                   `).join('')}
+                 </div>
+                 <div class="tf-empty-card__actions">
+                   <a href="/ideas-submit" class="h-9 px-4 inline-flex items-center rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition">Propose an idea →</a>
+                   <a href="/volunteer" class="h-9 px-4 inline-flex items-center rounded-lg bg-tf-surface border border-tf-border hover:border-tf-brand text-tf-ink text-[13px] font-medium transition">Volunteer to build</a>
+                 </div>
+               </div>
+             </div>`;
         return;
       }
 
       listEl.innerHTML = filtered
-        .map((item) => `
-          <div class="p-6 flex items-center justify-between gap-4 hover:bg-[#FAF9F6] transition">
-            <div>
-              <div class="flex items-center gap-2 text-[12px]">
-                <span class="font-medium text-[#0B5F58]">${esc(item.service || 'TF Unions')}</span>
-                <span class="px-2 py-0.5 rounded-md bg-[#EAE8E1] border border-[#DCD9D0] text-[#525866] font-medium">${esc(String(item.status || 'Open'))}</span>
+        .map((item) => {
+          const st = String(item.status || 'open').toLowerCase();
+          const dotColor = st.includes('plan') || st.includes('ship') ? 'bg-tf-accent' : 'bg-tf-brand';
+          return `
+            <div class="tf-triage-row p-5 sm:p-6 flex items-start justify-between gap-4">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 text-[12px]">
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-tf-sunken border border-tf-border-strong text-tf-ink font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full ${dotColor}" aria-hidden="true"></span>
+                    ${esc(String(item.status || 'Open'))}
+                  </span>
+                  <span class="font-medium text-tf-accent-text">${esc(item.service || 'TF Unions')}</span>
+                </div>
+                <div class="font-display text-[18px] font-semibold text-tf-ink mt-1.5">${esc(item.title)}</div>
+                <p class="text-[13.5px] text-tf-muted mt-1 leading-[1.6]">${esc(item.description || '')}</p>
               </div>
-              <div class="font-display text-[18px] font-semibold text-[#161A22] mt-1">${esc(item.title)}</div>
-              <p class="text-[13.5px] text-[#525866] mt-1">${esc(item.description || '')}</p>
-            </div>
-          </div>
-        `).join('');
+            </div>`;
+        }).join('');
     }
 
     async function loadIdeas() {
@@ -128,9 +167,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     document.querySelectorAll('.idea-filter').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.idea-filter').forEach((b) => {
-          b.className = 'idea-filter px-3 py-1.5 rounded-lg text-[12px] font-medium text-[#525866] hover:text-[#161A22] border border-transparent transition';
+          b.className = 'idea-filter px-3 py-1.5 rounded-lg text-[12px] font-medium text-tf-muted hover:text-tf-ink border border-transparent transition';
         });
-        btn.className = 'idea-filter active px-3 py-1.5 rounded-lg text-[12px] font-medium bg-white text-[#161A22] border border-[#DFDDD6] shadow-[0_1px_1px_rgba(22,26,34,0.04)] transition';
+        btn.className = 'idea-filter active px-3 py-1.5 rounded-lg text-[12px] font-medium bg-tf-surface text-tf-ink border border-tf-border shadow-[0_1px_1px_rgba(22,26,34,0.04)] transition';
         statusFilter = btn.getAttribute('data-status') || 'all';
         renderList();
       });

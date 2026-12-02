@@ -55,18 +55,20 @@ const ld = {
 
     <p data-open-wrap class="mt-4 flex flex-wrap items-center gap-2 text-[13px] text-tf-muted">
       <span class="tf-serial-chip"><span data-open-count="__all">{totalOpen}</span> {t(lang, 'home.open')}</span>
-      <a href={href(lang, '/calendar')} class="h-8 px-3 inline-flex items-center rounded-tf-pill bg-tf-accent-soft border border-tf-accent-border hover:border-tf-brand text-[12.5px] font-semibold text-tf-accent-text transition">
-        {lang === 'ar' ? 'تقويم الاستعداد للمنح (40 برنامجاً) ←' : '12-Month Prep Calendar (40 programs) →'}
+      <a href={href(lang, '/calendar')} class="h-8 px-3 inline-flex items-center gap-1 rounded-tf-pill bg-tf-accent-soft border border-tf-accent-border hover:border-tf-brand text-[12.5px] font-semibold text-tf-accent-text transition">
+        <span>{lang === 'ar' ? 'تقويم الاستعداد للمنح (40 برنامجاً)' : '12-Month Prep Calendar (40 programs)'}</span>
+        <span class="tf-arrow" aria-hidden="true">→</span>
       </a>
-      <a href="https://guides.tfunions.com/ask" class="h-8 px-3 inline-flex items-center rounded-tf-pill bg-tf-surface border border-tf-border hover:border-tf-brand text-[12.5px] font-semibold text-tf-brand transition">
-        {lang === 'ar' ? 'اسأل المستشار الذكي (عربي / إنجليزي) ←' : 'Ask Bilingual AI Advisor →'}
+      <a href="https://guides.tfunions.com/ask" class="h-8 px-3 inline-flex items-center gap-1 rounded-tf-pill bg-tf-surface border border-tf-border hover:border-tf-brand text-[12.5px] font-semibold text-tf-brand transition">
+        <span>{lang === 'ar' ? 'اسأل المستشار الذكي (عربي / إنجليزي)' : 'Ask Bilingual AI Advisor'}</span>
+        <span class="tf-arrow" aria-hidden="true">→</span>
       </a>
     </p>
   </section>
 
   <section class="mt-10 bg-tf-surface border border-tf-border rounded-tf-card divide-y divide-tf-border" aria-label="Core Intelligence Tools">
     {cards.map((c, idx) => (
-      <a href={href(lang, c.path)} class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 hover:bg-[#FAF9F6] transition">
+      <a href={href(lang, c.path)} class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 hover:bg-tf-sunken/40 transition">
         <div class="min-w-0">
           <div class="flex items-center gap-2.5">
             <span class="tf-serial-chip">№ {c.n}</span>
@@ -77,10 +79,10 @@ const ld = {
           <h2 data-tf-copy={`${pk}.card_${idx}_title`} class="font-display text-[20px] font-semibold mt-2 leading-snug group-hover:text-tf-brand transition">{c.title}</h2>
           <p data-tf-copy={`${pk}.card_${idx}_desc`} class="mt-1 text-[14px] leading-[1.55] text-tf-muted max-w-[66ch]">{c.d}</p>
         </div>
-        <span class="shrink-0 text-[13px] font-semibold text-tf-brand">{lang === 'ar' ? 'افتح القسم ←' : 'Explore →'}</span>
+        <span class="shrink-0 text-[13px] font-semibold text-tf-brand">{lang === 'ar' ? 'افتح القسم' : 'Explore'} <span class="tf-arrow" aria-hidden="true">→</span></span>
       </a>
     ))}
-    <a href={href(lang, '/calendar')} class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 hover:bg-[#FAF9F6] transition">
+    <a href={href(lang, '/calendar')} class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 hover:bg-tf-sunken/40 transition">
       <div class="min-w-0">
         <span class="tf-serial-chip">№ 05</span>
         <h2 class="font-display text-[20px] font-semibold mt-2 leading-snug group-hover:text-tf-brand transition">
@@ -92,9 +94,9 @@ const ld = {
             : 'See when preparation triggers (IELTS, essays, MOFA attestations) versus when 40 annual scholarships peak.'}
         </p>
       </div>
-      <span class="shrink-0 text-[13px] font-semibold text-tf-brand">{lang === 'ar' ? 'عرض التقويم ←' : 'Open calendar →'}</span>
+      <span class="shrink-0 text-[13px] font-semibold text-tf-brand">{lang === 'ar' ? 'عرض التقويم' : 'Open calendar'} <span class="tf-arrow" aria-hidden="true">→</span></span>
     </a>
-    <a href="https://guides.tfunions.com/ask" class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 hover:bg-[#FAF9F6] transition">
+    <a href="https://guides.tfunions.com/ask" class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 hover:bg-tf-sunken/40 transition">
       <div class="min-w-0">
         <span class="tf-serial-chip">№ 06</span>
         <h2 class="font-display text-[20px] font-semibold mt-2 leading-snug group-hover:text-tf-brand transition">
@@ -106,7 +108,7 @@ const ld = {
             : 'Query 118,432 community posts and official pages with grounded 4-tier citations and hidden blocker warnings.'}
         </p>
       </div>
-      <span class="shrink-0 text-[13px] font-semibold text-tf-brand">{lang === 'ar' ? 'اسأل الآن ←' : 'Ask Advisor →'}</span>
+      <span class="shrink-0 text-[13px] font-semibold text-tf-brand">{lang === 'ar' ? 'اسأل الآن' : 'Ask Advisor'} <span class="tf-arrow" aria-hidden="true">→</span></span>
     </a>
   </section>
 

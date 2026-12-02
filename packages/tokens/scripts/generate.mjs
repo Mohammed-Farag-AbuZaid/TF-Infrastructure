@@ -67,6 +67,7 @@ function buildTokensCss() {
   lines.push(`  --tf-motion-base: ${tokens.motion.base};`);
   lines.push(`  --tf-motion-page: ${tokens.motion.page};`);
   lines.push(`  --tf-ease: ${tokens.motion.easing};`);
+  lines.push(`  --tf-leading-body: 1.62;`);
   lines.push(`  --tf-shadow-float: 0 1px 2px rgb(22 26 34 / 0.06);`);
   lines.push(`}`);
 
@@ -90,6 +91,7 @@ function buildTokensCss() {
   lines.push(`[dir='rtl'] {`);
   lines.push(`  --tf-font-display: var(--tf-font-arabic-display);`);
   lines.push(`  --tf-font-body: var(--tf-font-arabic-body);`);
+  lines.push(`  --tf-leading-body: 1.72;`);
   lines.push(`}`);
 
   lines.push(``);
@@ -130,6 +132,10 @@ module.exports = {
           'signal-soft': 'var(--tf-signal-soft)',
           danger: 'var(--tf-danger)',
           'danger-soft': 'var(--tf-danger-soft)',
+          'roadmap-required': 'var(--tf-roadmap-required)',
+          'roadmap-optional': 'var(--tf-roadmap-optional)',
+          'gov-active': 'var(--tf-gov-active)',
+          'gov-forming': 'var(--tf-gov-forming)',
         },
       },
       fontFamily: {

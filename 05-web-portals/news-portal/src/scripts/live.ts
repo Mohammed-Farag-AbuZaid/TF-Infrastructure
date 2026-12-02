@@ -17,7 +17,12 @@ function refreshLabels(root: ParentNode = document) {
     const span = el.querySelector<HTMLElement>('.js-label');
     if (span) {
       span.textContent = l.text;
-      span.className = `js-label ${TONE_CLASS[l.tone]}`;
+      const pillMod = l.tone === 'urgent' || l.tone === 'soon'
+        ? 'tf-urgency-pill--soon'
+        : l.isOpen
+          ? 'tf-urgency-pill--open'
+          : '';
+      span.className = `js-label tf-urgency-pill ${pillMod} ${TONE_CLASS[l.tone]}`.trim();
     }
   });
 }
@@ -221,11 +226,55 @@ function initBulletins(root: HTMLElement) {
   apply();
 }
 
+function initKeyboardTriage() {
+  let kbdIdx = -1;
+  function visibleRows(): HTMLElement[] {
+    return Array.from(document.querySelectorAll<HTMLElement>('[data-opp]')).filter((el) => !el.hidden && el.offsetParent !== null);
+  }
+  function focusRow(nextIdx: number) {
+    const rows = visibleRows();
+    if (!rows.length) return;
+    rows.forEach((r) => r.classList.remove('is-kbd-focus'));
+    kbdIdx = Math.max(0, Math.min(nextIdx, rows.length - 1));
+    const target = rows[kbdIdx];
+    target.classList.add('is-kbd-focus');
+    target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target as HTMLElement | null)?.tagName || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target as HTMLElement | null)?.isContentEditable) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const rows = visibleRows();
+    if (!rows.length) return;
+    const key = e.key.toLowerCase();
+    if (key === 'j' || key === 'arrowdown') {
+      e.preventDefault();
+      focusRow(kbdIdx + 1);
+    } else if (key === 'k' || key === 'arrowup') {
+      e.preventDefault();
+      focusRow(kbdIdx <= 0 ? 0 : kbdIdx - 1);
+    } else if (e.key === 'Enter' && kbdIdx >= 0 && rows[kbdIdx]) {
+      const link = rows[kbdIdx].querySelector<HTMLAnchorElement>('[data-opp-link]');
+      if (link) {
+        e.preventDefault();
+        window.location.href = link.href;
+      }
+    } else if (key === 's' && kbdIdx >= 0 && rows[kbdIdx]) {
+      const starBtn = rows[kbdIdx].querySelector<HTMLButtonElement>('[data-star]');
+      if (starBtn) {
+        e.preventDefault();
+        starBtn.click();
+      }
+    }
+  });
+}
+
 function boot() {
   refreshLabels();
   refreshOpenCounts();
   document.querySelectorAll<HTMLElement>('[data-listing]').forEach(initListing);
   document.querySelectorAll<HTMLElement>('[data-bulletins]').forEach(initBulletins);
+  initKeyboardTriage();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

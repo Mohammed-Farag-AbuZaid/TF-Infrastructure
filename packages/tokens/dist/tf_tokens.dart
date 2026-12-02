@@ -1,5 +1,5 @@
 // GENERATED FILE — DO NOT EDIT DIRECTLY.
-// Source: TF-Infrastructure/packages/tokens/tokens.json (2.0.0)
+// Source: TF-Infrastructure/packages/tokens/tokens.json (2.1.0)
 import 'package:flutter/material.dart';
 
 abstract final class TfTokens {
@@ -23,6 +23,10 @@ abstract final class TfTokens {
   static const Color signalSoft = Color(0xFFFEF6EB);
   static const Color danger = Color(0xFFB42318);
   static const Color dangerSoft = Color(0xFFFEF3F2);
+  static const Color roadmapRequired = Color(0xFF1B365D);
+  static const Color roadmapOptional = Color(0xFF0F766E);
+  static const Color govActive = Color(0xFF0F766E);
+  static const Color govForming = Color(0xFFA2570F);
 
   // Dark palette
   static const Color darkCanvas = Color(0xFF0F1216);
@@ -44,6 +48,10 @@ abstract final class TfTokens {
   static const Color darkSignalSoft = Color(0xFF2E2012);
   static const Color darkDanger = Color(0xFFF97066);
   static const Color darkDangerSoft = Color(0xFF2C1616);
+  static const Color darkRoadmapRequired = Color(0xFF8FB1E0);
+  static const Color darkRoadmapOptional = Color(0xFF5EC4B8);
+  static const Color darkGovActive = Color(0xFF5EC4B8);
+  static const Color darkGovForming = Color(0xFFE7A35C);
 
   // Spacing scale (px)
   static const double space1 = 4.0;

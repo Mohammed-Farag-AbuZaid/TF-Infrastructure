@@ -9,6 +9,14 @@ import '../styles/tf-ui.css';
 const faviconSvg = encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1B365D"/><rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E"/><path d="M6.8 9.5h11.4v2.7h-4.2V23h-3V12.2H6.8V9.5zm10.8 0H25v2.7h-4.4v2.9h3.8v2.6h-3.8V23h-3V9.5z" fill="#FFFFFF"/></svg>`
 );
+
+const primaryNav = [
+  { label: 'Opportunities', href: 'https://news.tfunions.com/' },
+  { label: 'Guides', href: 'https://guides.tfunions.com/' },
+  { label: 'Chapters', href: 'https://connect.tfunions.com/' },
+  { label: 'Live Desk', href: 'https://www.tfunions.com/desk' },
+  { label: 'About & Ledger', href: 'https://www.tfunions.com/transparency', active: true },
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -21,84 +29,151 @@ const faviconSvg = encodeURIComponent(
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <style is:global>
-      body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
-      .font-display { font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif; }
-      .font-code { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-    </style>
   </head>
-  <body class="min-h-screen bg-[#F3F2EE] text-[#161A22] antialiased flex flex-col">
-    <main class="flex-1 w-full max-w-[1040px] mx-auto px-4 sm:px-6 py-7 sm:py-10">
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-[#DFDDD6]">
-        <a href="/" class="inline-flex items-center gap-2 text-[13.5px] font-medium text-[#1B365D] hover:underline">
-          ← Back to certificate lookup
-        </a>
-        <a
-          href="https://docs.tfunions.com/api"
-          class="text-[13.5px] font-medium text-[#525866] hover:text-[#1B365D] transition"
-        >
-          Live API explorer →
-        </a>
+  <body class="min-h-screen bg-tf-canvas text-tf-ink antialiased flex flex-col">
+    <div class="tf-nav-wrap" role="banner">
+      <div class="tf-nav-bar">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="/" class="flex items-center gap-2.5 shrink-0 group">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="rounded-[7px] shrink-0">
+              <rect width="32" height="32" rx="7" fill="#1B365D" />
+              <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E" />
+              <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
+            </svg>
+            <span class="font-display text-[17px] font-semibold text-tf-ink leading-none block group-hover:text-tf-brand transition">
+              <span class="tf-arrow" aria-hidden="true">←</span> Certificate Lookup
+            </span>
+          </a>
+
+          <div data-tf-switcher>
+            <button type="button" data-tf-switcher-btn class="tf-switcher-btn" aria-label="Switch TF Unions portal">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.5"/><circle cx="8" cy="3" r="1.5"/><circle cx="13" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="8" cy="13" r="1.5"/><circle cx="13" cy="13" r="1.5"/></svg>
+              <span class="hidden sm:inline">Apps</span>
+            </button>
+          </div>
+
+          <nav class="hidden lg:flex items-center gap-0.5 ms-2" aria-label="Main navigation">
+            {primaryNav.map((link) => (
+              <a
+                href={link.href}
+                class={
+                  link.active
+                    ? 'px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-tf-brand bg-tf-brand-soft whitespace-nowrap'
+                    : 'px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70 transition whitespace-nowrap'
+                }
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" data-tf-cmd-open class="tf-cmd-trigger" aria-label="Quick search across TF Unions (Ctrl+K)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <span class="hidden md:inline">Search</span>
+            <kbd class="hidden xl:inline-block">Ctrl K</kbd>
+          </button>
+
+          <button type="button" data-tf-theme-toggle class="tf-icon-btn" aria-label="Toggle color theme">
+            <svg data-icon-moon width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg data-icon-sun style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          </button>
+
+          <div data-tf-sso-slot class="hidden sm:flex items-center gap-2.5">
+            <a
+              href="https://auth.tfunions.com/?redirect_to=https://verify.tfunions.com/schema"
+              class="h-9 px-3.5 inline-flex items-center rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition whitespace-nowrap"
+            >
+              Sign in
+            </a>
+          </div>
+        </div>
       </div>
 
+      <nav class="tf-subnav-strip" aria-label="Verifier sections">
+        <a href="/" class="tf-subnav-link">Certificate Lookup</a>
+        <a href="/schema" class="tf-subnav-link is-active">Verification Schema</a>
+        <a href="https://docs.tfunions.com/api" class="tf-subnav-link">Live API Explorer</a>
+      </nav>
+    </div>
+
+    <main class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 py-7 sm:py-9">
       <section class="max-w-[700px]">
-        <h1 class="font-display text-[30px] sm:text-[36px] font-bold leading-[1.1] tracking-[-0.025em] text-[#161A22]">
+        <h1 class="font-display text-[30px] sm:text-[36px] font-bold leading-[1.1] tracking-[-0.025em] text-tf-ink">
           How credential verification works
         </h1>
-        <p class="mt-3 text-[15px] leading-[1.65] text-[#525866]">
-          Every TF Unions volunteer, research mentor, and leadership certificate is assigned a permanent immutable serial code backed by our self-hosted PostgreSQL database.
+        <p class="mt-3 text-[15px] leading-[1.65] text-tf-muted">
+          Every TF Unions volunteer, research mentor, and leadership certificate is assigned a permanent immutable serial code backed by our open registry.
         </p>
       </section>
 
       <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
-        <article class="bg-white border border-[#DFDDD6] rounded-xl p-6 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
-          <div class="font-code text-[12px] font-semibold text-[#0B5F58]">01 · Record Registry</div>
-          <h2 class="font-display mt-2 text-[19px] font-bold text-[#161A22]">Firestore live registry</h2>
-          <p class="mt-2 text-[13.5px] leading-[1.6] text-[#525866]">
+        <article class="bg-tf-surface border border-tf-border rounded-tf-card p-6 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
+          <div class="font-mono text-[12px] font-semibold text-tf-accent-text">01 · Record Registry</div>
+          <h2 class="font-display mt-2 text-[19px] font-bold text-tf-ink">Firestore live registry</h2>
+          <p class="mt-2 text-[13.5px] leading-[1.6] text-tf-muted">
             Issued credentials store recipient full name, role title, verified service hours, issue date, and active/revoked status directly in TF Unions Firestore.
           </p>
         </article>
 
-        <article class="bg-white border border-[#DFDDD6] rounded-xl p-6 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
-          <div class="font-code text-[12px] font-semibold text-[#0B5F58]">02 · Serial Format</div>
-          <h2 class="font-display mt-2 text-[19px] font-bold text-[#161A22]">Deterministic code</h2>
-          <p class="mt-2 text-[13.5px] leading-[1.6] text-[#525866]">
-            Codes strictly match <span class="font-code text-[#161A22]">TFU-YYYY-XXXXXX</span>, preventing collisions and allowing direct QR code deep-linking via <span class="font-code text-[#161A22]">?code=</span>.
+        <article class="bg-tf-surface border border-tf-border rounded-tf-card p-6 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
+          <div class="font-mono text-[12px] font-semibold text-tf-accent-text">02 · Serial Format</div>
+          <h2 class="font-display mt-2 text-[19px] font-bold text-tf-ink">Deterministic code</h2>
+          <p class="mt-2 text-[13.5px] leading-[1.6] text-tf-muted">
+            Codes strictly match <span class="font-mono text-tf-ink">TFU-YYYY-XXXXXX</span>, preventing collisions and allowing direct QR code deep-linking via <span class="font-mono text-tf-ink">?code=</span>.
           </p>
         </article>
 
-        <article class="bg-white border border-[#DFDDD6] rounded-xl p-6 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
-          <div class="font-code text-[12px] font-semibold text-[#0B5F58]">03 · JSON API Endpoint</div>
-          <h2 class="font-display mt-2 text-[19px] font-bold text-[#161A22]">Real-time lookup</h2>
-          <p class="mt-2 text-[13.5px] leading-[1.6] text-[#525866]">
+        <article class="bg-tf-surface border border-tf-border rounded-tf-card p-6 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
+          <div class="font-mono text-[12px] font-semibold text-tf-accent-text">03 · JSON API Endpoint</div>
+          <h2 class="font-display mt-2 text-[19px] font-bold text-tf-ink">Real-time lookup</h2>
+          <p class="mt-2 text-[13.5px] leading-[1.6] text-tf-muted">
             Admissions officers and employers can verify records programmatically via the public Firestore REST endpoint without requiring an account.
           </p>
         </article>
       </div>
 
-      <section class="mt-6 bg-white border border-[#DFDDD6] rounded-xl p-6 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
-        <div class="font-code text-[12px] text-[#767D8C]">Public GET endpoint</div>
-        <pre class="font-code mt-2 p-3.5 rounded-lg bg-[#EAE8E1]/60 border border-[#DFDDD6] text-[12.5px] text-[#161A22] overflow-x-auto">GET https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/certificates/&#123;SERIAL_CODE&#125;</pre>
+      <section class="mt-6 bg-tf-surface border border-tf-border rounded-tf-card p-6 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
+        <div class="font-mono text-[12px] text-tf-subtle">Public GET endpoint</div>
+        <pre class="font-mono mt-2 p-3.5 rounded-lg bg-tf-sunken/60 border border-tf-border text-[12.5px] text-tf-ink overflow-x-auto">GET https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/certificates/&#123;SERIAL_CODE&#125;</pre>
       </section>
     </main>
 
-    <footer class="tf-eco-footer bg-white">
-      <div class="max-w-[1040px] mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-[12px]">
+    <footer class="tf-eco-footer bg-tf-surface">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-[12px]">
         <span>TF Unions Credential Verification Registry</span>
-        <a href="/" class="!text-[#1B365D] font-medium hover:underline">Lookup a certificate →</a>
+        <a href="/" class="!text-tf-brand font-medium hover:underline">Lookup a certificate <span class="tf-arrow" aria-hidden="true">→</span></a>
       </div>
     </footer>
 
+    <!-- Unified 5-Bucket Mobile Dock -->
     <nav class="tf-mobile-dock" aria-label="Mobile quick navigation">
-      <a href="https://www.tfunions.com">Home</a>
-      <a href="https://guides.tfunions.com">Learn</a>
-      <a href="https://www.tfunions.com/desk">Act</a>
-      <a href="https://auth.tfunions.com/?redirect_to=https://verify.tfunions.com">Me</a>
+      <a href="https://news.tfunions.com/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+        <span>Opps</span>
+      </a>
+      <a href="https://guides.tfunions.com/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/></svg>
+        <span>Guides</span>
+      </a>
+      <a href="https://connect.tfunions.com/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/></svg>
+        <span>Chapters</span>
+      </a>
+      <a href="https://www.tfunions.com/desk">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+        <span>Desk</span>
+      </a>
+      <a href="https://www.tfunions.com/transparency" class="is-active" aria-current="page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
+        <span>Union</span>
+      </a>
     </nav>
 
-    <script src="/js/tf-chrome.js?v=20261126b" defer></script>
+    <script src="/js/tf-chrome.js?v=20261202" defer></script>
   </body>
 </html>

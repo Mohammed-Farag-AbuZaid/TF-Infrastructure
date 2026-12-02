@@ -30,7 +30,7 @@ const recs: string[] = narrative.recommendations_for_educators_ar || [];
   backHref={isAr ? '/ar/' : '/'}
 >
   <article class="max-w-[980px] mx-auto mt-8 mb-16 space-y-8">
-    <header class="bg-white border border-[#DFDDD6] rounded-xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
+    <div class="bg-white border border-[#DFDDD6] rounded-xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
       <div class="inline-block ps-2.5 border-s-2 border-[#0F766E] text-[13px] font-medium text-[#525866]">
         {isAr ? 'تقرير الرصد البحثي السنوي · 2020–2026' : 'Annual Empirical Observatory · 2020–2026'}
       </div>
@@ -59,7 +59,7 @@ const recs: string[] = narrative.recommendations_for_educators_ar || [];
           <div class="font-code text-[20px] font-bold text-[#161A22] mt-1">{Number(stats.rag_chunks || 118257).toLocaleString()}</div>
         </div>
       </div>
-    </header>
+    </div>
 
     {years.length > 0 && (
       <section class="bg-white border border-[#DFDDD6] rounded-xl p-6 sm:p-7 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">

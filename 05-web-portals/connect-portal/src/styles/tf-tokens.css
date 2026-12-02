@@ -1,4 +1,4 @@
-/* GENERATED FILE — DO NOT EDIT DIRECTLY. Source: packages/tokens/tokens.json (2.0.0) */
+/* GENERATED FILE — DO NOT EDIT DIRECTLY. Source: packages/tokens/tokens.json (2.1.0) */
 :root {
   color-scheme: light dark;
   --tf-canvas: #F3F2EE;
@@ -20,6 +20,10 @@
   --tf-signal-soft: #FEF6EB;
   --tf-danger: #B42318;
   --tf-danger-soft: #FEF3F2;
+  --tf-roadmap-required: #1B365D;
+  --tf-roadmap-optional: #0F766E;
+  --tf-gov-active: #0F766E;
+  --tf-gov-forming: #A2570F;
   /* Backward-compatible semantic aliases */
   --tf-well: var(--tf-surface-sunken);
   --tf-ink: var(--tf-text);
@@ -49,6 +53,7 @@
   --tf-motion-base: 200ms;
   --tf-motion-page: 320ms;
   --tf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --tf-leading-body: 1.62;
   --tf-shadow-float: 0 1px 2px rgb(22 26 34 / 0.06);
 }
 
@@ -72,6 +77,10 @@
   --tf-signal-soft: #2E2012;
   --tf-danger: #F97066;
   --tf-danger-soft: #2C1616;
+  --tf-roadmap-required: #8FB1E0;
+  --tf-roadmap-optional: #5EC4B8;
+  --tf-gov-active: #5EC4B8;
+  --tf-gov-forming: #E7A35C;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -95,12 +104,17 @@
     --tf-signal-soft: #2E2012;
     --tf-danger: #F97066;
     --tf-danger-soft: #2C1616;
+    --tf-roadmap-required: #8FB1E0;
+    --tf-roadmap-optional: #5EC4B8;
+    --tf-gov-active: #5EC4B8;
+    --tf-gov-forming: #E7A35C;
   }
 }
 
 [dir='rtl'] {
   --tf-font-display: var(--tf-font-arabic-display);
   --tf-font-body: var(--tf-font-arabic-body);
+  --tf-leading-body: 1.72;
 }
 
 @media (prefers-reduced-motion: reduce) {

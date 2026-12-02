@@ -99,7 +99,7 @@
         "key": "tagline",
         "label": "Tagline",
         "kind": "p",
-        "def": "Independent non-profit student academic union supporting STEM and university scholars across all 27 Egyptian governorates."
+        "def": "Independent non-profit Egyptian student academic union supporting students across all 27 governorates — free and ad-free."
       },
       {
         "key": "founded_by",
@@ -151,13 +151,19 @@
         "key": "headline",
         "label": "Headline",
         "kind": "h1",
-        "def": "اتحاد طلاب مصر للبحث العلمي والقبول الجامعي العالمي."
+        "def": "اتحاد طلاب مصر للبحث العلمي، المنح الدولية وحلقات الدراسة."
       },
       {
         "key": "subtitle",
         "label": "Subtitle",
         "kind": "p",
-        "def": "مستقل وبإدارة طلابية في جميع محافظات مصر الـ 27 — بيانات قبول موثّقة، وأدلّة للأولمبياد والبحث العلمي، وفصول محلية، وسجل مالي مفتوح."
+        "def": "مستقل وبإدارة طلابية في جميع محافظات مصر الـ ٢٧ — بيانات قبول موثّقة، مسارات بحثية تفاعلية، فصول محلية، وسجل مالي مفتوح."
+      },
+      {
+        "key": "inclusivity_lead",
+        "label": "Inclusivity Lead",
+        "kind": "p",
+        "def": "مجاني ومفتوح لكل طالب في مصر:"
       },
       {
         "key": "cta_primary",
@@ -169,55 +175,79 @@
         "key": "cta_secondary",
         "label": "Cta Secondary",
         "kind": "btn",
-        "def": "تحقّق من شهادة ←"
+        "def": "استكشف الأدلة والمسارات →"
       },
       {
         "key": "dest_0_title",
         "label": "Card 1 Title",
         "kind": "h2",
-        "def": "أقسام الاتحاد والمنصات"
+        "def": "المنح الدراسية والقبول الجامعي العالمي"
       },
       {
         "key": "dest_0_desc",
         "label": "Card 1 Desc",
         "kind": "p",
-        "def": "أخبار المنح والقبول الجامعي، أدلّة البحث العلمي والأولمبياد، فصول المحافظات، ومتجر ستيم."
+        "def": "تصفّح المنح والمسابقات والتدريبات الموثّقة ومسارات القبول للجامعات في مصر والخارج بمواعيد محدّثة."
       },
       {
         "key": "dest_1_title",
         "label": "Card 2 Title",
         "kind": "h2",
-        "def": "المتابعة المباشرة للاتحاد"
+        "def": "مسارات البحث العلمي والأولمبياد (TF Guides)"
       },
       {
         "key": "dest_1_desc",
         "label": "Card 2 Desc",
         "kind": "p",
-        "def": "استعرض المواعيد النهائية المفتوحة، فصول المحافظات النشطة، وملخّص الخزانة المالي."
+        "def": "خرائط خطوة بخطوة لـ ISEF والأولمبياد مع حفظ التقدم، رادار النقاط العمياء، وخرافات وحقائق القبول."
       },
       {
         "key": "dest_2_title",
         "label": "Card 3 Title",
         "kind": "h2",
-        "def": "الهيكل القيادي والأعضاء"
+        "def": "فصول المحافظات الـ ٢٧ وحلقات الدراسة"
       },
       {
         "key": "dest_2_desc",
         "label": "Card 3 Desc",
         "kind": "p",
-        "def": "تتبّع رحلة الموسم الأول منذ يوليو 2025 وتعرّف على فريق الموسم الثاني وأول عضو ذكاء اصطناعي (زين)."
+        "def": "انضم إلى حلقة دراسية نشطة في محافظتك أو قدّم طلباً لإطلاق فصل طلابي جديد في منطقتك."
       },
       {
         "key": "dest_3_title",
         "label": "Card 4 Title",
         "kind": "h2",
-        "def": "السجل المالي والميثاق"
+        "def": "المستشار الذكي ورادار النقاط العمياء"
       },
       {
         "key": "dest_3_desc",
         "label": "Card 4 Desc",
         "kind": "p",
-        "def": "تأكّد من الإيرادات والمصروفات بالجنيه المصري، واطّلع على الميثاق غير الهادف للربح."
+        "def": "اسأل بالعربية أو الإنجليزية عبر 118,432 وحدة معرفة موثّقة واحصل على خطة PDF مخصّصة."
+      },
+      {
+        "key": "dest_4_title",
+        "label": "Card 5 Title",
+        "kind": "h2",
+        "def": "مكتب الاتحاد المباشر وحاضنة الأفكار"
+      },
+      {
+        "key": "dest_4_desc",
+        "label": "Card 5 Desc",
+        "kind": "p",
+        "def": "تابع المواعيد النهائية القريبة، تغطية المحافظات، وصوّت على الأدوات الطلابية مفتوحة المصدر."
+      },
+      {
+        "key": "dest_5_title",
+        "label": "Card 6 Title",
+        "kind": "h2",
+        "def": "السجل المالي المفتوح والميثاق"
+      },
+      {
+        "key": "dest_5_desc",
+        "label": "Card 6 Desc",
+        "kind": "p",
+        "def": "راجع الإيرادات والمصروفات بالجنيه المصري، وتحقّق من الشهادات الرسمية، واقرأ ميثاق الاتحاد."
       }
     ]
   },
@@ -321,19 +351,19 @@
         "key": "subtitle",
         "label": "Subtitle",
         "kind": "p",
-        "def": "Inspect synchronized opportunity deadlines, active governorate chapters, and live treasury balance snapshots."
+        "def": "Inspect synchronized opportunity deadlines, 27-governorate chapter coverage, and live treasury snapshots."
       },
       {
         "key": "season_badge",
         "label": "Season Badge",
         "kind": "p",
-        "def": "Season 2"
+        "def": "Season 2 · 2026"
       },
       {
         "key": "ledger_note",
         "label": "Ledger Note",
         "kind": "p",
-        "def": "100% of verified contributions support infrastructure and student academic access. Inspect transaction records publicly on the Open Ledger."
+        "def": "Every verified contribution inflow and infrastructure expense is audited publicly on the Open Financial Ledger, alongside instant certificate verification on TF Verify."
       }
     ]
   },
@@ -403,7 +433,7 @@
         "key": "item_1_desc",
         "label": "Item 2 Desc",
         "kind": "p",
-        "def": "Interactive milestone workbooks authored by alumni finalists covering Regeneron ISEF methodology, Olympiad training plans, and Overleaf paper drafting."
+        "def": "20 bilingual playbooks covering ISEF research, EOI/ICPC, IELTS, scholarships, plus 74 myth busters, 54 blind-spot rules, and 2,841 verified resource links."
       },
       {
         "key": "item_1_metric",
@@ -464,6 +494,54 @@
         "label": "Item 4 Cta",
         "kind": "btn",
         "def": "Join Cohort →"
+      },
+      {
+        "key": "item_4_title",
+        "label": "Item 5 Title",
+        "kind": "h2",
+        "def": "TF Bilingual AI Advisor & Radar"
+      },
+      {
+        "key": "item_4_desc",
+        "label": "Item 5 Desc",
+        "kind": "p",
+        "def": "4-tier hybrid semantic + FTS5 RAG engine (MRR@10 0.9084) separating official university facts from 12k+ peer wisdom, paired with a 5-tap blind-spot PDF blueprint."
+      },
+      {
+        "key": "item_4_metric",
+        "label": "Item 5 Metric",
+        "kind": "p",
+        "def": "Live on VPS + CDN"
+      },
+      {
+        "key": "item_4_cta",
+        "label": "Item 5 Cta",
+        "kind": "btn",
+        "def": "Ask Advisor →"
+      },
+      {
+        "key": "item_5_title",
+        "label": "Item 6 Title",
+        "kind": "h2",
+        "def": "State of Egyptian Youth 2026"
+      },
+      {
+        "key": "item_5_desc",
+        "label": "Item 6 Desc",
+        "kind": "p",
+        "def": "Empirical youth observatory built across 533,789 community messages and 100,549 high-signal threads mapping bottlenecks and surging trends (2020–2026)."
+      },
+      {
+        "key": "item_5_metric",
+        "label": "Item 6 Metric",
+        "kind": "p",
+        "def": "2026 Annual Edition"
+      },
+      {
+        "key": "item_5_cta",
+        "label": "Item 6 Cta",
+        "kind": "btn",
+        "def": "Read Report →"
       }
     ]
   },
@@ -525,13 +603,19 @@
         "key": "headline",
         "label": "Headline",
         "kind": "h1",
-        "def": "Egypt’s student union for STEM research and global admissions."
+        "def": "Egypt’s student union for global admissions, STEM research & study circles."
       },
       {
         "key": "subtitle",
         "label": "Subtitle",
         "kind": "p",
-        "def": "Independent and student-run across all 27 governorates — verified admission data, research roadmaps, local chapters, and an open ledger."
+        "def": "Independent and student-run across all 27 governorates — verified scholarship timelines, interactive roadmaps, local chapters, and an open financial ledger."
+      },
+      {
+        "key": "inclusivity_lead",
+        "label": "Inclusivity Lead",
+        "kind": "p",
+        "def": "Free & open to every student:"
       },
       {
         "key": "cta_primary",
@@ -543,55 +627,79 @@
         "key": "cta_secondary",
         "label": "Cta Secondary",
         "kind": "btn",
-        "def": "Verify a certificate →"
+        "def": "Explore guides & roadmaps →"
       },
       {
         "key": "dest_0_title",
         "label": "Card 1 Title",
         "kind": "h2",
-        "def": "Divisions & platforms"
+        "def": "Scholarships & global admissions"
       },
       {
         "key": "dest_0_desc",
         "label": "Card 1 Desc",
         "kind": "p",
-        "def": "Access TF News admissions, TF Guides research roadmaps, TF Connect chapters, and STEM Shop."
+        "def": "Browse verified scholarships, competitions, internships, and Egyptian & international university admissions routes."
       },
       {
         "key": "dest_1_title",
         "label": "Card 2 Title",
         "kind": "h2",
-        "def": "Live union desk"
+        "def": "ISEF, Olympiad & research roadmaps"
       },
       {
         "key": "dest_1_desc",
         "label": "Card 2 Desc",
         "kind": "p",
-        "def": "Inspect active opportunity deadlines, regional governorate chapters, and treasury snapshots."
+        "def": "Interactive step-by-step roadmaps with local progress tracking, Blind-Spot Radar, Myth Busters, and verified resources."
       },
       {
         "key": "dest_2_title",
         "label": "Card 3 Title",
         "kind": "h2",
-        "def": "Team & chapters"
+        "def": "27-Governorate chapters & study circles"
       },
       {
         "key": "dest_2_desc",
         "label": "Card 3 Desc",
         "kind": "p",
-        "def": "Trace Season 1 history from July 2025, meet our AI systems engineer Zain, or browse active Season 2 leads and alumni."
+        "def": "Explore active local study circles across Egypt or launch a new student chapter in your governorate."
       },
       {
         "key": "dest_3_title",
         "label": "Card 4 Title",
         "kind": "h2",
-        "def": "Open ledger & charter"
+        "def": "Ask Bilingual AI Advisor & Radar"
       },
       {
         "key": "dest_3_desc",
         "label": "Card 4 Desc",
         "kind": "p",
-        "def": "Verify public EGP inflows and outflows, read the non-profit charter, or submit chapter ideas."
+        "def": "Query 118,432 verified official & peer knowledge chunks in Arabic or English and export A4 yearly blueprints."
+      },
+      {
+        "key": "dest_4_title",
+        "label": "Card 5 Title",
+        "kind": "h2",
+        "def": "Live union desk & student ideas"
+      },
+      {
+        "key": "dest_4_desc",
+        "label": "Card 5 Desc",
+        "kind": "p",
+        "def": "Inspect upcoming opportunity deadlines, governorate coverage, and vote on open-source student tools."
+      },
+      {
+        "key": "dest_5_title",
+        "label": "Card 6 Title",
+        "kind": "h2",
+        "def": "Open financial ledger & charter"
+      },
+      {
+        "key": "dest_5_desc",
+        "label": "Card 6 Desc",
+        "kind": "p",
+        "def": "Audit every EGP raised and spent, verify credentials on TF Verify, and read our ad-free non-profit charter."
       }
     ]
   },
@@ -1579,7 +1687,7 @@
     "portal": "guides",
     "portalLabel": "TF Guides",
     "pageKey": "guides",
-    "label": "TF Guides — Academic & Research Workbooks",
+    "label": "TF Guides — Bilingual Workbooks & Student Intelligence",
     "url": "https://guides.tfunions.com/",
     "rtl": false,
     "fields": [
@@ -1587,19 +1695,19 @@
         "key": "eyebrow",
         "label": "Eyebrow",
         "kind": "p",
-        "def": "Curatorial STEM syllabus"
+        "def": "Curatorial & Peer Syllabus"
       },
       {
         "key": "headline",
         "label": "Headline",
         "kind": "h1",
-        "def": "Research and Olympiad roadmaps"
+        "def": "Research, scholarship & career playbooks"
       },
       {
         "key": "subtitle",
         "label": "Subtitle",
         "kind": "p",
-        "def": "Structured playbooks authored by mentors and alumni. Check off milestones locally as you advance."
+        "def": "Interactive milestone trees blending mentor STEM roadmaps with verified guidance from Egyptian student communities."
       },
       {
         "key": "search_placeholder",
@@ -1611,7 +1719,7 @@
         "key": "list_heading",
         "label": "List Heading",
         "kind": "p",
-        "def": "Active roadmaps & checklists"
+        "def": "Active roadmaps & playbooks"
       },
       {
         "key": "empty_state",
@@ -1625,7 +1733,7 @@
     "portal": "connect",
     "portalLabel": "TF Connect",
     "pageKey": "connect",
-    "label": "TF Connect — Governorate Chapters & Project Guilds",
+    "label": "TF Connect — 27-Governorate Chapters & Guilds",
     "url": "https://connect.tfunions.com/",
     "rtl": false,
     "fields": [
@@ -1633,7 +1741,7 @@
         "key": "propose_cta",
         "label": "Propose Cta",
         "kind": "btn",
-        "def": "Propose a study group →"
+        "def": "Launch chapter →"
       },
       {
         "key": "eyebrow",
@@ -1645,25 +1753,25 @@
         "key": "headline",
         "label": "Headline",
         "kind": "h1",
-        "def": "Chapters, unions & guilds"
+        "def": "Chapters, unions & study circles"
       },
       {
         "key": "subtitle",
         "label": "Subtitle",
         "kind": "p",
-        "def": "Locate STEM high school chapters, regional study circles, and student-led research labs operating across Egypt."
+        "def": "Join an active local chapter across Egypt's 27 governorates or launch a student-run study circle for any track."
       },
       {
         "key": "search_placeholder",
         "label": "Search Placeholder",
         "kind": "input",
-        "def": "Chapter, city, or focus..."
+        "def": "Governorate, chapter, or focus..."
       },
       {
         "key": "list_heading",
         "label": "List Heading",
         "kind": "p",
-        "def": "Active chapters & project collectives"
+        "def": "Chapters & regional launchpads"
       },
       {
         "key": "empty_state",
@@ -1691,13 +1799,13 @@
         "key": "headline",
         "label": "Headline",
         "kind": "h1",
-        "def": "Propose a regional study group"
+        "def": "Launch a governorate study circle"
       },
       {
         "key": "subtitle",
         "label": "Subtitle",
         "kind": "p",
-        "def": "Submit your school chapter, Olympiad peer circle, or engineering guild to be reviewed and listed in the TF Connect atlas."
+        "def": "Submit your school chapter, Olympiad peer circle, or university study guild to be reviewed and listed live in the TF Connect atlas."
       }
     ]
   },

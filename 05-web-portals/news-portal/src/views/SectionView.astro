@@ -90,8 +90,9 @@ const chip = 'h-9 px-3.5 inline-flex items-center rounded-tf-pill border border-
     </div>
 
     <div class="mt-6 bg-tf-surface border border-tf-border rounded-tf-card">
-      <div class="px-5 py-3 bg-tf-sunken border-b border-tf-border rounded-t-tf-card text-[12.5px] text-tf-muted font-mono">
-        <span data-count>{items.length}</span> {t(lang, 'section.count')}
+      <div class="px-5 py-3 bg-tf-sunken border-b border-tf-border rounded-t-tf-card flex items-center justify-between gap-3 text-[12.5px] text-tf-muted font-mono">
+        <span><span data-count>{items.length}</span> {t(lang, 'section.count')}</span>
+        <span class="hidden sm:inline text-[11px] text-tf-subtle">J / K navigate · Enter open · S star · Ctrl+K search</span>
       </div>
       <ul data-list class="px-5">
         {items.map((o) => <OppRow o={o} lang={lang} />)}

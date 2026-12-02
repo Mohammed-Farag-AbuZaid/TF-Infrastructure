@@ -1,8 +1,4 @@
 ---
-/**
- * Calm Alabaster & Fjord Slate layout for TF Docs (`https://docs.tfunions.com`).
- * Zero top ecosystem switcher or sticky header bars — uses clean inline canvas navigation across 4 dedicated pages.
- */
 import '../styles/tf-tokens.css';
 import '../styles/tf-ui.css';
 
@@ -19,6 +15,14 @@ const {
   showSearch = false,
   searchPlaceholder = 'Filter items...',
 } = Astro.props;
+
+const primaryNav = [
+  { id: 'opps', label: 'Opportunities', href: 'https://news.tfunions.com/' },
+  { id: 'guides', label: 'Guides', href: 'https://guides.tfunions.com/' },
+  { id: 'chapters', label: 'Chapters', href: 'https://connect.tfunions.com/' },
+  { id: 'desk', label: 'Live Desk', href: 'https://www.tfunions.com/desk' },
+  { id: 'union', label: 'About & Ledger', href: 'https://www.tfunions.com/transparency' },
+];
 
 const tabs = [
   { id: 'platforms', label: 'Platforms', href: '/' },
@@ -61,105 +65,139 @@ const structuredData = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <style is:global>
-      body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
-      .font-display { font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif; }
-      .font-code { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-    </style>
   </head>
-  <body class="min-h-screen bg-[#F3F2EE] text-[#161A22] antialiased flex flex-col">
-    <main class="flex-1 w-full max-w-[1040px] mx-auto px-4 sm:px-6 py-7 sm:py-10">
-      <!-- Inline Identity + Action Row (No full-width top bar) -->
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#DFDDD6]">
-        <a href="/" class="flex items-center gap-3">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="rounded-[7px]">
-            <rect width="32" height="32" rx="7" fill="#1B365D" />
-            <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E" />
-            <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
-          </svg>
-          <div>
-            <span class="font-display text-[19px] font-bold text-[#161A22] block leading-none">TF Docs</span>
-          </div>
-        </a>
+  <body class="min-h-screen bg-tf-canvas text-tf-ink antialiased flex flex-col">
+    <div class="tf-nav-wrap" role="banner">
+      <div class="tf-nav-bar">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="/" class="flex items-center gap-2.5 shrink-0 group">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="rounded-[7px] shrink-0">
+              <rect width="32" height="32" rx="7" fill="#1B365D" />
+              <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E" />
+              <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
+            </svg>
+            <span class="font-display text-[18px] font-bold text-tf-ink leading-none block group-hover:text-tf-brand transition">TF Docs</span>
+          </a>
 
-        <div class="flex flex-wrap items-center gap-4">
+          <div data-tf-switcher>
+            <button type="button" data-tf-switcher-btn class="tf-switcher-btn" aria-label="Switch TF Unions portal">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.5"/><circle cx="8" cy="3" r="1.5"/><circle cx="13" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="8" cy="13" r="1.5"/><circle cx="13" cy="13" r="1.5"/></svg>
+              <span class="hidden sm:inline">Apps</span>
+            </button>
+          </div>
+
+          <nav class="hidden lg:flex items-center gap-0.5 ms-2" aria-label="Main navigation">
+            {primaryNav.map((link) => (
+              <a
+                href={link.href}
+                class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70 transition whitespace-nowrap"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
           {showSearch && (
-            <div class="relative">
+            <div class="relative hidden sm:block">
               <input
                 id="docs-search"
                 type="search"
                 placeholder={searchPlaceholder}
-                class="w-44 sm:w-56 h-9 pl-3 pr-8 rounded-lg bg-white border border-[#DFDDD6] text-[13px] text-[#161A22] placeholder-[#767D8C] focus:border-[#1B365D] focus:outline-none transition"
+                class="w-40 md:w-52 h-9 ps-3 pe-8 rounded-lg bg-tf-surface border border-tf-border text-[13px] text-tf-ink placeholder-tf-subtle focus:border-tf-brand focus:outline-none transition"
               />
-              <kbd class="hidden sm:inline-flex items-center justify-center absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded bg-[#EAE8E1] border border-[#DCD9D0] text-[10.5px] font-code text-[#767D8C]">/</kbd>
+              <kbd class="inline-flex items-center justify-center absolute end-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded bg-tf-sunken border border-tf-border-strong text-[10.5px] font-mono text-tf-muted">/</kbd>
             </div>
           )}
-          <a
-            href="https://www.tfunions.com"
-            class="text-[13px] font-medium text-[#525866] hover:text-[#161A22] transition"
-          >
-            Foundation
-          </a>
-          <a
-            href="https://auth.tfunions.com/?redirect_to=https://docs.tfunions.com"
-            class="h-9 px-4 inline-flex items-center rounded-lg bg-[#1B365D] hover:bg-[#132847] text-white text-[13px] font-medium transition"
-          >
-            Sign in
-          </a>
+
+          <button type="button" data-tf-cmd-open class="tf-cmd-trigger" aria-label="Quick search across TF Unions (Ctrl+K)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <kbd class="hidden xl:inline-block">Ctrl K</kbd>
+          </button>
+
+          <button type="button" data-tf-theme-toggle class="tf-icon-btn" aria-label="Toggle color theme">
+            <svg data-icon-moon width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg data-icon-sun style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          </button>
+
+          <div data-tf-sso-slot class="hidden sm:flex items-center gap-2.5">
+            <a
+              href="https://auth.tfunions.com/?redirect_to=https://docs.tfunions.com"
+              class="h-9 px-3.5 inline-flex items-center rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition whitespace-nowrap"
+            >
+              Sign in
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Clean Section Route Switcher Inside Page Flow -->
-      <nav aria-label="Documentation sections" class="mt-5 mb-7 flex flex-wrap items-center gap-1.5">
+      <nav aria-label="Documentation sections" class="tf-subnav-strip">
         {tabs.map((tab) => (
           <a
             href={tab.href}
-            class={`px-3.5 py-2 rounded-lg text-[13px] font-medium transition ${
-              activeTab === tab.id
-                ? 'bg-white border border-[#DFDDD6] text-[#161A22] font-semibold shadow-[0_1px_1px_rgba(22,26,34,0.03)]'
-                : 'text-[#525866] hover:text-[#161A22] hover:bg-white/60'
-            }`}
+            class={`tf-subnav-link ${activeTab === tab.id ? 'is-active' : ''}`}
           >
             {tab.label}
           </a>
         ))}
       </nav>
+    </div>
 
+    <main class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 py-7 sm:py-9">
       <slot />
     </main>
 
-    <footer class="tf-eco-footer bg-white">
-      <div class="max-w-[1040px] mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-[12px]">
+    <footer class="tf-eco-footer bg-tf-surface">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-[12px]">
         <span>TF Unions System Handbook</span>
         <div class="flex flex-wrap items-center gap-4">
-          <a href="https://www.tfunions.com">Foundation</a>
-          <a href="https://news.tfunions.com">News</a>
+          <a href="https://news.tfunions.com">Opportunities</a>
           <a href="https://guides.tfunions.com">Guides</a>
-          <a href="https://connect.tfunions.com">Connect</a>
+          <a href="https://connect.tfunions.com">Chapters</a>
+          <a href="https://www.tfunions.com/desk">Live Desk</a>
+          <a href="https://www.tfunions.com/transparency">Open Ledger</a>
           <a href="https://verify.tfunions.com">Verify</a>
-          <span class="font-code text-[#5B606B]">Firestore REST v1 · tf-unions</span>
+          <span class="font-mono text-tf-muted">Firestore REST v1 · tf-unions</span>
         </div>
       </div>
     </footer>
 
+    <!-- Unified 5-Bucket Mobile Dock -->
     <nav class="tf-mobile-dock" aria-label="Mobile quick navigation">
-      <a href="https://www.tfunions.com">Home</a>
-      <a href="/" class="is-active" aria-current="page">Learn</a>
-      <a href="https://www.tfunions.com/desk">Act</a>
-      <a href="https://auth.tfunions.com/?redirect_to=https://docs.tfunions.com">Me</a>
+      <a href="https://news.tfunions.com/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+        <span>Opps</span>
+      </a>
+      <a href="https://guides.tfunions.com/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/></svg>
+        <span>Guides</span>
+      </a>
+      <a href="https://connect.tfunions.com/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/></svg>
+        <span>Chapters</span>
+      </a>
+      <a href="https://www.tfunions.com/desk">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+        <span>Desk</span>
+      </a>
+      <a href="https://www.tfunions.com/transparency" class="is-active" aria-current="page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
+        <span>Union</span>
+      </a>
     </nav>
 
-    <script src="/js/tf-chrome.js?v=20261126b" defer></script>
+    <script src="/js/tf-chrome.js?v=20261202" defer></script>
 
     {showSearch && (
       <script is:inline>
         const searchInput = document.getElementById('docs-search');
         if (searchInput) {
           document.addEventListener('keydown', (e) => {
-            if (e.key === '/' && document.activeElement?.tagName !== 'INPUT') {
+            if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
               e.preventDefault();
               searchInput.focus();
             }

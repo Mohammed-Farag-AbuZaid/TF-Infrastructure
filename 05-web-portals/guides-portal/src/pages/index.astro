@@ -8,7 +8,7 @@ const serializedStatic = JSON.stringify(ALL_GUIDES);
   <main id="guides-root" class="max-w-[1160px] mx-auto px-4 sm:px-6 mt-7 mb-16 grid grid-cols-1 lg:grid-cols-[310px_1fr] gap-6 items-start">
     <aside class="bg-tf-surface border border-tf-border rounded-tf-card p-6 lg:sticky lg:top-8 shadow-[0_1px_2px_rgb(22_26_34/0.04)]">
       <div class="flex items-center justify-between gap-2">
-        <div data-tf-copy="guides.eyebrow" class="pl-2.5 border-l-2 border-tf-accent text-[12.5px] text-tf-muted font-medium">
+        <div data-tf-copy="guides.eyebrow" data-i18n-en="Curatorial & Peer Syllabus" data-i18n-ar="المنهج الإرشادي والمسارات" class="ps-2.5 border-s-2 border-tf-accent text-[12.5px] text-tf-muted font-medium">
           Curatorial &amp; Peer Syllabus
         </div>
         <div class="inline-flex p-0.5 bg-tf-sunken border border-tf-border rounded-lg" role="group" aria-label="Language switch">
@@ -17,11 +17,11 @@ const serializedStatic = JSON.stringify(ALL_GUIDES);
         </div>
       </div>
 
-      <h1 data-tf-copy="guides.headline" class="font-display text-[26px] leading-[1.12] mt-3 text-tf-ink">
+      <h1 data-tf-copy="guides.headline" data-i18n-en="Research, scholarship & career playbooks" data-i18n-ar="خرائط البحث العلمي والمنح والمسارات" class="font-display text-[26px] leading-[1.12] mt-3 text-tf-ink">
         Research, scholarship &amp; career playbooks
       </h1>
-      <p data-tf-copy="guides.subtitle" class="text-[13.5px] leading-[1.6] text-tf-muted mt-2.5">
-        Combining mentor STEM roadmaps with real solutions distilled from 533,789 Egyptian student messages. Check off milestones locally as you go.
+      <p data-tf-copy="guides.subtitle" data-i18n-en="Interactive milestone trees blending mentor STEM roadmaps with verified guidance from Egyptian student communities." data-i18n-ar="مسارات تفاعلية خطوة بخطوة تجمع بين خبرة المرشدين وتجارب الطلاب المصريين مع حفظ التقدّم محلياً." class="text-[13.5px] leading-[1.6] text-tf-muted mt-2.5">
+        Interactive milestone trees blending mentor STEM roadmaps with verified guidance from Egyptian student communities.
       </p>
 
       <div class="relative mt-4">
@@ -31,14 +31,14 @@ const serializedStatic = JSON.stringify(ALL_GUIDES);
           type="search"
           placeholder="Search topic or skill..."
           aria-label="Search guides"
-          class="w-full h-10 pl-3 pr-10 rounded-tf-input bg-tf-sunken/60 border border-tf-border text-tf-ink placeholder-tf-subtle text-[14px] focus:bg-tf-surface focus:border-tf-brand focus:outline-none"
+          class="w-full h-10 ps-3 pe-10 rounded-tf-input bg-tf-sunken/60 border border-tf-border text-tf-ink placeholder-tf-subtle text-[14px] focus:bg-tf-surface focus:border-tf-brand focus:outline-none"
         />
-        <kbd class="hidden sm:inline-block absolute right-2.5 top-2.5 px-1.5 py-0.5 text-[11px] font-mono text-tf-muted bg-tf-surface border border-tf-border rounded">/</kbd>
+        <kbd class="hidden sm:inline-block absolute end-2.5 top-2.5 px-1.5 py-0.5 text-[11px] font-mono text-tf-muted bg-tf-surface border border-tf-border rounded">/</kbd>
       </div>
 
       <div class="mt-3.5 flex flex-col gap-1 p-1 bg-tf-sunken border border-tf-border-strong rounded-tf-card" id="cat-tabs">
-        <button type="button" class="tab-btn active w-full text-start px-3 py-2 rounded-[7px] text-[13px] font-semibold bg-tf-surface text-tf-ink border border-tf-border" data-cat="All">
-          All workbooks ({ALL_GUIDES.length})
+        <button type="button" data-i18n-en={`All roadmaps (${ALL_GUIDES.length})`} data-i18n-ar={`كل المسارات (${ALL_GUIDES.length})`} class="tab-btn active w-full text-start px-3 py-2 rounded-[7px] text-[13px] font-semibold bg-tf-surface text-tf-ink border border-tf-border" data-cat="All">
+          All roadmaps ({ALL_GUIDES.length})
         </button>
         {ALL_CATEGORIES.map((cat) => (
           <button type="button" class="tab-btn w-full text-start px-3 py-2 rounded-[7px] text-[13px] font-medium text-tf-muted hover:text-tf-ink" data-cat={cat}>
@@ -49,7 +49,7 @@ const serializedStatic = JSON.stringify(ALL_GUIDES);
 
       <div class="mt-4 pt-4 border-t border-tf-border text-[12.5px] text-tf-muted">
         <div class="flex justify-between items-center">
-          <span>Workbook completion</span>
+          <span data-i18n-en="Roadmap completion" data-i18n-ar="إجمالي التقدّم">Roadmap completion</span>
           <strong id="overall-count" class="font-mono text-tf-accent-text">0 / 0 steps</strong>
         </div>
         <div class="h-2 bg-tf-sunken rounded-full overflow-hidden mt-2 border border-tf-border-strong">
@@ -251,7 +251,7 @@ const serializedStatic = JSON.stringify(ALL_GUIDES);
                   <div class="h-full bg-tf-accent" style="width: ${pct}%;"></div>
                 </div>` : ''}
               <span class="px-3.5 py-2 rounded-tf-input bg-tf-canvas text-tf-ink text-[12.5px] font-medium border border-tf-border text-center">
-                ${isAr ? 'عرض الدليل ←' : 'Open playbook →'}
+                ${isAr ? 'افتح المسار التفاعلي ←' : 'Open interactive roadmap →'}
               </span>
             </div>
           </div>`;
@@ -352,6 +352,10 @@ const serializedStatic = JSON.stringify(ALL_GUIDES);
         bEn.className = lang === 'en' ? 'lang-btn px-2.5 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border' : 'lang-btn px-2.5 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink';
         bAr.className = lang === 'ar' ? 'lang-btn px-2.5 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border' : 'lang-btn px-2.5 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink';
       }
+      document.querySelectorAll('[data-i18n-en]').forEach((el) => {
+        const val = el.getAttribute(lang === 'ar' ? 'data-i18n-ar' : 'data-i18n-en');
+        if (val) el.textContent = val;
+      });
       render();
     }
     document.getElementById('lang-en')?.addEventListener('click', () => setLang('en'));

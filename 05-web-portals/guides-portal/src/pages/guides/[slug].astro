@@ -15,6 +15,8 @@ interface Props {
 
 const { guide } = Astro.props;
 
+const requiredCutoff = Math.max(2, Math.ceil(guide.steps.length * 0.65));
+
 const courseJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Course',
@@ -29,8 +31,8 @@ const courseJsonLd = JSON.stringify({
   educationalLevel: 'High School / Pre-University STEM',
 });
 ---
-<GuidesLayout title={`${guide.title} — TF Guides`} description={guide.summary} backHref="/" backLabel="All workbooks">
-  <main id="guide-article-root" class="max-w-[860px] mx-auto px-4 sm:px-6 mt-7 mb-16">
+<GuidesLayout title={`${guide.title} — TF Guides`} description={guide.summary} backHref="/" backLabel="All roadmaps">
+  <main id="guide-article-root" class="max-w-[920px] mx-auto px-4 sm:px-6 mt-7 mb-16">
     <article class="bg-tf-surface border border-tf-border rounded-tf-card overflow-hidden shadow-[0_1px_2px_rgb(22_26_34/0.04)]">
       <div class="bg-tf-canvas p-6 sm:p-8 border-b border-tf-border">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -38,12 +40,33 @@ const courseJsonLd = JSON.stringify({
             <span class="tf-serial-chip">№ {guide.serial}</span>
             <span class="font-mono text-[12px] font-semibold text-tf-accent-text">{guide.category} · {guide.level}</span>
           </div>
-          {guide.titleAr && (
-            <div class="inline-flex p-0.5 bg-tf-sunken border border-tf-border rounded-lg" role="group" aria-label="Language switch">
-              <button type="button" id="sg-en" class="px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border">English</button>
-              <button type="button" id="sg-ar" class="px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink">العربية</button>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- roadmap.sh Tree / Checklist View Switcher -->
+            <div class="inline-flex p-0.5 bg-tf-sunken border border-tf-border rounded-lg" role="group" aria-label="View mode">
+              <button
+                type="button"
+                id="view-tree-btn"
+                data-i18n-en="Roadmap Tree"
+                data-i18n-ar="خريطة المسار"
+                class="px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border cursor-pointer"
+              >Roadmap Tree</button>
+              <button
+                type="button"
+                id="view-list-btn"
+                data-i18n-en="Checklist"
+                data-i18n-ar="قائمة المهام"
+                class="px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer"
+              >Checklist</button>
             </div>
-          )}
+
+            {guide.titleAr && (
+              <div class="inline-flex p-0.5 bg-tf-sunken border border-tf-border rounded-lg" role="group" aria-label="Language switch">
+                <button type="button" id="sg-en" class="px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border cursor-pointer">English</button>
+                <button type="button" id="sg-ar" class="px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer">العربية</button>
+              </div>
+            )}
+          </div>
         </div>
 
         <h1 class="font-display mt-3 text-[26px] sm:text-[32px] font-bold leading-[1.18] text-tf-ink" data-en={guide.title} data-ar={guide.titleAr || guide.title} id="sg-title">
@@ -52,14 +75,126 @@ const courseJsonLd = JSON.stringify({
         <p class="mt-3 text-[15px] leading-[1.68] text-tf-muted" data-en={guide.summary} data-ar={guide.summaryAr || guide.summary} id="sg-summary">
           {guide.summary}
         </p>
+
+        <!-- Overall Mastery Progress Bar -->
+        <div class="mt-5 pt-4 border-t border-tf-border">
+          <div class="flex items-center justify-between text-[12.5px] mb-1.5">
+            <span class="font-medium text-tf-muted" data-i18n-en="Roadmap progress" data-i18n-ar="تقدّمك في المسار">Roadmap progress</span>
+            <span class="font-mono font-semibold text-tf-accent-text"><span id="guide-done-count">0 / {guide.steps.length}</span> · <span id="guide-done-pct">0%</span></span>
+          </div>
+          <div class="h-2 w-full rounded-full bg-tf-sunken border border-tf-border overflow-hidden">
+            <div id="guide-progress-fill" class="h-full bg-tf-accent transition-all duration-200" style="width: 0%;"></div>
+          </div>
+        </div>
       </div>
 
       <div class="p-6 sm:p-8">
-        <div class="tf-ledger-line !mt-0">
-          <span class="tf-ledger-line__label">Actionable milestones · <span id="guide-done-count">0 / {guide.steps.length}</span></span>
+        <!-- Legend Bar (roadmap.sh inspired) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-tf-border text-[12px] text-tf-muted">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full border-2 border-tf-roadmap-required bg-tf-surface inline-block" aria-hidden="true"></span>
+              <span data-i18n-en="Core required milestone" data-i18n-ar="مرحلة أساسية مطلوبة">Core required milestone</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full border-2 border-dashed border-tf-roadmap-optional bg-tf-surface inline-block" aria-hidden="true"></span>
+              <span data-i18n-en="Recommended / bonus" data-i18n-ar="موصى به / إضافي">Recommended / bonus</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-tf-accent inline-block" aria-hidden="true"></span>
+              <span data-i18n-en="Completed (saved locally)" data-i18n-ar="مكتمل (محفوظ تلقائياً)">Completed (saved locally)</span>
+            </span>
+          </div>
+          <span class="font-mono text-[11.5px] text-tf-subtle" data-i18n-en="Tap any node to expand guidance" data-i18n-ar="اضغط على أي خطوة للتفاصيل">Tap any node to expand guidance</span>
         </div>
 
-        <div id="steps-list" class="space-y-2.5">
+        <!-- View 1: Interactive Node Tree (roadmap.sh + Brilliant UX) -->
+        <div id="tree-view-panel" class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6 items-start">
+          <div class="tf-roadmap-tree">
+            <div class="tf-roadmap-spine" aria-hidden="true"></div>
+            {guide.steps.map((step, i) => {
+              const isRequired = i < requiredCutoff;
+              return (
+                <div
+                  class={`tf-node-card ${isRequired ? 'tf-node-card--required' : 'tf-node-card--optional'} ${i === 0 ? 'is-selected' : ''}`}
+                  data-node-idx={i}
+                >
+                  <span class="tf-node-dot" aria-hidden="true"></span>
+                  <div class="flex items-start justify-between gap-3">
+                    <button
+                      type="button"
+                      class="node-select-btn flex-1 text-start cursor-pointer"
+                      data-select-step={i}
+                    >
+                      <div class="flex flex-wrap items-center gap-2 text-[11.5px]">
+                        <span class="font-mono font-semibold text-tf-brand">
+                          STEP {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span
+                          class={isRequired
+                            ? 'px-2 py-0.5 rounded-full bg-tf-brand-soft text-tf-brand font-medium'
+                            : 'px-2 py-0.5 rounded-full bg-tf-accent-soft text-tf-accent-text font-medium border border-tf-accent-border'}
+                          data-i18n-en={isRequired ? 'Required' : 'Recommended'}
+                          data-i18n-ar={isRequired ? 'أساسي' : 'موصى به'}
+                        >
+                          {isRequired ? 'Required' : 'Recommended'}
+                        </span>
+                      </div>
+                      <p
+                        class="node-text step-text mt-1.5 text-[14.5px] font-medium leading-[1.58] text-tf-ink"
+                        data-en={step}
+                        data-ar={(guide.stepsAr && guide.stepsAr[i]) || step}
+                      >
+                        {step}
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      class="node-toggle-btn shrink-0 w-9 h-9 rounded-lg border border-tf-border bg-tf-surface hover:border-tf-accent flex items-center justify-center text-tf-subtle transition cursor-pointer"
+                      data-toggle-step={i}
+                      aria-label={`Mark step ${i + 1} complete`}
+                      aria-pressed="false"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <!-- Brilliant-Style Active Step Inspector Card -->
+          <aside class="lg:sticky lg:top-6 bg-tf-canvas border border-tf-border rounded-tf-card p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="insp-step-badge" class="tf-serial-chip">STEP 01</span>
+              <span id="insp-req-badge" class="font-mono text-[11.5px] font-semibold text-tf-brand">Required</span>
+            </div>
+            <p id="insp-step-text" class="text-[14.5px] leading-[1.68] text-tf-ink font-medium">
+              {guide.steps[0] || ''}
+            </p>
+            <button
+              type="button"
+              id="insp-complete-btn"
+              class="w-full h-10 rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13.5px] font-semibold transition cursor-pointer"
+            >
+              Mark milestone complete
+            </button>
+            <div class="pt-3 border-t border-tf-border text-[12.5px] text-tf-muted flex items-center justify-between gap-2">
+              <button type="button" id="insp-prev-btn" class="px-2.5 py-1 rounded border border-tf-border bg-tf-surface hover:border-tf-brand cursor-pointer">
+                <span class="tf-arrow" aria-hidden="true">←</span> <span data-i18n-en="Prev" data-i18n-ar="السابق">Prev</span>
+              </button>
+              <button type="button" id="insp-next-btn" class="px-2.5 py-1 rounded border border-tf-border bg-tf-surface hover:border-tf-brand cursor-pointer">
+                <span data-i18n-en="Next" data-i18n-ar="التالي">Next</span> <span class="tf-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- View 2: Classic Compact Checklist -->
+        <div id="steps-list" class="hidden space-y-2.5">
           {guide.steps.map((step, i) => (
             <label class="step-item flex items-start gap-3 p-3.5 rounded-tf-card bg-tf-canvas border border-tf-border cursor-pointer transition" data-step={i}>
               <input type="checkbox" class="step-checkbox mt-1 w-4 h-4 accent-[#0F766E] cursor-pointer" data-step={i} />
@@ -78,8 +213,8 @@ const courseJsonLd = JSON.stringify({
           <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
             {guide.pitfallsEn && guide.pitfallsEn.length > 0 && (
               <div class="p-5 rounded-tf-card bg-tf-signal-soft/70 border border-tf-signal/25">
-                <div class="font-mono text-[12px] font-semibold text-tf-signal" id="sg-pit-head">Common student traps to avoid</div>
-                <ul class="mt-3 space-y-2 text-[13.5px] leading-[1.55] text-tf-ink list-disc ps-4">
+                <div class="font-mono text-[12px] font-semibold text-tf-signal" id="sg-pit-head" data-i18n-en="Common student traps to avoid" data-i18n-ar="أخطاء شائعة يجب تجنّبها">Common student traps to avoid</div>
+                <ul class="mt-3 space-y-2 text-[13.5px] leading-[1.58] text-tf-ink list-disc ps-4">
                   {guide.pitfallsEn.map((p, i) => (
                     <li class="bilingual-li" data-en={p} data-ar={(guide.pitfallsAr && guide.pitfallsAr[i]) || p}>{p}</li>
                   ))}
@@ -88,8 +223,8 @@ const courseJsonLd = JSON.stringify({
             )}
             {guide.unknownUnknownsEn && guide.unknownUnknownsEn.length > 0 && (
               <div class="p-5 rounded-tf-card bg-tf-accent-soft border border-tf-accent-border">
-                <div class="font-mono text-[12px] font-semibold text-tf-accent-text" id="sg-uu-head">Unknown unknowns &amp; insider moves</div>
-                <ul class="mt-3 space-y-2 text-[13.5px] leading-[1.55] text-tf-ink list-disc ps-4">
+                <div class="font-mono text-[12px] font-semibold text-tf-accent-text" id="sg-uu-head" data-i18n-en="Unknown unknowns & insider moves" data-i18n-ar="تفاصيل خفية وملاحظات عملية">Unknown unknowns &amp; insider moves</div>
+                <ul class="mt-3 space-y-2 text-[13.5px] leading-[1.58] text-tf-ink list-disc ps-4">
                   {guide.unknownUnknownsEn.map((u, i) => (
                     <li class="bilingual-li" data-en={u} data-ar={(guide.unknownUnknownsAr && guide.unknownUnknownsAr[i]) || u}>{u}</li>
                   ))}
@@ -101,7 +236,7 @@ const courseJsonLd = JSON.stringify({
 
         {guide.verifiedLinks && guide.verifiedLinks.length > 0 && (
           <div class="mt-8 p-5 rounded-tf-card bg-tf-canvas border border-tf-border">
-            <div class="font-mono text-[12px] font-semibold text-tf-brand mb-3">Verified alive resources referenced by students</div>
+            <div class="font-mono text-[12px] font-semibold text-tf-brand mb-3" data-i18n-en="Verified alive resources referenced by students" data-i18n-ar="موارد ومراجع موثّقة وشغالة">Verified alive resources referenced by students</div>
             <div class="space-y-2">
               {guide.verifiedLinks.map((u) => (
                 <a href={u} target="_blank" rel="noopener noreferrer" class="block font-mono text-[12.5px] text-tf-accent-text hover:underline truncate">
@@ -113,8 +248,12 @@ const courseJsonLd = JSON.stringify({
         )}
 
         <div class="mt-6 pt-5 border-t border-tf-border flex flex-wrap items-center justify-between gap-3">
-          <a href="/" class="text-[13.5px] font-medium text-tf-brand hover:underline">← Back to all workbooks</a>
-          <a href="/blind-spots" class="text-[13px] font-medium text-tf-accent-text hover:underline">Check your 5-Tap Blind-Spot Radar →</a>
+          <a href="/" class="text-[13.5px] font-medium text-tf-brand hover:underline">
+            <span class="tf-arrow" aria-hidden="true">←</span> <span data-i18n-en="Back to all roadmaps" data-i18n-ar="العودة لكل المسارات">Back to all roadmaps</span>
+          </a>
+          <a href="/blind-spots" class="text-[13px] font-medium text-tf-accent-text hover:underline">
+            <span data-i18n-en="Check your 5-Tap Blind-Spot Radar" data-i18n-ar="افحص رادار النقاط العمياء">Check your 5-Tap Blind-Spot Radar</span> <span class="tf-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </article>
@@ -122,22 +261,57 @@ const courseJsonLd = JSON.stringify({
 
   <script type="application/ld+json" set:html={courseJsonLd}></script>
 
-  <script is:inline define:vars={{ guideId: guide.id, totalSteps: guide.steps.length }}>
+  <script is:inline define:vars={{ guideId: guide.id, totalSteps: guide.steps.length, requiredCutoff }}>
     const STORAGE_KEY = 'tf_guides_progress_v1';
     let progress = {};
     try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+
+    let currentLang = 'en';
+    let selectedIdx = 0;
 
     function save() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch {}
     }
 
+    function updateInspector() {
+      const node = document.querySelector(`.tf-node-card[data-node-idx="${selectedIdx}"]`);
+      const textEl = node?.querySelector('.node-text');
+      const txt = textEl ? textEl.getAttribute(currentLang === 'ar' ? 'data-ar' : 'data-en') : '';
+      const arr = Array.isArray(progress[guideId]) ? progress[guideId] : [];
+      const isDone = Boolean(arr[selectedIdx]);
+      const isReq = selectedIdx < requiredCutoff;
+
+      document.getElementById('insp-step-badge').textContent = `STEP ${String(selectedIdx + 1).padStart(2, '0')}`;
+      document.getElementById('insp-req-badge').textContent = currentLang === 'ar'
+        ? (isReq ? 'أساسي' : 'موصى به')
+        : (isReq ? 'Required' : 'Recommended');
+      document.getElementById('insp-step-text').textContent = txt || '';
+
+      const completeBtn = document.getElementById('insp-complete-btn');
+      if (completeBtn) {
+        completeBtn.textContent = isDone
+          ? (currentLang === 'ar' ? '✓ مكتملة (اضغط للتراجع)' : '✓ Completed (tap to undo)')
+          : (currentLang === 'ar' ? 'تحديد الخطوة كمكتملة' : 'Mark milestone complete');
+        completeBtn.className = isDone
+          ? 'w-full h-10 rounded-lg bg-tf-accent text-white text-[13.5px] font-semibold transition cursor-pointer'
+          : 'w-full h-10 rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13.5px] font-semibold transition cursor-pointer';
+      }
+
+      document.querySelectorAll('.tf-node-card').forEach((c) => {
+        c.classList.toggle('is-selected', Number(c.getAttribute('data-node-idx')) === selectedIdx);
+      });
+    }
+
     function refresh() {
       const arr = Array.isArray(progress[guideId]) ? progress[guideId] : [];
       let done = 0;
+      for (let i = 0; i < totalSteps; i++) {
+        if (arr[i]) done++;
+      }
+
       document.querySelectorAll('.step-item').forEach((item) => {
         const idx = Number(item.getAttribute('data-step'));
         const checked = Boolean(arr[idx]);
-        if (checked) done++;
         const cb = item.querySelector('.step-checkbox');
         if (cb) cb.checked = checked;
         item.classList.toggle('bg-tf-accent-soft', checked);
@@ -145,20 +319,84 @@ const courseJsonLd = JSON.stringify({
         item.classList.toggle('bg-tf-canvas', !checked);
         item.classList.toggle('border-tf-border', !checked);
       });
+
+      document.querySelectorAll('.tf-node-card').forEach((card) => {
+        const idx = Number(card.getAttribute('data-node-idx'));
+        const checked = Boolean(arr[idx]);
+        card.classList.toggle('is-done', checked);
+        const btn = card.querySelector('.node-toggle-btn');
+        if (btn) {
+          btn.setAttribute('aria-pressed', String(checked));
+          btn.classList.toggle('bg-tf-accent', checked);
+          btn.classList.toggle('border-tf-accent', checked);
+          btn.classList.toggle('text-white', checked);
+          btn.classList.toggle('bg-tf-surface', !checked);
+          btn.classList.toggle('text-tf-subtle', !checked);
+        }
+      });
+
+      const pct = totalSteps ? Math.round((done / totalSteps) * 100) : 0;
       document.getElementById('guide-done-count').textContent = `${done} / ${totalSteps}`;
+      document.getElementById('guide-done-pct').textContent = `${pct}%`;
+      document.getElementById('guide-progress-fill').style.width = `${pct}%`;
+      updateInspector();
+    }
+
+    function toggleStep(idx, explicitVal) {
+      if (!Array.isArray(progress[guideId])) progress[guideId] = [];
+      progress[guideId][idx] = typeof explicitVal === 'boolean' ? explicitVal : !progress[guideId][idx];
+      save();
+      refresh();
     }
 
     document.querySelectorAll('.step-checkbox').forEach((cb) => {
       cb.addEventListener('change', () => {
-        const idx = Number(cb.getAttribute('data-step'));
-        if (!Array.isArray(progress[guideId])) progress[guideId] = [];
-        progress[guideId][idx] = cb.checked;
-        save();
-        refresh();
+        toggleStep(Number(cb.getAttribute('data-step')), cb.checked);
       });
     });
 
+    document.querySelectorAll('.node-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        toggleStep(Number(btn.getAttribute('data-toggle-step')));
+      });
+    });
+
+    document.querySelectorAll('.node-select-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedIdx = Number(btn.getAttribute('data-select-step'));
+        updateInspector();
+      });
+    });
+
+    document.getElementById('insp-complete-btn')?.addEventListener('click', () => {
+      toggleStep(selectedIdx);
+    });
+    document.getElementById('insp-prev-btn')?.addEventListener('click', () => {
+      if (selectedIdx > 0) { selectedIdx--; updateInspector(); }
+    });
+    document.getElementById('insp-next-btn')?.addEventListener('click', () => {
+      if (selectedIdx < totalSteps - 1) { selectedIdx++; updateInspector(); }
+    });
+
+    const treeBtn = document.getElementById('view-tree-btn');
+    const listBtn = document.getElementById('view-list-btn');
+    const treePanel = document.getElementById('tree-view-panel');
+    const listPanel = document.getElementById('steps-list');
+
+    function setViewMode(mode) {
+      const isTree = mode === 'tree';
+      treePanel?.classList.toggle('hidden', !isTree);
+      listPanel?.classList.toggle('hidden', isTree);
+      if (treeBtn && listBtn) {
+        treeBtn.className = isTree ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer';
+        listBtn.className = !isTree ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer';
+      }
+    }
+    treeBtn?.addEventListener('click', () => setViewMode('tree'));
+    listBtn?.addEventListener('click', () => setViewMode('list'));
+
     function switchGuideLang(lang) {
+      currentLang = lang;
       const root = document.getElementById('guide-article-root');
       if (root) root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
       const titleEl = document.getElementById('sg-title');
@@ -168,12 +406,17 @@ const courseJsonLd = JSON.stringify({
       document.querySelectorAll('.step-text, .bilingual-li').forEach((el) => {
         el.textContent = el.getAttribute(lang === 'ar' ? 'data-ar' : 'data-en');
       });
+      document.querySelectorAll('[data-i18n-en]').forEach((el) => {
+        const val = el.getAttribute(lang === 'ar' ? 'data-i18n-ar' : 'data-i18n-en');
+        if (val) el.textContent = val;
+      });
       const bEn = document.getElementById('sg-en');
       const bAr = document.getElementById('sg-ar');
       if (bEn && bAr) {
-        bEn.className = lang === 'en' ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink';
-        bAr.className = lang === 'ar' ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink';
+        bEn.className = lang === 'en' ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer';
+        bAr.className = lang === 'ar' ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer';
       }
+      updateInspector();
     }
     document.getElementById('sg-en')?.addEventListener('click', () => switchGuideLang('en'));
     document.getElementById('sg-ar')?.addEventListener('click', () => switchGuideLang('ar'));
