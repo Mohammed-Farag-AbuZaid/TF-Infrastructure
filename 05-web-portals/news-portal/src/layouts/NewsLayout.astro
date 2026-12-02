@@ -13,6 +13,7 @@ export interface Props {
   backLabel?: string;
   active?: 'home' | 'browse' | 'deadlines' | 'me';
   noindex?: boolean;
+  fullBleed?: boolean;
   jsonLd?: object;
 }
 
@@ -24,6 +25,7 @@ const {
   backHref,
   backLabel,
   noindex = false,
+  fullBleed = false,
   jsonLd,
 } = Astro.props;
 
@@ -96,93 +98,96 @@ const subNav = [
       {isAr ? 'انتقل إلى المحتوى' : 'Skip to content'}
     </a>
 
-    <div class="tf-nav-wrap" role="banner">
-      <div class="tf-nav-bar">
-        <div class="flex items-center gap-3 min-w-0">
-          <a href={backHref ?? href(lang, '/')} class="flex items-center gap-2.5 min-w-0 shrink-0 group">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="rounded-[7px] shrink-0">
-              <rect width="32" height="32" rx="7" fill="#1B365D" />
-              <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E" />
-              <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
-            </svg>
-            <span class="font-display text-[18px] font-bold leading-none block truncate group-hover:text-tf-brand transition">
-              {backLabel ? (<><span class="tf-arrow" aria-hidden="true">←</span> {backLabel}</>) : 'TF News'}
-            </span>
-          </a>
+    <div class="tf-top-shell" role="banner">
+      <div class="tf-nav-wrap">
+        <div class="tf-nav-bar">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <a href={backHref ?? href(lang, '/')} class="flex items-center gap-2.5 min-w-0 shrink-0 group">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="rounded-[8px] shrink-0">
+                <rect width="32" height="32" rx="7" fill="#0F294A" />
+                <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#059669" />
+                <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
+              </svg>
+              <span class="font-display text-[18px] font-bold leading-none block truncate group-hover:text-tf-interactive transition">
+                {backLabel ? (<><span class="tf-arrow" aria-hidden="true">←</span> {backLabel}</>) : 'TF News'}
+              </span>
+            </a>
 
-          <div data-tf-switcher>
-            <button type="button" data-tf-switcher-btn class="tf-switcher-btn" aria-label={isAr ? 'التبديل بين منصات الاتحاد' : 'Switch TF Unions portal'}>
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.5"/><circle cx="8" cy="3" r="1.5"/><circle cx="13" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="8" cy="13" r="1.5"/><circle cx="13" cy="13" r="1.5"/></svg>
-              <span class="hidden sm:inline">{isAr ? 'المنصات' : 'Apps'}</span>
-            </button>
+            <div data-tf-switcher>
+              <button type="button" data-tf-switcher-btn class="tf-switcher-btn" aria-label={isAr ? 'التبديل بين منصات الاتحاد' : 'Switch TF Unions portal'}>
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.5"/><circle cx="8" cy="3" r="1.5"/><circle cx="13" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="8" cy="13" r="1.5"/><circle cx="13" cy="13" r="1.5"/></svg>
+                <span class="hidden sm:inline">{isAr ? 'المنصات' : 'Apps'}</span>
+              </button>
+            </div>
+
+            <nav class="hidden lg:flex items-center gap-0.5 ms-2" aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
+              {primaryNav.map((link) => (
+                <a
+                  href={link.href}
+                  aria-current={link.active ? 'page' : undefined}
+                  class={
+                    link.active
+                      ? 'px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-tf-interactive bg-tf-interactive-soft whitespace-nowrap'
+                      : 'px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70 transition whitespace-nowrap'
+                  }
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
           </div>
 
-          <nav class="hidden lg:flex items-center gap-0.5 ms-2" aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
-            {primaryNav.map((link) => (
-              <a
-                href={link.href}
-                aria-current={link.active ? 'page' : undefined}
-                class={
-                  link.active
-                    ? 'px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-tf-brand bg-tf-brand-soft whitespace-nowrap'
-                    : 'px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70 transition whitespace-nowrap'
-                }
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-        </div>
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              data-tf-cmd-open
+              class="tf-cmd-trigger"
+              aria-label={isAr ? 'بحث سريع في الاتحاد' : 'Quick search across TF Unions (Ctrl+K)'}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+              <span class="hidden md:inline">{isAr ? 'بحث' : 'Search'}</span>
+              <kbd class="hidden xl:inline-block">Ctrl K</kbd>
+            </button>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            data-tf-cmd-open
-            class="tf-cmd-trigger"
-            aria-label={isAr ? 'بحث سريع في الاتحاد' : 'Quick search across TF Unions (Ctrl+K)'}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-            <span class="hidden md:inline">{isAr ? 'بحث' : 'Search'}</span>
-            <kbd class="hidden xl:inline-block">Ctrl K</kbd>
-          </button>
+            <button type="button" data-tf-theme-toggle class="tf-icon-btn" aria-label={isAr ? 'تبديل المظهر' : 'Toggle color theme'}>
+              <svg class="tf-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg class="tf-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+            </button>
 
-          <button type="button" data-tf-theme-toggle class="tf-icon-btn" aria-label={isAr ? 'تبديل المظهر' : 'Toggle color theme'}>
-            <svg data-icon-moon width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <svg data-icon-sun style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-          </button>
-
-          {altPath && (
             <a
-              href={href(other, altPath)}
+              href={altPath ? href(other, altPath) : href(other, '/')}
               hreflang={other}
               lang={other}
-              class="h-9 px-2.5 inline-flex items-center rounded-lg border border-tf-border bg-tf-surface text-[12.5px] font-medium text-tf-muted hover:text-tf-ink hover:border-tf-brand transition"
-            >{isAr ? 'EN' : 'عربي'}</a>
-          )}
+              class="tf-lang-btn"
+              aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>{isAr ? 'EN' : 'العربية'}</span>
+            </a>
 
-          <div data-tf-sso-slot class="hidden sm:flex items-center gap-2.5">
-            <a
-              href="https://auth.tfunions.com/?redirect_to=https://news.tfunions.com"
-              class="h-9 px-3.5 inline-flex items-center rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition whitespace-nowrap"
-            >{t(lang, 'nav.signin')}</a>
+            <div data-tf-sso-slot class="hidden sm:flex items-center gap-2.5">
+              <a
+                href="https://auth.tfunions.com/?redirect_to=https://news.tfunions.com"
+                class="h-9 px-3.5 inline-flex items-center rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition whitespace-nowrap"
+              >{t(lang, 'nav.signin')}</a>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Contextual News Strip -->
-      <nav class="tf-subnav-strip" aria-label={isAr ? 'أقسام أخبار الاتحاد' : 'News sections'}>
-        {subNav.map((item) => {
-          const on = item.match && (pathname === item.match || pathname === item.match.replace(/\/$/, ''));
-          return (
-            <a href={item.href} class={`tf-subnav-link ${on ? 'is-active' : ''}`}>
-              {item.label}
-            </a>
-          );
-        })}
-      </nav>
+        <nav class="tf-subnav-strip" aria-label={isAr ? 'أقسام أخبار الاتحاد' : 'News sections'}>
+          {subNav.map((item) => {
+            const on = item.match && (pathname === item.match || pathname === item.match.replace(/\/$/, ''));
+            return (
+              <a href={item.href} class={`tf-subnav-link ${on ? 'is-active' : ''}`}>
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
     </div>
 
-    <main id="main" class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 py-7 sm:py-9">
+    <main id="main" class={fullBleed ? 'flex-1 w-full' : 'flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 py-7 sm:py-9'}>
       <slot />
     </main>
 
@@ -228,7 +233,7 @@ const subNav = [
 
     <div id="tf-toast" role="status" aria-live="polite" class="fixed bottom-24 md:bottom-8 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-[80] hidden px-4 py-2.5 rounded-tf-card bg-tf-ink text-tf-canvas text-[13px] font-medium shadow-lg"></div>
 
-    <script src="/js/tf-chrome.js?v=20261202" is:inline defer></script>
+    <script src="/js/tf-chrome.js?v=20261202v3" is:inline defer></script>
     <script>
       import '../scripts/live';
       import '../scripts/star';

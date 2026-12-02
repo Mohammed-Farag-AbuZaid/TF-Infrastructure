@@ -16,13 +16,16 @@ function refreshLabels(root: ParentNode = document) {
     el.dataset.status = l.isOpen ? 'open' : 'upcoming';
     const span = el.querySelector<HTMLElement>('.js-label');
     if (span) {
-      span.textContent = l.text;
       const pillMod = l.tone === 'urgent' || l.tone === 'soon'
         ? 'tf-urgency-pill--soon'
         : l.isOpen
           ? 'tf-urgency-pill--open'
           : '';
+      const dotCls = l.tone === 'urgent' ? 'bg-tf-danger' : l.tone === 'soon' ? 'bg-tf-signal' : l.isOpen ? 'bg-tf-accent' : 'bg-tf-subtle';
       span.className = `js-label tf-urgency-pill ${pillMod} ${TONE_CLASS[l.tone]}`.trim();
+      span.innerHTML = `<span class="w-1.5 h-1.5 rounded-full shrink-0 ${dotCls}" aria-hidden="true"></span><span></span>`;
+      const txtSpan = span.querySelector('span:last-child');
+      if (txtSpan) txtSpan.textContent = l.text;
     }
   });
 }

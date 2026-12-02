@@ -33,57 +33,58 @@ const courseJsonLd = JSON.stringify({
 ---
 <GuidesLayout title={`${guide.title} — TF Guides`} description={guide.summary} backHref="/" backLabel="All roadmaps">
   <main id="guide-article-root" class="max-w-[920px] mx-auto px-4 sm:px-6 mt-7 mb-16">
-    <article class="bg-tf-surface border border-tf-border rounded-tf-card overflow-hidden shadow-[0_1px_2px_rgb(22_26_34/0.04)]">
-      <div class="bg-tf-canvas p-6 sm:p-8 border-b border-tf-border">
+    <article class="bg-tf-surface border border-tf-border rounded-2xl overflow-hidden shadow-md">
+      <!-- High-Contrast Deep Navy Dark Flagship Banner -->
+      <div class="bg-[#0B1220] text-white p-6 sm:p-8 border-b border-white/10">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="tf-serial-chip">№ {guide.serial}</span>
-            <span class="font-mono text-[12px] font-semibold text-tf-accent-text">{guide.category} · {guide.level}</span>
+            <span class="font-mono text-[11.5px] font-semibold px-2.5 py-0.5 rounded-full bg-[#064E3B] border border-[#065F46] text-[#34D399]">№ {guide.serial}</span>
+            <span class="font-mono text-[12px] font-semibold text-[#60A5FA]">{guide.category} · {guide.level}</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
             <!-- roadmap.sh Tree / Checklist View Switcher -->
-            <div class="inline-flex p-0.5 bg-tf-sunken border border-tf-border rounded-lg" role="group" aria-label="View mode">
+            <div class="inline-flex p-0.5 bg-[#131E33] border border-white/15 rounded-lg" role="group" aria-label="View mode">
               <button
                 type="button"
                 id="view-tree-btn"
                 data-i18n-en="Roadmap Tree"
                 data-i18n-ar="خريطة المسار"
-                class="px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border cursor-pointer"
+                class="px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-[#2563EB] text-white cursor-pointer"
               >Roadmap Tree</button>
               <button
                 type="button"
                 id="view-list-btn"
                 data-i18n-en="Checklist"
                 data-i18n-ar="قائمة المهام"
-                class="px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer"
+                class="px-3 py-1 rounded-[6px] text-[12px] font-medium text-slate-300 hover:text-white cursor-pointer"
               >Checklist</button>
             </div>
 
             {guide.titleAr && (
-              <div class="inline-flex p-0.5 bg-tf-sunken border border-tf-border rounded-lg" role="group" aria-label="Language switch">
-                <button type="button" id="sg-en" class="px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border cursor-pointer">English</button>
-                <button type="button" id="sg-ar" class="px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer">العربية</button>
+              <div class="inline-flex p-0.5 bg-[#131E33] border border-white/15 rounded-lg" role="group" aria-label="Language switch">
+                <button type="button" id="sg-en" class="px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-white text-[#0F172A] cursor-pointer">English</button>
+                <button type="button" id="sg-ar" class="px-3 py-1 rounded-[6px] text-[12px] font-medium text-slate-300 hover:text-white cursor-pointer">العربية</button>
               </div>
             )}
           </div>
         </div>
 
-        <h1 class="font-display mt-3 text-[26px] sm:text-[32px] font-bold leading-[1.18] text-tf-ink" data-en={guide.title} data-ar={guide.titleAr || guide.title} id="sg-title">
+        <h1 class="font-display mt-3.5 text-[26px] sm:text-[34px] font-bold leading-[1.16] text-white" data-en={guide.title} data-ar={guide.titleAr || guide.title} id="sg-title">
           {guide.title}
         </h1>
-        <p class="mt-3 text-[15px] leading-[1.68] text-tf-muted" data-en={guide.summary} data-ar={guide.summaryAr || guide.summary} id="sg-summary">
+        <p class="mt-3 text-[15px] leading-[1.68] text-slate-300 max-w-[64ch]" data-en={guide.summary} data-ar={guide.summaryAr || guide.summary} id="sg-summary">
           {guide.summary}
         </p>
 
         <!-- Overall Mastery Progress Bar -->
-        <div class="mt-5 pt-4 border-t border-tf-border">
+        <div class="mt-5 pt-4 border-t border-white/10">
           <div class="flex items-center justify-between text-[12.5px] mb-1.5">
-            <span class="font-medium text-tf-muted" data-i18n-en="Roadmap progress" data-i18n-ar="تقدّمك في المسار">Roadmap progress</span>
-            <span class="font-mono font-semibold text-tf-accent-text"><span id="guide-done-count">0 / {guide.steps.length}</span> · <span id="guide-done-pct">0%</span></span>
+            <span class="font-medium text-slate-300" data-i18n-en="Roadmap progress" data-i18n-ar="تقدّمك في المسار">Roadmap progress</span>
+            <span class="font-mono font-semibold text-[#34D399]"><span id="guide-done-count">0 / {guide.steps.length}</span> · <span id="guide-done-pct">0%</span></span>
           </div>
-          <div class="h-2 w-full rounded-full bg-tf-sunken border border-tf-border overflow-hidden">
-            <div id="guide-progress-fill" class="h-full bg-tf-accent transition-all duration-200" style="width: 0%;"></div>
+          <div class="h-2 w-full rounded-full bg-white/10 border border-white/15 overflow-hidden">
+            <div id="guide-progress-fill" class="h-full bg-[#10B981] transition-all duration-200" style="width: 0%;"></div>
           </div>
         </div>
       </div>
@@ -388,8 +389,8 @@ const courseJsonLd = JSON.stringify({
       treePanel?.classList.toggle('hidden', !isTree);
       listPanel?.classList.toggle('hidden', isTree);
       if (treeBtn && listBtn) {
-        treeBtn.className = isTree ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer';
-        listBtn.className = !isTree ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer';
+        treeBtn.className = isTree ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-[#2563EB] text-white cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-slate-300 hover:text-white cursor-pointer';
+        listBtn.className = !isTree ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-[#2563EB] text-white cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-slate-300 hover:text-white cursor-pointer';
       }
     }
     treeBtn?.addEventListener('click', () => setViewMode('tree'));
@@ -413,8 +414,8 @@ const courseJsonLd = JSON.stringify({
       const bEn = document.getElementById('sg-en');
       const bAr = document.getElementById('sg-ar');
       if (bEn && bAr) {
-        bEn.className = lang === 'en' ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer';
-        bAr.className = lang === 'ar' ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer';
+        bEn.className = lang === 'en' ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-white text-[#0F172A] cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-slate-300 hover:text-white cursor-pointer';
+        bAr.className = lang === 'ar' ? 'px-3 py-1 rounded-[6px] text-[12px] font-semibold bg-white text-[#0F172A] cursor-pointer' : 'px-3 py-1 rounded-[6px] text-[12px] font-medium text-slate-300 hover:text-white cursor-pointer';
       }
       updateInspector();
     }

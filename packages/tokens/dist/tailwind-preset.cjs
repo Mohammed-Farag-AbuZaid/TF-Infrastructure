@@ -1,4 +1,4 @@
-// GENERATED FILE — DO NOT EDIT DIRECTLY. Source: packages/tokens/tokens.json (2.1.0)
+// GENERATED FILE — DO NOT EDIT DIRECTLY. Source: packages/tokens/tokens.json (3.0.0)
 module.exports = {
   theme: {
     extend: {
@@ -6,7 +6,10 @@ module.exports = {
         tf: {
           canvas: 'var(--tf-canvas)',
           surface: 'var(--tf-surface)',
+          band: 'var(--tf-surface-band)',
           sunken: 'var(--tf-surface-sunken)',
+          'dark-band': 'var(--tf-surface-dark)',
+          'dark-card': 'var(--tf-surface-dark-card)',
           border: 'var(--tf-border)',
           'border-strong': 'var(--tf-border-strong)',
           ink: 'var(--tf-text)',
@@ -15,12 +18,17 @@ module.exports = {
           brand: 'var(--tf-brand)',
           'brand-hover': 'var(--tf-brand-hover)',
           'brand-soft': 'var(--tf-brand-soft)',
+          interactive: 'var(--tf-interactive)',
+          'interactive-hover': 'var(--tf-interactive-hover)',
+          'interactive-soft': 'var(--tf-interactive-soft)',
+          'interactive-border': 'var(--tf-interactive-border)',
           accent: 'var(--tf-accent)',
           'accent-text': 'var(--tf-accent-text)',
           'accent-soft': 'var(--tf-accent-soft)',
           'accent-border': 'var(--tf-accent-border)',
           signal: 'var(--tf-signal)',
           'signal-soft': 'var(--tf-signal-soft)',
+          'signal-border': 'var(--tf-signal-border)',
           danger: 'var(--tf-danger)',
           'danger-soft': 'var(--tf-danger-soft)',
           'roadmap-required': 'var(--tf-roadmap-required)',
@@ -37,8 +45,8 @@ module.exports = {
         'arabic-display': ['"Readex Pro"', '"IBM Plex Sans Arabic"', 'sans-serif'],
       },
       borderRadius: {
-        'tf-input': '6px',
-        'tf-card': '10px',
+        'tf-input': '8px',
+        'tf-card': '14px',
         'tf-pill': '999px',
       },
       transitionTimingFunction: {

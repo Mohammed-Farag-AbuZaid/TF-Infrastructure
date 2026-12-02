@@ -10,6 +10,7 @@ export interface Props {
   lang?: 'en' | 'ar';
   altPath?: string;
   noindex?: boolean;
+  fullBleed?: boolean;
 }
 
 const {
@@ -20,9 +21,13 @@ const {
   lang = 'en',
   altPath,
   noindex = false,
+  fullBleed = false,
 } = Astro.props;
 
 const isAr = lang === 'ar';
+const langToggleHref = isAr
+  ? (altPath || '/')
+  : (altPath ? (altPath === '/' ? '/ar/' : `/ar${altPath}`) : '/ar/');
 
 const orgJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -106,7 +111,7 @@ const faviconSvg = encodeURIComponent(
     <meta property="og:image" content="https://www.tfunions.com/og-card.svg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://www.tfunions.com/og-card.svg" />
-    <meta name="theme-color" content="#F3F2EE" />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/svg+xml" href={`data:image/svg+xml,${faviconSvg}`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -134,143 +139,146 @@ const faviconSvg = encodeURIComponent(
       }
     </style>
   </head>
-  <body class="min-h-screen bg-tf-canvas text-tf-ink antialiased selection:bg-[#1B365D]/15 selection:text-tf-ink flex flex-col">
-    <!-- Unified Inline Canvas Navigation -->
-    <div class="tf-nav-wrap" role="banner">
-      <div class="tf-nav-bar">
-        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-          <a href={backLabel ? backHref : (isAr ? '/ar/' : '/')} class="flex items-center gap-2.5 group shrink-0">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0 rounded-[7px]">
-              <rect width="32" height="32" rx="7" fill="#1B365D" />
-              <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E" />
-              <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
-            </svg>
-            <div class="flex flex-col">
-              {backLabel ? (
-                <span class="font-display text-[17px] font-semibold tracking-[-0.02em] text-tf-ink group-hover:text-tf-brand transition leading-tight">
-                  <span class="tf-arrow" aria-hidden="true">←</span> {backLabel}
-                </span>
-              ) : (
-                <span class="font-display text-[18px] font-bold tracking-[-0.025em] text-tf-ink leading-none">
-                  TF Unions
-                </span>
-              )}
-            </div>
-          </a>
+  <body class="min-h-screen bg-tf-canvas text-tf-ink antialiased selection:bg-[#2563EB]/15 selection:text-tf-ink flex flex-col">
+    <!-- Sticky Translucent Top Chrome -->
+    <div class="tf-top-shell" role="banner">
+      <div class="tf-nav-wrap">
+        <div class="tf-nav-bar">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <a href={backLabel ? backHref : (isAr ? '/ar/' : '/')} class="flex items-center gap-2.5 group shrink-0">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0 rounded-[8px]">
+                <rect width="32" height="32" rx="7" fill="#0F294A" />
+                <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#059669" />
+                <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
+              </svg>
+              <div class="flex flex-col">
+                {backLabel ? (
+                  <span class="font-display text-[17px] font-semibold tracking-[-0.02em] text-tf-ink group-hover:text-tf-interactive transition leading-tight">
+                    <span class="tf-arrow" aria-hidden="true">←</span> {backLabel}
+                  </span>
+                ) : (
+                  <span class="font-display text-[18px] font-bold tracking-[-0.025em] text-tf-ink leading-none">
+                    TF Unions
+                  </span>
+                )}
+              </div>
+            </a>
 
-          <div data-tf-switcher>
-            <button type="button" data-tf-switcher-btn class="tf-switcher-btn" aria-label={isAr ? 'التبديل بين منصات الاتحاد' : 'Switch TF Unions portal'}>
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.5"/><circle cx="8" cy="3" r="1.5"/><circle cx="13" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="8" cy="13" r="1.5"/><circle cx="13" cy="13" r="1.5"/></svg>
-              <span class="hidden sm:inline">{isAr ? 'المنصات' : 'Apps'}</span>
-            </button>
+            <div data-tf-switcher>
+              <button type="button" data-tf-switcher-btn class="tf-switcher-btn" aria-label={isAr ? 'التبديل بين منصات الاتحاد' : 'Switch TF Unions portal'}>
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.5"/><circle cx="8" cy="3" r="1.5"/><circle cx="13" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="8" cy="13" r="1.5"/><circle cx="13" cy="13" r="1.5"/></svg>
+                <span class="hidden sm:inline">{isAr ? 'المنصات' : 'Apps'}</span>
+              </button>
+            </div>
+
+            <nav class="hidden lg:flex items-center gap-0.5 ms-2" aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
+              {primaryNav.map((link) => {
+                const isActive =
+                  (link.id === 'desk' && pathname === '/desk') ||
+                  (link.id === 'union' && unionRoutes.has(pathname));
+                return (
+                  <a
+                    href={link.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    class={
+                      isActive
+                        ? 'px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-tf-interactive bg-tf-interactive-soft whitespace-nowrap'
+                        : 'px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70 transition whitespace-nowrap'
+                    }
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
+            </nav>
           </div>
 
-          <nav class="hidden lg:flex items-center gap-0.5 ms-2" aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
-            {primaryNav.map((link) => {
-              const isActive =
-                (link.id === 'desk' && pathname === '/desk') ||
-                (link.id === 'union' && unionRoutes.has(pathname));
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              data-tf-cmd-open
+              class="tf-cmd-trigger"
+              aria-label={isAr ? 'بحث سريع في الاتحاد' : 'Quick search across TF Unions (Ctrl+K)'}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+              <span class="hidden md:inline">{isAr ? 'بحث' : 'Search'}</span>
+              <kbd class="hidden xl:inline-block">Ctrl K</kbd>
+            </button>
+
+            <button type="button" data-tf-theme-toggle class="tf-icon-btn" aria-label={isAr ? 'تبديل المظهر' : 'Toggle color theme'}>
+              <svg class="tf-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg class="tf-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+            </button>
+
+            <a
+              href={langToggleHref}
+              hreflang={isAr ? 'en' : 'ar'}
+              class="tf-lang-btn"
+              aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>{isAr ? 'EN' : 'العربية'}</span>
+            </a>
+
+            <div id="sso-nav-slot" data-tf-sso-slot class="hidden sm:flex items-center gap-2.5">
+              <a
+                href="https://auth.tfunions.com/?redirect_to=https://www.tfunions.com"
+                class="inline-flex items-center justify-center h-9 px-3.5 rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition whitespace-nowrap"
+              >
+                {isAr ? 'تسجيل الدخول' : 'Sign in'}
+              </a>
+            </div>
+
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mobile-nav-drawer"
+              aria-label={isAr ? 'فتح قائمة التنقل' : 'Toggle navigation menu'}
+              class="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-tf-surface border border-tf-border text-tf-ink hover:border-tf-interactive transition"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Unified Mobile / Tablet Navigation Drawer -->
+        <div id="mobile-nav-drawer" class="hidden lg:hidden mb-3 rounded-xl border border-tf-border bg-tf-surface p-3 space-y-2 shadow-[0_4px_12px_rgba(15,23,42,0.08)]">
+          <div class="grid grid-cols-2 gap-1">
+            {drawerLinks.map((link) => {
+              const isActive = pathname === link.href;
               return (
                 <a
                   href={link.href}
                   aria-current={isActive ? 'page' : undefined}
                   class={
                     isActive
-                      ? 'px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-tf-brand bg-tf-brand-soft'
-                      : 'px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70 transition whitespace-nowrap'
+                      ? 'block px-3 py-2 rounded-lg text-[13px] font-semibold text-tf-interactive bg-tf-interactive-soft border border-tf-interactive-border'
+                      : 'block px-3 py-2 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70'
                   }
                 >
                   {link.label}
                 </a>
               );
             })}
-          </nav>
-        </div>
-
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button
-            type="button"
-            data-tf-cmd-open
-            class="tf-cmd-trigger"
-            aria-label={isAr ? 'بحث سريع في الاتحاد' : 'Quick search across TF Unions (Ctrl+K)'}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-            <span class="hidden md:inline">{isAr ? 'بحث' : 'Search'}</span>
-            <kbd class="hidden xl:inline-block">Ctrl K</kbd>
-          </button>
-
-          <button type="button" data-tf-theme-toggle class="tf-icon-btn" aria-label={isAr ? 'تبديل المظهر' : 'Toggle color theme'}>
-            <svg data-icon-moon width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <svg data-icon-sun style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-          </button>
-
-          <a
-            href={isAr ? '/' : '/ar/'}
-            hreflang={isAr ? 'en' : 'ar'}
-            class="h-8 sm:h-9 px-2 sm:px-2.5 inline-flex items-center rounded-lg border border-tf-border bg-tf-surface text-[12px] sm:text-[12.5px] font-medium text-tf-muted hover:text-tf-ink hover:border-tf-brand transition"
-          >
-            {isAr ? 'EN' : 'عربي'}
-          </a>
-
-          <div id="sso-nav-slot" data-tf-sso-slot class="hidden sm:flex items-center gap-2.5">
-            <a
-              href="https://auth.tfunions.com/?redirect_to=https://www.tfunions.com"
-              class="inline-flex items-center justify-center h-9 px-3.5 rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition whitespace-nowrap"
-            >
+          </div>
+          <div class="pt-2.5 border-t border-tf-border grid grid-cols-2 gap-2 text-[13px]">
+            <a href="https://auth.tfunions.com/?redirect_to=https://www.tfunions.com" class="px-3 py-2 rounded-lg bg-tf-band border border-tf-border text-center font-medium text-tf-ink">
               {isAr ? 'تسجيل الدخول' : 'Sign in'}
             </a>
+            <a href="https://auth.tfunions.com/?mode=register&redirect_to=https://www.tfunions.com" class="px-3 py-2 rounded-lg bg-tf-interactive text-center font-medium text-white">
+              {isAr ? 'إنشاء حساب' : 'Create account'}
+            </a>
           </div>
-
-          <button
-            id="mobile-menu-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="mobile-nav-drawer"
-            aria-label={isAr ? 'فتح قائمة التنقل' : 'Toggle navigation menu'}
-            class="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-tf-surface border border-tf-border text-tf-ink hover:border-tf-brand transition"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="7" x2="20" y2="7" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="17" x2="20" y2="17" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Unified Mobile / Tablet Navigation Drawer -->
-      <div id="mobile-nav-drawer" class="hidden lg:hidden mt-2 rounded-xl border border-tf-border bg-tf-surface p-3 space-y-2 shadow-[0_4px_12px_rgba(22,26,34,0.06)]">
-        <div class="grid grid-cols-2 gap-1">
-          {drawerLinks.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <a
-                href={link.href}
-                aria-current={isActive ? 'page' : undefined}
-                class={
-                  isActive
-                    ? 'block px-3 py-2 rounded-lg text-[13px] font-semibold text-tf-brand bg-tf-brand-soft border border-tf-border'
-                    : 'block px-3 py-2 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70'
-                }
-              >
-                {link.label}
-              </a>
-            );
-          })}
-        </div>
-        <div class="pt-2.5 border-t border-tf-border grid grid-cols-2 gap-2 text-[13px]">
-          <a href="https://auth.tfunions.com/?redirect_to=https://www.tfunions.com" class="px-3 py-2 rounded-lg bg-tf-canvas border border-tf-border text-center font-medium text-tf-ink">
-            {isAr ? 'تسجيل الدخول' : 'Sign in'}
-          </a>
-          <a href="https://auth.tfunions.com/?mode=register&redirect_to=https://www.tfunions.com" class="px-3 py-2 rounded-lg bg-tf-brand text-center font-medium text-white">
-            {isAr ? 'إنشاء حساب' : 'Create account'}
-          </a>
         </div>
       </div>
     </div>
 
-    <!-- Warm Alabaster Canvas Container -->
-    <main class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 pb-20">
+    <main class={fullBleed ? 'flex-1 w-full' : 'flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 pb-20'}>
       <slot />
     </main>
 
@@ -371,7 +379,7 @@ const faviconSvg = encodeURIComponent(
       </a>
     </nav>
 
-    <script src="/js/tf-chrome.js?v=20261202" defer></script>
+    <script src="/js/tf-chrome.js?v=20261202v3" defer></script>
 
     <script is:inline>
       (function () {

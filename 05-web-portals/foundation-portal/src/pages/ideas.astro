@@ -1,51 +1,57 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Ideas Backlog" backLabel="Home" backHref="/">
-  <section class="mt-8 bg-tf-surface border border-tf-border rounded-tf-card overflow-hidden shadow-[0_1px_2px_rgba(22,26,34,0.04)] max-w-[920px]">
-    <div class="p-6 sm:p-7 border-b border-tf-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<BaseLayout title="Ideas Backlog" backLabel="Home" backHref="/" fullBleed={true}>
+  <section class="tf-band-white py-10">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div>
         <div data-tf-copy="ideas.eyebrow" class="inline-block ps-2.5 border-s-2 border-tf-accent text-[13px] font-medium text-tf-muted">
           Community engineering backlog
         </div>
-        <h1 data-tf-copy="ideas.headline" class="font-display mt-2 text-[28px] sm:text-[32px] font-bold text-tf-ink tracking-[-0.02em]">
+        <h1 data-tf-copy="ideas.headline" class="font-display mt-2 text-[30px] sm:text-[36px] font-bold text-tf-ink tracking-[-0.025em]">
           Student Idea Incubator
         </h1>
-        <p data-tf-copy="ideas.subtitle" class="text-[14px] text-tf-muted mt-1">
-          Browse and vote on open-source student tools, scholarship filters, and study resources.
+        <p data-tf-copy="ideas.subtitle" class="text-[14.5px] text-tf-muted mt-1.5 max-w-[60ch]">
+          Browse and pitch open-source student utilities, scholarship filters, and study resources built by volunteers.
         </p>
       </div>
       <div class="flex items-center gap-2.5 shrink-0">
-        <span id="ideas-count" class="font-mono text-[12px] font-medium text-tf-accent-text bg-tf-accent-soft border border-tf-accent-border px-3 py-1.5 rounded-lg">
+        <span id="ideas-count" class="font-mono text-[12px] font-semibold text-tf-accent-text bg-tf-accent-soft border border-tf-accent-border px-3 py-1.5 rounded-lg">
           0 proposals
         </span>
         <a
           data-tf-copy="ideas.cta_propose"
           href="/ideas-submit"
-          class="h-9 px-4 inline-flex items-center gap-1.5 rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition"
+          class="h-10 px-4 inline-flex items-center gap-1.5 rounded-xl bg-tf-interactive hover:bg-tf-interactive-hover text-white text-[13px] font-semibold transition"
         >
           <span>Propose an idea</span> <span class="tf-arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
+  </section>
 
-    <div class="px-6 py-3 bg-tf-sunken border-b border-tf-border flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap gap-1" id="idea-filters">
-        <button type="button" data-status="all" class="idea-filter active px-3 py-1.5 rounded-lg text-[12px] font-medium bg-tf-surface text-tf-ink border border-tf-border shadow-[0_1px_1px_rgba(22,26,34,0.04)] transition">All</button>
-        <button type="button" data-status="open" class="idea-filter px-3 py-1.5 rounded-lg text-[12px] font-medium text-tf-muted hover:text-tf-ink border border-transparent transition">Open</button>
-        <button type="button" data-status="planned" class="idea-filter px-3 py-1.5 rounded-lg text-[12px] font-medium text-tf-muted hover:text-tf-ink border border-transparent transition">Planned</button>
+  <section class="tf-band-tinted py-8 sm:py-12">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+      <div class="tf-bento-card bg-tf-surface max-w-[960px]">
+        <div class="px-5 sm:px-6 py-3.5 bg-tf-sunken border-b border-tf-border flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1" id="idea-filters">
+            <button type="button" data-status="all" class="idea-filter active px-3 py-1.5 rounded-lg text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border shadow-sm transition cursor-pointer">All</button>
+            <button type="button" data-status="open" class="idea-filter px-3 py-1.5 rounded-lg text-[12px] font-medium text-tf-muted hover:text-tf-ink border border-transparent transition cursor-pointer">Open</button>
+            <button type="button" data-status="planned" class="idea-filter px-3 py-1.5 rounded-lg text-[12px] font-medium text-tf-muted hover:text-tf-ink border border-transparent transition cursor-pointer">Planned</button>
+          </div>
+          <input
+            id="idea-search"
+            data-tf-copy="ideas.search_placeholder"
+            type="search"
+            placeholder="Filter proposals..."
+            class="w-full sm:w-56 h-8 px-3 rounded-lg bg-tf-surface border border-tf-border text-[12.5px] text-tf-ink placeholder-tf-subtle focus:border-tf-interactive focus:outline-none"
+          />
+        </div>
+
+        <div class="divide-y divide-tf-border" id="ideas-list">
+          <div class="p-10 text-center text-[14px] text-tf-subtle">Loading proposals...</div>
+        </div>
       </div>
-      <input
-        id="idea-search"
-        data-tf-copy="ideas.search_placeholder"
-        type="search"
-        placeholder="Filter proposals..."
-        class="w-full sm:w-56 h-8 px-3 rounded-lg bg-tf-surface border border-tf-border text-[12.5px] text-tf-ink placeholder-tf-subtle focus:border-tf-brand focus:outline-none"
-      />
-    </div>
-
-    <div class="divide-y divide-tf-sunken" id="ideas-list">
-      <div class="p-10 text-center text-[14px] text-tf-subtle">Loading proposals...</div>
     </div>
   </section>
 
@@ -103,7 +109,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                  <div class="tf-empty-card__title">No proposals match "${esc(searchTerm || statusFilter)}"</div>
                  <p class="tf-empty-card__desc">Clear your filter or turn this idea into a live community proposal.</p>
                  <div class="tf-empty-card__actions">
-                   <a href="/ideas-submit" class="h-9 px-4 inline-flex items-center rounded-lg bg-tf-brand text-white text-[13px] font-medium">Propose an idea →</a>
+                   <a href="/ideas-submit" class="h-9 px-4 inline-flex items-center rounded-lg bg-tf-interactive text-white text-[13px] font-medium">Propose an idea →</a>
                  </div>
                </div>
              </div>`
@@ -113,14 +119,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                  <p class="tf-empty-card__desc">No public proposals are queued in this filter yet. Pick a starter prompt below to pre-fill a proposal in seconds, or pitch your own tool or study roadmap.</p>
                  <div class="mt-4 flex flex-wrap justify-center gap-2">
                    ${starterPrompts.map((sp) => `
-                     <a href="/ideas-submit?preset=${encodeURIComponent(sp.title)}&desc=${encodeURIComponent(sp.desc)}" class="px-3 py-1.5 rounded-full bg-tf-surface border border-tf-border hover:border-tf-brand text-[12px] font-medium text-tf-ink transition">
+                     <a href="/ideas-submit?preset=${encodeURIComponent(sp.title)}&desc=${encodeURIComponent(sp.desc)}" class="px-3 py-1.5 rounded-full bg-tf-surface border border-tf-border hover:border-tf-interactive text-[12px] font-medium text-tf-ink transition">
                        + ${esc(sp.title)}
                      </a>
                    `).join('')}
                  </div>
                  <div class="tf-empty-card__actions">
-                   <a href="/ideas-submit" class="h-9 px-4 inline-flex items-center rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition">Propose an idea →</a>
-                   <a href="/volunteer" class="h-9 px-4 inline-flex items-center rounded-lg bg-tf-surface border border-tf-border hover:border-tf-brand text-tf-ink text-[13px] font-medium transition">Volunteer to build</a>
+                   <a href="/ideas-submit" class="h-9 px-4 inline-flex items-center rounded-lg bg-tf-interactive hover:bg-tf-interactive-hover text-white text-[13px] font-medium transition">Propose an idea →</a>
+                   <a href="/volunteer" class="h-9 px-4 inline-flex items-center rounded-lg bg-tf-surface border border-tf-border hover:border-tf-interactive text-tf-ink text-[13px] font-medium transition">Volunteer to build</a>
                  </div>
                </div>
              </div>`;
@@ -130,7 +136,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       listEl.innerHTML = filtered
         .map((item) => {
           const st = String(item.status || 'open').toLowerCase();
-          const dotColor = st.includes('plan') || st.includes('ship') ? 'bg-tf-accent' : 'bg-tf-brand';
+          const dotColor = st.includes('plan') || st.includes('ship') ? 'bg-tf-accent' : 'bg-tf-interactive';
           return `
             <div class="tf-triage-row p-5 sm:p-6 flex items-start justify-between gap-4">
               <div class="min-w-0">
@@ -167,9 +173,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     document.querySelectorAll('.idea-filter').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.idea-filter').forEach((b) => {
-          b.className = 'idea-filter px-3 py-1.5 rounded-lg text-[12px] font-medium text-tf-muted hover:text-tf-ink border border-transparent transition';
+          b.className = 'idea-filter px-3 py-1.5 rounded-lg text-[12px] font-medium text-tf-muted hover:text-tf-ink border border-transparent transition cursor-pointer';
         });
-        btn.className = 'idea-filter active px-3 py-1.5 rounded-lg text-[12px] font-medium bg-tf-surface text-tf-ink border border-tf-border shadow-[0_1px_1px_rgba(22,26,34,0.04)] transition';
+        btn.className = 'idea-filter active px-3 py-1.5 rounded-lg text-[12px] font-semibold bg-tf-surface text-tf-ink border border-tf-border shadow-sm transition cursor-pointer';
         statusFilter = btn.getAttribute('data-status') || 'all';
         renderList();
       });

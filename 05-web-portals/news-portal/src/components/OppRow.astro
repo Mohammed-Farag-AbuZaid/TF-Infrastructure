@@ -51,7 +51,10 @@ const pillModifier = label.tone === 'urgent' || label.tone === 'soon'
     </a>
 
     <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
-      <span class={`js-label tf-urgency-pill ${pillModifier} ${TONE_CLASS[label.tone]}`}>{label.text}</span>
+      <span class={`js-label tf-urgency-pill ${pillModifier} ${TONE_CLASS[label.tone]}`}>
+        <span class={`w-1.5 h-1.5 rounded-full shrink-0 ${label.tone === 'urgent' ? 'bg-tf-danger' : label.tone === 'soon' ? 'bg-tf-signal' : label.isOpen ? 'bg-tf-accent' : 'bg-tf-subtle'}`} aria-hidden="true"></span>
+        <span>{label.text}</span>
+      </span>
       <button
         type="button"
         data-star={o.id}

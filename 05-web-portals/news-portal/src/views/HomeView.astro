@@ -1,24 +1,31 @@
 ---
 import NewsLayout from '../layouts/NewsLayout.astro';
 import { opportunities, universities, programs, SECTIONS } from '../lib/data';
-import { isOpenAt } from '../lib/dates';
+import { isOpenAt, deadlineKey } from '../lib/dates';
 import { t, href, SECTION_TITLES_AR, type Lang } from '../lib/i18n';
 
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
+const isAr = lang === 'ar';
 const now = new Date();
 const openBy: Record<string, number> = {};
 for (const o of opportunities) if (isOpenAt(o, now)) openBy[o.section] = (openBy[o.section] ?? 0) + 1;
 const dates = JSON.stringify(opportunities.map((o) => ({ s: o.section, st: o.startDate, dl: o.deadline })));
 
+const urgentSpotlight = opportunities
+  .filter((o) => o && o.title && !/\?\?/.test(o.title) && isOpenAt(o, now))
+  .sort((a, b) => deadlineKey(a) - deadlineKey(b))
+  .slice(0, 3);
+
 const cards = [
-  { n: '01', path: '/study', title: t(lang, 'home.card.study'), d: t(lang, 'home.card.study.d'), section: 'study' },
-  { n: '02', path: '/directories', title: t(lang, 'home.card.dir'), d: t(lang, 'home.card.dir.d'), section: '' },
-  { n: '03', path: '/bulletins', title: t(lang, 'home.card.bull'), d: t(lang, 'home.card.bull.d'), section: '' },
-  { n: '04', path: '/study/universities', title: t(lang, 'home.card.uni'), d: t(lang, 'home.card.uni.d'), section: '' },
+  { n: '01', path: '/study', title: t(lang, 'home.card.study'), d: t(lang, 'home.card.study.d'), section: 'study', tone: 'blue' },
+  { n: '02', path: '/directories', title: t(lang, 'home.card.dir'), d: t(lang, 'home.card.dir.d'), section: '', tone: 'emerald' },
+  { n: '03', path: '/bulletins', title: t(lang, 'home.card.bull'), d: t(lang, 'home.card.bull.d'), section: '', tone: 'amber' },
+  { n: '04', path: '/study/universities', title: t(lang, 'home.card.uni'), d: t(lang, 'home.card.uni.d'), section: '', tone: 'blue' },
 ];
+
 const totalOpen = Object.values(openBy).reduce((a, b) => a + b, 0);
-const pk = `news_home${lang === 'ar' ? '_ar' : ''}`;
+const pk = `news_home${isAr ? '_ar' : ''}`;
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -32,101 +39,149 @@ const ld = {
   },
 };
 ---
-<NewsLayout title={`TF News — ${t(lang, 'home.title')}`} description={t(lang, 'home.subtitle')} lang={lang} altPath="/" active="home" jsonLd={ld}>
-  <section class="max-w-[760px]">
-    <div class="tf-ledger-line !mt-0 !mb-4">
-      <span class="tf-ledger-line__label">TF News</span>
-    </div>
-    <h1 data-tf-copy={`${pk}.headline`} class="font-display text-[clamp(2.25rem,5vw,3.75rem)] font-bold leading-[1.05] tracking-[-0.03em]">{t(lang, 'home.title')}</h1>
-    <p data-tf-copy={`${pk}.subtitle`} class="mt-4 text-[17px] leading-[1.65] text-tf-muted max-w-[60ch]">{t(lang, 'home.subtitle')}</p>
-
-    <form action={href(lang, '/search')} method="get" role="search" class="mt-7 flex gap-2">
-      <label for="home-q" class="sr-only">{t(lang, 'home.search')}</label>
-      <input
-        id="home-q"
-        data-tf-copy={`${pk}.search_placeholder`}
-        name="q"
-        type="search"
-        placeholder={t(lang, 'home.search')}
-        class="flex-1 min-w-0 h-12 px-4 rounded-tf-card bg-tf-surface border border-tf-border text-[16px] placeholder-tf-subtle focus:border-tf-brand focus:outline-none"
-      />
-      <button data-tf-copy={`${pk}.search_btn`} type="submit" class="h-12 px-5 rounded-tf-card bg-tf-brand hover:bg-tf-brand-hover text-white text-[14px] font-semibold transition">{t(lang, 'search.title')}</button>
-    </form>
-
-    <p data-open-wrap class="mt-4 flex flex-wrap items-center gap-2 text-[13px] text-tf-muted">
-      <span class="tf-serial-chip"><span data-open-count="__all">{totalOpen}</span> {t(lang, 'home.open')}</span>
-      <a href={href(lang, '/calendar')} class="h-8 px-3 inline-flex items-center gap-1 rounded-tf-pill bg-tf-accent-soft border border-tf-accent-border hover:border-tf-brand text-[12.5px] font-semibold text-tf-accent-text transition">
-        <span>{lang === 'ar' ? 'تقويم الاستعداد للمنح (40 برنامجاً)' : '12-Month Prep Calendar (40 programs)'}</span>
-        <span class="tf-arrow" aria-hidden="true">→</span>
-      </a>
-      <a href="https://guides.tfunions.com/ask" class="h-8 px-3 inline-flex items-center gap-1 rounded-tf-pill bg-tf-surface border border-tf-border hover:border-tf-brand text-[12.5px] font-semibold text-tf-brand transition">
-        <span>{lang === 'ar' ? 'اسأل المستشار الذكي (عربي / إنجليزي)' : 'Ask Bilingual AI Advisor'}</span>
-        <span class="tf-arrow" aria-hidden="true">→</span>
-      </a>
-    </p>
-  </section>
-
-  <section class="mt-10 bg-tf-surface border border-tf-border rounded-tf-card divide-y divide-tf-border" aria-label="Core Intelligence Tools">
-    {cards.map((c, idx) => (
-      <a href={href(lang, c.path)} class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 hover:bg-tf-sunken/40 transition">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2.5">
-            <span class="tf-serial-chip">№ {c.n}</span>
-            {c.section && (
-              <span data-open-wrap class="text-[12.5px] text-tf-muted"><span data-open-count={c.section} class="font-mono font-semibold text-tf-accent-text">{openBy[c.section] ?? 0}</span> {t(lang, 'home.open')}</span>
-            )}
-          </div>
-          <h2 data-tf-copy={`${pk}.card_${idx}_title`} class="font-display text-[20px] font-semibold mt-2 leading-snug group-hover:text-tf-brand transition">{c.title}</h2>
-          <p data-tf-copy={`${pk}.card_${idx}_desc`} class="mt-1 text-[14px] leading-[1.55] text-tf-muted max-w-[66ch]">{c.d}</p>
+<NewsLayout title={`TF News — ${t(lang, 'home.title')}`} description={t(lang, 'home.subtitle')} lang={lang} altPath="/" active="home" fullBleed={true} jsonLd={ld}>
+  <!-- BAND 1 (#FFFFFF): Search Hero + Category Chips -->
+  <section class="tf-band-white py-10 sm:py-12">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+      <div class="max-w-[800px]">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tf-signal-soft border border-tf-signal-border text-[12px] font-semibold text-tf-signal">
+          <span class="w-1.5 h-1.5 rounded-full bg-tf-accent" aria-hidden="true"></span>
+          <span>TF News · {isAr ? 'رادار المنح والقبول الجامعي' : 'Verified Admissions & Deadlines'}</span>
         </div>
-        <span class="shrink-0 text-[13px] font-semibold text-tf-brand">{lang === 'ar' ? 'افتح القسم' : 'Explore'} <span class="tf-arrow" aria-hidden="true">→</span></span>
-      </a>
-    ))}
-    <a href={href(lang, '/calendar')} class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 hover:bg-tf-sunken/40 transition">
-      <div class="min-w-0">
-        <span class="tf-serial-chip">№ 05</span>
-        <h2 class="font-display text-[20px] font-semibold mt-2 leading-snug group-hover:text-tf-brand transition">
-          {lang === 'ar' ? 'التقويم التنبؤي للاستعداد للمنح' : 'Predictive 12-Month Prep Calendar'}
-        </h2>
-        <p class="mt-1 text-[14px] leading-[1.55] text-tf-muted max-w-[66ch]">
-          {lang === 'ar'
-            ? 'اعرف متى تبدأ تجهيز الأيلتس والمقالات قبل فتح باب التقديم الرسمي بـ 40 برنامجاً سنوياً.'
-            : 'See when preparation triggers (IELTS, essays, MOFA attestations) versus when 40 annual scholarships peak.'}
+
+        <h1 data-tf-copy={`${pk}.headline`} class="font-display mt-4 text-[clamp(2rem,4.4vw,3.35rem)] font-bold leading-[1.08] tracking-[-0.03em] text-tf-ink">
+          {t(lang, 'home.title')}
+        </h1>
+        <p data-tf-copy={`${pk}.subtitle`} class="mt-3.5 text-[16.5px] leading-[1.68] text-tf-muted max-w-[62ch]">
+          {t(lang, 'home.subtitle')}
         </p>
+
+        <form action={href(lang, '/search')} method="get" role="search" class="mt-6 flex gap-2">
+          <label for="home-q" class="sr-only">{t(lang, 'home.search')}</label>
+          <input
+            id="home-q"
+            data-tf-copy={`${pk}.search_placeholder`}
+            name="q"
+            type="search"
+            placeholder={t(lang, 'home.search')}
+            class="flex-1 min-w-0 h-12 px-4 rounded-xl bg-tf-band border border-tf-border-strong text-[15.5px] text-tf-ink placeholder-tf-subtle focus:bg-tf-surface focus:border-tf-interactive focus:outline-none"
+          />
+          <button data-tf-copy={`${pk}.search_btn`} type="submit" class="h-12 px-5 rounded-xl bg-tf-interactive hover:bg-tf-interactive-hover text-white text-[14px] font-semibold transition cursor-pointer shrink-0">
+            {t(lang, 'search.title')}
+          </button>
+        </form>
+
+        <div data-open-wrap class="mt-4 flex flex-wrap items-center gap-2 text-[13px]">
+          <span class="tf-serial-chip"><span data-open-count="__all">{totalOpen}</span> {t(lang, 'home.open')}</span>
+          {SECTIONS.map((s) => (
+            <a href={href(lang, s.route)} class="h-8 px-3 inline-flex items-center rounded-full bg-tf-band border border-tf-border hover:border-tf-interactive text-[12.5px] font-medium text-tf-ink transition">
+              {isAr ? SECTION_TITLES_AR[s.id].title : s.title}
+            </a>
+          ))}
+          <a href={href(lang, '/must-know')} class="h-8 px-3 inline-flex items-center rounded-full bg-tf-signal-soft border border-tf-signal-border text-[12.5px] font-semibold text-tf-signal transition">
+            {t(lang, 'must.title')}
+          </a>
+        </div>
       </div>
-      <span class="shrink-0 text-[13px] font-semibold text-tf-brand">{lang === 'ar' ? 'عرض التقويم' : 'Open calendar'} <span class="tf-arrow" aria-hidden="true">→</span></span>
-    </a>
-    <a href="https://guides.tfunions.com/ask" class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 hover:bg-tf-sunken/40 transition">
-      <div class="min-w-0">
-        <span class="tf-serial-chip">№ 06</span>
-        <h2 class="font-display text-[20px] font-semibold mt-2 leading-snug group-hover:text-tf-brand transition">
-          {lang === 'ar' ? 'المستشار الذكي باللغتين ونقاط العمى للمصريين' : 'Bilingual AI Advisor & Egyptian Blind Spots'}
-        </h2>
-        <p class="mt-1 text-[14px] leading-[1.55] text-tf-muted max-w-[66ch]">
-          {lang === 'ar'
-            ? 'ابحث في 118,432 رسالة مجتمعية وأدلة رسمية وتجنب أكثر الأخطاء شيوعاً للطلاب المصريين.'
-            : 'Query 118,432 community posts and official pages with grounded 4-tier citations and hidden blocker warnings.'}
-        </p>
-      </div>
-      <span class="shrink-0 text-[13px] font-semibold text-tf-brand">{lang === 'ar' ? 'اسأل الآن' : 'Ask Advisor'} <span class="tf-arrow" aria-hidden="true">→</span></span>
-    </a>
+    </div>
   </section>
 
-  <section class="mt-8 flex flex-wrap gap-2" aria-label="Sections">
-    {SECTIONS.map((s) => (
-      <a href={href(lang, s.route)} class="h-9 px-3.5 inline-flex items-center rounded-tf-pill bg-tf-surface border border-tf-border hover:border-tf-brand text-[13px] font-medium transition">
-        {lang === 'ar' ? SECTION_TITLES_AR[s.id].title : s.title}
+  <!-- BAND 2 (Dark #0B1220): Closing Soon & Prep Spotlight -->
+  <section class="tf-band-dark py-10 sm:py-12" aria-label={isAr ? 'أقرب المواعيد النهائية' : 'Closing Soon Spotlight'}>
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-[#F59E0B]">
+            {isAr ? 'أولوية التقديم السريع' : 'PRIORITY DEADLINE SPOTLIGHT'}
+          </span>
+          <h2 class="font-display text-[22px] sm:text-[26px] font-bold text-white mt-1">
+            {isAr ? 'أقرب الفرص المفتوحة للإغلاق' : 'Nearest open deadlines & rolling windows'}
+          </h2>
+        </div>
+        <a href={href(lang, '/calendar')} class="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-lg bg-[#131E33] hover:bg-white/10 border border-white/15 text-[#60A5FA] text-[13px] font-semibold transition">
+          <span>{isAr ? 'تقويم الاستعداد ١٢ شهراً' : '12-Month Prep Calendar (40 programs)'}</span>
+          <span class="tf-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {urgentSpotlight.map((o) => (
+          <a href={`/opportunity/${o.id}`} class="tf-dark-card p-5 flex flex-col justify-between gap-3 group">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+                <span class="text-[#34D399] font-semibold">{o.category}</span>
+                <span class="text-[#F59E0B]">{o.deadline ? o.deadline.slice(0, 10) : (isAr ? 'مفتوح' : 'Rolling')}</span>
+              </div>
+              <h3 class="font-display text-[17px] font-bold text-white mt-2 group-hover:text-[#60A5FA] transition leading-snug">
+                {o.title}
+              </h3>
+            </div>
+            <div class="text-[12.5px] font-semibold text-[#60A5FA]">
+              {isAr ? 'تفاصيل وشروط التقديم' : 'Inspect eligibility'} <span class="tf-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 3 (#F4F6F9): Elevated 2-Col Bento of Core News & Directories -->
+  <section class="tf-band-tinted py-10 sm:py-14">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-5" aria-label="Core Intelligence Tools">
+      {cards.map((c, idx) => (
+        <a href={href(lang, c.path)} class="tf-bento-card p-6 flex flex-col justify-between gap-4 group">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="tf-serial-chip">№ {c.n}</span>
+              {c.section && (
+                <span data-open-wrap class="text-[12.5px] text-tf-muted"><span data-open-count={c.section} class="font-mono font-semibold text-tf-accent-text">{openBy[c.section] ?? 0}</span> {t(lang, 'home.open')}</span>
+              )}
+            </div>
+            <h2 data-tf-copy={`${pk}.card_${idx}_title`} class="font-display text-[21px] font-bold mt-3 leading-snug text-tf-ink group-hover:text-tf-interactive transition">{c.title}</h2>
+            <p data-tf-copy={`${pk}.card_${idx}_desc`} class="mt-1.5 text-[14px] leading-[1.6] text-tf-muted">{c.d}</p>
+          </div>
+          <span class="text-[13px] font-semibold text-tf-interactive">
+            {isAr ? 'افتح القسم' : 'Explore directory'} <span class="tf-arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      ))}
+
+      <a href={href(lang, '/calendar')} class="tf-bento-card p-6 flex flex-col justify-between gap-4 group">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="tf-serial-chip">№ 05</span>
+            <span class="font-mono text-[11px] font-semibold text-tf-accent-text">40 PROGRAMS</span>
+          </div>
+          <h2 class="font-display text-[21px] font-bold mt-3 leading-snug text-tf-ink group-hover:text-tf-interactive transition">
+            {isAr ? 'التقويم التنبؤي للاستعداد للمنح' : 'Predictive 12-Month Prep Calendar'}
+          </h2>
+          <p class="mt-1.5 text-[14px] leading-[1.6] text-tf-muted">
+            {isAr
+              ? 'اعرف متى تبدأ تجهيز الأيلتس والمقالات قبل فتح باب التقديم الرسمي بـ 40 برنامجاً سنوياً.'
+              : 'Track when preparation triggers (IELTS, essays, MOFA attestations) versus when annual scholarships peak.'}
+          </p>
+        </div>
+        <span class="text-[13px] font-semibold text-tf-interactive">{isAr ? 'عرض التقويم' : 'Open calendar'} <span class="tf-arrow" aria-hidden="true">→</span></span>
       </a>
-    ))}
-    <a href={href(lang, '/study/programs')} class="h-9 px-3.5 inline-flex items-center rounded-tf-pill bg-tf-surface border border-tf-border hover:border-tf-brand text-[13px] font-medium transition">
-      {t(lang, 'prog.title')} · {programs.length}
-    </a>
-    <a href={href(lang, '/must-know')} class="h-9 px-3.5 inline-flex items-center rounded-tf-pill bg-tf-surface border border-tf-border hover:border-tf-brand text-[13px] font-medium transition">
-      {t(lang, 'must.title')}
-    </a>
-    <a href="https://guides.tfunions.com/blind-spots" class="h-9 px-3.5 inline-flex items-center rounded-tf-pill bg-[#FBF6EE] border border-[#EBD4B0] hover:border-tf-brand text-[13px] font-medium text-[#92400E] transition">
-      {lang === 'ar' ? 'نقاط العمى والمشاكل الشائعة' : 'Egyptian Application Blind Spots'}
-    </a>
+
+      <a href="https://guides.tfunions.com/ask" class="tf-bento-card p-6 flex flex-col justify-between gap-4 group">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="tf-serial-chip">№ 06</span>
+            <span class="font-mono text-[11px] font-semibold text-tf-interactive">118,432 CHUNKS</span>
+          </div>
+          <h2 class="font-display text-[21px] font-bold mt-3 leading-snug text-tf-ink group-hover:text-tf-interactive transition">
+            {isAr ? 'المستشار الذكي باللغتين ونقاط العمى للمصريين' : 'Bilingual AI Advisor & Blind Spots'}
+          </h2>
+          <p class="mt-1.5 text-[14px] leading-[1.6] text-tf-muted">
+            {isAr
+              ? 'ابحث في 118,432 رسالة مجتمعية وأدلة رسمية وتجنب أكثر الأخطاء شيوعاً للطلاب المصريين.'
+              : 'Query 118,432 community posts and official pages with grounded 4-tier citations and hidden blocker warnings.'}
+          </p>
+        </div>
+        <span class="text-[13px] font-semibold text-tf-interactive">{isAr ? 'اسأل الآن' : 'Ask Advisor'} <span class="tf-arrow" aria-hidden="true">→</span></span>
+      </a>
+    </div>
   </section>
 
   <script type="application/json" id="opp-dates" set:html={dates}></script>

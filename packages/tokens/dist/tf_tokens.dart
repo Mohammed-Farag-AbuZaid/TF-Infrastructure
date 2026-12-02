@@ -1,57 +1,73 @@
 // GENERATED FILE — DO NOT EDIT DIRECTLY.
-// Source: TF-Infrastructure/packages/tokens/tokens.json (2.1.0)
+// Source: TF-Infrastructure/packages/tokens/tokens.json (3.0.0)
 import 'package:flutter/material.dart';
 
 abstract final class TfTokens {
   // Light palette
-  static const Color canvas = Color(0xFFF3F2EE);
+  static const Color canvas = Color(0xFFFFFFFF);
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color surfaceSunken = Color(0xFFEAE8E1);
-  static const Color border = Color(0xFFDFDDD6);
-  static const Color borderStrong = Color(0xFFC9C6BC);
-  static const Color text = Color(0xFF161A22);
-  static const Color textMuted = Color(0xFF5B606B);
-  static const Color textSubtle = Color(0xFF767D8C);
-  static const Color brand = Color(0xFF1B365D);
-  static const Color brandHover = Color(0xFF132847);
-  static const Color brandSoft = Color(0xFFE4EAF2);
-  static const Color accent = Color(0xFF0F766E);
-  static const Color accentText = Color(0xFF0B5F58);
-  static const Color accentSoft = Color(0xFFEDF7F5);
-  static const Color accentBorder = Color(0xFFBCE3DC);
-  static const Color signal = Color(0xFFA2570F);
-  static const Color signalSoft = Color(0xFFFEF6EB);
-  static const Color danger = Color(0xFFB42318);
-  static const Color dangerSoft = Color(0xFFFEF3F2);
-  static const Color roadmapRequired = Color(0xFF1B365D);
-  static const Color roadmapOptional = Color(0xFF0F766E);
-  static const Color govActive = Color(0xFF0F766E);
-  static const Color govForming = Color(0xFFA2570F);
+  static const Color surfaceBand = Color(0xFFF4F6F9);
+  static const Color surfaceSunken = Color(0xFFEDF1F7);
+  static const Color surfaceDark = Color(0xFF0B1220);
+  static const Color surfaceDarkCard = Color(0xFF131E33);
+  static const Color border = Color(0xFFE2E8F0);
+  static const Color borderStrong = Color(0xFFCBD5E1);
+  static const Color text = Color(0xFF0F172A);
+  static const Color textMuted = Color(0xFF475569);
+  static const Color textSubtle = Color(0xFF64748B);
+  static const Color brand = Color(0xFF0F294A);
+  static const Color brandHover = Color(0xFF0A1D36);
+  static const Color brandSoft = Color(0xFFEFF6FF);
+  static const Color interactive = Color(0xFF2563EB);
+  static const Color interactiveHover = Color(0xFF1D4ED8);
+  static const Color interactiveSoft = Color(0xFFEFF6FF);
+  static const Color interactiveBorder = Color(0xFFBFDBFE);
+  static const Color accent = Color(0xFF059669);
+  static const Color accentText = Color(0xFF047857);
+  static const Color accentSoft = Color(0xFFECFDF5);
+  static const Color accentBorder = Color(0xFFA7F3D0);
+  static const Color signal = Color(0xFFD97706);
+  static const Color signalSoft = Color(0xFFFFFBEB);
+  static const Color signalBorder = Color(0xFFFDE68A);
+  static const Color danger = Color(0xFFDC2626);
+  static const Color dangerSoft = Color(0xFFFEF2F2);
+  static const Color roadmapRequired = Color(0xFF2563EB);
+  static const Color roadmapOptional = Color(0xFF059669);
+  static const Color govActive = Color(0xFF059669);
+  static const Color govForming = Color(0xFFD97706);
 
   // Dark palette
-  static const Color darkCanvas = Color(0xFF0F1216);
-  static const Color darkSurface = Color(0xFF161A20);
-  static const Color darkSurfaceSunken = Color(0xFF1C2129);
-  static const Color darkBorder = Color(0xFF2A303A);
-  static const Color darkBorderStrong = Color(0xFF3B4352);
-  static const Color darkText = Color(0xFFECEAE4);
-  static const Color darkTextMuted = Color(0xFF9AA0AA);
-  static const Color darkTextSubtle = Color(0xFF7A818D);
-  static const Color darkBrand = Color(0xFF8FB1E0);
-  static const Color darkBrandHover = Color(0xFFA8C4EA);
-  static const Color darkBrandSoft = Color(0xFF1B2A40);
-  static const Color darkAccent = Color(0xFF5EC4B8);
-  static const Color darkAccentText = Color(0xFF7DD3C8);
-  static const Color darkAccentSoft = Color(0xFF132C2A);
-  static const Color darkAccentBorder = Color(0xFF214B47);
-  static const Color darkSignal = Color(0xFFE7A35C);
-  static const Color darkSignalSoft = Color(0xFF2E2012);
-  static const Color darkDanger = Color(0xFFF97066);
-  static const Color darkDangerSoft = Color(0xFF2C1616);
-  static const Color darkRoadmapRequired = Color(0xFF8FB1E0);
-  static const Color darkRoadmapOptional = Color(0xFF5EC4B8);
-  static const Color darkGovActive = Color(0xFF5EC4B8);
-  static const Color darkGovForming = Color(0xFFE7A35C);
+  static const Color darkCanvas = Color(0xFF0B1220);
+  static const Color darkSurface = Color(0xFF131E33);
+  static const Color darkSurfaceBand = Color(0xFF111A2E);
+  static const Color darkSurfaceSunken = Color(0xFF0E1729);
+  static const Color darkSurfaceDark = Color(0xFF070C17);
+  static const Color darkSurfaceDarkCard = Color(0xFF111B30);
+  static const Color darkBorder = Color(0xFF1E2D4A);
+  static const Color darkBorderStrong = Color(0xFF334155);
+  static const Color darkText = Color(0xFFF8FAFC);
+  static const Color darkTextMuted = Color(0xFF94A3B8);
+  static const Color darkTextSubtle = Color(0xFF64748B);
+  static const Color darkBrand = Color(0xFF60A5FA);
+  static const Color darkBrandHover = Color(0xFF93C5FD);
+  static const Color darkBrandSoft = Color(0xFF172554);
+  static const Color darkInteractive = Color(0xFF3B82F6);
+  static const Color darkInteractiveHover = Color(0xFF60A5FA);
+  static const Color darkInteractiveSoft = Color(0xFF172554);
+  static const Color darkInteractiveBorder = Color(0xFF1E40AF);
+  static const Color darkAccent = Color(0xFF10B981);
+  static const Color darkAccentText = Color(0xFF34D399);
+  static const Color darkAccentSoft = Color(0xFF064E3B);
+  static const Color darkAccentBorder = Color(0xFF065F46);
+  static const Color darkSignal = Color(0xFFF59E0B);
+  static const Color darkSignalSoft = Color(0xFF451A03);
+  static const Color darkSignalBorder = Color(0xFF78350F);
+  static const Color darkDanger = Color(0xFFF87171);
+  static const Color darkDangerSoft = Color(0xFF450A0A);
+  static const Color darkRoadmapRequired = Color(0xFF60A5FA);
+  static const Color darkRoadmapOptional = Color(0xFF34D399);
+  static const Color darkGovActive = Color(0xFF10B981);
+  static const Color darkGovForming = Color(0xFFF59E0B);
 
   // Spacing scale (px)
   static const double space1 = 4.0;
@@ -66,8 +82,8 @@ abstract final class TfTokens {
   static const double space32 = 128.0;
 
   // Radii (px)
-  static const double radiusInput = 6.0;
-  static const double radiusCard = 10.0;
+  static const double radiusInput = 8.0;
+  static const double radiusCard = 14.0;
   static const double radiusPill = 999.0;
 
   // Motion

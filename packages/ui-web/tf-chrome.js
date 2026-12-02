@@ -21,12 +21,10 @@
       btn.setAttribute('aria-label', dark
         ? (ar ? 'التبديل إلى الوضع الفاتح' : 'Switch to light theme')
         : (ar ? 'التبديل إلى الوضع الداكن' : 'Switch to dark theme'));
-      var sun = btn.querySelector('[data-icon-sun]');
-      var moon = btn.querySelector('[data-icon-moon]');
-      if (sun && moon) {
-        sun.style.display = dark ? 'inline-block' : 'none';
-        moon.style.display = dark ? 'none' : 'inline-block';
-      }
+      var sun = btn.querySelector('.tf-icon-sun, [data-icon-sun]');
+      var moon = btn.querySelector('.tf-icon-moon, [data-icon-moon]');
+      if (sun) sun.removeAttribute('style');
+      if (moon) moon.removeAttribute('style');
     });
   }
 

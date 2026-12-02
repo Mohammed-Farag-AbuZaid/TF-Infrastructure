@@ -1,0 +1,127 @@
+---
+export interface Props {
+  lang?: 'en' | 'ar';
+  mapId?: string;
+}
+
+const { lang = 'en', mapId = 'egypt-map-connect' } = Astro.props;
+const isAr = lang === 'ar';
+
+const pins = [
+  { name: 'Cairo', nameAr: 'القاهرة', x: 191, y: 65, major: true },
+  { name: 'Giza', nameAr: 'الجيزة', x: 185, y: 71, major: true },
+  { name: 'Qalyubia', nameAr: 'القليوبية', x: 190, y: 56 },
+  { name: 'Alexandria', nameAr: 'الإسكندرية', x: 156, y: 31, major: true },
+  { name: 'Beheira', nameAr: 'البحيرة', x: 171, y: 39 },
+  { name: 'Matrouh', nameAr: 'مطروح', x: 84, y: 27, major: true },
+  { name: 'Dakahlia', nameAr: 'الدقهلية', x: 196, y: 36, major: true },
+  { name: 'Sharqia', nameAr: 'الشرقية', x: 202, y: 49 },
+  { name: 'Gharbia', nameAr: 'الغربية', x: 185, y: 43 },
+  { name: 'Monufia', nameAr: 'المنوفية', x: 184, y: 51 },
+  { name: 'Kafr El-Sheikh', nameAr: 'كفر الشيخ', x: 183, y: 33 },
+  { name: 'Damietta', nameAr: 'دمياط', x: 207, y: 24 },
+  { name: 'Ismailia', nameAr: 'الإسماعيلية', x: 219, y: 49, major: true },
+  { name: 'Port Said', nameAr: 'بورسعيد', x: 221, y: 29 },
+  { name: 'Suez', nameAr: 'السويس', x: 226, y: 68 },
+  { name: 'North Sinai', nameAr: 'شمال سيناء', x: 261, y: 34 },
+  { name: 'South Sinai', nameAr: 'جنوب سيناء', x: 260, y: 118 },
+  { name: 'Fayoum', nameAr: 'الفيوم', x: 180, y: 86 },
+  { name: 'Beni Suef', nameAr: 'بني سويف', x: 188, y: 94 },
+  { name: 'Minya', nameAr: 'المنيا', x: 178, y: 123, major: true },
+  { name: 'Assiut', nameAr: 'أسيوط', x: 189, y: 151, major: true },
+  { name: 'Sohag', nameAr: 'سوهاج', x: 204, y: 169 },
+  { name: 'Qena', nameAr: 'قنا', x: 232, y: 181 },
+  { name: 'Luxor', nameAr: 'الأقصر', x: 229, y: 200 },
+  { name: 'Aswan', nameAr: 'أسوان', x: 236, y: 243, major: true },
+  { name: 'Red Sea', nameAr: 'البحر الأحمر', x: 261, y: 148, major: true },
+  { name: 'New Valley', nameAr: 'الوادي الجديد', x: 128, y: 202, major: true },
+];
+---
+<div class="relative w-full select-none" data-egypt-map={mapId}>
+  <div
+    id={`${mapId}-tip`}
+    class="pointer-events-none absolute bottom-2 start-2 z-10 px-2.5 py-1.5 rounded-lg bg-tf-surface/95 border border-tf-border shadow-md text-[12px] font-medium text-tf-ink flex items-center gap-2"
+    aria-live="polite"
+  >
+    <span id={`${mapId}-tip-dot`} class="w-2 h-2 rounded-full bg-tf-interactive shrink-0"></span>
+    <span id={`${mapId}-tip-text`}>{isAr ? 'اضغط على أي محافظة على الخريطة' : 'Tap any governorate pin on the map'}</span>
+  </div>
+
+  <svg
+    viewBox="0 0 360 320"
+    class="w-full h-[270px] sm:h-[310px] block"
+    role="img"
+    aria-label="Interactive geographic map of Egypt covering all 27 governorates"
+  >
+    <defs>
+      <radialGradient id={`${mapId}-bg`} cx="55%" cy="38%" r="60%">
+        <stop offset="0%" stop-color="#2563EB" stop-opacity="0.12" />
+        <stop offset="100%" stop-color="#0F294A" stop-opacity="0.02" />
+      </radialGradient>
+    </defs>
+
+    <!-- Egypt Mainland -->
+    <path
+      d="M 24,32 L 49,21 L 84,27 L 128,41 L 156,31 L 169,30 L 188,22 L 207,24 L 221,29 L 227,68 L 222,79 L 232,93 L 241,116 L 260,148 L 264,163 L 274,182 L 290,212 L 306,246 L 308,271 L 344,304 L 204,304 L 24,304 L 38,120 Z"
+      fill={`url(#${mapId}-bg)`}
+      stroke="var(--tf-border-strong)"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+    />
+
+    <!-- Sinai Peninsula -->
+    <path
+      d="M 221,29 L 239,36 L 261,34 L 272,27 L 289,82 L 284,96 L 279,111 L 272,134 L 256,120 L 242,95 L 227,68 Z"
+      fill={`url(#${mapId}-bg)`}
+      stroke="var(--tf-border-strong)"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+    />
+
+    <!-- Nile Delta & River Valley -->
+    <path
+      d="M 218,292 C 224,272 231,256 236,243 C 234,225 229,210 229,200 C 229,190 234,184 232,181 C 224,173 212,171 204,169 C 196,162 191,156 189,151 C 185,139 180,131 178,123 C 182,110 186,102 188,94 C 190,82 191,72 191,65 M 191,65 C 182,52 175,40 169,30 M 191,65 C 197,50 202,38 207,24"
+      fill="none"
+      stroke="#2563EB"
+      stroke-opacity="0.38"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    {pins.map((p) => (
+      <g
+        class="tf-map-pin cursor-pointer"
+        data-gov={p.name}
+        data-gov-ar={p.nameAr}
+        tabindex="0"
+        role="button"
+        aria-label={`${p.name} (${p.nameAr})`}
+      >
+        <circle class="pin-halo" cx={p.x} cy={p.y} r="8.5" fill="#D97706" fill-opacity="0.14" />
+        <circle
+          class="pin-dot"
+          cx={p.x}
+          cy={p.y}
+          r="4"
+          fill="#D97706"
+          stroke="#FFFFFF"
+          stroke-width="1.3"
+        />
+        {p.major && (
+          <text
+            x={p.x + (p.name === 'Alexandria' || p.name === 'New Valley' ? -7 : 7)}
+            y={p.y + 3}
+            text-anchor={p.name === 'Alexandria' || p.name === 'New Valley' ? 'end' : 'start'}
+            font-size="8"
+            font-weight="600"
+            fill="var(--tf-text-muted)"
+            class="pointer-events-none"
+          >
+            {p.name}
+          </text>
+        )}
+      </g>
+    ))}
+  </svg>
+</div>

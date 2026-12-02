@@ -59,39 +59,39 @@ const serializedStatic = JSON.stringify(ALL_GUIDES);
     </aside>
 
     <div class="space-y-5">
-      <!-- Companion Intelligence Hub Bar (Calm Editorial Strip) -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3" aria-label="Intelligence tools">
-        <a href="/blind-spots" class="group bg-tf-surface border border-tf-border hover:border-tf-brand rounded-tf-card p-4 transition">
-          <div class="flex items-center justify-between text-[12px] font-mono text-tf-signal">
+      <!-- Companion Intelligence Hub Bento (Elevated v3.0 Cards) -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5" aria-label="Intelligence tools">
+        <a href="/blind-spots" class="tf-bento-card p-4 group">
+          <div class="flex items-center justify-between text-[11.5px] font-mono text-tf-signal font-semibold">
             <span>№ 01</span><span>Diagnostic</span>
           </div>
-          <h2 class="font-display text-[15.5px] font-semibold text-tf-ink mt-1.5 group-hover:text-tf-brand transition">5-Tap Blind-Spot Radar</h2>
+          <h2 class="font-display text-[15.5px] font-bold text-tf-ink mt-1.5 group-hover:text-tf-interactive transition">5-Tap Blind-Spot Radar</h2>
           <p class="text-[12.5px] text-tf-muted mt-1 leading-snug">Uncover hidden traps &amp; generate your A4 yearly blueprint.</p>
         </a>
-        <a href="/myths" class="group bg-tf-surface border border-tf-border hover:border-tf-brand rounded-tf-card p-4 transition">
-          <div class="flex items-center justify-between text-[12px] font-mono text-tf-accent-text">
+        <a href="/myths" class="tf-bento-card p-4 group">
+          <div class="flex items-center justify-between text-[11.5px] font-mono text-tf-accent-text font-semibold">
             <span>№ 02</span><span>Consensus</span>
           </div>
-          <h2 class="font-display text-[15.5px] font-semibold text-tf-ink mt-1.5 group-hover:text-tf-brand transition">Myth vs. Reality Wiki</h2>
+          <h2 class="font-display text-[15.5px] font-bold text-tf-ink mt-1.5 group-hover:text-tf-interactive transition">Myth vs. Reality Wiki</h2>
           <p class="text-[12.5px] text-tf-muted mt-1 leading-snug">Misconceptions debunked from 12,000+ Egyptian students.</p>
         </a>
-        <a href="/vault" class="group bg-tf-surface border border-tf-border hover:border-tf-brand rounded-tf-card p-4 transition">
-          <div class="flex items-center justify-between text-[12px] font-mono text-tf-accent-text">
+        <a href="/vault" class="tf-bento-card p-4 group">
+          <div class="flex items-center justify-between text-[11.5px] font-mono text-tf-accent-text font-semibold">
             <span>№ 03</span><span>0% Dead</span>
           </div>
-          <h2 class="font-display text-[15.5px] font-semibold text-tf-ink mt-1.5 group-hover:text-tf-brand transition">Verified Resource Vault</h2>
+          <h2 class="font-display text-[15.5px] font-bold text-tf-ink mt-1.5 group-hover:text-tf-interactive transition">Verified Resource Vault</h2>
           <p class="text-[12.5px] text-tf-muted mt-1 leading-snug">Live-checked courses, drives, scholarship &amp; prep portals.</p>
         </a>
-        <a href="/ask" class="group bg-tf-surface border border-tf-border hover:border-tf-brand rounded-tf-card p-4 transition">
-          <div class="flex items-center justify-between text-[12px] font-mono text-tf-brand">
-            <span>№ 04</span><span>AR + EN</span>
+        <a href="/ask" class="tf-bento-card p-4 bg-[#0B1220] text-white group border-white/10">
+          <div class="flex items-center justify-between text-[11.5px] font-mono text-[#34D399] font-semibold">
+            <span>№ 04</span><span>AR + EN RAG</span>
           </div>
-          <h2 class="font-display text-[15.5px] font-semibold text-tf-ink mt-1.5 group-hover:text-tf-brand transition">Ask TF Advisor (RAG)</h2>
-          <p class="text-[12.5px] text-tf-muted mt-1 leading-snug">Cited answers blending official rules with peer reality.</p>
+          <h2 class="font-display text-[15.5px] font-bold text-white mt-1.5 group-hover:text-[#60A5FA] transition">Ask TF Advisor</h2>
+          <p class="text-[12.5px] text-slate-300 mt-1 leading-snug">118,432 cited chunks blending rules &amp; reality.</p>
         </a>
       </section>
 
-      <section class="bg-tf-surface border border-tf-border rounded-tf-card overflow-hidden shadow-[0_1px_2px_rgb(22_26_34/0.04)]">
+      <section class="tf-bento-card bg-tf-surface">
         <div class="px-6 py-4 bg-tf-sunken border-b border-tf-border flex items-center justify-between gap-3">
           <strong data-tf-copy="guides.list_heading" class="font-display text-[18px] text-tf-ink">Active roadmaps &amp; playbooks</strong>
           <span class="font-mono text-[12px] text-tf-muted" id="guide-visible-count">{ALL_GUIDES.length} workbooks</span>
@@ -230,16 +230,21 @@ const serializedStatic = JSON.stringify(ALL_GUIDES);
         const arr = progress[g.id] || [];
         const done = steps.filter((_, i) => Boolean(arr[i])).length;
         const pct = steps.length ? Math.round((done / steps.length) * 100) : 0;
+        const dots = steps.slice(0, 5).map((_, sIdx) => {
+          const on = Boolean(arr[sIdx]);
+          return `<span class="w-2.5 h-2.5 rounded-full ${on ? 'bg-tf-accent' : 'bg-tf-sunken border border-tf-border-strong'}" aria-hidden="true"></span>`;
+        }).join('<span class="w-2 h-px bg-tf-border-strong" aria-hidden="true"></span>');
         return `
-          <div class="guide-row p-5 sm:p-6 grid grid-cols-1 md:grid-cols-[1fr_210px] gap-5 items-center hover:bg-tf-canvas/60 transition cursor-pointer" data-id="${esc(g.id)}" tabindex="0" role="button">
+          <div class="guide-row p-5 sm:p-6 grid grid-cols-1 md:grid-cols-[1fr_210px] gap-5 items-center hover:bg-tf-band/70 transition cursor-pointer" data-id="${esc(g.id)}" tabindex="0" role="button">
             <div>
               <div class="flex flex-wrap items-center gap-2 text-[12px]">
                 <span class="tf-serial-chip">№ ${esc(g.serial || ('GD-' + String(idx + 1).padStart(2, '0')))}</span>
                 <span class="font-semibold text-tf-accent-text">${esc(g.category || 'Study Guide')}</span>
                 <span class="font-mono bg-tf-sunken border border-tf-border-strong px-2 py-0.5 rounded-tf-input text-tf-muted font-medium">${esc(g.level || 'Guide')}</span>
               </div>
-              <h2 class="font-display text-[19px] font-semibold text-tf-ink mt-2 leading-[1.3]">${esc(title)}</h2>
+              <h2 class="font-display text-[19px] font-bold text-tf-ink mt-2 leading-[1.3]">${esc(title)}</h2>
               <p class="text-[13.5px] leading-[1.6] text-tf-muted mt-1.5 max-w-[64ch]">${esc(summary)}</p>
+              ${steps.length ? `<div class="mt-3 flex items-center gap-1" aria-hidden="true">${dots}</div>` : ''}
             </div>
             <div class="flex flex-col items-stretch md:items-end gap-2">
               ${steps.length ? `
@@ -250,7 +255,7 @@ const serializedStatic = JSON.stringify(ALL_GUIDES);
                 <div class="w-full h-1.5 bg-tf-sunken rounded-full overflow-hidden">
                   <div class="h-full bg-tf-accent" style="width: ${pct}%;"></div>
                 </div>` : ''}
-              <span class="px-3.5 py-2 rounded-tf-input bg-tf-canvas text-tf-ink text-[12.5px] font-medium border border-tf-border text-center">
+              <span class="px-3.5 py-2 rounded-lg bg-tf-interactive-soft text-tf-interactive text-[12.5px] font-semibold border border-tf-interactive-border text-center">
                 ${isAr ? 'افتح المسار التفاعلي ←' : 'Open interactive roadmap →'}
               </span>
             </div>
