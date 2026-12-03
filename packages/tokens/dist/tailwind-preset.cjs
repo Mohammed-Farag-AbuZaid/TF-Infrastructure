@@ -1,4 +1,4 @@
-// GENERATED FILE — DO NOT EDIT DIRECTLY. Source: packages/tokens/tokens.json (3.1.0)
+// GENERATED FILE — DO NOT EDIT DIRECTLY. Source: packages/tokens/tokens.json (4.0.0)
 module.exports = {
   theme: {
     extend: {

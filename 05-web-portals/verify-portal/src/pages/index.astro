@@ -55,7 +55,13 @@ const primaryNav = [
     />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body class="min-h-screen bg-tf-canvas text-tf-ink antialiased flex flex-col">
+  <body class="min-h-screen antialiased flex flex-col">
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="page-bg-wrap" aria-hidden="true">
+      <img class="page-bg-img page-bg-light" src="/images/bg-window-light.jpg" alt="" />
+      <img class="page-bg-img page-bg-dark" src="/images/bg-window-dark.jpg" alt="" />
+    </div>
+    <div class="page-bg-veil" aria-hidden="true"></div>
     <div class="tf-top-shell" role="banner">
       <div class="tf-nav-wrap">
         <div class="tf-nav-bar">
@@ -76,15 +82,11 @@ const primaryNav = [
               </button>
             </div>
 
-            <nav class="hidden lg:flex items-center gap-0.5 ms-2" aria-label="Main navigation">
+            <nav class="hidden lg:flex items-center gap-1 ms-2" aria-label="Main navigation">
               {primaryNav.map((link) => (
                 <a
                   href={link.href}
-                  class={
-                    link.active
-                      ? 'px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-tf-brand bg-tf-brand-soft whitespace-nowrap'
-                      : 'px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70 transition whitespace-nowrap'
-                  }
+                  class={`nav-toggle ${link.active ? 'is-active' : ''}`}
                   data-i18n-en={link.label}
                   data-i18n-ar={link.labelAr}
                 >
@@ -137,9 +139,9 @@ const primaryNav = [
       </div>
     </div>
 
-    <main class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 py-7 sm:py-9">
+    <main class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 py-7 sm:py-9 tf-page-enter">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <section class="lg:col-span-5 bg-tf-surface border border-tf-border rounded-tf-card p-6 sm:p-7 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
+        <section class="lg:col-span-5 panel-grad p-6 sm:p-7">
           <h1
             data-tf-copy="verify.headline"
             data-i18n-en="Verify a certificate"
@@ -181,7 +183,7 @@ const primaryNav = [
           </form>
         </section>
 
-        <section id="result-box" class="lg:col-span-7 bg-tf-surface border border-tf-border rounded-tf-card overflow-hidden shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
+        <section id="result-box" class="lg:col-span-7 panel-grad overflow-hidden">
           <div class="px-6 py-3.5 bg-tf-sunken border-b border-tf-border flex items-center justify-between">
             <span data-tf-copy="verify.dossier_title" data-i18n-en="Official Credential Dossier" data-i18n-ar="ملف الشهادة الرسمي" class="font-display text-[16px] font-semibold text-tf-ink">Official Credential Dossier</span>
             <span data-tf-copy="verify.awaiting_label" data-i18n-en="Awaiting serial query" data-i18n-ar="بانتظار إدخال الرقم" class="font-mono text-[11.5px] text-tf-muted">Awaiting serial query</span>
@@ -200,7 +202,7 @@ const primaryNav = [
       </div>
     </main>
 
-    <footer class="tf-eco-footer bg-tf-surface">
+    <footer class="tf-eco-footer backdrop-blur-md" style="background-color: var(--bg-card-glass);">
       <div class="max-w-[1160px] mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-[12px]">
         <span data-tf-copy="verify.footer_note" data-i18n-en="TF Unions Official Credential Verification Registry" data-i18n-ar="السجل الرسمي للتحقق من شهادات TF Unions">TF Unions Official Credential Verification Registry</span>
         <div class="flex flex-wrap items-center gap-4">
@@ -238,7 +240,7 @@ const primaryNav = [
       </a>
     </nav>
 
-    <script src="/js/tf-chrome.js?v=20261202v31" defer></script>
+    <script src="/js/tf-chrome.js?v=20261203v4" defer></script>
 
     <script is:inline>
       let currentLang = 'en';

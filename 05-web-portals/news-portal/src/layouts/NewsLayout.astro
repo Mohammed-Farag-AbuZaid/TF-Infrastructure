@@ -93,7 +93,14 @@ const subNav = [
     />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
-  <body class="min-h-screen bg-tf-canvas text-tf-ink antialiased flex flex-col">
+  <body class="min-h-screen antialiased flex flex-col">
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="page-bg-wrap" aria-hidden="true">
+      <img class="page-bg-img page-bg-light" src="/images/bg-window-light.jpg" alt="" />
+      <img class="page-bg-img page-bg-dark" src="/images/bg-window-dark.jpg" alt="" />
+    </div>
+    <div class="page-bg-veil" aria-hidden="true"></div>
+
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[70] focus:bg-tf-surface focus:text-tf-brand focus:px-3 focus:py-2 focus:rounded-tf-input focus:border focus:border-tf-brand">
       {isAr ? 'انتقل إلى المحتوى' : 'Skip to content'}
     </a>
@@ -120,16 +127,12 @@ const subNav = [
               </button>
             </div>
 
-            <nav class="hidden lg:flex items-center gap-0.5 ms-2" aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
+            <nav class="hidden lg:flex items-center gap-1 ms-2" aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
               {primaryNav.map((link) => (
                 <a
                   href={link.href}
                   aria-current={link.active ? 'page' : undefined}
-                  class={
-                    link.active
-                      ? 'px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-tf-brand bg-tf-brand-soft whitespace-nowrap'
-                      : 'px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70 transition whitespace-nowrap'
-                  }
+                  class={`nav-toggle ${link.active ? 'is-active' : ''}`}
                 >
                   {link.label}
                 </a>
@@ -187,11 +190,11 @@ const subNav = [
       </div>
     </div>
 
-    <main id="main" class={fullBleed ? 'flex-1 w-full' : 'flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 py-7 sm:py-9'}>
+    <main id="main" class={fullBleed ? 'flex-1 w-full tf-page-enter' : 'flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 py-7 sm:py-9 tf-page-enter'}>
       <slot />
     </main>
 
-    <footer class="tf-eco-footer bg-tf-surface">
+    <footer class="tf-eco-footer backdrop-blur-md" style="background-color: var(--bg-card-glass);">
       <div class="max-w-[1160px] mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
         <span data-tf-copy={`news_footer${isAr ? '_ar' : ''}.note`}>{t(lang, 'footer.note')}</span>
         <div class="flex flex-wrap items-center gap-5">
@@ -233,7 +236,7 @@ const subNav = [
 
     <div id="tf-toast" role="status" aria-live="polite" class="fixed bottom-24 md:bottom-8 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-[80] hidden px-4 py-2.5 rounded-tf-card bg-tf-ink text-tf-canvas text-[13px] font-medium shadow-lg"></div>
 
-    <script src="/js/tf-chrome.js?v=20261202v31" is:inline defer></script>
+    <script src="/js/tf-chrome.js?v=20261203v4" is:inline defer></script>
     <script>
       import '../scripts/live';
       import '../scripts/star';

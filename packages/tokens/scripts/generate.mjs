@@ -236,6 +236,14 @@ const uiCssContent = fs.existsSync(uiCssPath) ? fs.readFileSync(uiCssPath, 'utf8
 const uiJsContent = fs.existsSync(uiJsPath) ? fs.readFileSync(uiJsPath, 'utf8') : null;
 const ogCardContent = fs.existsSync(ogCardPath) ? fs.readFileSync(ogCardPath, 'utf8') : null;
 
+const bgImagesDir = path.join(UI_WEB_DIR, 'images');
+const bgImageFiles = ['bg-window-light.jpg', 'bg-window-dark.jpg']
+  .map((name) => {
+    const p = path.join(bgImagesDir, name);
+    return fs.existsSync(p) ? { name, content: fs.readFileSync(p) } : null;
+  })
+  .filter(Boolean);
+
 const illuDir = path.join(UI_WEB_DIR, 'illustrations');
 const illuFiles = fs.existsSync(illuDir)
   ? fs.readdirSync(illuDir).filter((n) => n.endsWith('.svg')).map((n) => ({
@@ -266,6 +274,14 @@ for (const portalDir of astroPortals) {
     }
     if (ogCardContent !== null) {
       targets.push({ file: path.join(portalDir, 'public', 'og-card.svg'), content: ogCardContent, required: true });
+    }
+    for (const img of bgImageFiles) {
+      targets.push({
+        file: path.join(portalDir, 'public', 'images', img.name),
+        content: img.content,
+        binary: true,
+        required: true,
+      });
     }
   }
 }
@@ -298,6 +314,20 @@ for (const dartPath of flutterTargets) {
 
 let drifted = false;
 for (const t of targets) {
+  if (t.binary) {
+    const existing = fs.existsSync(t.file) ? fs.readFileSync(t.file) : null;
+    if (CHECK_ONLY) {
+      if (!existing || !Buffer.isBuffer(t.content) || !existing.equals(t.content)) {
+        console.error(`DRIFT: ${path.relative(INFRA_ROOT, t.file)}`);
+        if (t.required) drifted = true;
+      }
+    } else {
+      fs.mkdirSync(path.dirname(t.file), { recursive: true });
+      fs.writeFileSync(t.file, t.content);
+      console.log(`Synced ${path.relative(WORKSPACE_ROOT, t.file)}`);
+    }
+    continue;
+  }
   const normalizedWanted = t.content.replace(/\r\n/g, '\n');
   const existing = fs.existsSync(t.file) ? fs.readFileSync(t.file, 'utf8').replace(/\r\n/g, '\n') : null;
   if (CHECK_ONLY) {

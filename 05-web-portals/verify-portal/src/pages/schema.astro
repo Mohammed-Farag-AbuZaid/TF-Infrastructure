@@ -33,8 +33,15 @@ const primaryNav = [
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen bg-tf-canvas text-tf-ink antialiased flex flex-col">
-    <div class="tf-nav-wrap" role="banner">
+  <body class="min-h-screen antialiased flex flex-col">
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="page-bg-wrap" aria-hidden="true">
+      <img class="page-bg-img page-bg-light" src="/images/bg-window-light.jpg" alt="" />
+      <img class="page-bg-img page-bg-dark" src="/images/bg-window-dark.jpg" alt="" />
+    </div>
+    <div class="page-bg-veil" aria-hidden="true"></div>
+    <div class="tf-top-shell" role="banner">
+    <div class="tf-nav-wrap">
       <div class="tf-nav-bar">
         <div class="flex items-center gap-3 min-w-0">
           <a href="/" class="flex items-center gap-2.5 shrink-0 group">
@@ -55,15 +62,11 @@ const primaryNav = [
             </button>
           </div>
 
-          <nav class="hidden lg:flex items-center gap-0.5 ms-2" aria-label="Main navigation">
+          <nav class="hidden lg:flex items-center gap-1 ms-2" aria-label="Main navigation">
             {primaryNav.map((link) => (
               <a
                 href={link.href}
-                class={
-                  link.active
-                    ? 'px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-tf-brand bg-tf-brand-soft whitespace-nowrap'
-                    : 'px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70 transition whitespace-nowrap'
-                }
+                class={`nav-toggle ${link.active ? 'is-active' : ''}`}
               >
                 {link.label}
               </a>
@@ -100,8 +103,9 @@ const primaryNav = [
         <a href="https://docs.tfunions.com/api" class="tf-subnav-link">Live API Explorer</a>
       </nav>
     </div>
+    </div>
 
-    <main class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 py-7 sm:py-9">
+    <main class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 py-7 sm:py-9 tf-page-enter">
       <section class="max-w-[700px]">
         <h1 class="font-display text-[30px] sm:text-[36px] font-bold leading-[1.1] tracking-[-0.025em] text-tf-ink">
           How credential verification works
@@ -174,6 +178,6 @@ const primaryNav = [
       </a>
     </nav>
 
-    <script src="/js/tf-chrome.js?v=20261202v31" defer></script>
+    <script src="/js/tf-chrome.js?v=20261203v4" defer></script>
   </body>
 </html>

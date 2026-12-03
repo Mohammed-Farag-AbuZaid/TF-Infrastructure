@@ -127,8 +127,7 @@ const faviconSvg = encodeURIComponent(
       }
       body {
         font-family: var(--tf-font-body);
-        background-color: var(--tf-canvas);
-        color: var(--tf-text);
+        color: var(--ink-primary);
       }
       .font-display {
         font-family: var(--tf-font-display);
@@ -139,8 +138,15 @@ const faviconSvg = encodeURIComponent(
       }
     </style>
   </head>
-  <body class="min-h-screen bg-tf-canvas text-tf-ink antialiased selection:bg-[#0F294A]/15 selection:text-tf-ink flex flex-col">
-    <!-- Sticky Translucent Top Chrome -->
+  <body class="min-h-screen antialiased selection:bg-[#0F294A]/15 flex flex-col">
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="page-bg-wrap" aria-hidden="true">
+      <img class="page-bg-img page-bg-light" src="/images/bg-window-light.jpg" alt="" />
+      <img class="page-bg-img page-bg-dark" src="/images/bg-window-dark.jpg" alt="" />
+    </div>
+    <div class="page-bg-veil" aria-hidden="true"></div>
+
+    <!-- Sticky Frosted Top Chrome -->
     <div class="tf-top-shell" role="banner">
       <div class="tf-nav-wrap">
         <div class="tf-nav-bar">
@@ -171,7 +177,7 @@ const faviconSvg = encodeURIComponent(
               </button>
             </div>
 
-            <nav class="hidden lg:flex items-center gap-0.5 ms-2" aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
+            <nav class="hidden lg:flex items-center gap-1 ms-2" aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
               {primaryNav.map((link) => {
                 const isActive =
                   (link.id === 'desk' && pathname === '/desk') ||
@@ -180,11 +186,7 @@ const faviconSvg = encodeURIComponent(
                   <a
                     href={link.href}
                     aria-current={isActive ? 'page' : undefined}
-                    class={
-                      isActive
-                        ? 'px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-tf-brand bg-tf-brand-soft whitespace-nowrap'
-                        : 'px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70 transition whitespace-nowrap'
-                    }
+                    class={`nav-toggle ${isActive ? 'is-active' : ''}`}
                   >
                     {link.label}
                   </a>
@@ -278,12 +280,12 @@ const faviconSvg = encodeURIComponent(
       </div>
     </div>
 
-    <main class={fullBleed ? 'flex-1 w-full' : 'flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 pb-20'}>
+    <main class={fullBleed ? 'flex-1 w-full tf-page-enter' : 'flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 pb-20 tf-page-enter'}>
       <slot />
     </main>
 
     <!-- Calm Architectural Footer -->
-    <footer class="bg-tf-surface border-t border-tf-border text-tf-muted mt-auto">
+    <footer class="border-t border-hairline text-muted mt-auto backdrop-blur-md" style="background-color: var(--bg-card-glass);">
       <div class="max-w-[1160px] mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-[13px]">
         <div>
           <div class="flex items-center gap-2.5">
@@ -379,7 +381,7 @@ const faviconSvg = encodeURIComponent(
       </a>
     </nav>
 
-    <script src="/js/tf-chrome.js?v=20261202v31" defer></script>
+    <script src="/js/tf-chrome.js?v=20261203v4" defer></script>
 
     <script is:inline>
       (function () {

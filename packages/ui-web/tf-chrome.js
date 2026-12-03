@@ -30,11 +30,18 @@
 
   window.tfToggleTheme = function () {
     var next = isDarkNow() ? 'light' : 'dark';
+    document.documentElement.classList.add('tf-theme-switching');
     document.documentElement.setAttribute('data-theme', next);
     try {
       localStorage.setItem('tf-theme', next);
     } catch (_) {}
     syncThemeButtons();
+    void document.documentElement.offsetHeight;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        document.documentElement.classList.remove('tf-theme-switching');
+      });
+    });
   };
 
   var ALLOWED_EVENTS = {
@@ -539,7 +546,50 @@
     }
   });
 
+  function initAtmosphericBackdrop() {
+    if (!document.body) return;
+    if (!document.getElementById('scroll-progress')) {
+      var bar = document.createElement('div');
+      bar.id = 'scroll-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    if (!document.querySelector('.page-bg-wrap')) {
+      var wrap = document.createElement('div');
+      wrap.className = 'page-bg-wrap';
+      wrap.setAttribute('aria-hidden', 'true');
+      wrap.innerHTML =
+        '<img class="page-bg-img page-bg-light" src="/images/bg-window-light.jpg" alt="" />' +
+        '<img class="page-bg-img page-bg-dark" src="/images/bg-window-dark.jpg" alt="" />';
+      document.body.insertBefore(wrap, document.body.firstChild);
+    }
+    if (!document.querySelector('.page-bg-veil')) {
+      var veil = document.createElement('div');
+      veil.className = 'page-bg-veil';
+      veil.setAttribute('aria-hidden', 'true');
+      document.body.insertBefore(veil, document.body.firstChild);
+    }
+    document.querySelectorAll('.page-bg-img').forEach(function (img) {
+      if (img.decode) img.decode().catch(function () {});
+    });
+
+    var progressBar = document.getElementById('scroll-progress');
+    if (progressBar && !window.__tfScrollBound) {
+      window.__tfScrollBound = true;
+      function updateScrollBar() {
+        var scrollTop = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, (scrollTop / docH) * 100) : 0;
+        progressBar.style.width = pct.toFixed(2) + '%';
+      }
+      window.addEventListener('scroll', updateScrollBar, { passive: true });
+      window.addEventListener('resize', updateScrollBar, { passive: true });
+      updateScrollBar();
+    }
+  }
+
   function bootChrome() {
+    initAtmosphericBackdrop();
     initSwitchers();
     hydrateSsoSlots();
     syncThemeButtons();

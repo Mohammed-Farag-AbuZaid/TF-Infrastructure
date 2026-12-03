@@ -75,7 +75,13 @@ const structuredData = {
     />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body class="min-h-screen bg-tf-canvas text-tf-ink antialiased flex flex-col">
+  <body class="min-h-screen antialiased flex flex-col">
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="page-bg-wrap" aria-hidden="true">
+      <img class="page-bg-img page-bg-light" src="/images/bg-window-light.jpg" alt="" />
+      <img class="page-bg-img page-bg-dark" src="/images/bg-window-dark.jpg" alt="" />
+    </div>
+    <div class="page-bg-veil" aria-hidden="true"></div>
     <div class="tf-top-shell" role="banner">
       <div class="tf-nav-wrap">
         <div class="tf-nav-bar">
@@ -98,16 +104,12 @@ const structuredData = {
               </button>
             </div>
 
-            <nav class="hidden lg:flex items-center gap-0.5 ms-2" aria-label="Main navigation">
+            <nav class="hidden lg:flex items-center gap-1 ms-2" aria-label="Main navigation">
               {primaryNav.map((link) => (
                 <a
                   href={link.href}
                   aria-current={link.active ? 'page' : undefined}
-                  class={
-                    link.active
-                      ? 'px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-tf-brand bg-tf-brand-soft whitespace-nowrap'
-                      : 'px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70 transition whitespace-nowrap'
-                  }
+                  class={`nav-toggle ${link.active ? 'is-active' : ''}`}
                 >
                   {link.label}
                 </a>
@@ -156,11 +158,11 @@ const structuredData = {
       </div>
     </div>
 
-    <div class="flex-1 w-full">
+    <div class="flex-1 w-full tf-page-enter">
       <slot />
     </div>
 
-    <footer class="tf-eco-footer bg-tf-surface">
+    <footer class="tf-eco-footer backdrop-blur-md" style="background-color: var(--bg-card-glass);">
       <div class="max-w-[1160px] mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
         <span>TF Guides — Interactive Roadmaps &amp; Community Intelligence</span>
         <div class="flex flex-wrap items-center gap-5">
@@ -199,6 +201,6 @@ const structuredData = {
       </a>
     </nav>
 
-    <script src="/js/tf-chrome.js?v=20261202v31" defer></script>
+    <script src="/js/tf-chrome.js?v=20261203v4" defer></script>
   </body>
 </html>

@@ -134,7 +134,7 @@ const ld = {
   <section class="tf-band-tinted py-12 sm:py-16">
     <div class="max-w-[1160px] mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-6" aria-label="Core Intelligence Tools">
       {cards.map((c, idx) => (
-        <a href={href(lang, c.path)} class="bg-tf-surface border border-tf-border hover:border-tf-border-strong rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-5 transition group">
+        <a href={href(lang, c.path)} class="panel-grad p-7 sm:p-8 flex flex-col justify-between gap-5 group">
           <div>
             <div class="flex items-center justify-between gap-2 text-[12px] font-mono text-tf-subtle">
               <span>№ {c.n}</span>
@@ -151,7 +151,7 @@ const ld = {
         </a>
       ))}
 
-      <a href={href(lang, '/calendar')} class="bg-tf-surface border border-tf-border hover:border-tf-border-strong rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-5 transition group">
+      <a href={href(lang, '/calendar')} class="panel-grad p-7 sm:p-8 flex flex-col justify-between gap-5 group">
         <div>
           <div class="flex items-center justify-between gap-2 text-[12px] font-mono text-tf-subtle">
             <span>№ 05</span>
@@ -169,7 +169,7 @@ const ld = {
         <span class="text-[13.5px] font-semibold text-tf-brand">{isAr ? 'عرض التقويم' : 'Open calendar'} <span class="tf-arrow" aria-hidden="true">→</span></span>
       </a>
 
-      <a href="https://guides.tfunions.com/ask" class="bg-tf-surface border border-tf-border hover:border-tf-border-strong rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-5 transition group">
+      <a href="https://guides.tfunions.com/ask" class="panel-grad p-7 sm:p-8 flex flex-col justify-between gap-5 group">
         <div>
           <div class="flex items-center justify-between gap-2 text-[12px] font-mono text-tf-subtle">
             <span>№ 06</span>

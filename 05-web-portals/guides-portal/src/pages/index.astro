@@ -6,7 +6,7 @@ const serializedStatic = JSON.stringify(ALL_GUIDES);
 ---
 <GuidesLayout title="TF Guides — Bilingual Workbooks & Student Intelligence">
   <main id="guides-root" class="max-w-[1160px] mx-auto px-4 sm:px-6 mt-7 mb-16 grid grid-cols-1 lg:grid-cols-[310px_1fr] gap-6 items-start">
-    <aside class="bg-tf-surface border border-tf-border rounded-tf-card p-6 lg:sticky lg:top-8 shadow-[0_1px_2px_rgb(22_26_34/0.04)]">
+    <aside class="panel-grad p-6 lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
         <div data-tf-copy="guides.eyebrow" data-i18n-en="Curatorial & Peer Syllabus" data-i18n-ar="المنهج الإرشادي والمسارات" class="ps-2.5 border-s-2 border-tf-accent text-[12.5px] text-tf-muted font-medium">
           Curatorial &amp; Peer Syllabus
@@ -61,38 +61,38 @@ const serializedStatic = JSON.stringify(ALL_GUIDES);
     <div class="space-y-6">
       <!-- Companion Intelligence Hub (Calm 1-Level Grid) -->
       <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5" aria-label="Intelligence tools">
-        <a href="/blind-spots" class="bg-tf-surface border border-tf-border hover:border-tf-border-strong rounded-xl p-4 transition group">
+        <a href="/blind-spots" class="panel-grad p-4 group">
           <div class="flex items-center justify-between text-[11px] font-mono text-tf-subtle">
             <span>№ 01</span><span>Diagnostic</span>
           </div>
           <h2 class="font-display text-[15.5px] font-bold text-tf-ink mt-1.5 group-hover:text-tf-brand transition">5-Tap Blind-Spot Radar</h2>
           <p class="text-[12.5px] text-tf-muted mt-1 leading-snug">Uncover hidden traps &amp; generate your A4 yearly blueprint.</p>
         </a>
-        <a href="/myths" class="bg-tf-surface border border-tf-border hover:border-tf-border-strong rounded-xl p-4 transition group">
+        <a href="/myths" class="panel-grad p-4 group">
           <div class="flex items-center justify-between text-[11px] font-mono text-tf-subtle">
             <span>№ 02</span><span>Consensus</span>
           </div>
           <h2 class="font-display text-[15.5px] font-bold text-tf-ink mt-1.5 group-hover:text-tf-brand transition">Myth vs. Reality Wiki</h2>
           <p class="text-[12.5px] text-tf-muted mt-1 leading-snug">Misconceptions debunked from 12,000+ Egyptian students.</p>
         </a>
-        <a href="/vault" class="bg-tf-surface border border-tf-border hover:border-tf-border-strong rounded-xl p-4 transition group">
+        <a href="/vault" class="panel-grad p-4 group">
           <div class="flex items-center justify-between text-[11px] font-mono text-tf-subtle">
             <span>№ 03</span><span>Verified Links</span>
           </div>
           <h2 class="font-display text-[15.5px] font-bold text-tf-ink mt-1.5 group-hover:text-tf-brand transition">Verified Resource Vault</h2>
           <p class="text-[12.5px] text-tf-muted mt-1 leading-snug">Live-checked courses, drives, scholarship &amp; prep portals.</p>
         </a>
-        <a href="/ask" class="bg-[#0B1220] border border-[#0B1220] hover:border-slate-600 rounded-xl p-4 text-white transition group">
+        <a href="/ask" class="panel-grad-dark p-4 text-white group">
           <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
             <span>№ 04</span><span>AR + EN RAG</span>
           </div>
-          <h2 class="font-display text-[15.5px] font-bold text-white mt-1.5 group-hover:text-[#93C5FD] transition">Ask TF Advisor</h2>
+          <h2 class="font-display text-[15.5px] font-bold text-white mt-1.5 group-hover:text-[#8FB4E8] transition">Ask TF Advisor</h2>
           <p class="text-[12.5px] text-slate-300 mt-1 leading-snug">118,432 cited chunks blending rules &amp; reality.</p>
         </a>
       </section>
 
-      <section class="bg-tf-surface border border-tf-border rounded-2xl overflow-hidden">
-        <div class="px-6 py-4 bg-tf-band border-b border-tf-border flex items-center justify-between gap-3">
+      <section class="panel-grad overflow-hidden">
+        <div class="px-6 py-4 surface-subtle border-b border-hairline flex items-center justify-between gap-3">
           <strong data-tf-copy="guides.list_heading" class="font-display text-[18px] text-tf-ink">Active roadmaps &amp; playbooks</strong>
           <span class="font-mono text-[12px] text-tf-muted" id="guide-visible-count">{ALL_GUIDES.length} workbooks</span>
         </div>

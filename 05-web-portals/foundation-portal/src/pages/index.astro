@@ -23,7 +23,17 @@ const cleanOpps = (rawOpps as RawOpp[])
 const nowMs = Date.now();
 const futureOpps = cleanOpps.filter((o) => !o.deadline || Date.parse(o.deadline) >= nowMs);
 const pool = futureOpps.length >= 3 ? futureOpps : cleanOpps;
+const heroOpp = pool[0] || {
+  id: 'non-trivial',
+  title: 'Non-Trivial Research Fellowship',
+  category: 'Research',
+  topic: 'STEM',
+  deadline: null,
+};
 const previewOpps = pool.slice(0, 3);
+const heroDeadlineMs = heroOpp.deadline && !Number.isNaN(Date.parse(heroOpp.deadline))
+  ? Date.parse(heroOpp.deadline)
+  : 0;
 
 function formatDeadline(deadline?: string | null): { text: string; soon: boolean } {
   if (!deadline) return { text: 'Rolling', soon: false };
@@ -35,10 +45,10 @@ function formatDeadline(deadline?: string | null): { text: string; soon: boolean
 }
 
 const kpis = [
-  { num: '27', label: 'Governorates covered' },
-  { num: '1,500+', label: 'Verified opportunities' },
-  { num: '118K+', label: 'Cited guide & policy chunks' },
-  { num: '$0/mo', label: 'Commercial SaaS overhead' },
+  { target: 27, suffix: '', label: 'Governorates Covered' },
+  { target: 1500, suffix: '+', label: 'Verified Opportunities' },
+  { target: 118432, suffix: '', label: 'Verified Knowledge Chunks' },
+  { target: 100, suffix: '%', label: 'Open Financial Ledger' },
 ];
 
 const roadmapSteps = [
@@ -49,377 +59,457 @@ const roadmapSteps = [
 ];
 ---
 <BaseLayout title="Home" altPath="/" fullBleed={true}>
-  <!-- BAND 1 (#FFFFFF): Calm Spacious Centered Hero + Borderless 4-Metric Proof Row -->
-  <section class="tf-band-white pt-16 sm:pt-24 pb-14 sm:pb-16">
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
-      <div class="max-w-[760px] mx-auto text-center">
-        <p class="font-mono text-[12px] tracking-wide uppercase text-tf-muted">
-          Egypt’s Independent Student Union · 27 Governorates
-        </p>
+  <!-- HERO + ABOVE-THE-FOLD STARTUP COUNT-UP METRICS + 2 POP-UP WIDGETS -->
+  <section class="tf-band-white pt-10 pb-14 sm:pt-14 sm:pb-16">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center">
+      <div class="hero-anim inline-flex items-center gap-2.5 text-xs sm:text-sm text-secondary mb-5">
+        <span class="status-dot pulse" aria-hidden="true"></span>
+        <span>Season 2 Live · All 27 Governorates · Free &amp; Ad-Free</span>
+      </div>
 
-        <h1
-          data-tf-copy="home.headline"
-          class="font-display font-bold text-tf-ink leading-[1.06] tracking-[-0.03em] mt-4"
-          style="font-size: clamp(34px, 4.4vw, 52px);"
+      <h1
+        data-tf-copy="home.headline"
+        class="hero-anim delay-1 font-display font-bold text-primary leading-[1.08] tracking-[-0.03em] max-w-4xl mx-auto"
+        style="font-size: clamp(34px, 4.4vw, 52px);"
+      >
+        Egypt’s student union for global admissions, research &amp; study circles.
+      </h1>
+
+      <p data-tf-copy="home.subtitle" class="hero-anim delay-2 mt-5 text-base sm:text-lg text-secondary max-w-2xl mx-auto leading-relaxed">
+        Verified scholarship deadlines, interactive ISEF and Olympiad roadmaps, governorate chapters, and a public financial ledger — run by students, open to every school track.
+      </p>
+
+      <div class="hero-anim delay-3 mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a
+          data-tf-copy="home.cta_primary"
+          href="https://news.tfunions.com/"
+          class="btn-primary w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2"
         >
-          Built for every Egyptian student aiming for research, Olympiads &amp; global admissions.
-        </h1>
-
-        <p data-tf-copy="home.subtitle" class="mt-5 text-[16.5px] sm:text-[17.5px] leading-[1.68] text-tf-muted max-w-[58ch] mx-auto">
-          Student-run, verified, and 100% ad-free — navigate scholarships, interactive research roadmaps, governorate study chapters, and open finances in one calm ecosystem.
-        </p>
-
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-          <a
-            data-tf-copy="home.cta_primary"
-            href="https://news.tfunions.com/"
-            class="h-11 px-6 inline-flex items-center gap-2 rounded-xl bg-tf-brand hover:bg-tf-brand-hover text-white text-[14px] font-semibold transition"
-          >
-            <span>Browse opportunities</span>
-            <span class="tf-arrow" aria-hidden="true">→</span>
-          </a>
-          <a
-            data-tf-copy="home.cta_secondary"
-            href="https://guides.tfunions.com/"
-            class="h-11 px-6 inline-flex items-center gap-1.5 rounded-xl bg-tf-surface border border-tf-border-strong hover:border-tf-brand text-[14px] font-semibold text-tf-ink transition"
-          >
-            <span>Explore roadmaps</span>
-            <span class="tf-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-
-        <p data-tf-copy="home.inclusivity_line" class="mt-7 text-[13.5px] text-tf-subtle leading-relaxed">
-          Open to Thanaweya Amma, STEM, IGCSE, American Diploma, Al-Azhar, Preparatory &amp; University
-        </p>
-      </div>
-
-      <!-- Borderless Typographic Metric Row -->
-      <div class="mt-14 pt-10 border-t border-tf-border grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-        {kpis.map((k) => (
-          <div>
-            <div class="font-display font-bold text-[30px] sm:text-[34px] leading-none tracking-[-0.025em] text-tf-ink font-mono">{k.num}</div>
-            <div class="text-[13.5px] text-tf-muted mt-2">{k.label}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- BAND 2 (#F7F8FA): 4 Core Platforms in Airy 2x2 Grid (Strictly 1-Level Cards) -->
-  <section class="tf-band-tinted py-14 sm:py-20" aria-label="TF Unions core platforms">
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <p class="font-mono text-[12px] uppercase tracking-wider text-tf-muted">Core Platforms</p>
-          <h2 class="font-display text-[26px] sm:text-[32px] font-bold tracking-[-0.02em] text-tf-ink mt-1">
-            Four focused tools built for Egyptian students.
-          </h2>
-        </div>
-        <a href="/divisions" class="text-[14px] font-semibold text-tf-brand hover:underline shrink-0">
-          Compare all divisions <span class="tf-arrow" aria-hidden="true">→</span>
+          <span>Browse opportunities</span>
+          <span class="tf-arrow" aria-hidden="true">→</span>
+        </a>
+        <a
+          data-tf-copy="home.cta_secondary"
+          href="https://guides.tfunions.com/"
+          class="btn-secondary w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2"
+        >
+          <span>Explore guides &amp; roadmaps</span>
         </a>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- CARD 1: TF News -->
-        <article class="bg-tf-surface border border-tf-border rounded-2xl p-8 sm:p-10 flex flex-col justify-between gap-7 min-w-0">
+      <p data-tf-copy="home.inclusivity_line" class="hero-anim delay-3 mt-6 text-xs sm:text-sm text-muted">
+        Open to Thanaweya Amma · STEM · IGCSE · American Diploma · Al-Azhar · Preparatory · University
+      </p>
+
+      <!-- Above-the-Fold Startup Count-Up Metrics Panel -->
+      <div id="metrics-panel" class="widget-pop delay-4 mt-10 max-w-4xl mx-auto panel-grad px-6 py-6 grid grid-cols-2 sm:grid-cols-4 gap-y-5 gap-x-4 text-center">
+        {kpis.map((k) => (
           <div>
-            <div class="flex items-center gap-2 text-[12.5px] font-mono text-tf-muted">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-tf-brand shrink-0" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              <span>TF News · Verified Admissions &amp; Deadlines</span>
+            <div
+              class="count-up font-mono text-2xl sm:text-3xl font-bold tracking-tight text-primary tabular-nums"
+              data-target={k.target}
+              data-suffix={k.suffix}
+            >
+              {k.target.toLocaleString('en-US')}{k.suffix}
             </div>
-            <h3 data-tf-copy="home.dest_0_title" class="font-display text-[22px] font-bold text-tf-ink mt-3">
-              Scholarships &amp; global admissions radar
-            </h3>
-            <p data-tf-copy="home.dest_0_desc" class="text-[14.5px] leading-[1.65] text-tf-muted mt-2">
-              Filter verified STEM scholarships, competitions, and Egyptian university pathways with clear eligibility and zero expired spam.
-            </p>
+            <div class="mt-1 text-xs sm:text-sm text-muted">{k.label}</div>
           </div>
-
-          <div class="border-t border-tf-border divide-y divide-tf-border">
-            {previewOpps.map((o) => {
-              const dl = formatDeadline(o.deadline);
-              return (
-                <a href={`https://news.tfunions.com/opportunity/${o.id}`} class="py-3.5 flex items-center justify-between gap-4 hover:text-tf-brand transition min-w-0 group">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <span class={`w-1.5 h-1.5 rounded-full shrink-0 ${dl.soon ? 'bg-tf-signal' : 'bg-tf-accent'}`} aria-hidden="true"></span>
-                    <span class="text-[14px] font-medium text-tf-ink group-hover:text-tf-brand truncate">{o.title}</span>
-                  </div>
-                  <span class={`font-mono text-[12px] shrink-0 ${dl.soon ? 'text-tf-signal font-semibold' : 'text-tf-muted'}`}>{dl.text}</span>
-                </a>
-              );
-            })}
-          </div>
-
-          <div>
-            <a href="https://news.tfunions.com/" class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-tf-brand hover:underline">
-              <span>Browse opportunities</span>
-              <span class="tf-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- CARD 2: TF Guides -->
-        <article class="bg-tf-surface border border-tf-border rounded-2xl p-8 sm:p-10 flex flex-col justify-between gap-7 min-w-0">
-          <div>
-            <div class="flex items-center justify-between gap-2 text-[12.5px] font-mono text-tf-muted">
-              <span class="inline-flex items-center gap-2">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-tf-brand shrink-0" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                <span>TF Guides · Interactive Playbooks</span>
-              </span>
-              <span id="bento-roadmap-pct">ISEF Blueprint</span>
-            </div>
-            <h3 data-tf-copy="home.dest_1_title" class="font-display text-[22px] font-bold text-tf-ink mt-3">
-              Step-by-step ISEF, Olympiad &amp; research roadmaps
-            </h3>
-            <p data-tf-copy="home.dest_1_desc" class="text-[14.5px] leading-[1.65] text-tf-muted mt-2">
-              Structured milestone paths distinguishing core requirements from bonus steps — save your checklist progress locally as you go.
-            </p>
-          </div>
-
-          <div class="border-t border-tf-border divide-y divide-tf-border" id="bento-roadmap-nodes">
-            {roadmapSteps.map((step, idx) => (
-              <button
-                type="button"
-                data-rm-idx={idx}
-                aria-pressed="false"
-                class="bento-rm-node w-full py-3 flex items-center justify-between gap-3 text-start cursor-pointer group"
-              >
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="rm-check w-5 h-5 rounded-full border border-tf-border-strong text-tf-muted flex items-center justify-center shrink-0 text-[11px] font-mono transition">
-                    {idx + 1}
-                  </span>
-                  <span class="text-[14px] font-medium text-tf-ink group-hover:text-tf-brand truncate">{step.label}</span>
-                </div>
-                <span class="text-[12px] text-tf-subtle hidden sm:inline shrink-0">{step.meta}</span>
-              </button>
-            ))}
-          </div>
-
-          <div>
-            <a href="https://guides.tfunions.com/" class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-tf-brand hover:underline">
-              <span>Explore interactive roadmaps</span>
-              <span class="tf-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- CARD 3: TF Connect -->
-        <article class="bg-tf-surface border border-tf-border rounded-2xl p-8 sm:p-10 flex flex-col justify-between gap-6 min-w-0">
-          <div>
-            <div class="flex items-center justify-between gap-2 text-[12.5px] font-mono text-tf-muted">
-              <span class="inline-flex items-center gap-2">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-tf-brand shrink-0" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span>TF Connect · 27 Governorates</span>
-              </span>
-              <span id="home-chapter-badge">27 Governorates</span>
-            </div>
-            <h3 data-tf-copy="home.dest_2_title" class="font-display text-[22px] font-bold text-tf-ink mt-3">
-              Student chapters across Egypt
-            </h3>
-            <p data-tf-copy="home.dest_2_desc" class="text-[14.5px] leading-[1.65] text-tf-muted mt-2">
-              Find local STEM study circles across all 27 Egyptian governorates or propose a new chapter at your school or university.
-            </p>
-          </div>
-
-          <EgyptMapSvg lang="en" mapId="home-bento-map" compact={true} />
-
-          <div>
-            <a href="https://connect.tfunions.com/" class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-tf-brand hover:underline">
-              <span>Explore 27-governorate atlas</span>
-              <span class="tf-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- CARD 4: Open Financial Ledger -->
-        <article class="bg-tf-surface border border-tf-border rounded-2xl p-8 sm:p-10 flex flex-col justify-between gap-7 min-w-0">
-          <div>
-            <div class="flex items-center justify-between gap-2 text-[12.5px] font-mono text-tf-muted">
-              <span class="inline-flex items-center gap-2">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-tf-brand shrink-0" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-                <span>Open Ledger · Public Audit</span>
-              </span>
-              <span id="home-ledger-summary">$0/mo SaaS Overhead</span>
-            </div>
-            <h3 data-tf-copy="home.dest_5_title" class="font-display text-[22px] font-bold text-tf-ink mt-3">
-              Open financial ledger &amp; credential trust
-            </h3>
-            <p data-tf-copy="home.dest_5_desc" class="text-[14.5px] leading-[1.65] text-tf-muted mt-2">
-              100% volunteer-run on zero-cost self-hosted infrastructure — every verified receipt publishes live, and every certificate is auditable.
-            </p>
-          </div>
-
-          <div id="home-ledger-rows" class="border-t border-tf-border divide-y divide-tf-border">
-            <div class="py-3.5 flex items-center justify-between gap-4">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-tf-accent shrink-0" aria-hidden="true"></span>
-                <span class="text-[14px] font-medium text-tf-ink truncate">100% Public Financial Audit</span>
-              </div>
-              <span class="font-mono text-[12px] text-tf-muted shrink-0">Live</span>
-            </div>
-            <div class="py-3.5 flex items-center justify-between gap-4">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-tf-accent shrink-0" aria-hidden="true"></span>
-                <span class="text-[14px] font-medium text-tf-ink truncate">Self-Hosted Web &amp; Auth Infrastructure</span>
-              </div>
-              <span class="font-mono text-[12px] text-tf-ink font-semibold shrink-0">$0 / mo</span>
-            </div>
-            <div class="py-3.5 flex items-center justify-between gap-4">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-tf-accent shrink-0" aria-hidden="true"></span>
-                <span class="text-[14px] font-medium text-tf-ink truncate">Public Certificate Serial Verification</span>
-              </div>
-              <span class="font-mono text-[12px] text-tf-muted shrink-0">verify.tfunions.com</span>
-            </div>
-          </div>
-
-          <div>
-            <a href="/transparency" class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-tf-brand hover:underline">
-              <span>Inspect open ledger</span>
-              <span class="tf-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
+        ))}
       </div>
-    </div>
-  </section>
 
-  <!-- BAND 3 (#FFFFFF): Clean 2-Column Editorial Spotlight — Bilingual RAG Advisor -->
-  <section class="tf-band-white py-14 sm:py-20" aria-label="TF Intelligence bilingual advisor">
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <div class="lg:col-span-5 min-w-0">
-        <p class="font-mono text-[12px] uppercase tracking-wider text-tf-muted">
-          TF Intelligence · 118,432 Cited Chunks
-        </p>
-        <h2 data-tf-copy="home.dest_3_title" class="font-display text-[26px] sm:text-[32px] font-bold tracking-[-0.02em] text-tf-ink mt-2 leading-tight">
-          Ask grounded questions in Arabic or English.
-        </h2>
-        <p data-tf-copy="home.dest_3_desc" class="text-[15px] leading-[1.68] text-tf-muted mt-3">
-          Combines official university bylaws with 533,789 Egyptian student experiences to catch hidden fee-waiver, translation, and bureaucracy traps before you apply.
-        </p>
-        <div class="mt-6">
-          <a href="https://guides.tfunions.com/ask" class="h-11 px-5 inline-flex items-center gap-2 rounded-xl bg-tf-brand hover:bg-tf-brand-hover text-white text-[14px] font-semibold transition">
-            <span>Ask AI Advisor (AR + EN)</span>
-            <span class="tf-arrow" aria-hidden="true">→</span>
+      <!-- 2 Startup Pop-Up Widgets -->
+      <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-start max-w-4xl mx-auto">
+        <div class="widget-pop delay-4 panel-grad p-5 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted font-mono">
+              <span class="status-dot pulse" aria-hidden="true"></span>
+              <span>Next Priority Deadline</span>
+            </div>
+            <a href={`https://news.tfunions.com/opportunity/${heroOpp.id}`} class="mt-1 block text-sm font-semibold text-primary hover:underline truncate">
+              {heroOpp.title}
+            </a>
+            <div id="live-countdown" class="mt-1 font-mono text-xs text-secondary tabular-nums">--d --h --m --s</div>
+          </div>
+          <button
+            id="remind-btn"
+            type="button"
+            data-opp-id={heroOpp.id}
+            class="tab-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium"
+            style="border: 1px solid var(--border-strong-hairline);"
+          >
+            Save deadline
+          </button>
+        </div>
+
+        <div class="widget-pop delay-5 panel-grad p-5 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <div class="text-[11px] uppercase tracking-wider text-muted font-mono">
+              Season 2 Readiness &amp; Verify
+            </div>
+            <div id="hero-readiness-text" class="mt-1 text-sm font-semibold text-primary truncate">
+              ISEF Roadmap · 0 / 4 steps
+            </div>
+            <div class="mt-2 h-1.5 w-44 max-w-full rounded-full overflow-hidden surface-subtle">
+              <div id="hero-readiness-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--status-dot);"></div>
+            </div>
+          </div>
+          <a
+            href="https://verify.tfunions.com/"
+            class="tab-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium"
+            style="border: 1px solid var(--border-strong-hairline);"
+          >
+            Verify ID
           </a>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Single 1-Level Tonal Surface (Zero nested bordered boxes) -->
-      <div class="lg:col-span-7 min-w-0 bg-tf-band rounded-2xl p-6 sm:p-8 space-y-5">
-        <div class="flex justify-end">
-          <div
-            dir="rtl"
-            lang="ar"
-            style="font-family: var(--tf-font-arabic-body);"
-            class="max-w-[92%] sm:max-w-[82%] px-4 py-3 rounded-xl bg-tf-brand text-white text-[14px] leading-[1.75]"
-          >
-            هل أقدر أقدم على منحة CSS Profile لو مدرسة حكومي أو STEM من غير حساب دولاري؟
+  <!-- 4 CORE 1-LEVEL PLATFORM PANELS -->
+  <section class="tf-band-tinted py-8 sm:py-12" aria-label="TF Unions core platforms">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Panel 1: TF News -->
+        <article class="panel-grad p-7 sm:p-9 flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-4 text-xs font-mono text-muted">
+              <span class="uppercase tracking-wider">TF News &amp; Admissions</span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Live Calendar</span>
+              </span>
+            </div>
+            <h2 data-tf-copy="home.dest_0_title" class="font-display text-xl font-bold tracking-tight text-primary">
+              Scholarships &amp; global admissions radar
+            </h2>
+            <p data-tf-copy="home.dest_0_desc" class="mt-2 text-sm text-secondary leading-relaxed">
+              Filter verified STEM scholarships, competitions, and Egyptian university pathways with clear eligibility and zero expired spam.
+            </p>
+            <div class="mt-6 border-t border-b border-hairline divide-y divide-[var(--border-hairline)]">
+              {previewOpps.map((o) => {
+                const dl = formatDeadline(o.deadline);
+                return (
+                  <a href={`https://news.tfunions.com/opportunity/${o.id}`} class="py-3.5 flex items-center justify-between gap-4 hover:text-brand transition min-w-0 group">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-1.5 h-1.5 rounded-full shrink-0" style={`background-color: ${dl.soon ? '#B45309' : 'var(--status-dot)'};`} aria-hidden="true"></span>
+                      <span class="text-sm font-medium text-primary group-hover:text-brand truncate">{o.title}</span>
+                    </div>
+                    <span class={`font-mono text-xs shrink-0 ${dl.soon ? 'font-semibold' : 'text-muted'}`} style={dl.soon ? 'color: #B45309;' : ''}>{dl.text}</span>
+                  </a>
+                );
+              })}
+            </div>
           </div>
-        </div>
 
-        <div class="pt-5 border-t border-tf-border space-y-2.5">
-          <div class="flex items-center gap-2 text-[12px] font-mono text-tf-muted">
-            <span class="w-1.5 h-1.5 rounded-full bg-tf-accent shrink-0" aria-hidden="true"></span>
-            <span>Official Rule · Peer Consensus · Blind-Spot Check</span>
+          <div class="flex items-center justify-between gap-4 pt-1">
+            <a href="https://news.tfunions.com/" class="link-action text-sm">
+              <span>Browse all opportunities</span>
+              <span class="dir-arrow" aria-hidden="true">→</span>
+            </a>
+            <span id="saved-count-label" class="text-xs text-muted font-mono"></span>
           </div>
-          <p class="text-[14px] leading-[1.7] text-tf-ink">
-            <strong>Yes — fee waivers do not require a USD bank card.</strong> Request an institutional CSS fee-waiver code from university financial aid offices 3+ weeks before the deadline, and merge translated Egyptian income documents into one PDF.
-          </p>
-        </div>
+        </article>
+
+        <!-- Panel 2: TF Guides -->
+        <article class="panel-grad p-7 sm:p-9 flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-4 text-xs font-mono text-muted">
+              <span class="uppercase tracking-wider">TF Guides &amp; Roadmaps</span>
+              <span id="bento-roadmap-pct">0 / 4 completed</span>
+            </div>
+            <h2 data-tf-copy="home.dest_1_title" class="font-display text-xl font-bold tracking-tight text-primary">
+              Step-by-step ISEF, Olympiad &amp; research roadmaps
+            </h2>
+            <p data-tf-copy="home.dest_1_desc" class="mt-2 text-sm text-secondary leading-relaxed">
+              Structured milestone paths distinguishing core requirements from bonus steps — tap any step below to sync your progress.
+            </p>
+            <div class="mt-5 h-1.5 w-full rounded-full overflow-hidden surface-subtle">
+              <div id="roadmap-card-bar" class="h-full rounded-full transition-all duration-300 ease-out" style="width: 0%; background-color: var(--status-dot);"></div>
+            </div>
+            <div class="mt-5 border-t border-b border-hairline divide-y divide-[var(--border-hairline)]" id="bento-roadmap-nodes">
+              {roadmapSteps.map((step, idx) => (
+                <button
+                  type="button"
+                  data-rm-idx={idx}
+                  aria-pressed="false"
+                  class="bento-rm-node step-row w-full py-3 px-1.5 rounded-md flex items-center justify-between gap-3 text-start"
+                >
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="rm-check w-5 h-5 rounded-full border border-hairline text-muted flex items-center justify-center shrink-0 text-[11px] font-mono transition">
+                      {idx + 1}
+                    </span>
+                    <span class="text-sm font-medium text-primary truncate">{step.label}</span>
+                  </div>
+                  <span class="text-xs text-muted hidden sm:inline shrink-0">{step.meta}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <a href="https://guides.tfunions.com/" class="link-action text-sm">
+              <span>Explore interactive roadmaps</span>
+              <span class="dir-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Panel 3: TF Connect -->
+        <article class="panel-grad p-7 sm:p-9 flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-4 text-xs font-mono text-muted">
+              <span class="uppercase tracking-wider">TF Connect Chapters</span>
+              <span id="home-chapter-badge">27 Governorates</span>
+            </div>
+            <h2 data-tf-copy="home.dest_2_title" class="font-display text-xl font-bold tracking-tight text-primary">
+              Student chapters across Egypt
+            </h2>
+            <p data-tf-copy="home.dest_2_desc" class="mt-2 text-sm text-secondary leading-relaxed">
+              Connect with local STEM study circles across all 27 Egyptian governorates or propose a chapter at your school or university.
+            </p>
+            <div class="mt-4">
+              <EgyptMapSvg lang="en" mapId="home-bento-map" compact={true} />
+            </div>
+          </div>
+
+          <div>
+            <a href="https://connect.tfunions.com/" class="link-action text-sm">
+              <span>Explore all 27 governorates</span>
+              <span class="dir-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Panel 4: Open Ledger & Trust -->
+        <article class="panel-grad p-7 sm:p-9 flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-4 text-xs font-mono text-muted">
+              <span class="uppercase tracking-wider">Open Ledger &amp; Trust</span>
+              <span class="inline-flex items-center gap-1.5" id="home-ledger-summary">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>$0 / mo SaaS</span>
+              </span>
+            </div>
+            <h2 data-tf-copy="home.dest_5_title" class="font-display text-xl font-bold tracking-tight text-primary">
+              Public financial audit &amp; credential verification
+            </h2>
+            <p data-tf-copy="home.dest_5_desc" class="mt-2 text-sm text-secondary leading-relaxed">
+              100% volunteer-run on zero-cost self-hosted infrastructure — every verified receipt publishes live, and every certificate is auditable.
+            </p>
+            <div id="home-ledger-rows" class="mt-6 border-t border-b border-hairline divide-y divide-[var(--border-hairline)]">
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span class="text-sm font-medium text-primary truncate">100% Public Financial Audit</span>
+                </div>
+                <span class="font-mono text-xs text-muted shrink-0">Live</span>
+              </div>
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span class="text-sm font-medium text-primary truncate">Self-Hosted Web &amp; Auth Stack</span>
+                </div>
+                <span class="font-mono text-xs text-primary font-semibold shrink-0">$0 / mo</span>
+              </div>
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span class="text-sm font-medium text-primary truncate">Certificate Serial Registrar</span>
+                </div>
+                <span class="font-mono text-xs text-muted shrink-0">verify.tfunions.com</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-4 pt-1">
+            <a href="/transparency" class="link-action text-sm">
+              <span>Inspect open ledger</span>
+              <span class="dir-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="https://verify.tfunions.com/" class="text-xs font-medium text-muted hover:text-primary transition">
+              Verify certificate →
+            </a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- BAND 4 (#0B1220): Calm Dark Band — Union Operations & Empirical Research -->
-  <section class="tf-band-dark py-14 sm:py-16" aria-label="Live desk and union governance">
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+  <!-- TIGHT DARK TRANSPARENCY & UNION OPERATIONS STRIP -->
+  <section class="tf-band-dark mt-6 py-14 sm:py-16" aria-label="Union operations and research">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-7 border-b border-white/10">
         <div>
-          <p class="font-mono text-[11.5px] uppercase tracking-wider text-slate-400">Union Operations &amp; Empirical Research</p>
+          <p class="font-mono text-[11.5px] uppercase tracking-wider text-slate-400">Union Operations &amp; Transparency</p>
           <h2 class="font-display text-[26px] sm:text-[32px] font-bold tracking-[-0.02em] text-white mt-1">
             Built transparently by students across Season 1 &amp; Season 2.
           </h2>
         </div>
-        <a href="/desk" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#93C5FD] hover:text-white transition shrink-0">
+        <a href="/desk" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#8FB4E8] hover:text-white transition shrink-0">
           <span>Open Live Union Desk</span>
-          <span class="tf-arrow" aria-hidden="true">→</span>
+          <span class="dir-arrow" aria-hidden="true">→</span>
         </a>
       </div>
 
       <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
-        <a href="/desk" class="tf-dark-card p-7 flex flex-col justify-between gap-4 group">
+        <a href="/desk" class="panel-grad-dark p-7 flex flex-col justify-between gap-4 group">
           <div>
             <div class="flex items-center justify-between font-mono text-[11px] text-slate-400">
               <span class="inline-flex items-center gap-1.5 text-slate-200">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]" aria-hidden="true"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#58B29C]" aria-hidden="true"></span>
                 LIVE STATUS
               </span>
               <span>№ 01</span>
             </div>
-            <h3 data-tf-copy="home.dest_4_title" class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#93C5FD] transition">
-              Live Union Desk &amp; Idea Backlog
+            <h3 data-tf-copy="home.dest_4_title" class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#8FB4E8] transition">
+              Live Union Desk &amp; Backlog
             </h3>
             <p data-tf-copy="home.dest_4_desc" class="text-[13.5px] leading-[1.6] text-slate-300 mt-2">
-              Real-time feed of priority admissions deadlines, forming governorate chapters, and open student utility proposals.
+              Real-time feed of priority deadlines, forming governorate chapters, and open student proposals.
             </p>
           </div>
-          <span class="text-[13px] font-semibold text-[#93C5FD]">
-            Inspect live feed <span class="tf-arrow" aria-hidden="true">→</span>
+          <span class="text-[13px] font-semibold text-[#8FB4E8]">
+            Inspect live feed <span class="dir-arrow" aria-hidden="true">→</span>
           </span>
         </a>
 
-        <a href="/team" class="tf-dark-card p-7 flex flex-col justify-between gap-4 group">
+        <a href="/team" class="panel-grad-dark p-7 flex flex-col justify-between gap-4 group">
           <div>
             <div class="flex items-center justify-between font-mono text-[11px] text-slate-400">
               <span>SEASON 1 → SEASON 2</span>
-              <span>121 NODES</span>
+              <span>CONSTELLATION</span>
             </div>
-            <h3 class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#93C5FD] transition">
+            <h3 class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#8FB4E8] transition">
               Team Directory &amp; Constellation
             </h3>
             <p class="text-[13.5px] leading-[1.6] text-slate-300 mt-2">
-              Trace our journey from July 2025 founders and 118 Season 1 leads to our AI-augmented Season 2 core with Zain AI.
+              Trace our journey from July 2025 founders and Season 1 leads to our AI-augmented core with Zain AI.
             </p>
           </div>
-          <span class="text-[13px] font-semibold text-[#93C5FD]">
-            Explore team timeline <span class="tf-arrow" aria-hidden="true">→</span>
+          <span class="text-[13px] font-semibold text-[#8FB4E8]">
+            Explore team timeline <span class="dir-arrow" aria-hidden="true">→</span>
           </span>
         </a>
 
-        <a href="/report-2026" class="tf-dark-card p-7 flex flex-col justify-between gap-4 group">
+        <a href="/report-2026" class="panel-grad-dark p-7 flex flex-col justify-between gap-4 group">
           <div>
             <div class="flex items-center justify-between font-mono text-[11px] text-slate-400">
               <span>EMPIRICAL REPORT</span>
               <span>2020–2026</span>
             </div>
-            <h3 class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#93C5FD] transition">
+            <h3 class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#8FB4E8] transition">
               State of Egyptian Youth 2026
             </h3>
             <p class="text-[13.5px] leading-[1.6] text-slate-300 mt-2">
-              Empirical findings across 533,789 student messages, verified dead-link audits, and top applicant bottlenecks.
+              Empirical findings across 533,789 student messages, verified dead-link audits, and top bottlenecks.
             </p>
           </div>
-          <span class="text-[13px] font-semibold text-[#93C5FD]">
-            Read 2026 observatory <span class="tf-arrow" aria-hidden="true">→</span>
+          <span class="text-[13px] font-semibold text-[#8FB4E8]">
+            Read 2026 observatory <span class="dir-arrow" aria-hidden="true">→</span>
           </span>
         </a>
       </div>
 
       <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-[13px] text-slate-300">
-        <span>Want to contribute to Season 2 engineering, chapters, or research playbooks?</span>
+        <span>Need bilingual RAG guidance or want to join Season 2?</span>
         <div class="flex flex-wrap items-center gap-5 font-semibold">
-          <a href="/volunteer" class="text-white hover:text-[#93C5FD] transition">Volunteer with TF Unions <span class="tf-arrow" aria-hidden="true">→</span></a>
+          <a href="https://guides.tfunions.com/ask" class="text-white hover:text-[#8FB4E8] transition">Ask Bilingual AI Advisor <span class="dir-arrow" aria-hidden="true">→</span></a>
+          <a href="/volunteer" class="text-slate-300 hover:text-white transition">Volunteer</a>
           <a href="/ideas" class="text-slate-300 hover:text-white transition">Ideas Incubator</a>
-          <a href="/charter" class="text-slate-300 hover:text-white transition">Non-Profit Charter</a>
+          <a href="/charter" class="text-slate-300 hover:text-white transition">Charter</a>
         </div>
       </div>
     </div>
   </section>
 
-  <script is:inline>
+  <script is:inline define:vars={{ heroDeadlineMs }}>
     (function () {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Reliable Startup Count-Up Animation (never stalls at 0)
+      const countEls = Array.from(document.querySelectorAll('.count-up'));
+      if (countEls.length) {
+        if (reducedMotion) {
+          countEls.forEach(function (el) {
+            const t = Number(el.getAttribute('data-target') || 0);
+            const s = el.getAttribute('data-suffix') || '';
+            el.textContent = t.toLocaleString('en-US') + s;
+          });
+        } else {
+          const counters = countEls.map(function (el, idx) {
+            const target = Number(el.getAttribute('data-target') || 0);
+            const suffix = el.getAttribute('data-suffix') || '';
+            el.textContent = '0' + suffix;
+            return { el: el, target: target, suffix: suffix, duration: 1800 + idx * 180 };
+          });
+          const startTime = Date.now();
+          const timer = setInterval(function () {
+            const elapsed = Date.now() - startTime;
+            let allDone = true;
+            counters.forEach(function (item) {
+              const p = Math.min(1, elapsed / item.duration);
+              if (p < 1) allDone = false;
+              const eased = 1 - Math.pow(1 - p, 3);
+              const val = p >= 1 ? item.target : Math.round(item.target * eased);
+              item.el.textContent = val.toLocaleString('en-US') + item.suffix;
+            });
+            if (allDone || elapsed >= 2400) {
+              counters.forEach(function (item) {
+                item.el.textContent = item.target.toLocaleString('en-US') + item.suffix;
+              });
+              clearInterval(timer);
+            }
+          }, 25);
+        }
+      }
+
+      // 2. Live Priority Deadline Countdown + Local Save Toggle
+      const targetTime = heroDeadlineMs > Date.now()
+        ? heroDeadlineMs
+        : Date.now() + (12 * 86400 + 8 * 3600 + 41 * 60 + 20) * 1000;
+      const cdEl = document.getElementById('live-countdown');
+      function updateCountdown() {
+        if (!cdEl) return;
+        const diff = Math.max(0, targetTime - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        const pad = function (n) { return String(n).padStart(2, '0'); };
+        cdEl.textContent = d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's';
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      const SAVE_KEY = 'tf_saved_deadlines_v1';
+      let savedIds = [];
+      try { savedIds = JSON.parse(localStorage.getItem(SAVE_KEY) || '[]'); } catch {}
+      if (!Array.isArray(savedIds)) savedIds = [];
+      const remindBtn = document.getElementById('remind-btn');
+      const savedLbl = document.getElementById('saved-count-label');
+      function syncSavedUi() {
+        const oppId = remindBtn?.getAttribute('data-opp-id') || '';
+        const isSaved = oppId && savedIds.indexOf(oppId) !== -1;
+        if (remindBtn) {
+          remindBtn.textContent = isSaved ? 'Saved ✓' : 'Save deadline';
+          remindBtn.classList.toggle('active', Boolean(isSaved));
+        }
+        if (savedLbl) {
+          savedLbl.textContent = savedIds.length > 0 ? savedIds.length + ' saved' : '';
+        }
+      }
+      remindBtn?.addEventListener('click', function () {
+        const oppId = remindBtn.getAttribute('data-opp-id') || '';
+        if (!oppId) return;
+        const idx = savedIds.indexOf(oppId);
+        if (idx === -1) savedIds.push(oppId);
+        else savedIds.splice(idx, 1);
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(savedIds)); } catch {}
+        syncSavedUi();
+      });
+      syncSavedUi();
+
+      // 3. Synchronized Roadmap Readiness Progress (Widget <-> Card)
       const STORAGE_KEY = 'tf_guides_progress_v1';
       const GUIDE_ID = 'isef-blueprint';
       let progress = {};
@@ -428,7 +518,7 @@ const roadmapSteps = [
       function renderRoadmapChecklist() {
         const arr = Array.isArray(progress[GUIDE_ID]) ? progress[GUIDE_ID] : [];
         let done = 0;
-        document.querySelectorAll('.bento-rm-node').forEach((btn) => {
+        document.querySelectorAll('.bento-rm-node').forEach(function (btn) {
           const i = Number(btn.getAttribute('data-rm-idx'));
           const checked = Boolean(arr[i]);
           if (checked) done++;
@@ -436,19 +526,24 @@ const roadmapSteps = [
           const badge = btn.querySelector('.rm-check');
           if (badge) {
             badge.textContent = checked ? '✓' : String(i + 1);
-            badge.classList.toggle('bg-tf-brand', checked);
-            badge.classList.toggle('border-tf-brand', checked);
-            badge.classList.toggle('text-white', checked);
-            badge.classList.toggle('border-tf-border-strong', !checked);
-            badge.classList.toggle('text-tf-muted', !checked);
+            badge.style.backgroundColor = checked ? 'var(--status-dot)' : 'transparent';
+            badge.style.borderColor = checked ? 'var(--status-dot)' : 'var(--border-hairline)';
+            badge.style.color = checked ? '#FFFFFF' : 'var(--ink-muted)';
           }
         });
+        const pct = Math.round((done / 4) * 100);
+        const hTxt = document.getElementById('hero-readiness-text');
+        const hBar = document.getElementById('hero-readiness-bar');
         const bLbl = document.getElementById('bento-roadmap-pct');
-        if (bLbl) bLbl.textContent = done > 0 ? `ISEF Blueprint · ${done}/4` : 'ISEF Blueprint';
+        const cBar = document.getElementById('roadmap-card-bar');
+        if (hTxt) hTxt.textContent = 'ISEF Roadmap · ' + done + ' / 4 steps';
+        if (hBar) hBar.style.width = pct + '%';
+        if (bLbl) bLbl.textContent = done + ' / 4 completed';
+        if (cBar) cBar.style.width = pct + '%';
       }
 
-      document.querySelectorAll('.bento-rm-node').forEach((btn) => {
-        btn.addEventListener('click', () => {
+      document.querySelectorAll('.bento-rm-node').forEach(function (btn) {
+        btn.addEventListener('click', function () {
           const i = Number(btn.getAttribute('data-rm-idx'));
           if (!Array.isArray(progress[GUIDE_ID])) progress[GUIDE_ID] = [];
           progress[GUIDE_ID][i] = !progress[GUIDE_ID][i];
@@ -456,9 +551,9 @@ const roadmapSteps = [
           renderRoadmapChecklist();
         });
       });
-
       renderRoadmapChecklist();
 
+      // 4. Live Firestore Hydration (Chapters + Open Ledger)
       function esc(s) {
         return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
@@ -471,39 +566,42 @@ const roadmapSteps = [
       }
 
       Promise.all([
-        fetch('https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/ledgerEntries?pageSize=20', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-        fetch('https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/chapters?pageSize=50', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      ]).then(([ledgerJson, chapJson]) => {
-        const chDocs = (chapJson?.documents || []).filter((d) => !dec(d.fields?.archived));
+        fetch('https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/ledgerEntries?pageSize=20', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch('https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/chapters?pageSize=50', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      ]).then(function (results) {
+        const ledgerJson = results[0];
+        const chapJson = results[1];
+        const chDocs = (chapJson?.documents || []).filter(function (d) { return !dec(d.fields?.archived); });
         const chBadge = document.getElementById('home-chapter-badge');
         if (chBadge) {
-          chBadge.textContent = chDocs.length > 0 ? `${chDocs.length} live across 27 govs` : '27 Govs Open';
+          chBadge.textContent = chDocs.length > 0 ? chDocs.length + ' live chapters · 27 govs' : '27 Governorates';
         }
 
-        const lDocs = (ledgerJson?.documents || []).map((doc) => {
+        const lDocs = (ledgerJson?.documents || []).map(function (doc) {
           const o = { id: doc.name.split('/').pop() };
-          Object.keys(doc.fields || {}).forEach((k) => { o[k] = dec(doc.fields[k]); });
+          Object.keys(doc.fields || {}).forEach(function (k) { o[k] = dec(doc.fields[k]); });
           return o;
-        }).sort((a, b) => String(b.txDate || '').localeCompare(String(a.txDate || '')));
+        }).sort(function (a, b) { return String(b.txDate || '').localeCompare(String(a.txDate || '')); });
 
         const rowsEl = document.getElementById('home-ledger-rows');
         const sumEl = document.getElementById('home-ledger-summary');
         if (sumEl) {
-          sumEl.textContent = lDocs.length ? `${lDocs.length} verified receipts · $0/mo SaaS` : '$0/mo SaaS Overhead';
+          sumEl.innerHTML = '<span class="status-dot" aria-hidden="true"></span><span>' + (lDocs.length ? lDocs.length + ' verified receipts · $0/mo SaaS' : '$0 / mo SaaS') + '</span>';
         }
         if (rowsEl && lDocs.length > 0) {
-          rowsEl.innerHTML = lDocs.slice(0, 3).map((e) => {
+          rowsEl.innerHTML = lDocs.slice(0, 3).map(function (e) {
             const isOut = e.entryType === 'outflow';
             const title = e.memo || e.donorOrVendor || 'Verified Transaction';
-            const amt = `${isOut ? '-' : '+'}${Number(e.amountEgp || 0).toLocaleString('en-US')} EGP`;
-            return `
-              <div class="py-3.5 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-1.5 h-1.5 rounded-full ${isOut ? 'bg-tf-muted' : 'bg-tf-accent'} shrink-0" aria-hidden="true"></span>
-                  <span class="text-[14px] font-medium text-tf-ink truncate">${esc(title)}</span>
-                </div>
-                <span class="font-mono text-[12px] font-semibold shrink-0 ${isOut ? 'text-tf-muted' : 'text-tf-accent-text'}">${esc(amt)}</span>
-              </div>`;
+            const amt = (isOut ? '-' : '+') + Number(e.amountEgp || 0).toLocaleString('en-US') + ' EGP';
+            return (
+              '<div class="py-3.5 flex items-center justify-between gap-4">' +
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+              '<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:' + (isOut ? 'var(--ink-muted)' : 'var(--status-dot)') + ';" aria-hidden="true"></span>' +
+              '<span class="text-sm font-medium text-primary truncate">' + esc(title) + '</span>' +
+              '</div>' +
+              '<span class="font-mono text-xs font-semibold shrink-0" style="color:' + (isOut ? 'var(--ink-secondary)' : 'var(--status-dot)') + ';">' + esc(amt) + '</span>' +
+              '</div>'
+            );
           }).join('');
         }
       });

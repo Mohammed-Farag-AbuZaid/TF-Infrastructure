@@ -103,30 +103,30 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
     <div class="lg:col-span-7">
       <h1
         data-tf-copy="team.headline"
-        class="font-display font-bold text-[#161A22] leading-[1.03] tracking-[-0.03em]"
+        class="font-display font-bold text-primary leading-[1.03] tracking-[-0.03em]"
         style="font-size: clamp(34px, 4.6vw, 54px);"
       >
         From Season 1 roots to an AI-augmented core.
       </h1>
-      <p data-tf-copy="team.subtitle" class="mt-4 text-[16px] leading-[1.65] text-[#525866] max-w-[60ch]">
+      <p data-tf-copy="team.subtitle" class="mt-4 text-[16px] leading-[1.65] text-secondary max-w-[60ch]">
         Two co-founders launched TF Unions in July 2025, grew Season 1 to {alumniCount} student leaders across Egypt through November 2025, welcomed Zain as our first AI teammate in October 2026, and continue leading Season 2 today.
       </p>
     </div>
 
-    <!-- Clean White Summary & Morphing Division Bar -->
-    <div class="lg:col-span-5 bg-white border border-[#DFDDD6] rounded-xl p-5 shadow-[0_1px_2px_rgba(22,26,34,0.04)]">
+    <!-- Frosted Summary & Morphing Division Bar -->
+    <div class="lg:col-span-5 panel-grad p-5 sm:p-6">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <div class="flex items-center gap-2 text-[12.5px] font-medium text-[#525866]">
-            <span class="w-2 h-2 rounded-full bg-[#0F766E] inline-block tf-live-dot" aria-hidden="true"></span>
+          <div class="flex items-center gap-2 text-[12.5px] font-medium text-secondary">
+            <span class="status-dot pulse" aria-hidden="true"></span>
             <span id="hero-milestone-name">Live Now · Season 2 (2026)</span>
           </div>
           <div class="mt-2 flex items-baseline gap-2.5 flex-wrap">
-            <span id="hero-active-num" class="font-display font-bold text-[46px] leading-none tracking-[-0.03em] text-[#161A22] tabular-nums">
+            <span id="hero-active-num" class="font-display font-bold text-[46px] leading-none tracking-[-0.03em] text-primary tabular-nums">
               {activeCoreCount}
             </span>
-            <span id="hero-active-unit" class="text-[13.5px] text-[#525866] font-medium">active core</span>
-            <span id="hero-alumni-chip" class="font-code text-[11.5px] px-2 py-0.5 rounded bg-[#EAE8E1] text-[#525866]">
+            <span id="hero-active-unit" class="text-[13.5px] text-secondary font-medium">active core</span>
+            <span id="hero-alumni-chip" class="font-mono text-[11.5px] px-2 py-0.5 rounded surface-subtle text-muted">
               {alumniCount} S1 Alumni (2025)
             </span>
           </div>
@@ -134,17 +134,17 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
 
         <a
           href="/roster"
-          class="text-[12.5px] font-medium text-[#1B365D] hover:underline shrink-0 pt-0.5"
+          class="link-action text-[12.5px] shrink-0 pt-0.5"
         >
-          Full roster →
+          Full roster <span class="dir-arrow" aria-hidden="true">→</span>
         </a>
       </div>
 
       <!-- Morphing Proportional Division Bar -->
-      <div id="division-bar" class="mt-4 h-2.5 w-full rounded-full overflow-hidden bg-[#EAE8E1] flex gap-[2px]" aria-label="Division proportions"></div>
+      <div id="division-bar" class="mt-4 h-2.5 w-full rounded-full overflow-hidden surface-subtle flex gap-[2px]" aria-label="Division proportions"></div>
 
       <!-- Clickable Division Legend -->
-      <div id="division-legend" class="mt-3 flex flex-wrap gap-x-3.5 gap-y-1.5 text-[12px] text-[#525866]"></div>
+      <div id="division-legend" class="mt-3 flex flex-wrap gap-x-3.5 gap-y-1.5 text-[12px] text-secondary"></div>
     </div>
   </section>
 
@@ -216,20 +216,20 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
               <g id="orbits-layer" pointer-events="none">
                 <line x1="540" y1="36" x2="540" y2="764" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
                 <line x1="140" y1="400" x2="940" y2="400" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
-                <circle cx="540" cy="400" r="96" fill="none" stroke="rgba(94,196,184,0.16)" stroke-width="1" stroke-dasharray="2 4" />
+                <circle cx="540" cy="400" r="96" fill="none" stroke="rgba(143,180,232,0.18)" stroke-width="1" stroke-dasharray="2 4" />
                 <circle cx="540" cy="400" r="148" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3 5" />
                 <circle cx="540" cy="400" r="214" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="3 5" />
                 <circle cx="540" cy="400" r="284" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="3 5" />
                 <circle cx="540" cy="400" r="342" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="3 5" />
 
-                <!-- Sector Labels positioned directly outside their angular arcs -->
-                <text data-sector-team="AI & Automation" x="540" y="54" text-anchor="middle" font-size="10.5" font-weight="600" letter-spacing="0.09em" fill="#5EC4B8" style="transition: opacity 320ms ease;">AI &amp; AUTOMATION</text>
-                <text data-sector-team="PR Team" x="802" y="138" text-anchor="start" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#5EC4B8" style="transition: opacity 320ms ease;">PR TEAM</text>
-                <text data-sector-team="Social Media Team" x="908" y="405" text-anchor="start" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#E7A35C" style="transition: opacity 320ms ease;">SOCIAL MEDIA</text>
-                <text data-sector-team="Content Production" x="772" y="692" text-anchor="start" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#FDBA74" style="transition: opacity 320ms ease;">CONTENT PROD.</text>
-                <text data-sector-team="Academic Fields" x="378" y="758" text-anchor="middle" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#6EE7B7" style="transition: opacity 320ms ease;">ACADEMIC FIELDS</text>
-                <text data-sector-team="Marketing Team" x="172" y="405" text-anchor="end" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#CBD5E1" style="transition: opacity 320ms ease;">MARKETING</text>
-                <text data-sector-team="HR Team" x="278" y="138" text-anchor="end" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#8FB1E0" style="transition: opacity 320ms ease;">HR TEAM</text>
+                <!-- Sector Labels (Muted Human Editorial Pigments) -->
+                <text data-sector-team="AI & Automation" x="540" y="54" text-anchor="middle" font-size="10.5" font-weight="600" letter-spacing="0.09em" fill="#E2B874" style="transition: opacity 320ms ease;">AI &amp; AUTOMATION</text>
+                <text data-sector-team="PR Team" x="802" y="138" text-anchor="start" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#D4A55A" style="transition: opacity 320ms ease;">PR TEAM</text>
+                <text data-sector-team="Social Media Team" x="908" y="405" text-anchor="start" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#D47B57" style="transition: opacity 320ms ease;">SOCIAL MEDIA</text>
+                <text data-sector-team="Content Production" x="772" y="692" text-anchor="start" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#C88D6E" style="transition: opacity 320ms ease;">CONTENT PROD.</text>
+                <text data-sector-team="Academic Fields" x="378" y="758" text-anchor="middle" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#74A88E" style="transition: opacity 320ms ease;">ACADEMIC FIELDS</text>
+                <text data-sector-team="Marketing Team" x="172" y="405" text-anchor="end" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#A999B3" style="transition: opacity 320ms ease;">MARKETING</text>
+                <text data-sector-team="HR Team" x="278" y="138" text-anchor="end" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#8C9EB5" style="transition: opacity 320ms ease;">HR TEAM</text>
               </g>
 
               <g id="edges-layer"></g>
@@ -248,7 +248,7 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
       <aside
         id="side-panel"
         aria-label="Member spotlight and inspector"
-        class="bg-[#142540] border-t lg:border-t-0 lg:border-l border-white/10 text-[#ECEAE4] p-5 flex flex-col lg:h-[668px] overflow-y-auto"
+        class="constellation-scroll bg-[#142540] border-t lg:border-t-0 lg:border-l border-white/10 text-[#ECEAE4] p-5 flex flex-col lg:h-[668px] overflow-y-auto"
       >
         <!-- Default State: Cohort Spotlight -->
         <div id="spotlight-view" class="flex flex-col h-full">
@@ -259,11 +259,11 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
             </div>
           </div>
 
-          <div id="spotlight-list" class="mt-3 space-y-2 overflow-y-auto flex-1 pr-0.5"></div>
+          <div id="spotlight-list" class="constellation-scroll mt-3 space-y-2 overflow-y-auto flex-1 pr-1"></div>
 
           <div class="mt-4 pt-3 border-t border-white/10 text-[12px] text-[#9AA7BC] flex items-center justify-between">
             <span>Browse all {publicMembers.length} records</span>
-            <a href="#directory-section" class="text-[#5EC4B8] font-medium hover:underline">Jump to directory ↓</a>
+            <a href="#directory-section" class="text-[#8FB4E8] font-medium hover:underline">Jump to directory ↓</a>
           </div>
         </div>
 
@@ -407,51 +407,50 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
 
   <!-- Core Leadership & First AI Teammate Editorial Strip -->
   <section class="pt-12 pb-6">
-    <div class="flex items-baseline justify-between gap-4 pb-4 border-b border-[#DFDDD6]">
-      <h2 data-tf-copy="team.founders_heading" class="font-display font-bold text-[22px] text-[#161A22] tracking-[-0.02em]">Core leadership &amp; first AI teammate</h2>
-      <span class="font-code text-[12px] text-[#0B5F58]">Jul 2025 Founding · Oct 2026 AI Core</span>
+    <div class="flex items-baseline justify-between gap-4 pb-4 border-b border-hairline">
+      <h2 data-tf-copy="team.founders_heading" class="font-display font-bold text-[22px] text-primary tracking-[-0.02em]">Core leadership &amp; first AI teammate</h2>
+      <span class="font-mono text-[12px] text-muted">Jul 2025 Founding · Oct 2026 AI Core</span>
     </div>
 
     <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
       {coreLeaders.map((f) => {
         const isAi = Boolean(f.isAI);
+        const topAccent = isAi ? '#E2B874' : '#0F294A';
         return (
-          <article class={`bg-white border ${isAi ? 'border-[#0F766E]/45 border-t-[3px] border-t-[#0F766E]' : 'border-[#DFDDD6]'} rounded-xl p-6 shadow-[0_1px_2px_rgba(22,26,34,0.03)] flex flex-col justify-between transition hover:border-[#B8B4A8]`}>
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="font-display font-bold text-[20px] text-[#161A22]">{f.name}</h3>
-                    {isAi ? (
-                      <span class="px-2 py-0.5 rounded bg-[#EDF7F5] border border-[#BCE3DC] text-[#0B5F58] font-code text-[11px] font-semibold">AI Member</span>
-                    ) : null}
+          <article class="member-card flex flex-col justify-between">
+            <div class="member-accent-bar" style={`background: linear-gradient(90deg, ${topAccent}, transparent);`}></div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h3 class="font-display font-bold text-[20px] text-primary" dir="auto">{f.name}</h3>
+                      {isAi ? (
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-primary">
+                          <span class="status-dot" style="background-color: #E2B874;" aria-hidden="true"></span>
+                          <span>AI 24/7</span>
+                        </span>
+                      ) : null}
+                    </div>
+                    <div class="text-[13px] font-medium mt-0.5 text-brand">{f.role}</div>
                   </div>
-                  <div class={`text-[13px] font-medium mt-0.5 ${isAi ? 'text-[#0B5F58]' : 'text-[#1B365D]'}`}>{f.role}</div>
+                  <span class="font-mono text-[12px] text-muted shrink-0">{f.arabicName}</span>
                 </div>
-                <span class="font-code text-[12px] text-[#767D8C] shrink-0">{f.arabicName}</span>
+
+                <p class="mt-3 text-[13.5px] leading-[1.62] text-secondary" dir="auto">{f.bio}</p>
               </div>
 
-              <p class="mt-3 text-[13.5px] leading-[1.62] text-[#525866]">{f.bio}</p>
-
-              {isAi ? (
-                <div class="mt-3.5 flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded bg-[#F3F2EE] border border-[#DFDDD6] text-[11px] font-medium text-[#161A22]">Scholarship Research</span>
-                  <span class="px-2 py-0.5 rounded bg-[#F3F2EE] border border-[#DFDDD6] text-[11px] font-medium text-[#161A22]">24/7 Stack Ops</span>
-                  <span class="px-2 py-0.5 rounded bg-[#F3F2EE] border border-[#DFDDD6] text-[11px] font-medium text-[#161A22]">Multi-Agent Code</span>
-                  <span class="px-2 py-0.5 rounded bg-[#F3F2EE] border border-[#DFDDD6] text-[11px] font-medium text-[#161A22]">Executive Assistant</span>
-                </div>
-              ) : null}
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-[#EAE8E1] flex items-center justify-between text-[12.5px]">
-              <span class="text-[#767D8C] font-code text-[11.5px]">{f.cohortLabel || f.school}</span>
-              <button
-                type="button"
-                data-highlight-founder={f.id}
-                class={`font-medium hover:underline ${isAi ? 'text-[#0B5F58]' : 'text-[#1B365D]'}`}
-              >
-                {isAi ? 'Locate Zain ↑' : 'Highlight branch ↑'}
-              </button>
+              <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-[12.5px]">
+                <span class="text-muted font-mono text-[11.5px]">{f.cohortLabel || f.school}</span>
+                <button
+                  type="button"
+                  data-highlight-founder={f.id}
+                  class="link-action text-[12.5px]"
+                >
+                  <span>{isAi ? 'Locate Zain' : 'Highlight branch'}</span>
+                  <span aria-hidden="true">↑</span>
+                </button>
+              </div>
             </div>
           </article>
         );
@@ -460,13 +459,13 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
   </section>
 
   <!-- Synchronized Searchable Member Directory -->
-  <section id="directory-section" class="pt-8 pb-8">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#DFDDD6]">
+  <section id="directory-section" class="pt-8 pb-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-hairline">
       <div>
-        <h2 class="font-display font-bold text-[24px] text-[#161A22] tracking-[-0.02em]">
+        <h2 class="font-display font-bold text-[24px] text-primary tracking-[-0.02em]">
           Team &amp; Season 1 Alumni directory
         </h2>
-        <p id="dir-subtitle" class="mt-1 text-[14.5px] text-[#525866]">
+        <p id="dir-subtitle" class="mt-1 text-[14.5px] text-secondary">
           Showing contributors across TF Unions Season 1 &amp; Season 2.
         </p>
       </div>
@@ -478,14 +477,14 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
             type="search"
             placeholder="Search name, school, track..."
             aria-label="Search team directory"
-            class="w-full h-9 pl-3 pr-14 bg-white border border-[#DFDDD6] rounded-lg text-[13px] text-[#161A22] placeholder-[#767D8C] focus:border-[#1B365D] focus:outline-none"
+            class="w-full h-9 pl-3 pr-14 surface-subtle border border-hairline rounded-lg text-[13px] text-primary placeholder:text-muted focus:outline-none"
           />
-          <span id="search-match-pill" class="hidden absolute right-7 top-1/2 -translate-y-1/2 font-code text-[11px] text-[#0B5F58]"></span>
+          <span id="search-match-pill" class="hidden absolute right-7 top-1/2 -translate-y-1/2 font-mono text-[11px] text-brand"></span>
           <button
             id="search-clear-btn"
             type="button"
             aria-label="Clear search"
-            class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[#767D8C] hover:text-[#161A22] p-0.5"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-muted hover:text-primary p-0.5"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <line x1="18" y1="6" x2="6" y2="18" />
@@ -497,7 +496,7 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
         <select
           id="directory-sort"
           aria-label="Sort directory"
-          class="h-9 px-2.5 bg-white border border-[#DFDDD6] rounded-lg text-[12.5px] text-[#161A22] focus:border-[#1B365D] focus:outline-none"
+          class="h-9 px-2.5 surface-subtle border border-hairline rounded-lg text-[12.5px] text-primary focus:outline-none"
         >
           <option value="tier">Sort: Leadership tier</option>
           <option value="name">Sort: Name A–Z</option>
@@ -510,17 +509,36 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
     <div class="mt-4 flex flex-wrap items-center justify-between gap-2.5">
       <div id="team-filter-buttons" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter directory and orbital map by team"></div>
 
-      <div id="dir-status-buttons" class="tf-pill-track inline-flex rounded-xl bg-[#EAE8E1] p-1 border border-[#DCD9D0]" role="group" aria-label="Filter directory by member tenure status">
-        <div id="dir-status-pill" class="tf-pill-indicator bg-white border border-[#DFDDD6] shadow-xs"></div>
-        <button type="button" data-dstatus="milestone" class="dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-semibold text-[#161A22] transition">Milestone (<span id="cnt-d-milestone">0</span>)</button>
-        <button type="button" data-dstatus="alumni" class="dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-medium text-[#525866] transition">S1 Alumni (<span id="cnt-d-alumni">{alumniCount}</span>)</button>
-        <button type="button" data-dstatus="all" class="dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-medium text-[#525866] transition">All ({publicMembers.length})</button>
+      <div id="dir-status-buttons" class="tf-pill-track inline-flex rounded-xl surface-subtle p-1 border border-hairline" role="group" aria-label="Filter directory by member tenure status">
+        <div id="dir-status-pill" class="tf-pill-indicator panel-grad"></div>
+        <button type="button" data-dstatus="milestone" class="dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-semibold text-primary transition">Milestone (<span id="cnt-d-milestone">0</span>)</button>
+        <button type="button" data-dstatus="alumni" class="dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-medium text-secondary transition">S1 Alumni (<span id="cnt-d-alumni">{alumniCount}</span>)</button>
+        <button type="button" data-dstatus="all" class="dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-medium text-secondary transition">All ({publicMembers.length})</button>
       </div>
     </div>
 
-    <!-- Editorial 3-Column Hairline Grid -->
-    <div id="directory-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6"></div>
+    <!-- Frosted Editorial 3-Column Alumni & Team Directory -->
+    <div id="directory-grid" class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
   </section>
+
+  <!-- Member Bio Inspection Modal (Frosted Panel) -->
+  <div id="team-bio-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(11, 21, 38, 0.56); backdrop-filter: blur(6px);" role="dialog" aria-modal="true" aria-labelledby="tbm-title">
+    <div class="panel-grad w-full max-w-lg p-6 sm:p-7" style="background: var(--bg-card-solid);">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div id="tbm-meta" class="font-mono text-[11.5px] text-muted"></div>
+          <h3 id="tbm-title" class="font-display text-xl font-bold text-primary mt-1" dir="auto"></h3>
+          <div id="tbm-role" class="text-sm font-medium text-brand mt-0.5"></div>
+        </div>
+        <button id="tbm-close" type="button" class="ghost-btn w-8 h-8 rounded-lg flex items-center justify-center text-lg leading-none" aria-label="Close bio dialog">×</button>
+      </div>
+      <p id="tbm-bio" class="mt-4 text-sm text-secondary leading-relaxed" dir="auto"></p>
+      <div id="tbm-footer" class="mt-5 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+        <span id="tbm-tenure" class="font-mono"></span>
+        <button id="tbm-locate" type="button" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-medium">Locate on Constellation ↑</button>
+      </div>
+    </div>
+  </div>
 
   <script is:inline define:vars={{ initialMembers: publicMembers }}>
     (function () {
@@ -535,18 +553,18 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
       var STEPS = BASE_STEPS.slice();
 
       var DIV_META = {
-        Founders: { label: 'Founders', nodeFill: '#F3F2EE', nodeInk: '#0F1D33', ring: '#5EC4B8', barColor: '#1B365D', badgeBg: '#E4EAF2', badgeText: '#1B365D' },
-        'AI & Automation': { label: 'AI · Zain', nodeFill: '#0F766E', nodeInk: '#FFFFFF', ring: '#5EC4B8', barColor: '#0F766E', badgeBg: '#EDF7F5', badgeText: '#0B5F58' },
-        'PR Team': { label: 'PR', nodeFill: '#5EC4B8', nodeInk: '#0F1D33', ring: '#5EC4B8', barColor: '#0F766E', badgeBg: '#EDF7F5', badgeText: '#0B5F58' },
-        'Social Media Team': { label: 'Social Media', nodeFill: '#E7A35C', nodeInk: '#0F1D33', ring: '#E7A35C', barColor: '#A2570F', badgeBg: '#FEF6EB', badgeText: '#A2570F' },
-        'Content Production': { label: 'Content Prod.', nodeFill: '#FDBA74', nodeInk: '#0F1D33', ring: '#FDBA74', barColor: '#C2410C', badgeBg: '#FFF7ED', badgeText: '#9A3412' },
-        'Academic Fields': { label: 'Academic Fields', nodeFill: '#6EE7B7', nodeInk: '#0F1D33', ring: '#6EE7B7', barColor: '#047857', badgeBg: '#ECFDF5', badgeText: '#065F46' },
-        'Marketing Team': { label: 'Marketing', nodeFill: '#CBD5E1', nodeInk: '#0F1D33', ring: '#CBD5E1', barColor: '#64748B', badgeBg: '#F1F5F9', badgeText: '#334155' },
-        'HR Team': { label: 'HR', nodeFill: '#8FB1E0', nodeInk: '#0F1D33', ring: '#8FB1E0', barColor: '#334155', badgeBg: '#EAE8E1', badgeText: '#334155' },
-        'IT Team': { label: 'IT & Systems', nodeFill: '#93C5FD', nodeInk: '#0F1D33', ring: '#93C5FD', barColor: '#1D4ED8', badgeBg: '#EFF6FF', badgeText: '#1E40AF' },
-        'Research & Guides': { label: 'Research & Guides', nodeFill: '#6EE7B7', nodeInk: '#0F1D33', ring: '#6EE7B7', barColor: '#047857', badgeBg: '#ECFDF5', badgeText: '#065F46' },
-        'Chapters & Connect': { label: 'Chapters', nodeFill: '#FDBA74', nodeInk: '#0F1D33', ring: '#FDBA74', barColor: '#C2410C', badgeBg: '#FFF7ED', badgeText: '#9A3412' },
-        'Finance & Operations': { label: 'Finance & Ops', nodeFill: '#CBD5E1', nodeInk: '#0F1D33', ring: '#CBD5E1', barColor: '#475569', badgeBg: '#F1F5F9', badgeText: '#334155' },
+        Founders: { label: 'Founders', nodeFill: '#F2F5FA', nodeInk: '#0F1D33', ring: '#8FB4E8', barColor: '#F2F5FA', badgeBg: '#E8EEF5', badgeText: '#0F294A' },
+        'AI & Automation': { label: 'AI · Zain', nodeFill: '#E2B874', nodeInk: '#0B1526', ring: '#E2B874', barColor: '#E2B874', badgeBg: '#FDF6EB', badgeText: '#92621A' },
+        'PR Team': { label: 'PR', nodeFill: '#D4A55A', nodeInk: '#0B1526', ring: '#D4A55A', barColor: '#D4A55A', badgeBg: '#FAF3E7', badgeText: '#8A5F1D' },
+        'Social Media Team': { label: 'Social Media', nodeFill: '#D47B57', nodeInk: '#0B1526', ring: '#D47B57', barColor: '#D47B57', badgeBg: '#F9EEE9', badgeText: '#934326' },
+        'Content Production': { label: 'Content Prod.', nodeFill: '#C88D6E', nodeInk: '#0B1526', ring: '#C88D6E', barColor: '#C88D6E', badgeBg: '#F8F0EC', badgeText: '#875135' },
+        'Academic Fields': { label: 'Academic Fields', nodeFill: '#74A88E', nodeInk: '#0B1526', ring: '#74A88E', barColor: '#74A88E', badgeBg: '#EEF5F1', badgeText: '#2F654B' },
+        'Marketing Team': { label: 'Marketing', nodeFill: '#A999B3', nodeInk: '#0B1526', ring: '#A999B3', barColor: '#A999B3', badgeBg: '#F4F1F6', badgeText: '#5A4A66' },
+        'HR Team': { label: 'HR', nodeFill: '#8C9EB5', nodeInk: '#0B1526', ring: '#8C9EB5', barColor: '#8C9EB5', badgeBg: '#EFF2F6', badgeText: '#3E5066' },
+        'IT Team': { label: 'IT & Systems', nodeFill: '#8FB4E8', nodeInk: '#0B1526', ring: '#8FB4E8', barColor: '#8FB4E8', badgeBg: '#EFF6FF', badgeText: '#1E40AF' },
+        'Research & Guides': { label: 'Research & Guides', nodeFill: '#74A88E', nodeInk: '#0B1526', ring: '#74A88E', barColor: '#74A88E', badgeBg: '#EEF5F1', badgeText: '#2F654B' },
+        'Chapters & Connect': { label: 'Chapters', nodeFill: '#C88D6E', nodeInk: '#0B1526', ring: '#C88D6E', barColor: '#C88D6E', badgeBg: '#F8F0EC', badgeText: '#875135' },
+        'Finance & Operations': { label: 'Finance & Ops', nodeFill: '#A999B3', nodeInk: '#0B1526', ring: '#A999B3', barColor: '#A999B3', badgeBg: '#F4F1F6', badgeText: '#5A4A66' },
       };
 
       var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -1410,7 +1428,7 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
           var meta = metaFor(m.team);
           var btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'w-full text-left p-2.5 rounded-lg bg-[#0F1D33]/65 hover:bg-[#1D3253] border border-white/10 hover:border-[#5EC4B8]/60 flex items-center justify-between gap-3 transition group';
+          btn.className = 'w-full text-left p-2.5 rounded-lg bg-[#0F1D33]/65 hover:bg-[#1D3253] border border-white/10 hover:border-[#8FB4E8]/60 flex items-center justify-between gap-3 transition group';
 
           var left = document.createElement('div');
           left.className = 'flex items-center gap-2.5 min-w-0';
@@ -1434,7 +1452,7 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
           left.appendChild(info);
 
           var arrow = document.createElement('span');
-          arrow.className = 'text-[#5EC4B8] text-[12px] shrink-0';
+          arrow.className = 'text-[#8FB4E8] text-[12px] shrink-0 dir-arrow';
           arrow.textContent = '→';
 
           btn.appendChild(left);
@@ -1500,13 +1518,13 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
           var chip = document.createElement('button');
           chip.type = 'button';
           var isSelected = state.team === teamName;
-          chip.className = 'inline-flex items-center gap-1.5 hover:text-[#161A22] transition ' + (isSelected ? 'text-[#1B365D] font-semibold underline' : '');
+          chip.className = 'inline-flex items-center gap-1.5 hover:text-primary transition ' + (isSelected ? 'text-brand font-semibold underline' : '');
           chip.innerHTML =
             '<span class="w-2 h-2 rounded-full inline-block" style="background-color:' +
             meta.barColor +
             ';"></span><span>' +
             esc(meta.label) +
-            ' <strong class="font-code text-[#161A22]">' +
+            ' <strong class="font-mono text-primary">' +
             count +
             '</strong></span>';
           chip.addEventListener('click', function () {
@@ -1579,11 +1597,7 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
           var btn = document.createElement('button');
           btn.type = 'button';
           var isSel = state.team === teamName;
-          btn.className =
-            'px-3 py-1.5 rounded-lg text-[12.5px] font-medium border transition ' +
-            (isSel
-              ? 'bg-[#1B365D] text-white border-[#1B365D]'
-              : 'bg-white text-[#525866] border-[#DFDDD6] hover:border-[#1B365D]/50 hover:text-[#161A22]');
+          btn.className = 'tab-pill px-3 py-1.5 rounded-lg text-[12.5px] ' + (isSel ? 'active' : '');
           btn.textContent = (teamName === 'All' ? 'All teams' : metaFor(teamName).label) + ' (' + count + ')';
           btn.addEventListener('click', function () {
             state.team = teamName;
@@ -1607,8 +1621,8 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
         document.querySelectorAll('#dir-status-buttons .dst-btn').forEach(function (b) {
           var act = b.getAttribute('data-dstatus') === state.dirStatus;
           b.className = act
-            ? 'dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-semibold text-[#161A22] transition'
-            : 'dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-medium text-[#525866] hover:text-[#161A22] transition';
+            ? 'dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-semibold text-primary transition'
+            : 'dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-medium text-secondary hover:text-primary transition';
           if (act) activeBtn = b;
         });
         requestAnimationFrame(function () {
@@ -1655,9 +1669,50 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
         });
 
         directoryGrid.replaceChildren();
+        var bioModal = document.getElementById('team-bio-modal');
+        var bioCloseBtn = document.getElementById('tbm-close');
+        var bioLocateBtn = document.getElementById('tbm-locate');
+        var activeBioMemberId = null;
+
+        function openBioModal(member) {
+          if (!bioModal || !member) return;
+          if (bioModal.parentElement !== document.body) document.body.appendChild(bioModal);
+          activeBioMemberId = member.id;
+          var metaM = metaFor(member.team);
+          document.getElementById('tbm-meta').textContent = metaM.label + ' · ' + (isMemberAlumni(member) ? 'Season 1 Alumni' : 'Active Core');
+          document.getElementById('tbm-title').textContent = member.name + (member.arabicName ? ' · ' + member.arabicName : '');
+          document.getElementById('tbm-role').textContent = member.role || '';
+          document.getElementById('tbm-bio').textContent = member.bio || member.school || 'TF Unions contributor';
+          document.getElementById('tbm-tenure').textContent = fmtTenure(member) + (member.school ? ' · ' + member.school : '');
+          bioModal.classList.remove('hidden');
+        }
+        function closeBioModal() {
+          if (bioModal) bioModal.classList.add('hidden');
+        }
+        if (bioCloseBtn && !bioCloseBtn.dataset.bound) {
+          bioCloseBtn.dataset.bound = '1';
+          bioCloseBtn.addEventListener('click', closeBioModal);
+        }
+        if (bioModal && !bioModal.dataset.bound) {
+          bioModal.dataset.bound = '1';
+          bioModal.addEventListener('click', function (e) { if (e.target === bioModal) closeBioModal(); });
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBioModal(); });
+        }
+        if (bioLocateBtn && !bioLocateBtn.dataset.bound) {
+          bioLocateBtn.dataset.bound = '1';
+          bioLocateBtn.addEventListener('click', function () {
+            var idToFocus = activeBioMemberId;
+            closeBioModal();
+            if (idToFocus) {
+              stageEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+              selectMember(idToFocus, true);
+            }
+          });
+        }
+
         if (sorted.length === 0) {
           var empty = document.createElement('div');
-          empty.className = 'sm:col-span-2 lg:col-span-3 py-12 text-center border-t border-[#DFDDD6] text-[14px] text-[#767D8C]';
+          empty.className = 'sm:col-span-2 lg:col-span-3 panel-grad p-10 text-center text-[14px] text-muted';
           empty.textContent = state.dirStatus === 'alumni' ? 'No alumni contributors recorded yet.' : 'No contributors match your filter at this milestone.';
           directoryGrid.appendChild(empty);
           return;
@@ -1666,8 +1721,9 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
         sorted.forEach(function (m, idx) {
           var meta = metaFor(m.team);
           var isAlum = isMemberAlumni(m);
+          var accent = meta.barColor === '#F2F5FA' ? '#0F294A' : meta.barColor;
           var card = document.createElement('article');
-          card.className = 'border-t border-[#DFDDD6] pt-4 flex flex-col justify-between tf-card-enter';
+          card.className = 'member-card flex flex-col justify-between tf-card-enter';
           if (!prefersReducedMotion) {
             card.style.animationDelay = Math.min(idx * 16, 280) + 'ms';
           }
@@ -1680,63 +1736,50 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
               ? 'Preceded by ' + predecessor.name
               : '';
 
+          var statusText = m.isAI ? '● AI 24/7' : isAlum ? 'S1 Alumni' : '● Active';
+
           card.innerHTML =
-            '<div>' +
-            '<div class="flex items-start justify-between gap-3">' +
-            '<div class="flex items-center gap-3 min-w-0">' +
-            '<div class="w-9 h-9 rounded-lg flex items-center justify-center font-bold text-[#F3F2EE] text-[12px] shrink-0" style="background-color:' +
-            meta.barColor +
-            ';">' +
-            esc(m.isAI ? 'AI' : initialsOf(m.name)) +
-            '</div>' +
-            '<div class="min-w-0">' +
-            '<h3 class="font-display font-semibold text-[16px] text-[#161A22] leading-snug truncate">' +
-            esc(m.name) +
-            '</h3>' +
-            '<div class="text-[12.5px] font-medium text-[#525866] truncate">' +
-            esc(m.role) +
-            '</div>' +
-            '</div>' +
-            '</div>' +
-            '<div class="flex flex-col items-end gap-1 shrink-0">' +
-            '<span class="px-2 py-0.5 rounded text-[11px] font-medium" style="background-color:' +
-            meta.badgeBg +
-            ';color:' +
-            meta.badgeText +
-            ';">' +
-            esc(meta.label) +
-            '</span>' +
-            (m.isAI
-              ? '<span class="px-1.5 py-0.5 rounded bg-[#EDF7F5] border border-[#BCE3DC] text-[#0B5F58] text-[10px] font-code font-semibold">AI 24/7</span>'
-              : isAlum
-                ? '<span class="px-1.5 py-0.5 rounded bg-[#EAE8E1] text-[#525866] text-[10px] font-code">S1 Alumni</span>'
-                : '<span class="px-1.5 py-0.5 rounded bg-[#EDF7F5] text-[#0B5F58] text-[10px] font-code">Active</span>') +
-            '</div>' +
-            '</div>' +
-            '<p class="mt-2.5 text-[13px] text-[#525866] leading-relaxed line-clamp-2">' +
-            esc(m.bio || m.school || 'TF Unions contributor') +
-            '</p>' +
-            (handoverLine ? '<div class="mt-1.5 font-code text-[11px] text-[#0B5F58]">' + esc(handoverLine) + '</div>' : '') +
+            '<div class="member-accent-bar" style="background: linear-gradient(90deg, ' + accent + ', transparent);"></div>' +
+            '<div class="p-6 flex-1 flex flex-col justify-between">' +
+              '<div>' +
+                '<div class="flex items-center justify-between gap-2 text-[11px] font-mono text-muted mb-4">' +
+                  '<span class="inline-flex items-center gap-1.5">' +
+                    '<span class="w-2 h-2 rounded-full" style="background:' + accent + ';"></span>' +
+                    '<span>' + esc(meta.label) + '</span>' +
+                  '</span>' +
+                  '<span class="' + (!isAlum ? 'text-primary font-medium' : 'text-muted') + '">' + statusText + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-3.5">' +
+                  '<div class="w-11 h-11 rounded-xl flex items-center justify-center text-xs font-bold shrink-0" style="background: color-mix(in srgb, ' + accent + ' 18%, transparent); color: var(--ink-primary); border: 1px solid color-mix(in srgb, ' + accent + ' 45%, transparent);">' +
+                    esc(m.isAI ? 'AI' : initialsOf(m.name)) +
+                  '</div>' +
+                  '<div class="min-w-0">' +
+                    '<h3 class="font-display text-[15.5px] font-semibold text-primary leading-snug" dir="auto">' + esc(m.name) + '</h3>' +
+                    '<p class="text-xs text-brand font-medium mt-0.5 truncate" dir="auto">' + esc(m.role) + '</p>' +
+                  '</div>' +
+                '</div>' +
+                '<p class="member-bio mt-4 text-xs sm:text-[13px] text-secondary leading-relaxed" dir="auto">' + esc(m.bio || m.school || 'TF Unions contributor') + '</p>' +
+                (handoverLine ? '<div class="mt-2 font-mono text-[11px] text-muted">' + esc(handoverLine) + '</div>' : '') +
+              '</div>' +
+              '<div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between gap-2 text-[11px]">' +
+                '<div class="min-w-0">' +
+                  '<div class="text-primary font-medium truncate">' + esc(m.school || 'TF Unions') + '</div>' +
+                  '<div class="text-muted font-mono mt-0.5">' + esc(fmtTenure(m)) + '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                  '<button type="button" class="read-bio-btn ghost-btn px-2.5 py-1.5 rounded-lg text-xs font-medium">Bio</button>' +
+                  '<button type="button" class="locate-node-btn tab-pill px-2.5 py-1.5 rounded-lg text-xs font-medium" style="border: 1px solid var(--border-strong-hairline);">Locate ↑</button>' +
+                '</div>' +
+              '</div>' +
             '</div>';
 
-          var footer = document.createElement('div');
-          footer.className = 'mt-3 flex items-center justify-between gap-2 text-[12px] text-[#767D8C]';
-          var metaSpan = document.createElement('span');
-          metaSpan.className = 'truncate font-code text-[11px]';
-          metaSpan.textContent = fmtTenure(m) + (m.school ? ' · ' + m.school : '');
-
-          var mapBtn = document.createElement('button');
-          mapBtn.type = 'button';
-          mapBtn.className = 'text-[#1B365D] font-medium hover:underline shrink-0';
-          mapBtn.textContent = 'Locate ↑';
-          mapBtn.addEventListener('click', function () {
+          card.querySelector('.read-bio-btn').addEventListener('click', function () {
+            openBioModal(m);
+          });
+          card.querySelector('.locate-node-btn').addEventListener('click', function () {
             stageEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
             selectMember(m.id, true);
           });
-
-          footer.appendChild(metaSpan);
-          footer.appendChild(mapBtn);
-          card.appendChild(footer);
           directoryGrid.appendChild(card);
         });
       }

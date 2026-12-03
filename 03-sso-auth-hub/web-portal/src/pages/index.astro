@@ -35,9 +35,16 @@ const faviconSvg = encodeURIComponent(
       .font-code { font-family: var(--tf-font-mono); font-variant-numeric: tabular-nums; }
     </style>
   </head>
-  <body class="min-h-screen bg-[#F7F8FA] text-[#0F172A] antialiased grid grid-cols-1 lg:grid-cols-12">
-    <!-- Left 5 Cols: Deep Navy Dark Showcase Column -->
-    <aside class="lg:col-span-5 bg-[#0B1220] text-[#F8FAFC] p-7 sm:p-11 hidden lg:flex lg:flex-col justify-between border-b lg:border-b-0 lg:border-e border-white/10">
+  <body class="min-h-screen text-[#0F172A] antialiased grid grid-cols-1 lg:grid-cols-12">
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="page-bg-wrap" aria-hidden="true">
+      <img class="page-bg-img page-bg-light" src="/images/bg-window-light.jpg" alt="" />
+      <img class="page-bg-img page-bg-dark" src="/images/bg-window-dark.jpg" alt="" />
+    </div>
+    <div class="page-bg-veil" aria-hidden="true"></div>
+
+    <!-- Left 5 Cols: Deep Navy Frosted Dark Showcase Column -->
+    <aside class="lg:col-span-5 bg-[#0B1526]/95 backdrop-blur-md text-[#F8FAFC] p-7 sm:p-11 hidden lg:flex lg:flex-col justify-between border-b lg:border-b-0 lg:border-e border-white/10" style="background-color: rgba(11, 21, 38, 0.93);">
       <div>
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
@@ -104,8 +111,8 @@ const faviconSvg = encodeURIComponent(
       </div>
     </aside>
 
-    <!-- Right 7 Cols: Tinted Surface + Elevated White Auth Sheet -->
-    <main class="lg:col-span-7 p-4 sm:p-10 lg:p-14 flex items-center justify-center bg-[#F7F8FA]">
+    <!-- Right 7 Cols: Atmospheric Backdrop + Frosted Auth Sheet -->
+    <main class="lg:col-span-7 p-4 sm:p-10 lg:p-14 flex items-center justify-center bg-transparent tf-page-enter">
       <div class="w-full max-w-[460px]">
         <!-- Compact Inline Mobile Brand Row (no sticky top bar) -->
         <div class="lg:hidden flex items-center justify-between gap-2 mb-4 px-1">
@@ -164,8 +171,8 @@ const faviconSvg = encodeURIComponent(
           </div>
         </section>
 
-        <!-- Primary Crisp White Auth Sheet -->
-        <section class="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-9">
+        <!-- Primary Frosted Auth Sheet -->
+        <section class="panel-grad p-6 sm:p-9">
           <div class="flex items-center justify-between gap-3 pb-4 border-b border-[#E5E7EB]">
             <div>
               <h2 id="form-title" data-i18n-en="Welcome back" data-i18n-ar="مرحباً بعودتك" class="font-display text-[23px] sm:text-[26px] font-bold text-[#0F172A] leading-tight">
@@ -979,6 +986,6 @@ const faviconSvg = encodeURIComponent(
         syncGoalUi();
       })();
     </script>
-    <script src="/js/tf-chrome.js?v=20261202v31" defer></script>
+    <script src="/js/tf-chrome.js?v=20261203v4" defer></script>
   </body>
 </html>
