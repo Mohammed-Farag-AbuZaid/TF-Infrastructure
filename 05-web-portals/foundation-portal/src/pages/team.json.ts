@@ -18,6 +18,18 @@ type RawMember = (typeof teamData)[number] & {
   hub?: string;
 };
 
+export function sanitizeBio(text: string): string {
+  return String(text || '')
+    .replace(/\*\*(.*?)\*\*/g, '$1')
+    .replace(/(^|\s)__(.*?)__(\s|$)/g, '$1$2$3')
+    .replace(/\*(.*?)\*/g, '$1')
+    .replace(/\*/g, '')
+    .replace(/^\s*[-•*]\s+/gm, '')
+    .replace(/\s*->\s*/g, ' — ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function toPublicMember(m: RawMember) {
   const startDate = m.startDate ?? m.cohortDate ?? '2025-07-01';
   const endDate = m.endDate ?? '';
@@ -39,7 +51,7 @@ export function toPublicMember(m: RawMember) {
     replacedBy: m.replacedBy ?? '',
     replaces: m.replaces ?? '',
     cohortLabel: m.cohortLabel ?? '',
-    bio: m.bio ?? '',
+    bio: sanitizeBio(m.bio ?? ''),
     x: m.x,
     y: m.y,
     r: m.r,

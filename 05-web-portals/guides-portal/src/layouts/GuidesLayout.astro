@@ -19,11 +19,12 @@ const {
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const primaryNav = [
+  { id: 'home', label: 'Home', href: 'https://www.tfunions.com/' },
   { id: 'opps', label: 'Opportunities', href: 'https://news.tfunions.com/' },
   { id: 'guides', label: 'Guides', href: '/', active: true },
   { id: 'chapters', label: 'Chapters', href: 'https://connect.tfunions.com/' },
-  { id: 'desk', label: 'Live Desk', href: 'https://www.tfunions.com/desk' },
-  { id: 'union', label: 'About & Ledger', href: 'https://www.tfunions.com/transparency' },
+  { id: 'team', label: 'Team', href: 'https://www.tfunions.com/team' },
+  { id: 'ledger', label: 'Ledger', href: 'https://www.tfunions.com/transparency' },
 ];
 
 const subNav = [

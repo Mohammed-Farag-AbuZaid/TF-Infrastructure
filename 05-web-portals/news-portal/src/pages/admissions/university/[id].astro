@@ -1,7 +1,7 @@
 ---
 import NewsLayout from '../../../layouts/NewsLayout.astro';
 import { universities, waysFor, regionOf, isExternal, qsLabel, websiteHost, type University } from '../../../lib/data';
-import peerInsightsRaw from '../../../data/generated/peer-insights.json';
+import peerInsightsRaw from '../../../data/peer-insights.json';
 
 export function getStaticPaths() {
   return universities.map((uni) => ({

@@ -1,7 +1,7 @@
 ---
 import NewsLayout from '../../../layouts/NewsLayout.astro';
 import { programs, qsLabel, type Program } from '../../../lib/data';
-import peerInsightsRaw from '../../../data/generated/peer-insights.json';
+import peerInsightsRaw from '../../../data/peer-insights.json';
 
 export function getStaticPaths() {
   return programs.map((program) => ({

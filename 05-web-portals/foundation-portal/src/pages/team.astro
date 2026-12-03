@@ -273,8 +273,8 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
             <div class="flex items-center gap-3 min-w-0">
               <div id="insp-avatar" class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-[#0F1D33] text-[14px] shrink-0"></div>
               <div class="min-w-0">
-                <h2 id="insp-name" class="font-display font-bold text-[18px] text-[#F3F2EE] leading-tight"></h2>
-                <div id="insp-arabic" class="text-[12.5px] text-[#C7D0DE] mt-0.5 hidden"></div>
+                <h2 id="insp-name" dir="auto" class="font-display font-bold text-[18px] text-[#F3F2EE] leading-tight"></h2>
+                <div id="insp-arabic" dir="rtl" lang="ar" style="font-family: 'IBM Plex Sans Arabic', sans-serif;" class="text-[13px] text-[#C7D0DE] mt-0.5 hidden"></div>
                 <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
                   <span id="insp-team-badge" class="inline-block px-2 py-0.5 rounded text-[11px] font-medium"></span>
                   <span id="insp-status-badge" class="inline-block px-2 py-0.5 rounded text-[11px] font-code font-medium"></span>
@@ -324,7 +324,7 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
             </div>
           </div>
 
-          <p id="insp-bio" class="mt-4 p-3.5 rounded-xl bg-[#0F1D33]/80 border border-white/10 text-[12.5px] leading-[1.6] text-[#C7D0DE]"></p>
+          <p id="insp-bio" dir="auto" class="mt-4 p-3.5 rounded-xl bg-[#0F1D33]/80 border border-white/10 text-[12.5px] leading-[1.6] text-[#C7D0DE]"></p>
 
           <div id="insp-lineage" class="mt-4 pt-3 border-t border-white/10 space-y-3 hidden">
             <div id="insp-parent-wrap" class="hidden">
@@ -415,7 +415,7 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
     <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
       {coreLeaders.map((f) => {
         const isAi = Boolean(f.isAI);
-        const topAccent = isAi ? '#E2B874' : '#0F294A';
+        const topAccent = isAi ? '#E2B874' : 'var(--brand)';
         return (
           <article class="member-card flex flex-col justify-between">
             <div class="member-accent-bar" style={`background: linear-gradient(90deg, ${topAccent}, transparent);`}></div>
@@ -434,10 +434,20 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
                     </div>
                     <div class="text-[13px] font-medium mt-0.5 text-brand">{f.role}</div>
                   </div>
-                  <span class="font-mono text-[12px] text-muted shrink-0">{f.arabicName}</span>
+                  <span dir="rtl" lang="ar" style="font-family: 'IBM Plex Sans Arabic', sans-serif;" class="text-[13px] font-medium text-muted shrink-0">{f.arabicName}</span>
                 </div>
 
-                <p class="mt-3 text-[13.5px] leading-[1.62] text-secondary" dir="auto">{f.bio}</p>
+                <p class="mt-3 text-[13.5px] leading-[1.62] text-secondary" dir="auto">
+                  {String(f.bio || '')
+                    .replace(/\*\*(.*?)\*\*/g, '$1')
+                    .replace(/(^|\s)__(.*?)__(\s|$)/g, '$1$2$3')
+                    .replace(/\*(.*?)\*/g, '$1')
+                    .replace(/\*/g, '')
+                    .replace(/^\s*[-•*]\s+/gm, '')
+                    .replace(/\s*->\s*/g, ' — ')
+                    .replace(/\s+/g, ' ')
+                    .trim()}
+                </p>
               </div>
 
               <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-[12.5px]">
@@ -1324,6 +1334,18 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
         return btn;
       }
 
+      function sanitizeBioClient(text) {
+        return String(text || '')
+          .replace(/\*\*(.*?)\*\*/g, '$1')
+          .replace(/(^|\s)__(.*?)__(\s|$)/g, '$1$2$3')
+          .replace(/\*(.*?)\*/g, '$1')
+          .replace(/\*/g, '')
+          .replace(/^\s*[-•*]\s+/gm, '')
+          .replace(/\s*->\s*/g, ' — ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
       function renderInspector(m) {
         var meta = metaFor(m.team);
         var avatarEl = document.getElementById('insp-avatar');
@@ -1356,7 +1378,7 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
         document.getElementById('insp-school').textContent = m.school || 'TF Unions';
         document.getElementById('insp-grade').textContent = m.grade || (isAlum ? 'Season 1' : 'Core');
         document.getElementById('insp-cohort').textContent = fmtTenure(m);
-        document.getElementById('insp-bio').textContent = m.bio || 'Contributor in ' + m.team + '.';
+        document.getElementById('insp-bio').textContent = sanitizeBioClient(m.bio || 'Contributor in ' + m.team + '.');
 
         var parent = m.parent ? BY_ID.get(m.parent) : null;
         var reports = REPORTS_BY_ID.get(m.id) || [];
@@ -1680,9 +1702,13 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
           activeBioMemberId = member.id;
           var metaM = metaFor(member.team);
           document.getElementById('tbm-meta').textContent = metaM.label + ' · ' + (isMemberAlumni(member) ? 'Season 1 Alumni' : 'Active Core');
-          document.getElementById('tbm-title').textContent = member.name + (member.arabicName ? ' · ' + member.arabicName : '');
+          var tbmTitleEl = document.getElementById('tbm-title');
+          tbmTitleEl.dir = 'auto';
+          tbmTitleEl.textContent = member.name + (member.arabicName ? ' · ' + member.arabicName : '');
           document.getElementById('tbm-role').textContent = member.role || '';
-          document.getElementById('tbm-bio').textContent = member.bio || member.school || 'TF Unions contributor';
+          var tbmBioEl = document.getElementById('tbm-bio');
+          tbmBioEl.dir = 'auto';
+          tbmBioEl.textContent = sanitizeBioClient(member.bio || member.school || 'TF Unions contributor');
           document.getElementById('tbm-tenure').textContent = fmtTenure(member) + (member.school ? ' · ' + member.school : '');
           bioModal.classList.remove('hidden');
         }
@@ -1721,7 +1747,7 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
         sorted.forEach(function (m, idx) {
           var meta = metaFor(m.team);
           var isAlum = isMemberAlumni(m);
-          var accent = meta.barColor === '#F2F5FA' ? '#0F294A' : meta.barColor;
+          var accent = meta.barColor === '#F2F5FA' ? 'var(--brand)' : meta.barColor;
           var card = document.createElement('article');
           card.className = 'member-card flex flex-col justify-between tf-card-enter';
           if (!prefersReducedMotion) {
@@ -1736,7 +1762,11 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
               ? 'Preceded by ' + predecessor.name
               : '';
 
-          var statusText = m.isAI ? '● AI 24/7' : isAlum ? 'S1 Alumni' : '● Active';
+          var statusHtml = m.isAI
+            ? '<span class="inline-flex items-center gap-1.5 text-primary font-medium"><span class="status-dot" style="background-color:#E2B874;" aria-hidden="true"></span><span>AI 24/7</span></span>'
+            : isAlum
+              ? '<span class="text-muted">S1 Alumni</span>'
+              : '<span class="inline-flex items-center gap-1.5 text-primary font-medium"><span class="status-dot" style="background-color:#059669;" aria-hidden="true"></span><span>Active</span></span>';
 
           card.innerHTML =
             '<div class="member-accent-bar" style="background: linear-gradient(90deg, ' + accent + ', transparent);"></div>' +
@@ -1747,7 +1777,7 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
                     '<span class="w-2 h-2 rounded-full" style="background:' + accent + ';"></span>' +
                     '<span>' + esc(meta.label) + '</span>' +
                   '</span>' +
-                  '<span class="' + (!isAlum ? 'text-primary font-medium' : 'text-muted') + '">' + statusText + '</span>' +
+                  statusHtml +
                 '</div>' +
                 '<div class="flex items-center gap-3.5">' +
                   '<div class="w-11 h-11 rounded-xl flex items-center justify-center text-xs font-bold shrink-0" style="background: color-mix(in srgb, ' + accent + ' 18%, transparent); color: var(--ink-primary); border: 1px solid color-mix(in srgb, ' + accent + ' 45%, transparent);">' +
@@ -1758,7 +1788,7 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
                     '<p class="text-xs text-brand font-medium mt-0.5 truncate" dir="auto">' + esc(m.role) + '</p>' +
                   '</div>' +
                 '</div>' +
-                '<p class="member-bio mt-4 text-xs sm:text-[13px] text-secondary leading-relaxed" dir="auto">' + esc(m.bio || m.school || 'TF Unions contributor') + '</p>' +
+                '<p class="member-bio mt-4 text-xs sm:text-[13px] text-secondary leading-relaxed" dir="auto">' + esc(sanitizeBioClient(m.bio || m.school || 'TF Unions contributor')) + '</p>' +
                 (handoverLine ? '<div class="mt-2 font-mono text-[11px] text-muted">' + esc(handoverLine) + '</div>' : '') +
               '</div>' +
               '<div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between gap-2 text-[11px]">' +

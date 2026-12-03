@@ -794,15 +794,20 @@ html[data-theme='dark'] .tf-top-shell {
   box-shadow: 0 4px 12px rgba(15, 41, 74, 0.10);
 }
 
-.nav-toggle:active {
+.nav-toggle:active,
+.nav-toggle:hover:active {
   color: #FFFFFF;
   background-color: #0F294A;
   transform: scale(0.94);
+  box-shadow: none;
 }
 
-[data-theme='dark'] .nav-toggle:active {
+[data-theme='dark'] .nav-toggle:active,
+[data-theme='dark'] .nav-toggle:hover:active {
   color: #131B26;
   background-color: #F2F5FA;
+  transform: scale(0.94);
+  box-shadow: none;
 }
 
 .nav-toggle.is-active,
@@ -1040,7 +1045,7 @@ html[data-theme='dark'] .tf-top-shell {
 .member-accent-bar {
   height: 3px;
   width: 100%;
-  opacity: 0.85;
+  opacity: 0.92;
 }
 
 .member-bio {

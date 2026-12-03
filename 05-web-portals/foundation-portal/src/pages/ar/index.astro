@@ -109,7 +109,7 @@ const roadmapStepsAr = [
               data-target={k.target}
               data-suffix={k.suffix}
             >
-              {k.target.toLocaleString('en-US')}{k.suffix}
+              0{k.suffix}
             </div>
             <div class="mt-1 text-xs sm:text-sm text-muted">{k.label}</div>
           </div>
@@ -440,8 +440,9 @@ const roadmapStepsAr = [
             el.textContent = '0' + suffix;
             return { el: el, target: target, suffix: suffix, duration: 1800 + idx * 180 };
           });
-          const startTime = Date.now();
+          const startTime = Date.now() + 240;
           const timer = setInterval(function () {
+            if (Date.now() < startTime) return;
             const elapsed = Date.now() - startTime;
             let allDone = true;
             counters.forEach(function (item) {

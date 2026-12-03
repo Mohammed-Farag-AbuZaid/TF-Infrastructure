@@ -1,0 +1,2176 @@
+{
+  "by_target_id": {
+    "prog:aauw": {
+      "target_id": "prog:aauw",
+      "name": "AAUW International Fellowships (Women Graduate & PhD)",
+      "tips_en": [
+        "Highlight your commitment to the advancement of women and girls through civic engagement, community service, or research in your essays.",
+        "Prepare your proof of return to Egypt by clearly demonstrating how your graduate studies in the US will directly contribute to Egyptian society upon graduation."
+      ],
+      "tips_ar": [
+        "اربطي خطة بحثك أو دراستك في مقال المنحة بكيفية خدمة وتمكين المرأة والفتيات في مجتمعك.",
+        "أكدي في مستنداتك على نية العودة لمصر عبر توضيح أثر الشهادة على تطوير قطاعك المهني أو الأكاديمي محلياً."
+      ],
+      "egypt_quirks_ar": "تأكدي من توثيق شهادة التخرج وترجمة إيضاح الدرجات بشكل رسمى ومطابق لمتطلبات مؤسسة AAUW الأمريكية قبل موعد التقديم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)",
+      "verified_urls": [
+        "https://www.aauw.org"
+      ]
+    },
+    "prog:chevening": {
+      "target_id": "prog:chevening",
+      "name": "منحة تشيفنينج البريطانية",
+      "tips_en": [
+        "Focus your essays on clear leadership and networking potential, as Chevening places heavy emphasis on your ability to build future professional relationships.",
+        "Ensure you meet the two-year work experience requirement and clearly document your professional impact in Egypt before applying."
+      ],
+      "tips_ar": [
+        "ركز في مقالات التقديم على إبراز مهاراتك القيادية وقدرتك على بناء شبكة علاقات مهنية قوية بعد التخرج.",
+        "تأكد من استيفاء شرط الخبرة العملية لمدة سنتين على الأقل وتوثيق إنجازاتك ووظائفك بشكل دقيق."
+      ],
+      "egypt_quirks_ar": "المنحة ممولة بالكامل لدرجة الماجستير لمدة عام دراسي واحد في بريطانيا بدون شرط عمر معين، وتتطلب تجهيز شهادات الإنجليزية وخطابات الإحالة بعناية شديدة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)",
+      "verified_urls": [
+        "https://www.chevening.org/scholarship/egypt/",
+        "https://www.chevening.org/scholarships/find-a-course/"
+      ]
+    },
+    "prog:csc": {
+      "target_id": "prog:csc",
+      "name": "منحة الحكومة الصينية (CSC)",
+      "tips_en": [
+        "Apply early to secure your spot.",
+        "Check eligibility criteria and requirements carefully."
+      ],
+      "tips_ar": [
+        "اطلب مبكرًا للحصول على مكان.",
+        "راجع الشروط والأحكام والمتطلبات بدقة."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنحة متوفرة للبكالوريوس والماجستير والدكتوراه، ولكن لا توجد منحة بكالوريوس فقط.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://studyinchina.csc.edu.cn/#/login",
+        "https://www.campuschina.org"
+      ]
+    },
+    "prog:daad": {
+      "target_id": "prog:daad",
+      "name": "منحة DAAD للطلاب والخريجين (مصر -> ألمانيا)",
+      "tips_en": [
+        "Apply through the official DAAD website.",
+        "Ensure you meet all eligibility criteria."
+      ],
+      "tips_ar": [
+        "تقديم عبر الموقع الرسمي لـ DAAD.",
+        "تأكد من meeting جميع الشروط والأحكام."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنحة متاحة للماجستير والدكتوراه، وليس للبكالوريوس فقط.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://www.daad.de/en/studying-in-germany/scholarships/daad-scholarships/"
+      ]
+    },
+    "prog:great-scholarships-egypt": {
+      "target_id": "prog:great-scholarships-egypt",
+      "name": "GREAT Scholarships Egypt (British Council UK Master's)",
+      "tips_en": [
+        "Apply early to increase your chances of receiving funding.",
+        "Ensure you meet all eligibility criteria before applying."
+      ],
+      "tips_ar": [
+        "استمارة مبكرًا للحصول على فرص أكبر للحصول على التمويل.",
+        "تأكد من امتثالك للشروط والأحكام قبل تقديم الطلب."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن المنح قد تكون متاحة فقط للمتقدمين الجامعيين أو في السنة الأخيرة من دراستهم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://www.imperial.ac.uk/study/apply/postgraduate-taught/",
+        "https://www.britishcouncil.org.eg/en/education/science/women-stem-scholarships",
+        "https://www.chevening.org/scholarship/egypt/"
+      ]
+    },
+    "prog:isdb": {
+      "target_id": "prog:isdb",
+      "name": "منحة البنك الإسلامي للتنمية",
+      "tips_en": [
+        "Prepare all academic certificates and translation documents early since IsDB covers full funding for Bachelor's, Master's, and PhD levels.",
+        "Target partner universities and approved host countries that align with IsDB development priorities and climate or sustainability focus areas."
+      ],
+      "tips_ar": [
+        "جهّز أوراقك الأكاديمية والشهادات موثقة ومترجمة بدري لأن المنحة ممولة بالكامل لمراحل البكالوريوس والماجستير والدكتوراه.",
+        "اختار الجامعات والدول المشاركة في البرنامج واللي بتتفق مع أهداف التنمية المستدامة ومجالات تركيز البنك الإسلامي."
+      ],
+      "egypt_quirks_ar": "بالنسبة للطلاب في مصر، لازم تتابع الإعلانات الرسمية للبنك والتنسيق مع الجهات المعنية لتوفير أوراق الإثبات وقبول الجامعة في الدول المتاحة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)",
+      "verified_urls": [
+        "https://www.isdb.org/isdb-ilo-youth-green-skills-accelerator-challenge-call-2023"
+      ]
+    },
+    "prog:maeci": {
+      "target_id": "prog:maeci",
+      "name": "Italian Government Scholarships for Foreign Citizens (MAECI)",
+      "tips_en": [
+        "Prepare your Bachelor's or Master's degree certificates and transcripts well in advance, ensuring they meet the specific academic entry requirements for Italian universities.",
+        "Check if your intended program requires an English or Italian language proficiency certificate (such as IELTS or CILS/CELI) and take the test early."
+      ],
+      "tips_ar": [
+        "قم تجهيز شهادات التخرج و بيان الدرجات مسبقاً وتأكد من معادلتها أو استيفائها لمتطلبات الجامعات الإيطالية.",
+        "تأكد من متطلبات اللغة سواء الإنجليزية أو الإيطالية للتخصص المطلوب وقم بحجز الاختبارات في وقت مبكر."
+      ],
+      "egypt_quirks_ar": "منحة الحكومة الإيطالية (MAECI) ممولة بالكامل وتوفر راتباً شهرياً جيداً مع إعفاء من الرسوم الدراسية، وهي خيار ممتاز لطلاب الحاسب الآلي والعلوم والتكنولوجيا في مصر، لذا احرص على التقديم عبر البوابة الرسمية قبل الموعد النهائي واختيار البرنامج المناسب بدقة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)",
+      "verified_urls": [
+        "https://study-in-italy.it"
+      ]
+    },
+    "prog:mext": {
+      "target_id": "prog:mext",
+      "name": "منحة MEXT (اليابان)",
+      "tips_en": [
+        "Check the application process and requirements.",
+        "Apply as soon as possible to avoid delays."
+      ],
+      "tips_ar": [
+        "راجع عملية التقديم والمتطلبات.",
+        "تقديم مبكرًا للتجنب للتأخير."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنحة متاحة للماجستير والدكتوراه، وليس للبكالوريوس فقط.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://www.eg.emb-japan.go.jp/itpr_en/00_000042.html"
+      ]
+    },
+    "prog:stipendium-hungaricum": {
+      "target_id": "prog:stipendium-hungaricum",
+      "name": "منحة Stipendium Hungaricum للدراسة في المجر",
+      "tips_en": [
+        "Check your eligibility and choose up to two degree programs carefully on the official Stipendium Hungaricum portal.",
+        "Prepare your academic transcripts, language proficiency certificates, and motivation letter well in advance of the deadline."
+      ],
+      "tips_ar": [
+        "تأكد من استيفاء شروط التقديم واختر حتى رغبتين دراسيتين بعناية فائقة عبر البوابة الرسمية للمنحة المجرية.",
+        "قم بتجهيز شهاداتك الأكاديمية وشهادات إتقان اللغة وخطاب الدوافع قبل موعد الإغلاق بمدة كافية."
+      ],
+      "egypt_quirks_ar": "احرص على توثيق شهاداتك التعليمية وخبراتك من وزارة الخارجية المصرية ومكتب سفارة المجر بمصر في الوقت المناسب لتجنب أي تأخير.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)",
+      "verified_urls": [
+        "https://stipendiumhungaricum.hu/about/",
+        "https://apply.stipendiumhungaricum.hu"
+      ]
+    },
+    "prog:swedish-institute": {
+      "target_id": "prog:swedish-institute",
+      "name": "Swedish Institute Scholarships for Global Professionals (SISGP)",
+      "tips_en": [
+        "Prepare your leadership experience and professional background carefully, as the scholarship heavily targets global professionals.",
+        "Ensure your university admissions application and the separate Swedish Institute scholarship documentation are synchronized before deadlines."
+      ],
+      "tips_ar": [
+        "ركز على إبراز خبرتك المهنية وأنشطتك القيادية في استمارة التقديم لأن المنحة تستهدف المهنيين بشكل أساسي.",
+        "تأكد من متابعة مواعيد التقديم الخاصة بالجامعات السويدية بالتوازي مع مواعيد تقديم المنحة لضمان قبول أوراقك."
+      ],
+      "egypt_quirks_ar": "بالنسبة للطلاب المصريين، احرص على تجهيز شهادة تخرجك وشهادة إتقان اللغة الإنجليزية (مثل توفل أو آيلتس أو ما يعادلها حسب شروط الجامعة) وتوثيقها بشكل صحيح مسبقاً لضمان عدم تأخير قبول الجامعات السويدية.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)",
+      "verified_urls": [
+        "https://scholarshipscorner.website/swedish-institute-scholarships/",
+        "https://study.getforsa.com/350-swedish-institute-scholarships/"
+      ]
+    },
+    "prog:swiss-excellence": {
+      "target_id": "prog:swiss-excellence",
+      "name": "Swiss Government Excellence Scholarships (ESKAS / FCS)",
+      "tips_en": [
+        "Secure an academic host professor in Switzerland well in advance before submitting your research proposal.",
+        "Tailor your research plan strictly according to the specific criteria for PhD or post-doc tracks."
+      ],
+      "tips_ar": [
+        "يجب التواصل المسبق مع أستاذ جامعي في سويسرا ليوافق على الإشراف على أبحاثك قبل التقديم.",
+        "تأكد من استيفاء كافة شروط البحث العلمي وتقديم مقترح بحثي متكامل ومخصص للجهة الأكاديمية السويسرية."
+      ],
+      "egypt_quirks_ar": "المنحة تركز بشكل مكثف على الأبحاث الأكاديمية ودرجات الدكتورة وما بعد الدكتوراه، وتتطلب صبراً في مراسلة الأساتذة السويسريين للحصول على قبول إشراف مبدئي.",
+      "verified_urls": [
+        "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+        "https://studycorner.info/swiss-government-excellence-scholarships/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "prog:world-bank-jj-wbgsp": {
+      "target_id": "prog:world-bank-jj-wbgsp",
+      "name": "Joint Japan/World Bank Graduate Scholarship Program (JJ/WBGSP)",
+      "tips_en": [
+        "Target eligible development-related master's programs linked to the World Bank preferred fields of study.",
+        "Highlight your professional development experience and commitment to returning to your home country to contribute."
+      ],
+      "tips_ar": [
+        "اختر بعناية البرامج الدراسية والجامعات الشريكة المعتمدة التي تقع ضمن تخصصات التنمية الاقتصادية والاجتماعية للبنك الدولي.",
+        "أبرز في مقالات التقديم (Essays) خبرتك العملية السابقة والتزامك بالعودة لتطبيق ما تعلمته في بلدك."
+      ],
+      "egypt_quirks_ar": "تشترط المنحة خبرة عمل كافية في مجال التنمية بعد التخرج، وغالباً ما يفضل المتقدمين الذين لديهم سجل مهني واضح في مؤسسات حكومية أو أهلية أو دولية.",
+      "verified_urls": [
+        "https://www.worldbank.org/ext/en/careers/talent-programs/wbg-pioneers"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:5": {
+      "target_id": "uni:5",
+      "name": "Harvard University",
+      "tips_en": [
+        "Review Harvard's official website for the most up-to-date information.",
+        "Consider enrolling in free online courses to enhance your application."
+      ],
+      "tips_ar": [
+        "راجع موقع جامعة هارفارد الرسمي للحصول على المعلومات الأحدث.",
+        "فكر في الانضمام إلى الدورات المجانية عبر الإنترنت لتحسين طلبك."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن المنح قد تكون متاحة فقط للمتقدمين الجامعيين أو في السنة الأخيرة من دراستهم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://www.harvard.edu/",
+        "https://pll.harvard.edu/catalog/free"
+      ]
+    },
+    "uni:6": {
+      "target_id": "uni:6",
+      "name": "University of Cambridge",
+      "tips_en": [
+        "Review the eligibility criteria and funding details carefully.",
+        "Stay updated with the latest scholarship opportunities and deadlines."
+      ],
+      "tips_ar": [
+        "راجع الشروط والأحكام والتفاصيل المالية بعناية.",
+        "احرص على متابعة فرص المنح المتاحة والمواعيد المحددة بشكل مستمر."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنح المتاحة قد تكون متاحة فقط للمجتمع البريطاني أو الطلاب البريطانيين، لذا يجب التحقق من الشروط قبل التقديم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://www.gatescambridge.org/programme/the-scholarship/",
+        "https://www.postgraduate.study.cam.ac.uk/apply"
+      ]
+    },
+    "uni:7": {
+      "target_id": "uni:7",
+      "name": "ETH Zurich (Swiss Federal Institute of Technology)",
+      "tips_en": [
+        "Look into Swiss government scholarships and research fellowships available for international students."
+      ],
+      "tips_ar": [
+        "تابِع المنح الحكومية السويسرية وفرص الزمالة والتدريب البحثي المتاحة للطلاب الدوليين."
+      ],
+      "egypt_quirks_ar": "فرص التدريب والمنح البحثية في سويسرا تحظى باهتمام كبير من قِبل الطلاب المصريين الراغبين في السفر.",
+      "verified_urls": [
+        "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:8": {
+      "target_id": "uni:8",
+      "name": "National University of Singapore (NUS)",
+      "tips_en": [
+        "Apply now for the NUS IRIS Internship 2027."
+      ],
+      "tips_ar": [
+        "قدم الآن لبرنامج التدريب الصيفي IRIS في جامعة سنغافورة الوطنية لعام 2027."
+      ],
+      "egypt_quirks_ar": "تذكر أن التقدم للمنح والفرص الأكاديمية هو مهمة حاسمة، خاصة إذا كنت ترغب في الحصول على تجربة عمل ممولة في الخارج.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)",
+      "verified_urls": [
+        "https://gradapp.nus.edu.sg/portal/app_manage"
+      ]
+    },
+    "uni:9": {
+      "target_id": "uni:9",
+      "name": "UCL (University College London)",
+      "tips_en": [
+        "Check the eligibility criteria for scholarships.",
+        "Consider applying for need-based financial aid if available."
+      ],
+      "tips_ar": [
+        "تحقق من الشروط اللازمة للمنح.",
+        "اختر منحًا تعتمد على الحاجة إذا كانت متاحة."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنح تعتمد على الحاجة قد تكون مفيدة إذا كنت تحتاج إلى دعم مالي.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://www.ucl.ac.uk/scholarships/ucl-global-undergraduate-scholarship"
+      ]
+    },
+    "uni:16": {
+      "target_id": "uni:16",
+      "name": "Cornell University",
+      "tips_en": [
+        "Take advantage of the summer program to get a taste of college life.",
+        "Apply for scholarships like the Lester B. Knight M.Eng./MBA Scholarship to cover your studies."
+      ],
+      "tips_ar": [
+        "استغل البرنامج الصيفي للحصول على تجربة حقيقية للحياة الجامعية.",
+        "اطلب منحًا مثل منحة Lester B. Knight M.Eng./MBA لمساعدتك في دراستك."
+      ],
+      "egypt_quirks_ar": "تذكر أن التحصيل العلمي يعتمد على الجهد والتفاني، وليس فقط على القدرة على دفع الرسوم الدراسية.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://sce.cornell.edu/precollege/summer-college",
+        "https://studycorner.info/lester-b-knight-m-eng-mba-scholarship/"
+      ]
+    },
+    "uni:17": {
+      "target_id": "uni:17",
+      "name": "Tsinghua University",
+      "tips_en": [
+        "Secure a professor's acceptance letter or pre-admission notice early as Tsinghua's admissions process is extremely competitive for fully funded CSC tracks.",
+        "Prepare your study plan and research proposal meticulously, ensuring your academic background aligns directly with the faculty's ongoing research labs."
+      ],
+      "tips_ar": [
+        "احصل على موافقة مبدئية أو خطاب قبول من أستاذ جامعي (Acceptance Letter) في وقت مبكر نظراً لشدة المنافسة على مقاعد المنحة في تسينغهوا.",
+        "قم بإعداد خطة بحثية ودراسية دقيقة ومفصلة بحيث تتطابق تماماً مع اهتمامات ومشاريع أعضاء هيئة التدريس في الجامعة."
+      ],
+      "egypt_quirks_ar": "تأكد من توثيق شهاداتك الجامعية وتقديراتك من وزارة الخارجية المصرية ومكتب التمثيل الثقافي الصيني في القاهرة في وقت مبكر لتجنب تأخير إجراءات التقديم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)",
+      "verified_urls": [
+        "https://brightscholarship.com/tsinghua-university-csc-scholarship-2024/"
+      ]
+    },
+    "uni:26": {
+      "target_id": "uni:26",
+      "name": "The University of Sydney",
+      "tips_en": [
+        "Explore various scholarship opportunities including the Vice-Chancellor's International Scholarships.",
+        "Check deadlines carefully as international scholarship applications require thorough preparation."
+      ],
+      "tips_ar": [
+        "استكشف فرص المنح المختلفة المتاحة مثل منحة نائب الحاصل على المركز الدولي في جامعة سيدني.",
+        "تحقق من المواعيد النهائية بعناية لأن التقديم على المنح الدولية يتطلب تحضيراً مسبقاً."
+      ],
+      "egypt_quirks_ar": "أستراليا تعتبر وجهة ممتازة ذات تصنيف عالي ومميز ولكنه غير مزدحم بطلبات المتقدمين المصريين مقارنة بدول أخرى مثل أمريكا وبريطانيا مما يمثل فرصة جيدة.",
+      "verified_urls": [
+        "https://studycorner.info/university-of-sydney-scholarships/",
+        "https://brightscholarship.com/university-of-sydney-scholarships-2025-26/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:27": {
+      "target_id": "uni:27",
+      "name": "McGill University",
+      "tips_en": [
+        "Explore various scholarships available for both national and international students.",
+        "Consider applying for fully funded scholarships to reduce financial burden."
+      ],
+      "tips_ar": [
+        "استكشف منحًا متعددة متاحة للطلاب المحليين والدوليين.",
+        "اختر منحًا تغطيها كاملة لكي تقلل من العبء المالي."
+      ],
+      "egypt_quirks_ar": "تذكر أن الدراسة الجامعية تتطلب جهداً كبيراً وتفانياً، وليس فقط بالحصول على المنح.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://studycorner.info/mcgill-university-scholarships/",
+        "https://brightscholarship.com/mcgill-university-scholarships-canada-2024/"
+      ]
+    },
+    "uni:29": {
+      "target_id": "uni:29",
+      "name": "University of Toronto",
+      "tips_en": [
+        "Visit the official scholarships page for the most up-to-date information.",
+        "Check if you qualify based on your nationality and academic background."
+      ],
+      "tips_ar": [
+        "تحقق من الصفحة الرسمية للمنح الدراسية للحصول على أحدث المعلومات.",
+        "تأكد مما إذا كنت مؤهلاً بناءً على جنسيتك وخلفيتك الأكاديمية."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تتطلب متطلبات إضافية للطلاب الدوليين من مصر، لذا يرجى التحقق من الشروط بعناية قبل التقديم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)",
+      "verified_urls": [
+        "https://brightscholarship.com/university-of-toronto-scholarship-lester-b-pearson-scholarship/",
+        "https://future.utoronto.ca/pearson/about/"
+      ]
+    },
+    "uni:33": {
+      "target_id": "uni:33",
+      "name": "The Chinese University of Hong Kong",
+      "tips_en": [
+        "Check the application requirements and deadlines.",
+        "Prepare a strong application package to increase your chances."
+      ],
+      "tips_ar": [
+        "تحقق من متطلبات التقديم والمواعيد النهائية.",
+        "أعد عرض قوي للتقديم للحصول على فرص أكبر."
+      ],
+      "egypt_quirks_ar": "تذكر أن تقديم عرض قوي يمكن أن يزيد من فرصك في الفوز بالمنحة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://admissions.cuhk.edu.cn/en/page/50",
+        "https://ugapply.cuhk.edu.cn/inun",
+        "https://cerg1.ugc.edu.hk/hkpfs/apply.html"
+      ]
+    },
+    "uni:34": {
+      "target_id": "uni:34",
+      "name": "University of Edinburgh",
+      "tips_en": [
+        "Look into available UK-wide and university-specific scholarships for international postgraduate and undergraduate applicants.",
+        "Ensure all application documents, including English proficiency proofs, meet the university's exact criteria ahead of deadlines."
+      ],
+      "tips_ar": [
+        "تأكد من استيفاء متطلبات اللغة الإنجليزية بدقة والتقديم في المواعيد المحددة للجامعات البريطانية الكبرى.",
+        "ابحث عن المنح المتاحة للطلاب الدوليين لتقليل تكاليف الدراسة والمعيشة المرتفعة في المملكة المتحدة."
+      ],
+      "egypt_quirks_ar": "الدراسة في المملكة المتحدة للمصريين تتطلب عادة توثيق شهادات الثانوية أو البكالوريوس بعناية وتقديم إثبات مالي قوي للحصول على التأشيرة.",
+      "verified_urls": [
+        "https://studycorner.info/scholarships-in-the-uk/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:35": {
+      "target_id": "uni:35",
+      "name": "The University of Manchester",
+      "tips_en": [
+        "Use the university's official supervision guides (such as those provided by the Faculty of Biology, Medicine and Health) to properly reach out to potential research supervisors.",
+        "Check for specific international humanitarian or merit-based scholarships."
+      ],
+      "tips_ar": [
+        "استخدم الأدلة الرسمية التي توفرها الجامعة (مثل دليل كلية الطب والعلوم البيولوجية) لكيفية مراسلة والتواصل مع المشرفين الأكاديميين بشكل صحيح.",
+        "ابحث عن المنح الإنسانية أو منح التميز الخاصة بالجامعة المتاحة للطلاب الدوليين والمصريين."
+      ],
+      "egypt_quirks_ar": "التواصل الفعّال والصحيح مع الأستاذ المشرف (Supervisor) هو مفتاح القبول الأساسي لبرامج الدراسات العليا في الجامعات البريطانية.",
+      "verified_urls": [
+        "https://www.bmh.manchester.ac.uk/study/research/supervisors/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:36": {
+      "target_id": "uni:36",
+      "name": "Monash University",
+      "tips_en": [
+        "Look into specific scholarships for masters and doctoral programs.",
+        "Consider applying for the Monash Graduate Scholarship if eligible."
+      ],
+      "tips_ar": [
+        "استكشف منحًا خاصة لبرامج الماجستير والدكتوراه.",
+        "اختر منحًا Monash Graduate Scholarship إذا كنت مُناسبًا."
+      ],
+      "egypt_quirks_ar": "تذكر أن الدراسة الجامعية تتطلب جهداً كبيراً وتفانياً، وليس فقط بالحصول على المنح.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://www.monash.edu/graduate-research/study/apply"
+      ]
+    },
+    "uni:37": {
+      "target_id": "uni:37",
+      "name": "The University of Tokyo",
+      "tips_en": [
+        "Look into prestigious funding schemes such as the MEXT University Recommendation Scholarship and ADB Scholarships for Master's and Doctoral programmes.",
+        "Pay close attention to specific application windows (such as October admission cycles)."
+      ],
+      "tips_ar": [
+        "استفد من منح الحكومة اليابانية (MEXT) عبر ترشيح الجامعة ومنحة ADB لدراسة الماجستير والدكتوراه.",
+        "تابع مواعيد التقديم بدقة حيث تكون محددة بفترات زمنية ضيقة (مثل شهر أكتوبر)."
+      ],
+      "egypt_quirks_ar": "التسجيل في الجامعات اليابانية يتطلب تواصل مسبق مع الأستاذ المسؤول في القسم البحثي للحصول على القبول المبدئي قبل التقديم على المنحة.",
+      "verified_urls": [
+        "https://opportunitiescorners.com/university-of-tokyo-adb-scholarship-2027/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:47": {
+      "target_id": "uni:47",
+      "name": "Delft University of Technology",
+      "tips_en": [
+        "Ensure your Bachelor's GPA is at least 80% to meet scholarship requirements.",
+        "Prepare English proficiency certificates like TOEFL iBT (minimum 100) or IELTS."
+      ],
+      "tips_ar": [
+        "تأكد أن معدلك التراكمي في البكالوريوس لا يقل عن 80% لتلبية متطلبات المنحة.",
+        "جهز شهادات إجادة اللغة الإنجليزية مثل التوفل أو ايلتس."
+      ],
+      "egypt_quirks_ar": "فرصة ممتازة لهندسة وتكنولوجيا المعلومات في هولندا، مع منحة Justus & Louise van Effen الشهيرة للماجستير.",
+      "verified_urls": [
+        "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships/justus-louise-van-effen-excellence-scholarships"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:52": {
+      "target_id": "uni:52",
+      "name": "Carnegie Mellon University",
+      "tips_en": [
+        "Include Carnegie Mellon in your US university list if you are targeting top-tier institutions with rigorous academic standards."
+      ],
+      "tips_ar": [
+        "أدرج جامعة كارنيجي ميلون ضمن قائمتك للجامعات الأمريكية إذا كنت تستهدف مؤسسات عليا ذات معايير أكاديمية صارمة."
+      ],
+      "egypt_quirks_ar": "التقديم للجامعات الأمريكية يتطلب تحضير اختبارات مثل SAT أو ACT وخطابات توصية قوية، بالإضافة إلى توضيح الأنشطة الطلابية.",
+      "verified_urls": [],
+      "llm_model": "gemini-main"
+    },
+    "uni:53": {
+      "target_id": "uni:53",
+      "name": "The University of Amsterdam",
+      "tips_en": [
+        "Create an account on Studielink to manage your application for universities in the Netherlands.",
+        "Check specific scholarship requirements and deadlines, such as those for Maastricht University if exploring broader Dutch options."
+      ],
+      "tips_ar": [
+        "أنشئ حساباً على منصة Studielink لإدارة طلب التقديم الخاص بك للجامعات في هولندا.",
+        "تحقق من متطلبات ومواعيد المنح الدراسية المحددة، مثل منح جامعة ماستريخت إذا كنت تبحث عن خيارات هولندية أوسع."
+      ],
+      "egypt_quirks_ar": "التسجيل في هولندا يمر عبر النظام الموحد Studielink، ويجب الانتباه لمواعيد التقديم المبكرة للمنح الدراسية التي تنتهي غالباً في فبراير.",
+      "verified_urls": [
+        "https://www.studielink.nl/",
+        "https://www.maastrichtuniversity.nl/studeren/toelating-inschrijving/financing-your-studies/scholarships/maastricht-university-nl-high#application"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:55": {
+      "target_id": "uni:55",
+      "name": "New York University (NYU)",
+      "tips_en": [
+        "Apply for undergraduate programs like NYU Abu Dhabi through the Common App.",
+        "Financial aid for international students is need-based and evaluated using the CSS Profile."
+      ],
+      "tips_ar": [
+        "قدم لبرامج البكالوريوس مثل NYU أبوظبي من خلال منصة Common App.",
+        "المساعدات المالية للطلاب الدوليين تعتمد على الاحتياج المادي (Need-Based) ويتم تقييمها عبر نموذج CSS Profile."
+      ],
+      "egypt_quirks_ar": "تعتبر منحة NYU أبوظبي من أقوى الفرص للطلاب المصريين، ويتطلب التقديم تجهيز مستندات الدخل والدرجات الدراسية بعناية عبر Common App وCSS Profile.",
+      "verified_urls": [
+        "https://nyuad.nyu.edu/en/apply/undergraduate.html",
+        "https://nyuad.nyu.edu/en/apply/undergraduate/scholarships-and-financial-aid.html"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:57": {
+      "target_id": "uni:57",
+      "name": "Kyoto University",
+      "tips_en": [
+        "Review the scholarship details thoroughly to ensure you qualify.",
+        "Follow the application instructions closely to avoid delays."
+      ],
+      "tips_ar": [
+        "راجع التفاصيل الخاصة بالمنحة بدقة للتأكد من كفاءتك.",
+        "اتبع التعليمات الخاصة بالتقديم بدقة للحد من التأخير."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن بعض المنح قد تتطلب إثباتات خاصة مثل شهادات الأهل أو نتائج الثانوية العامة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://www.kuas.ac.jp/en/faculty-of-engineering/undergraduate-ap/u-scholarship/?fbclid=IwAR0hTNmqjlu38OKNH1G6RdoFUETbkz7PdyTiws6BlhZMM28dhvep-ox32ok#ap_link"
+      ]
+    },
+    "uni:58": {
+      "target_id": "uni:58",
+      "name": "Ludwig-Maximilians-Universität München",
+      "tips_en": [
+        "Consider top German institutions like LMU Munich and TUM when planning your studies in Germany."
+      ],
+      "tips_ar": [
+        "ضع في الاعتبار المؤسسات الألمانية الكبرى مثل جامعة لودفيغ ماكسيميليان في ميونخ (LMU) وجامعة ميونخ التقنية (TUM) عند التخطيط للدراسة في ألمانيا."
+      ],
+      "egypt_quirks_ar": "الدراسة في ألمانيا تتطلب غالباً إثبات إجادة اللغة (الألمانية أو الإنجليزية حسب البرنامج) والتحقق من شروط القبول الخاصة بكل جامعة.",
+      "verified_urls": [],
+      "llm_model": "gemini-main"
+    },
+    "uni:62": {
+      "target_id": "uni:62",
+      "name": "Duke University",
+      "tips_en": [
+        "Make sure to meet all eligibility requirements.",
+        "Double-check your application form for any errors or missing information."
+      ],
+      "tips_ar": [
+        "تأكد من امتثالك لشروط الاشتياق.",
+        "تحقق من صحة نموذج طلبك للتأكد من عدم وجود أخطاء أو معلومات فارغة."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن بعض المنح قد تتطلب إثباتات خاصة مثل شهادات الأهل أو نتائج الثانوية العامة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://admissions.duke.edu/apply/",
+        "https://ousf.duke.edu/merit-scholarships/karsh-international-scholars-program/"
+      ]
+    },
+    "uni:64": {
+      "target_id": "uni:64",
+      "name": "National Taiwan University (NTU)",
+      "tips_en": [
+        "Carefully review the scholarship terms and conditions.",
+        "Submit all required documents and forms accurately and on time."
+      ],
+      "tips_ar": [
+        "راجع شروط المنحة بدقة.",
+        "أرسل جميع الوثائق والمعلومات المطلوبة بدقة ووقت محدد."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن بعض المنح قد تتطلب إثباتات خاصة مثل شهادات الأهل أو نتائج الثانوية العامة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://thetechiest.com/national-taiwan-university-scholarship/"
+      ]
+    },
+    "uni:65": {
+      "target_id": "uni:65",
+      "name": "The University of Auckland",
+      "tips_en": [
+        "Read the scholarship guidelines carefully.",
+        "Ensure all required documents are submitted correctly and on time."
+      ],
+      "tips_ar": [
+        "راجع تعليمات المنحة بدقة.",
+        "تأكد من تقديم جميع الوثائق المطلوبة بشكل صحيح ووقت محدد."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن بعض المنح قد تتطلب إثباتات خاصة مثل شهادات الأهل أو نتائج الثانوية العامة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://techgono.com/international-student-excellence-scholarship/"
+      ]
+    },
+    "uni:67": {
+      "target_id": "uni:67",
+      "name": "جامعة الملك فهد للبترول والمعادن (SAUDI ARABIA)",
+      "tips_en": [
+        "Check the eligibility criteria for scholarships.",
+        "Ensure your application is well-prepared and error-free."
+      ],
+      "tips_ar": [
+        "تحقق من الشروط الفنية للمنح.",
+        "تأكد من أن طلبك معد بشكل جيد وبدون أخطاء."
+      ],
+      "egypt_quirks_ar": "تذكر أن الطلاب المصريين يمكنهم التقدم لهذه المنح، وتأكد من معرفة الشروط المحددة للقبول.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://cgis.kfupm.edu.sa/"
+      ]
+    },
+    "uni:68": {
+      "target_id": "uni:68",
+      "name": "University of Texas at Austin",
+      "tips_en": [
+        "Keep track of admission deadlines and check specific departmental requirements for international undergraduate and graduate applicants."
+      ],
+      "tips_ar": [
+        "تابع مواعيد التقديم الرسمية وافحص المتطلبات الخاصة بكل قسم أكاديمي للطلاب الدوليين."
+      ],
+      "egypt_quirks_ar": "الجامعات الأمريكية الكبرى تتطلب تحضيراً مسبقاً لاختبارات القبول والملف الشخصي وتجهيز الأوراق المطلوبة لوقت مبكر.",
+      "verified_urls": [],
+      "llm_model": "gemini-main"
+    },
+    "uni:74": {
+      "target_id": "uni:74",
+      "name": "The University of Warwick",
+      "tips_en": [
+        "Check various scholarship portals and university pages for international funding options."
+      ],
+      "tips_ar": [
+        "متابعة مواقع المنح المختلفة والبحث عن الفرص المتاحة للطلاب الدوليين."
+      ],
+      "egypt_quirks_ar": "تأكد دائماً من معادلة شهاداتك وتجهيز الأوراق الرسمية موثقة في الوقت المناسب.",
+      "verified_urls": [
+        "https://thetechiest.com/cardiff-university-scholarships-in-the-uk"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:76": {
+      "target_id": "uni:76",
+      "name": "University of Birmingham",
+      "tips_en": [
+        "Visit the official website for the latest scholarship opportunities."
+      ],
+      "tips_ar": [
+        "اطلع على الموقع الرسمي للحصول على فرص المنح الدراسية الأخيرة."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنح الدراسية تأتي دائمًا مع فرصًا للتعلم والنمو، لذا لا تتردد في التقدم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://studycorner.info/university-of-birmingham-scholarships/",
+        "https://brightscholarship.com/birmingham-university-free-online-courses-2025/"
+      ]
+    },
+    "uni:77": {
+      "target_id": "uni:77",
+      "name": "The University of Western Australia",
+      "tips_en": [
+        "Australia has high-ranking universities with great opportunities since fewer students apply compared to other countries."
+      ],
+      "tips_ar": [
+        "أستراليا تعتبر فرصة ممتازة لأن جامعاتها ذات تصنيف عالي ولا يقبل عليها الكثير من الطلاب مقارنة بغيرها."
+      ],
+      "egypt_quirks_ar": "تأكد من مواعيد التقديم المختلفة لكل كبرنامج دراسي لأن المواعيد تختلف حسب التخصص.",
+      "verified_urls": [
+        "https://brightscholarship.com/university-of-western-australia-scholarship-2025-26/",
+        "https://thetechiest.com/university-of-western-australia-scholarships/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:79": {
+      "target_id": "uni:79",
+      "name": "University of Glasgow",
+      "tips_en": [
+        "Check the scholarships page regularly for updates.",
+        "Consider applying for multiple scholarships to increase your chances of receiving funding."
+      ],
+      "tips_ar": [
+        "راجع صفحة المنح المتاحة باستمرار للحصول على التحديثات.",
+        "اختر تقديم أكثر من منحة لزيادة فرصك في الحصول على التمويل."
+      ],
+      "egypt_quirks_ar": "تأكد من التواصل مع المدراء الأكاديميين في الجامعة للحصول على الدعم والمساعدة في تقديم المنح.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://studycorner.info/university-of-glasgow-scholarships/",
+        "https://thetechiest.com/university-of-strathclyde-scholarships-in-scotland/"
+      ]
+    },
+    "uni:80": {
+      "target_id": "uni:80",
+      "name": "Ruprecht-Karls-Universität Heidelberg",
+      "tips_en": [
+        "Look into German university scholarships and external funding options like SBW Berlin."
+      ],
+      "tips_ar": [
+        "ابحث عن المنح المتاحة للدراسة في ألمانيا ومصادر التمويل المختلفة للبكالوريوس والدراسات العليا."
+      ],
+      "egypt_quirks_ar": "الدراسة في ألمانيا تتطلب تحضيراً دقيقاً للغة وتنسيق الأوراق المطلوبة للسفارة والجامعة.",
+      "verified_urls": [
+        "https://brightscholarship.com/heidelberg-university-scholarship-2025/",
+        "https://study.getforsa.com/sbw-scholarships-in-germany/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:86": {
+      "target_id": "uni:86",
+      "name": "University of Leeds",
+      "tips_en": [
+        "Check Leeds University Business School Excellence Scholarships for business programs.",
+        "Use university ranking platforms like TopUniversities to evaluate performance before applying."
+      ],
+      "tips_ar": [
+        "تحقق من منح كلية ليدز للأعمال (Leeds University Business School Excellence Scholarships) لبرامج إدارة الأعمال.",
+        "استخدم مواقع تصنيف الجامعات لمعرفة تفاصيل الأداء والبرامج المتاحة."
+      ],
+      "egypt_quirks_ar": "الاهتمام بالمنح الخاصة بكلية معينة مثل إدارة الأعمال بليدز يساعد في تقليل تكاليف المعيشة والدراسة في المملكة المتحدة.",
+      "verified_urls": [
+        "https://studycorner.info/leeds-university-business-school-excellence-scholarships/",
+        "https://www.topuniversities.com/university-rankings/world-university-rankings/2022"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:87": {
+      "target_id": "uni:87",
+      "name": "University of Southampton",
+      "tips_en": [
+        "Explore general UK scholarship aggregators and study abroad resources to find funding options.",
+        "Review specific grant opportunities listed on international education channels."
+      ],
+      "tips_ar": [
+        "استكشف مواقع تجميع المنح الدراسية في المملكة المتحدة لمعرفة فرص التمويل المتاحة.",
+        "راجع تفاصيل المنح والفرص عبر قنوات ومنصات توجيه الطلاب."
+      ],
+      "egypt_quirks_ar": "البحث المبكر عن المنح المتاحة للطلاب الدوليين في الجامعات البريطانية مثل ساوثهامبتون يرفع من فرص القبول والتمويل.",
+      "verified_urls": [
+        "https://studycorner.info/scholarships-in-the-uk/",
+        "https://studyshoot.com/grants/58487/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:88": {
+      "target_id": "uni:88",
+      "name": "جامعة بوسطن",
+      "tips_en": [
+        "Review the scholarship details thoroughly.",
+        "Ensure your application is submitted on time to avoid delays."
+      ],
+      "tips_ar": [
+        "راجع التفاصيل الخاصة بالمنحة بدقة.",
+        "تأكد من إرسال طلبك في الوقت المناسب للتفادي للمتأخرات."
+      ],
+      "egypt_quirks_ar": "تذكر أن الطلاب المصريين يمكنهم التقدم لهذه المنح، وتأكد من معرفة الشروط المحددة للقبول.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://studycorner.info/boston-university-presidential-scholarship/",
+        "https://brightscholarship.com/boston-university-trustee-scholarship-2026/"
+      ]
+    },
+    "uni:89": {
+      "target_id": "uni:89",
+      "name": "Freie Universität Berlin",
+      "tips_en": [
+        "Look into well-known Berlin-based funding schemes like the SBW Berlin International Scholarships for Bachelor's and Master's students.",
+        "Check major German scholarship bodies like DAAD and foundation grants for comprehensive financial support."
+      ],
+      "tips_ar": [
+        "ابحث عن برامج التمويل المعروفة في برلين مثل منحة SBW Berlin المخصصة لطلاب البكالوريوس والماجستير.",
+        "تابع الهيئة الألمانية للتبادل الأكاديمي DAAD ومنح المؤسسات السياسية والثقافية للحصول على دعم شامل."
+      ],
+      "egypt_quirks_ar": "ألمانيا تتميز بوجود جامعات عامة ومنح متنوعة مثل SBW برلين وDAAD، مما يجعلها وجه مفضلة للطلاب المصريين رغم شروط اللغة والأوراق.",
+      "verified_urls": [
+        "https://sbw.berlin/en/portfolio-items/sbw-berlin-scholarship",
+        "https://www.daad.de/en/study-and-research-in-germany/scholarships/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:90": {
+      "target_id": "uni:90",
+      "name": "Purdue University",
+      "tips_en": [
+        "Review specific eligibility guidelines for institutional scholarships, noting that some awards target US nationals while others have different criteria.",
+        "Compare global rankings across different platforms to understand the university's academic standing."
+      ],
+      "tips_ar": [
+        "راجع شروط أهلية المنح المؤسسية بعناية، مع ملاحظة أن بعض المنح قد تكون موجهة لمواطني الولايات المتحدة بينما تختلف شروط أخرى.",
+        "قارن الترتيب العالمي للجامعة عبر منصات مختلفة لمعرفة مكانتها الأكاديمية بدقة."
+      ],
+      "egypt_quirks_ar": "التأكد من شروط الجنسية للمنح الأمريكية مثل بيردو أمر بالغ الأهمية قبل ضياع وقت التقديم في منح مخصصة للمحليين.",
+      "verified_urls": [
+        "https://brightscholarship.com/purdue-university-scholarship-2025-26/",
+        "https://www.topuniversities.com/university-rankings/world-university-rankings/2022"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:94": {
+      "target_id": "uni:94",
+      "name": "Durham University",
+      "tips_en": [
+        "Check global university performance rankings such as TopUniversities to evaluate institutional performance and research details."
+      ],
+      "tips_ar": [
+        "استخدم مواقع تصنيف الجامعات العالمية مثل TopUniversities لمعرفة أداء الجامعة وتفاصيل التخصصات قبل التقديم."
+      ],
+      "egypt_quirks_ar": "الطلاب المصريون المهتمون بالدراسة في المملكة المتحدة يتابعون باستمرار منصات التقييم العالمية ومواقع المنح للبحث عن فرص ممولة بالكامل.",
+      "verified_urls": [
+        "https://www.topuniversities.com/university-rankings/world-university-rankings/2022"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:95": {
+      "target_id": "uni:95",
+      "name": "جامعة ألبرتا (CANADA)",
+      "tips_en": [
+        "Check the eligibility criteria for scholarships.",
+        "Ensure your application is well-prepared and error-free."
+      ],
+      "tips_ar": [
+        "تحقق من الشروط الفنية للمنح.",
+        "تأكد من أن طلبك معد بشكل جيد وبدون أخطاء."
+      ],
+      "egypt_quirks_ar": "تذكر أن الطلاب المصريين يمكنهم التقدم لهذه المنح، وتأكد من معرفة الشروط المحددة للقبول.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://brightscholarship.com/university-of-alberta-scholarships-canada-2026/",
+        "https://brightscholarship.com/university-of-alberta-scholarships-canada/"
+      ]
+    },
+    "uni:96": {
+      "target_id": "uni:96",
+      "name": "University of Technology Sydney",
+      "qs_rank": 96.0,
+      "tips_en": [
+        "Look into Australian university scholarships which offer high global rankings and strong research grants for international students."
+      ],
+      "tips_ar": [
+        "ابحث عن المنح الدراسية المتاحة في جامعات أستراليا نظراً لأنها توفر تصنيفات عالية وفرص قبول ممتازة للطلاب الدوليين."
+      ],
+      "egypt_quirks_ar": "الجامعات الأسترالية تعتبر فرصة ممتازة للمصريين لكونها أقل زحاماً في التقديم مقارنة ببريطانيا وأمريكا مع وجود تصنيفات متقدمة.",
+      "verified_urls": [
+        "https://brightscholarship.com/university-of-sydney-scholarships-2025-26/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:97": {
+      "target_id": "uni:97",
+      "name": "The University of Nottingham",
+      "tips_en": [
+        "If applying for the Developing Solutions Masters Scholarship, verify that you meet the residency requirements for African students and have not previously studied outside your home country."
+      ],
+      "tips_ar": [
+        "عند التقديم على منحة Developing Solutions للماجستير، تأكد من استيفاء شروط الإقامة في إفريقيا وأنك لم تحصل على دراسة سابقة خارج بلدك الأصلي."
+      ],
+      "egypt_quirks_ar": "الطلاب المصريون المهتمون بالدراسة في بريطانيا يركزون على المنح المخصصة لـ إفريقيا مثل منح جامعة نوتنغهام لتغطية رسوم الماجستير.",
+      "verified_urls": [
+        "https://scholarshipscorner.website/developing-solutions-masters-scholarship-uk/",
+        "https://www.nottingham.ac.uk/pgstudy/funding/developing-solutions-masters-scholarship"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:99": {
+      "target_id": "uni:99",
+      "name": "Politecnico di Milano",
+      "tips_en": [
+        "Apply early for scholarships.",
+        "Check eligibility criteria for each scholarship type."
+      ],
+      "tips_ar": [
+        "استخدم طرق التقدم المبكرة للمنح.",
+        "تحقق من شروط الاشتياق لكل نوع من منح الدراسات العليا."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تتطلب إثبات خبرة في مجال معين أو دراسة سابقة في نفس المجال.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://brightscholarship.com/politecnico-di-milano-scholarships-2026/"
+      ]
+    },
+    "uni:105": {
+      "target_id": "uni:105",
+      "name": "Lomonosov Moscow State University",
+      "tips_en": [
+        "Apply through the Russian Government Scholarship (Open Doors or general quota) for fully funded options including tuition, accommodation, and a monthly stipend.",
+        "A foundation/preparatory year (السنة التحضيرية) is provided for learning Russian, and language certificates like IELTS/TOEFL are typically not required for Russian government scholarships."
+      ],
+      "tips_ar": [
+        "التقديم متاح من خلال منحة الحكومة الروسية أو منحة Open Doors، وهي تغطي المصاريف الدراسية، السكن، وراتب شهري.",
+        "تتوفر سنة تحضيرية مجانية لدراسة اللغة الروسية، ولا يشترط تقديم شهادات لغة مثل الآيلتس أو التويفل في الغالب."
+      ],
+      "egypt_quirks_ar": "التعليم في روسيا يتميز بجودة عالية وأسعار معيشة مناسبة جداً مقارنة بدول أخرى، بالإضافة إلى عدم وجود شروط تعجيزية للسن أو التقديرات في بعض المنح.",
+      "verified_urls": [
+        "https://education-in-russia.com/",
+        "https://od.globaluni.ru/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:109": {
+      "target_id": "uni:109",
+      "name": "Tohoku University",
+      "tips_en": [
+        "Explore various Japanese university scholarships and MEXT programs that cover tuition, airfare, and living allowances for international students."
+      ],
+      "tips_ar": [
+        "ابحث عن منح الماستر والدكتوراه الممولة بالكامل مثل منحة MEXT أو منح الجامعات اليابانية التي تغطي تذاكر الطيران والسكن وراتب شهري."
+      ],
+      "egypt_quirks_ar": "التقديم لفرص اليابان يتطلب تحضير الأوراق مبكراً والتواصل مع الأساتذة في الجامعات للحصول على قبول بحثي.",
+      "verified_urls": [
+        "https://opportunitiescorners.com/university-of-tokyo-adb-scholarship-2027/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:112": {
+      "target_id": "uni:112",
+      "name": "Qatar University",
+      "tips_en": [
+        "Check the scholarship details and deadlines.",
+        "Engage with the university's scholarship office for more information."
+      ],
+      "tips_ar": [
+        "تحقق من التفاصيل والمواعيد الخاصة بالمنح.",
+        "تواصل مع مكتب المنح بالجامعة للحصول على معلومات إضافية."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنح المتاحة قد تكون متاحة فقط للمجتمع القطري أو الطلاب القطريين، لذا يجب التحقق من الشروط قبل التقديم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "verified_urls": [
+        "https://www.qu.edu.qa/students/admission/scholarships",
+        "https://qatarscholarships.qa"
+      ]
+    },
+    "uni:113": {
+      "target_id": "uni:113",
+      "name": "University of St Andrews",
+      "tips_en": [
+        "Look into UK-wide prestigious scholarships like Chevening, Commonwealth, or university-specific excellence awards for international postgraduates."
+      ],
+      "tips_ar": [
+        "استكشف المنح البريطانية الشهيرة مثل تشيفنينج (Chevening) والمنح الخاصة بجامعات المملكة المتحدة لطلاب الدراسات العليا."
+      ],
+      "egypt_quirks_ar": "التنافس على الجامعات البريطانية العريقة يتطلب متطلبات لغة صارمة وخطابات تحفيزية قوية جداً.",
+      "verified_urls": [
+        "https://studycorner.info/scholarships-in-the-uk/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:114": {
+      "target_id": "uni:114",
+      "name": "Aalto University",
+      "tips_en": [
+        "Aalto University offers paid summer research programs (like the Aalto Science Institute internship) which provide a monthly salary sufficient to cover living and accommodation costs without requiring IELTS/TOEFL."
+      ],
+      "tips_ar": [
+        "تقدم جامعة آلتو برامج تدريب وبحوث صيفية بتمويل وراتب شهري يغطي تكاليف المعيشة والسكن دون اشتراط تقديم شهادات لغة مثل الآيلتس.",
+        "فرصة ممتازة لطلاب البكالوريوس والماجستير لاكتساب خبرة بحثية في فنلندا."
+      ],
+      "egypt_quirks_ar": "فنلندا ممتازة في برامج التدريب الصيفي والبحث العلمي للطلاب الدوليين، والراتب المقدم في التدريب يكفي تماماً للمعيشة.",
+      "verified_urls": [
+        "https://scholarshipscorner.website/aalto-summer-research-program/",
+        "https://eduhub21.com/en/fully-funded-summer-training-in-finland-2024/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:122": {
+      "target_id": "uni:122",
+      "name": "University of Waterloo",
+      "tips_en": [
+        "Explore various Canadian university scholarship portals like University of Toronto and University of Calgary for international student funding."
+      ],
+      "tips_ar": [
+        "استكشف بوابات المنح الدراسية المتاحة للجامعات الكندية مثل جامعة تورنتو وجامعة كالغاري للطلاب الدوليين."
+      ],
+      "egypt_quirks_ar": "الفرص الكندية تتطلب متابعة مواعيد التقديم بدقة لأنها تفتح مبكراً وتنافسية جداً للطلاب المصريين.",
+      "verified_urls": [
+        "https://techliwa.com/university-of-manitoba-scholarships-in-canada/",
+        "https://techgono.com/university-of-toronto-scholarship-in-canada-2026/",
+        "https://studycorner.info/university-of-calgary-scholarships/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:125": {
+      "target_id": "uni:125",
+      "name": "RMIT University",
+      "tips_en": [
+        "Look into Australian Government Research Scholarships and institutional grants like the Melbourne Graduate Research Scholarship."
+      ],
+      "tips_ar": [
+        "ابحث في منح الحكومة الأسترالية للأبحاث والمنح المؤسسية مثل منحة ملبورن للأبحاث الدراسات العليا."
+      ],
+      "egypt_quirks_ar": "أستراليا تعتبر وجهة ممتازة وذات تصنيف عالٍ لكنها أقل إقبالاً مقارنة بأوروبا وأمريكا، مما يقلل المنافسة نسبياً.",
+      "verified_urls": [
+        "https://techgono.com/griffith-university-postgraduate-research-scholarship/",
+        "https://scholarshipspage.hairenchanting.com/university-of-melbourne-graduate-research-scholarship/",
+        "https://www.education.gov.au/research-block-grants/research-training-program"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:126": {
+      "target_id": "uni:126",
+      "name": "Sungkyunkwan University",
+      "tips_en": [
+        "Check out the Global Korea Scholarship (GKS) and university-specific programs such as KAIST and Korea University scholarships."
+      ],
+      "tips_ar": [
+        "تابع منحة الحكومة الكورية الشهيرة (GKS) والبرامج الخاصة بالجامعات مثل منح KAIST وجامعة كوريا."
+      ],
+      "egypt_quirks_ar": "منحة الحكومة الكورية (GKS) تحظى بشعبية كبيرة بين الشباب المصريين، وتتطلب تجهيز المستندات وتصديقها مبكراً.",
+      "verified_urls": [
+        "https://brightscholarship.com/global-korea-undergraduate-scholarships-2026/",
+        "https://jobsbudy.com/global-korea-scholarship/",
+        "https://www.studyinkorea.go.kr/en/sub/gks/allnew_invite.do"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:127": {
+      "target_id": "uni:127",
+      "name": "Universiti Kebangsaan Malaysia (UKM)",
+      "tips_en": [
+        "Look for fully funded opportunities and summits in Malaysia, and verify specific institutional requirements for international students."
+      ],
+      "tips_ar": [
+        "ابحث عن الفرص والقمم والمؤتمرات المتمولة بالكامل في ماليزيا وتأكد من شروط الجامعات للطلاب الدوليين."
+      ],
+      "egypt_quirks_ar": "ماليزيا وإندونيسيا تتيحان خيارات ممتازة ومصاريف معيشة معقولة للطلاب المصريين الباحثين عن دراسة مجزية بتكلفة مناسبة.",
+      "verified_urls": [
+        "https://studycorner.info/asia-pacific-university/",
+        "https://opportunitiescorners.com/united-nations-university-youth-summit-2026-in-malaysia/",
+        "https://jobsbudy.com/scholarships-in-malaysia/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "uni:128": {
+      "target_id": "uni:128",
+      "name": "Sapienza University of Rome",
+      "tips_en": [
+        "Explore Italian university scholarships (like University of Pisa or Padua) which often accept English proficiency certificates instead of IELTS."
+      ],
+      "tips_ar": [
+        "استكشف منح الجامعات الإيطالية (مثل جامعات بيزا أو بادوفا) والتي تقبل أحياناً شهادة إجادة اللغة الإنجليزية بدلاً من الآيلتس."
+      ],
+      "egypt_quirks_ar": "إيطاليا مشهورة جداً بين الطلبة المصريين بسبب نظام المنح الإقليمية (DSU) وتسهيلات قبول شهادات اللغة بدلاً من الآيلتس في بعض الجامعات.",
+      "verified_urls": [
+        "https://studycorner.info/university-of-pisa/",
+        "https://zombomenu.com/university-of-padua-scholarships/",
+        "https://brightscholarship.com/university-of-pisa-scholarship-2026-italy/"
+      ],
+      "llm_model": "gemini-main"
+    },
+    "prog:erasmus-mundus": {
+      "target_id": "prog:erasmus-mundus",
+      "name": "منحة EMJM (ERASMUS+)",
+      "tips_en": [
+        "Check the application deadline.",
+        "Review the program details thoroughly."
+      ],
+      "tips_ar": [
+        "راجع موعد التقديم.",
+        "راجع التفاصيل البرنامج بشكل دقيق."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنحة متاحة للماجستير والدكتوراه، وليس للبكالوريوس فقط.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "prog:gks": {
+      "target_id": "prog:gks",
+      "name": "منحة GKS/GKSP (كوريا الجنوبية)",
+      "tips_en": [
+        "Check the application process and requirements.",
+        "Apply as soon as possible to avoid delays."
+      ],
+      "tips_ar": [
+        "راجع عملية التقديم والمتطلبات.",
+        "تقديم مبكرًا للتجنب للتأخير."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنحة متاحة للماجستير والدكتوراه، وليس للبكالوريوس فقط.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "prog:onsi-sawiris-grad": {
+      "target_id": "prog:onsi-sawiris-grad",
+      "name": "منحة أونسي ساويرس للدراسات العليا (الماجستير / الماجستير التنفيذي)",
+      "tips_en": [
+        "Check the application process and requirements.",
+        "Apply as soon as possible to avoid delays."
+      ],
+      "tips_ar": [
+        "راجع عملية التقديم والمتطلبات.",
+        "تقديم مبكرًا للتجنب للتأخر."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنحة متاحة للماجستير والدكتوراه، وليس للبكالوريوس فقط.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "prog:onsi-sawiris-ug": {
+      "target_id": "prog:onsi-sawiris-ug",
+      "name": "منحة أونسي ساويرس للبكالوريوس",
+      "tips_en": [
+        "Start preparing your standardized tests (SAT/ACT and TOEFL/IELTS) early while in secondary school to meet top US university admission requirements.",
+        "Focus on crafting strong personal essays and extracurricular profiles that highlight your leadership and community impact in Egypt."
+      ],
+      "tips_ar": [
+        "ابدأ في التحضير لامتحانات الـ SAT أو ACT واختبارات اللغة الإنجليزية مبكراً وأنت في مرحلة الثانوية العامة لتلبية متطلبات الجامعات الأمريكية.",
+        "ركز على كتابة مقالات شخصية قوية وتجهيز الأنشطة الطلابية والمجتمعية التي تثبت دورك القيادي وتأثيرك في مجتمعك."
+      ],
+      "egypt_quirks_ar": "المنحة موجهة لطلاب الثانوية العامة المصرية المتفوقين لدعمهم للدراسة في أفضل الجامعات الأمريكية، وتشترط التزام العودة لمصر بعد التخرج لخدمة التنمية المحلية.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)"
+    },
+    "prog:fulbright-egypt": {
+      "target_id": "prog:fulbright-egypt",
+      "name": "منحة Fulbright للطلاب المصريين في الماجستير",
+      "tips_en": [
+        "Prepare a strong study objective and personal statement detailing why you want to study in the United States and how it benefits Egypt.",
+        "Take the required English proficiency tests like TOEFL or IELTS early and ensure your undergraduate GPA meets the minimum competitive threshold."
+      ],
+      "tips_ar": [
+        "اكتب مقال دوافع وغرض من الدراسة (Study Objective) قوي وواضح يوضح أهدافك وإزاي هترجع تفيد مصر بعد ما تخلص.",
+        "خلص اختبارات اللغات المطلوبة زي التوففل أو الأيلتس بدري، وتأكد إن التقدير التراكمي في الكلية مستوفي للشروط المطلوبة."
+      ],
+      "egypt_quirks_ar": "لازم تتابع موقع هيئة الفولبرايت بمصر كويس جداً عشان تعرف المواعيد الرسمية للتقديم والشروط الخاصة بالخريجين المصريين.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)"
+    },
+    "prog:eiffel": {
+      "target_id": "prog:eiffel",
+      "name": "منحة Excellence Eiffel في فرنسا",
+      "tips_en": [
+        "Secure an acceptance or pre-admission letter from a French higher education institution before applying, as applications are submitted directly by universities, not students.",
+        "Ensure your academic record is top-tier, typically ranking at the very top of your graduation class in Egypt to meet the high competitiveness of master's and PhD tracks."
+      ],
+      "tips_ar": [
+        "احصل على قبول أو موافقة مبدئية من الجامعة الفرنسية أولاً لأن الترشيح للمنحة يتم من خلال الجامعة وليس بشكل مباشر من الطالب.",
+        "تأكد من تفوقك الدراسي وحصولك على ترتيب متقدم جداً بين دفعتك في مصر نظراً لشدة المنافسة على هذه المنحة."
+      ],
+      "egypt_quirks_ar": "يجب التواصل مبكراً مع مكتب كامبوس فرانس مصر (Campus France Egypte) لمعرفة المواعيد الخاصة بالجامعات الفرنسية التي تدعم ترشيح الطلاب المصريين لمنحة إيفل.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)"
+    },
+    "prog:mohe-egypt": {
+      "target_id": "prog:mohe-egypt",
+      "name": "Egyptian Ministry of Higher Education Missions Sector (البعثات المصرية / CDM)",
+      "tips_en": [
+        "Monitor the official Ministry of Higher Education and Scientific Research portal regularly for specific scholarship cycles, admission windows, and required documentation.",
+        "Ensure all educational certificates and transcripts are properly authenticated and legalized by the respective Egyptian ministries before final submission."
+      ],
+      "tips_ar": [
+        "تابع البوابة الرسمية لوزارة التعليم العالي والبحث العلمي المصرية بانتظام لمعرفة مواعيد التقديم والمستندات المطلوبة بدقة.",
+        "تأكد من توثيق جميع الشهادات الدراسية والأوراق الرسمية من الجهات المختصة في مصر قبل رفعها أو تسليمها."
+      ],
+      "egypt_quirks_ar": "يجب متابعة الإعلانات الرسمية للإدارة المركزية للبعثات بعناية والتواصل المبكر مع مكاتب التنسيق لضمان استيفاء كافة الشروط والمواعيد المحددة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)"
+    },
+    "prog:qalaa": {
+      "target_id": "prog:qalaa",
+      "name": "Qalaa Holdings Scholarship Foundation (Egyptians — Global Master's)",
+      "tips_en": [
+        "Check the eligibility criteria as some may require you to be a recent graduate.",
+        "Keep an eye on the application deadlines to avoid missing out."
+      ],
+      "tips_ar": [
+        "تحقق من الشروط والأحكام لأن بعض المنح قد تتطلب أن تكون حديثًا خريجًا.",
+        "احرص على متابعة مواعيد التقديم للبقاء على اطلاع وتجنب التأخير."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن المنح قد تكون متاحة فقط للمتقدمين الجامعيين أو في السنة الأخيرة من دراستهم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:1": {
+      "target_id": "uni:1",
+      "name": "Massachusetts Institute of Technology (MIT)",
+      "tips_en": [
+        "Prepare well for standardized tests like SAT or GRE.",
+        "Consider taking additional courses to strengthen your application."
+      ],
+      "tips_ar": [
+        "أعد جيدًا للاختبارات المعيارية مثل SAT أو GRE.",
+        "فكر في مراجعة المواد الدراسية لزيادة قوة طلبك."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن MIT قد يكون متاحًا فقط للمتقدمين الجامعيين أو في السنة الأخيرة من دراستهم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:3": {
+      "target_id": "uni:3",
+      "name": "Stanford University",
+      "tips_en": [
+        "Take advantage of free online courses offered by Stanford.",
+        "Stay updated with the latest scholarship opportunities."
+      ],
+      "tips_ar": [
+        "استغل الدورات المجانية عبر الإنترنت المقدمة من جامعة ستانفورد.",
+        "احتفظ دائمًا بأحدث فرص المنح الدراسية."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن المنح قد تكون متاحة فقط للمتقدمين الجامعيين أو في السنة الأخيرة من دراستهم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:4": {
+      "target_id": "uni:4",
+      "name": "University of Oxford",
+      "tips_en": [
+        "Research available scholarships and deadlines carefully.",
+        "Consider applying for multiple scholarships to increase your chances."
+      ],
+      "tips_ar": [
+        "investigate المنح المتاحة ومواعيد التقديم بدقة.",
+        "فكر في تقديم طلبات للمنح المختلفة للحصول على فرص أكبر."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن المنح قد تكون متاحة فقط للمتقدمين الجامعيين أو في السنة الأخيرة من دراستهم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:244": {
+      "target_id": "uni:244",
+      "name": "Hamad Bin Khalifa University",
+      "tips_en": [
+        "Review the eligibility criteria carefully to ensure you meet all requirements.",
+        "Consider applying early to secure your spot."
+      ],
+      "tips_ar": [
+        "راجع الشروط المفتوحة بدقة للتأكد من تلائمك للشروط.",
+        "فكر في تقديم الطلب مبكراً للحصول على مكان."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تكون متاحة فقط للمواطنين القطريين أو الطلاب القطريين، لذا يرجى التحقق من الشروط قبل تقديم الطلب.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:381": {
+      "target_id": "uni:381",
+      "name": "The American University in Cairo",
+      "tips_en": [
+        "Ensure you meet the academic requirements for the scholarship.",
+        "Check the application deadline to avoid missing it."
+      ],
+      "tips_ar": [
+        "تأكد من تلائمك الأكاديمي للمنحة.",
+        "تحقق من موعد التقديم للتأكد من عدم تخطيهه."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تكون متاحة فقط للمصريين أو الطلاب المصريين، لذا يرجى التحقق من الشروط قبل تقديم الطلب.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:540": {
+      "target_id": "uni:540",
+      "name": "Jinan University (China)",
+      "tips_en": [
+        "Verify the eligibility criteria to make sure you qualify.",
+        "Check the application process for any specific requirements."
+      ],
+      "tips_ar": [
+        "تحقق من الشروط المفتوحة للتأكد من تلائمك.",
+        "تحقق من عملية التقديم للتأكد من أي متطلبات خاصة."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تكون متاحة فقط للمصريين أو الطلاب المصريين، لذا يرجى التحقق من الشروط قبل تقديم الطلب.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:680": {
+      "target_id": "uni:680",
+      "name": "HUFS - Hankuk (Korea) University of Foreign Studies",
+      "tips_en": [
+        "Make sure to meet the academic requirements for the scholarship.",
+        "Check the application process for any specific requirements."
+      ],
+      "tips_ar": [
+        "تأكد من تلائمك الأكاديمي للمنحة.",
+        "تحقق من عملية التقديم للتأكد من أي متطلبات خاصة."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تكون متاحة فقط للمصريين أو الطلاب المصريين، لذا يرجى التحقق من الشروط قبل تقديم الطلب.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:1072": {
+      "target_id": "uni:1072",
+      "name": "Northwest University (China)",
+      "tips_en": [
+        "Review the eligibility criteria to ensure you meet all requirements.",
+        "Check the application process for any specific requirements."
+      ],
+      "tips_ar": [
+        "تحقق من الشروط المفتوحة للتأكد من تلائمك.",
+        "تحقق من عملية التقديم للتأكد من أي متطلبات خاصة."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تكون متاحة فقط للمصريين أو الطلاب المصريين، لذا يرجى التحقق من الشروط قبل تقديم الطلب.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:1395": {
+      "target_id": "uni:1395",
+      "name": "University of South Alabama (USA)",
+      "tips_en": [
+        "Check the scholarship links for specific requirements and deadlines.",
+        "Engage with the community to get insights on application processes."
+      ],
+      "tips_ar": [
+        "تحقق من الروابط للحصول على التفاصيل الخاصة بالمنح والمواعيد المحددة.",
+        "تواصل مع المجتمع للاستفادة من المعلومات حول الإجراءات التقديم."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنح المتاحة قد تكون متاحة فقط للمصريين أو الطلاب المصريين، لذا يجب التحقق من الشروط قبل التقديم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:277": {
+      "target_id": "uni:277",
+      "name": "University of Milan",
+      "tips_en": [
+        "Check the official website for the most up-to-date information on scholarships.",
+        "Ensure you meet all eligibility criteria before applying."
+      ],
+      "tips_ar": [
+        "تحقق من الموقع الرسمي للحصول على المعلومات الأكثر حديثة حول المنح.",
+        "تأكد من امتثالك للشروط والأحكام قبل التقديم."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنح المتاحة قد تكون متاحة فقط للمجتمع الإيطالي أو الطلاب الإيطاليين، لذا يجب التحقق من الشروط قبل التقديم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:1445": {
+      "target_id": "uni:1445",
+      "name": "Nile University",
+      "tips_en": [
+        "Review the eligibility criteria and application process.",
+        "Check the university's official website for the latest information."
+      ],
+      "tips_ar": [
+        "راجع الشروط والأحكام الخاصة بالتقديم.",
+        "تحقق من الموقع الرسمي للجامعة للحصول على المعلومات الأكثر حديثة."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنح المتاحة قد تكون متاحة فقط للطلاب المصريين أو الطلاب الذين يحملون جنسية مصرية، لذا يجب التحقق من الشروط قبل التقديم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:156": {
+      "target_id": "uni:156",
+      "name": "University of Geneva",
+      "tips_en": [
+        "Check the eligibility criteria and funding details.",
+        "Stay updated with the latest scholarship opportunities and deadlines."
+      ],
+      "tips_ar": [
+        "راجع الشروط والأحكام والتفاصيل المالية.",
+        "احرص على متابعة فرص المنح المتاحة والمواعيد المحددة بشكل مستمر."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنح المتاحة قد تكون متاحة فقط للمجتمع السويسري أو الطلاب السويسريين، لذا يجب التحقق من الشروط قبل التقديم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:542": {
+      "target_id": "uni:542",
+      "name": "جامعة عين شمس",
+      "tips_en": [
+        "Check the deadline early as it's crucial for applying.",
+        "Ensure you meet all eligibility criteria before applying."
+      ],
+      "tips_ar": [
+        "تحقق من أجل موعد التسجيل مبكراً حيث إنه مهم جداً للتقديم.",
+        "تأكد من أنك تتوافق مع الشروط الفنية قبل تقديم الطلب."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن الجامعة تقدم فرصًا دراسية للطلاب المصريين، وتأكد من معرفة متطلبات القبول الخاصة بها.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:21": {
+      "target_id": "uni:21",
+      "name": "كلية ييل",
+      "tips_en": [
+        "Check the specific requirements for each scholarship type.",
+        "Make sure your application materials are complete and accurate."
+      ],
+      "tips_ar": [
+        "تحقق من المتطلبات الفردية لكل منحة دراسية.",
+        "تأكد من أن ملخصك التحقيحي مكتمل ومعلوماتك دقيقة."
+      ],
+      "egypt_quirks_ar": "تذكر أن الطلاب المصريين يمكنهم التقدم لهذه المنح، وتأكد من معرفة الشروط المحددة للقبول.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:253": {
+      "target_id": "uni:253",
+      "name": "جامعة تايلىز ( MALAYSIA )",
+      "tips_en": [
+        "Check the eligibility criteria for scholarships.",
+        "Ensure your application is well-prepared and error-free."
+      ],
+      "tips_ar": [
+        "تحقق من الشروط الفنية للمنح.",
+        "تأكد من أن طلبك معد بشكل جيد وبدون أخطاء."
+      ],
+      "egypt_quirks_ar": "تذكر أن الطلاب المصريين يمكنهم التقدم لهذه المنح، وتأكد من معرفة الشروط المحددة للقبول.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:184": {
+      "target_id": "uni:184",
+      "name": "University of Bern",
+      "tips_en": [
+        "Check scholarship eligibility criteria before applying"
+      ],
+      "tips_ar": [
+        "تأكد من مطابقة المتقدم للشروط المفتوحة للمنح"
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تتطلب إثبات مهارات معينة أو تجارب سابقة في مجال الدراسة",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:211": {
+      "target_id": "uni:211",
+      "name": "University of Calgary",
+      "tips_en": [
+        "Review scholarships thoroughly to ensure they align with your academic goals"
+      ],
+      "tips_ar": [
+        "راجع المنح بعناية للتأكد من أنها تناسب أهدافك الأكاديمية"
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تتطلب إثبات مهارات معينة أو تجارب سابقة في مجال الدراسة",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:386": {
+      "target_id": "uni:386",
+      "name": "Gwangju Institute of Science and Technology (GIST)",
+      "tips_en": [
+        "Ensure you meet all eligibility requirements for the scholarship"
+      ],
+      "tips_ar": [
+        "تأكد من أنك ت meet جميع الشروط المفتوحة للمنح"
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تتطلب إثبات مهارات معينة أو تجارب سابقة في مجال الدراسة",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:587": {
+      "target_id": "uni:587",
+      "name": "American University",
+      "tips_en": [
+        "Consider the application process and deadlines carefully"
+      ],
+      "tips_ar": [
+        "تأكد من دراسة عملية التقديم والمواعيد القابلة للتطبيق"
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تتطلب إثبات مهارات معينة أو تجارب سابقة في مجال الدراسة",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:647": {
+      "target_id": "uni:647",
+      "name": "University of Manitoba",
+      "tips_en": [
+        "Carefully review the scholarship details to avoid missing important information"
+      ],
+      "tips_ar": [
+        "تأكد من دراسة التفاصيل الخاصة بالمنحة للتأكد من عدم نسيان أي معلومات مهمة"
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تتطلب إثبات مهارات معينة أو تجارب سابقة في مجال الدراسة",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:23": {
+      "target_id": "uni:23",
+      "name": "Technical University of Munich (TUM)",
+      "tips_en": [
+        "Check if TUM offers scholarships and the types of visas available for students."
+      ],
+      "tips_ar": [
+        "تأكد من أن جامعة ميونخ التقنية توفر المنح الدراسية وكيفية الحصول على التأشيرات المخصصة للطلاب."
+      ],
+      "egypt_quirks_ar": "تذكر أن الحصول على تأشيرة طالب قد يكون صعبًا، لذا يجب عليك التحقق من المتطلبات المحددة لكل جامعة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:32": {
+      "target_id": "uni:32",
+      "name": "Australian National University",
+      "tips_en": [
+        "Check the eligibility criteria for the ANU International Chancellor's Scholarship."
+      ],
+      "tips_ar": [
+        "تأكد من شروط الاشتراك في منحة رئيس جامعة أستراليا الدولية."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنح الدراسية تأتي دائمًا مع فرصًا للتعلم والنمو، لذا لا تتردد في التقدم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:344": {
+      "target_id": "uni:344",
+      "name": "University of Pisa",
+      "tips_en": [
+        "Check the eligibility criteria for the University of Pisa scholarships."
+      ],
+      "tips_ar": [
+        "تأكد من شروط الاشتراك في المنح الدراسية لجامعةpisa."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنح الدراسية تأتي دائمًا مع فرصًا للتعلم والنمو، لذا لا تتردد في التقدم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:378": {
+      "target_id": "uni:378",
+      "name": "University of Saskatchewan",
+      "tips_en": [
+        "Check the eligibility criteria and award details for the University of Saskatchewan scholarships."
+      ],
+      "tips_ar": [
+        "تأكد من شروط الاشتراك والتفاصيل عن المنح الدراسية لجامعة ساوث كارولينا."
+      ],
+      "egypt_quirks_ar": "تذكر أن المنح الدراسية تأتي دائمًا مع فرصًا للتعلم والنمو، لذا لا تتردد في التقدم.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:391": {
+      "target_id": "uni:391",
+      "name": "Abu Dhabi University",
+      "tips_en": [
+        "Check the eligibility criteria and application deadlines carefully.",
+        "Ensure your application materials are complete and submitted on time."
+      ],
+      "tips_ar": [
+        "تأكد من مراجعة الشروط الفنية والمواعيد النهائية للتقديم بدقة.",
+        "تأكد من أن ملخص طلبك الكامل قد تم تقديمه في الوقت المناسب."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن الاتصال بالهاتف المحمول قد يكون صعبًا في بعض المناطق، وأن تأكد من توفر الإنترنت عند تقديم الطلب.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:893": {
+      "target_id": "uni:893",
+      "name": "University of Dubai",
+      "tips_en": [
+        "Visit the official website for the latest scholarship details.",
+        "Make sure to apply through the designated application portal."
+      ],
+      "tips_ar": [
+        "اطلع على التفاصيل الخاصة بالمنحة من خلال الموقع الرسمي.",
+        "تأكد من تقديم الطلب من خلال الموقع الإلكتروني المخصص للتسجيل."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن الاتصال بالهاتف المحمول قد يكون صعبًا في بعض المناطق، وأن تأكد من توفر الإنترنت عند تقديم الطلب.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:1056": {
+      "target_id": "uni:1056",
+      "name": "Mansoura University",
+      "tips_en": [
+        "Review the eligibility criteria and application process thoroughly.",
+        "Submit all required documents before the deadline."
+      ],
+      "tips_ar": [
+        "راجع الشروط الفنية والخطوات العملية للتقديم بدقة.",
+        "تأكد من تقديم جميع الوثائق المطلوبة قبل الموعد النهائي."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن الاتصال بالهاتف المحمول قد يكون صعبًا في بعض المناطق، وأن تأكد من توفر الإنترنت عند تقديم الطلب.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:160": {
+      "target_id": "uni:160",
+      "name": "University of Barcelona",
+      "tips_en": [
+        "Consider the UB Santander Scholarships for financial assistance.",
+        "Check the application deadlines for each scholarship to avoid missing out."
+      ],
+      "tips_ar": [
+        "استكشف منحًا من قبل جامعة برشلونة بسانداليد للمساعدة المالية.",
+        "تحقق من مواعيد التقديم لكل منحة لتجنب التفويت."
+      ],
+      "egypt_quirks_ar": "تذكر أن الدراسة الجامعية تتطلب جهداً كبيراً وتفانياً، وليس فقط بالحصول على المنح.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:207": {
+      "target_id": "uni:207",
+      "name": "Deakin University",
+      "tips_en": [
+        "Apply for scholarships that do not require IELTS.",
+        "Check the eligibility criteria and application deadlines for each scholarship."
+      ],
+      "tips_ar": [
+        "اطلب منحًا لا تحتاج إلى اختبار اللغة الإنجليزية.",
+        "تحقق من شروط الاختيار والمواعيد المحددة لكل منحة."
+      ],
+      "egypt_quirks_ar": "تذكر أن الدراسة الجامعية تتطلب جهداً كبيراً وتفانياً، وليس فقط بالحصول على المنح.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:214": {
+      "target_id": "uni:214",
+      "name": "University of Lausanne",
+      "tips_en": [
+        "Consider the University of Lausanne Masters Grants for financial support.",
+        "Check the eligibility criteria and application deadlines for each grant."
+      ],
+      "tips_ar": [
+        "استكشف منح جامعة لوسان للماجستير للمساعدة المالية.",
+        "تحقق من شروط الاختيار والمواعيد المحددة لكل منحة."
+      ],
+      "egypt_quirks_ar": "تذكر أن الدراسة الجامعية تتطلب جهداً كبيراً وتفانياً، وليس فقط بالحصول على المنح.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:220": {
+      "target_id": "uni:220",
+      "name": "University of Ottawa",
+      "tips_en": [
+        "Check the official website for the latest scholarship details.",
+        "Consider applying for multiple scholarships to increase your chances."
+      ],
+      "tips_ar": [
+        "راجع الموقع الرسمي للحصول على التفاصيل الأخيرة حول المنح.",
+        "اختر منحًا متعددة للحصول على فرص أكبر."
+      ],
+      "egypt_quirks_ar": "تأكد من التواصل مع مكتب العلاقات الدولية في الجامعة المصرية للحصول على الدعم والمساعدة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:238": {
+      "target_id": "uni:238",
+      "name": "University of Porto",
+      "tips_en": [
+        "Review the eligibility criteria carefully before applying.",
+        "Prepare a strong application package to stand out."
+      ],
+      "tips_ar": [
+        "راجع الشروط المفتوحة قبل تقديم الطلب.",
+        "أعد عرض شامل للحصول على اهتمام أكبر."
+      ],
+      "egypt_quirks_ar": "تأكد من التواصل مع مكتب العلاقات الدولية في جامعة القاهرة للحصول على الدعم والمساعدة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:239": {
+      "target_id": "uni:239",
+      "name": "Maastricht University",
+      "tips_en": [
+        "Ensure you meet all the eligibility requirements.",
+        "Plan ahead to secure your place in the program."
+      ],
+      "tips_ar": [
+        "تأكد من أنك ت meet جميع الشروط المفتوحة.",
+        "خطط مسبقًا للحصول على مكان في البرنامج."
+      ],
+      "egypt_quirks_ar": "تأكد من التواصل مع مكتب العلاقات الدولية في الجامعة المصرية للحصول على الدعم والمساعدة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:252": {
+      "target_id": "uni:252",
+      "name": "University of Strathclyde",
+      "tips_en": [
+        "Check the eligibility criteria for scholarships.",
+        "Prepare a compelling personal statement for the scholarship application."
+      ],
+      "tips_ar": [
+        "تأكد من أنك ت meet جميع الشروط المفتوحة.",
+        "أعد عرض شخصي قوي للحصول على المنحة."
+      ],
+      "egypt_quirks_ar": "تأكد من التواصل مع مكتب العلاقات الدولية في الجامعة المصرية للحصول على الدعم والمساعدة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:282": {
+      "target_id": "uni:282",
+      "name": "University of Waikato",
+      "tips_en": [
+        "Check the eligibility criteria for scholarships.",
+        "Prepare a strong application package to stand out."
+      ],
+      "tips_ar": [
+        "تأكد من أنك ت meet جميع الشروط المفتوحة.",
+        "أعد عرض شامل للحصول على اهتمام أكبر."
+      ],
+      "egypt_quirks_ar": "تأكد من التواصل مع مكتب العلاقات الدولية في الجامعة المصرية للحصول على الدعم والمساعدة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:314": {
+      "target_id": "uni:314",
+      "name": "University of Miami",
+      "tips_en": [
+        "Check the eligibility criteria for scholarships.",
+        "Prepare a strong application package to stand out."
+      ],
+      "tips_ar": [
+        "تأكد من أنك ت meet جميع الشروط المفتوحة.",
+        "أعد عرض شامل للحصول على اهتمام أكبر."
+      ],
+      "egypt_quirks_ar": "تأكد من التواصل مع مكتب العلاقات الدولية في الجامعة المصرية للحصول على الدعم والمساعدة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:404": {
+      "target_id": "uni:404",
+      "name": "Sabanci University",
+      "tips_en": [
+        "Apply early for summer research opportunities.",
+        "Check eligibility criteria for scholarships as they may vary by year."
+      ],
+      "tips_ar": [
+        "استخدم الفرصة المبكرة للفرص البحثية الصيفية.",
+        "تحقق من شروط الاشتياق لأنها قد تتغير كل عام."
+      ],
+      "egypt_quirks_ar": "تأكد من أنك تتوافق مع الشروط المحددة للمنح، وأن تكون لديك إمكانية الوصول إلى الإنترنت والموارد اللازمة للدراسة في تركيا.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:565": {
+      "target_id": "uni:565",
+      "name": "University of Debrecen",
+      "tips_en": [
+        "Check the eligibility criteria for Hungarian Scholarships.",
+        "Apply for scholarships well in advance to secure funding."
+      ],
+      "tips_ar": [
+        "تحقق من شروط المنح الهنغارية.",
+        "اطلب المنح المبكرًا لضمان التمويل."
+      ],
+      "egypt_quirks_ar": "تأكد من أنك تتوافق مع الشروط المحددة للمنح، وأن تكون لديك إمكانية الوصول إلى الإنترنت والموارد اللازمة للدراسة في هنغاريا.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:585": {
+      "target_id": "uni:585",
+      "name": "Eotvos Lorand University",
+      "tips_en": [
+        "Check the eligibility criteria for Hungarian Scholarships.",
+        "Apply for scholarships well in advance to secure funding."
+      ],
+      "tips_ar": [
+        "تحقق من شروط المنح الهنغارية.",
+        "اطلب المنح المبكرًا لضمان التمويل."
+      ],
+      "egypt_quirks_ar": "تأكد من أنك تتوافق مع الشروط المحددة للمنح، وأن تكون لديك إمكانية الوصول إلى الإنترنت والموارد اللازمة للدراسة في هنغاريا.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:592": {
+      "target_id": "uni:592",
+      "name": "Bond University",
+      "tips_en": [
+        "Check the eligibility criteria for scholarships.",
+        "Apply for scholarships well in advance to secure funding."
+      ],
+      "tips_ar": [
+        "تحقق من شروط المنح.",
+        "اطلب المنح المبكرًا لضمان التمويل."
+      ],
+      "egypt_quirks_ar": "تأكد من أنك تتوافق مع الشروط المحددة للمنح، وأن تكون لديك إمكانية الوصول إلى الإنترنت والموارد اللازمة للدراسة في أستراليا.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:753": {
+      "target_id": "uni:753",
+      "name": "University of Pecs",
+      "tips_en": [
+        "Check the eligibility criteria for Hungarian Scholarships.",
+        "Apply for scholarships well in advance to secure funding."
+      ],
+      "tips_ar": [
+        "تحقق من شروط المنح الهنغارية.",
+        "اطلب المنح المبكرًا لضمان التمويل."
+      ],
+      "egypt_quirks_ar": "تأكد من أنك تتوافق مع الشروط المحددة للمنح، وأن تكون لديك إمكانية الوصول إلى الإنترنت والموارد اللازمة للدراسة في هنغاريا.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:1012": {
+      "target_id": "uni:1012",
+      "name": "Assiut University",
+      "tips_en": [
+        "Check the eligibility criteria for scholarships.",
+        "Apply for scholarships well in advance to secure funding."
+      ],
+      "tips_ar": [
+        "تحقق من شروط المنح.",
+        "اطلب المنح المبكرًا لضمان التمويل."
+      ],
+      "egypt_quirks_ar": "تأكد من أنك تتوافق مع الشروط المحددة للمنح، وأن تكون لديك إمكانية الوصول إلى الإنترنت والموارد اللازمة للدراسة في مصر.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:56": {
+      "target_id": "uni:56",
+      "name": "London School of Economics and Political Science (LSE)",
+      "tips_en": [
+        "Apply early to secure your spot.",
+        "Explore additional free resources on their website."
+      ],
+      "tips_ar": [
+        "اطلب مبكراً للحصول على مكان.",
+        "استكشف مصادر مجانية أخرى على موقعهم."
+      ],
+      "egypt_quirks_ar": "تذكر أن التقدم مبكراً قد يكون أكثر فائدة إذا كنت تقضي وقتاً أقل في التحضير للامتحانات.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:11": {
+      "target_id": "uni:11",
+      "name": "The University of Hong Kong",
+      "tips_en": [
+        "Check the course offerings for free online courses.",
+        "Consider enrolling in relevant courses for personal development."
+      ],
+      "tips_ar": [
+        "تحقق من قائمة المواد المتاحة عبر الإنترنت المجانية.",
+        "اختر المواد ذات الصلة للتطوير الشخصي."
+      ],
+      "egypt_quirks_ar": "تذكر أن المواد المتاحة عبر الإنترنت يمكن أن تكون مفيدة للتطوير الذاتي.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:15": {
+      "target_id": "uni:15",
+      "name": "University of Pennsylvania",
+      "tips_en": [
+        "Research different scholarship options.",
+        "Consider applying for multiple scholarships to increase your chances."
+      ],
+      "tips_ar": [
+        "investigate مختلف الخيارات للمنح.",
+        "اختر منحًا متعددة للحصول على فرص أكبر."
+      ],
+      "egypt_quirks_ar": "تذكر أن البحث عن منح متعددة يمكن أن يزيد من فرصك في الحصول على منحة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:38": {
+      "target_id": "uni:38",
+      "name": "Columbia University",
+      "tips_en": [
+        "Check the course offerings for free online courses.",
+        "Consider enrolling in relevant courses for personal development."
+      ],
+      "tips_ar": [
+        "تحقق من قائمة المواد المتاحة عبر الإنترنت المجانية.",
+        "اختر المواد ذات الصلة للتطوير الشخصي."
+      ],
+      "egypt_quirks_ar": "تذكر أن المواد المتاحة عبر الإنترنت يمكن أن تكون مفيدة للتطوير الذاتي.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:133": {
+      "target_id": "uni:133",
+      "name": "University of Science and Technology of China",
+      "tips_en": [
+        "Research your options carefully.",
+        "Ensure you meet all eligibility requirements."
+      ],
+      "tips_ar": [
+        "تأكد من دراسة الخيارات بعناية.",
+        "تأكد من امتثالك لجميع الشروط المفروضة."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تتطلب إثبات خبرة في مجال معين أو دراسة سابقة في نفس المجال.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:143": {
+      "target_id": "uni:143",
+      "name": "King Saud University",
+      "tips_en": [
+        "Check the application process details.",
+        "Ensure you have all required documents ready."
+      ],
+      "tips_ar": [
+        "تأكد من معرفة إجراءات التقديم.",
+        "تأكد من أن لديك جميع الوثائق المطلوبة."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تتطلب إثبات خبرة في مجال معين أو دراسة سابقة في نفس المجال.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:152": {
+      "target_id": "uni:152",
+      "name": "University of Vienna",
+      "tips_en": [
+        "Check the deadline for applications.",
+        "Ensure you meet all eligibility requirements."
+      ],
+      "tips_ar": [
+        "تأكد من معرفة موعد تقديم الطلبات.",
+        "تأكد من امتثالك لجميع الشروط المفروضة."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تتطلب إثبات خبرة في مجال معين أو دراسة سابقة في نفس المجال.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:204": {
+      "target_id": "uni:204",
+      "name": "University of Twente",
+      "tips_en": [
+        "Check the application process details.",
+        "Ensure you have all required documents ready."
+      ],
+      "tips_ar": [
+        "تأكد من معرفة إجراءات التقديم.",
+        "تأكد من أن لديك جميع الوثائق المطلوبة."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تتطلب إثبات خبرة في مجال معين أو دراسة سابقة في نفس المجال.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:231": {
+      "target_id": "uni:231",
+      "name": "University of Lisbon",
+      "tips_en": [
+        "Check the application process details.",
+        "Ensure you have all required documents ready."
+      ],
+      "tips_ar": [
+        "تأكد من معرفة إجراءات التقديم.",
+        "تأكد من أن لديك جميع الوثائق المطلوبة."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض المنح قد تتطلب إثبات خبرة في مجال معين أو دراسة سابقة في نفس المجال.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:347": {
+      "target_id": "uni:347",
+      "name": "Cairo University",
+      "tips_en": [
+        "Check eligibility requirements before applying.",
+        "Ensure you are a current or recent graduate of Cairo University."
+      ],
+      "tips_ar": [
+        "تحقق من متطلبات الاشتراك قبل تقديم الطلب.",
+        "تأكد من أنك خريج حديث أو حالي من جامعة القاهرة."
+      ],
+      "egypt_quirks_ar": "تذكر أن جامعة القاهرة هي الأولى في مصر، ورقم 371 عالمياً.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:466": {
+      "target_id": "uni:466",
+      "name": "Concordia University",
+      "tips_en": [
+        "Review scholarship details carefully.",
+        "Ensure you meet all eligibility criteria."
+      ],
+      "tips_ar": [
+        "راجع التفاصيل الخاصة بالمنح بدقة.",
+        "تأكد من أنك ت meet جميع المتطلبات المطلوبة."
+      ],
+      "egypt_quirks_ar": "تذكر أن منح فاتح كندا موجهة لطلاب كندا فقط.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:596": {
+      "target_id": "uni:596",
+      "name": "Zayed University",
+      "tips_en": [
+        "Check the application deadline.",
+        "Ensure your application materials are complete and accurate."
+      ],
+      "tips_ar": [
+        "تحقق من موعد التقديم.",
+        "تأكد من أن معلوماتك في طلبك مكتملة ودقيقة."
+      ],
+      "egypt_quirks_ar": "تذكر أن هذه المنح موجهة لطلاب الإمارات العربية المتحدة فقط.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:838": {
+      "target_id": "uni:838",
+      "name": "University of Brighton",
+      "tips_en": [
+        "Review scholarship details carefully.",
+        "Ensure you meet all eligibility criteria."
+      ],
+      "tips_ar": [
+        "راجع التفاصيل الخاصة بالمنح بدقة.",
+        "تأكد من أنك ت meet جميع المتطلبات المطلوبة."
+      ],
+      "egypt_quirks_ar": "تذكر أن هذه المنح موجهة لطلاب المملكة المتحدة فقط.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:843": {
+      "target_id": "uni:843",
+      "name": "University of Lincoln",
+      "tips_en": [
+        "Review scholarship details carefully.",
+        "Ensure you meet all eligibility criteria."
+      ],
+      "tips_ar": [
+        "راجع التفاصيل الخاصة بالمنح بدقة.",
+        "تأكد من أنك ت meet جميع المتطلبات المطلوبة."
+      ],
+      "egypt_quirks_ar": "تذكر أن هذه المنح موجهة لطلاب نيوزيلندا فقط.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:775": {
+      "target_id": "uni:775",
+      "name": "Philipps-Universität Marburg",
+      "tips_en": [
+        "Check eligibility requirements before applying.",
+        "Ensure you have the necessary qualifications for the program."
+      ],
+      "tips_ar": [
+        "تحقق من متطلبات الاشتراك قبل تقديم الطلب.",
+        "تأكد من أنك تمتلك الشروط اللازمة للبرنامج."
+      ],
+      "egypt_quirks_ar": "تذكر أن هذه المنح موجهة لطلاب ألمانيا فقط.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:597": {
+      "target_id": "uni:597",
+      "name": "Asia Pacific University of Technology and Innovation (APU) Malaysia",
+      "tips_en": [
+        "Focus on APU if you are interested in specialized tech programs like Cybersecurity and Software Programming in Malaysia.",
+        "Prepare your academic transcripts and English proficiency documentation early when applying from Egypt."
+      ],
+      "tips_ar": [
+        "ركز على التقديم لجامعة APU في ماليزيا إذا كنت مهتمًا بتخصصات الأمن السيبراني والبرمجة.",
+        "جهز شهاداتك الأكاديمية ومستندات إتقان اللغة الإنجليزية مبكرًا لتجنب أي تأخير في التقديم."
+      ],
+      "egypt_quirks_ar": "تأكد من متابعة متطلبات السفارة الماليزية بمصر وتوثيق الشهادات من وزارة الخارجية المصرية في الوقت المناسب.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)"
+    },
+    "uni:1352": {
+      "target_id": "uni:1352",
+      "name": "Universitas Muhammadiyah Yogyakarta (UMY)",
+      "tips_en": [
+        "Prepare your academic transcripts and certificates early, as UMY requires certified English translations for all undergraduate and postgraduate applications.",
+        "Highlight your extracurricular involvement and motivation in your personal statement to strengthen your chances for the fully funded scheme."
+      ],
+      "tips_ar": [
+        "قم تجهيز شهاداتك الدراسية وترجمتها للغة الإنجليزية بشكل رسمي ومعتمد لأن الجامعة تطلبها للبكالوريوس والدراسات العليا.",
+        "احرص على كتابة خطاب توجيهي قوي يوضح اهتماماتك الأكاديمية وأنشطتك السابقة لزيادة فرصة قبولك في المنحة الممولة بالكامل."
+      ],
+      "egypt_quirks_ar": "تأكد من توثيق شهاداتك التعليمية وخارجية الـ تضامن أو الخارجية المصرية في الوقت المناسب، حيث توفر منحة جامعة المحمدية يوجياكارتا تغطية كاملة للرسوم الدراسية مع مرتب شهري وسكن جامعي.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct+repaired(gemini-main)"
+    },
+    "uni:49": {
+      "target_id": "uni:49",
+      "name": "Zhejiang University",
+      "tips_en": [
+        "Check the eligibility criteria and application deadlines carefully.",
+        "Ensure your application materials are complete and submitted before the deadline."
+      ],
+      "tips_ar": [
+        "تحقق من شروط الاشتياق والمواعيد النهائية للتقديم بدقة.",
+        "تأكد من أن ملخص طلبك الكامل قد تم تقديمها قبل الموعد النهائي."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن بعض المنح قد تتطلب إثباتات خاصة مثل شهادات الأهل أو نتائج الثانوية العامة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:72": {
+      "target_id": "uni:72",
+      "name": "Lund University",
+      "tips_en": [
+        "Check the eligibility criteria and application deadlines.",
+        "Ensure all required documents are submitted accurately and on time."
+      ],
+      "tips_ar": [
+        "تحقق من شروط الاشتياق والمواعيد النهائية للتقديم.",
+        "تأكد من تقديم جميع الوثائق المطلوبة بدقة ووقت محدد."
+      ],
+      "egypt_quirks_ar": "تذكر دائمًا أن بعض المنح قد تتطلب إثباتات خاصة مثل شهادات الأهل أو نتائج الثانوية العامة.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:81": {
+      "target_id": "uni:81",
+      "name": "University of Washington",
+      "tips_en": [
+        "Research available scholarships thoroughly.",
+        "Reach out to potential sponsors or foundations for additional support."
+      ],
+      "tips_ar": [
+        "investigate المنح المتاحة بشكل دقيق.",
+        "تواصل مع الجهات الممولة أو الصناديق لدعم إضافي."
+      ],
+      "egypt_quirks_ar": "تأكد من التواصل مع أعضاء هيئة التدريس للحصول على الدعم والمساعدة في تقديم المنح.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:119": {
+      "target_id": "uni:119",
+      "name": "Leiden University",
+      "tips_en": [
+        "Review the scholarship criteria carefully.",
+        "Consider applying for multiple scholarships to increase your chances of receiving funding."
+      ],
+      "tips_ar": [
+        "راجع الشروط الخاصة بالمنحة بدقة.",
+        "اختر تقديم أكثر من منحة لزيادة فرصك في الحصول على التمويل."
+      ],
+      "egypt_quirks_ar": "تأكد من التواصل مع المدراء الأكاديميين في الجامعة للحصول على الدعم والمساعدة في تقديم المنح.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:120": {
+      "target_id": "uni:120",
+      "name": "Rice University",
+      "tips_en": [
+        "Look for reputable institutions or individuals offering financial assistance.",
+        "Consider applying for multiple scholarships to increase your chances of receiving funding."
+      ],
+      "tips_ar": [
+        "اطلع على المؤسسات أو الأفراد الموثوق بهم الذين يقدمون المساعدة المالية.",
+        "اختر تقديم أكثر من منحة لزيادة فرصك في الحصول على التمويل."
+      ],
+      "egypt_quirks_ar": "تأكد من التواصل مع أعضاء هيئة التدريس للحصول على الدعم والمساعدة في تقديم المنح.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:233": {
+      "target_id": "uni:233",
+      "name": "La Trobe University",
+      "tips_en": [
+        "Check the scholarships page regularly for updates.",
+        "Consider applying for multiple scholarships to increase your chances of receiving funding."
+      ],
+      "tips_ar": [
+        "راجع صفحة المنح المتاحة باستمرار للحصول على التحديثات.",
+        "اختر تقديم أكثر من منحة لزيادة فرصك في الحصول على التمويل."
+      ],
+      "egypt_quirks_ar": "تأكد من التواصل مع المدراء الأكاديميين في الجامعة للحصول على الدعم والمساعدة في تقديم المنح.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:241": {
+      "target_id": "uni:241",
+      "name": "Victoria University of Wellington",
+      "tips_en": [
+        "Review the scholarship criteria carefully.",
+        "Consider applying for multiple scholarships to increase your chances of receiving funding."
+      ],
+      "tips_ar": [
+        "راجع الشروط الخاصة بالمنحة بدقة.",
+        "اختر تقديم أكثر من منحة لزيادة فرصك في الحصول على التمويل."
+      ],
+      "egypt_quirks_ar": "تأكد من التواصل مع المدراء الأكاديميين في الجامعة للحصول على الدعم والمساعدة في تقديم المنح.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:248": {
+      "target_id": "uni:248",
+      "name": "Dartmouth College",
+      "tips_en": [
+        "Check the list of universities providing full demonstrated aid for international students.",
+        "Consider applying to programs with mentorship opportunities."
+      ],
+      "tips_ar": [
+        "راجع القائمة من الجامعات التي توفر المساعدات المالية الكاملة لأبناء الطلاب الأجانب.",
+        "اختر البرامج مع فرص التوجيه والدعم."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض هذه المنح قد تكون متاحة للمصريين أيضاً، خاصة إذا كان لديك إثبات واضح للدعم المالي.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:256": {
+      "target_id": "uni:256",
+      "name": "Harbin Institute of Technology",
+      "tips_en": [
+        "Look into the Chinese Government Scholarship options.",
+        "Consider applying for scholarships that cover both tuition and living expenses."
+      ],
+      "tips_ar": [
+        "استكشف الخيارات للمنح الحكومية الصينية.",
+        "اختر المنح التي تغطي رسوم الدراسة وتكاليف الإقامة."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض هذه المنح قد تكون متاحة للمصريين أيضاً، خاصة إذا كنت ترغب في الحصول على منحة للدراسات العليا.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:305": {
+      "target_id": "uni:305",
+      "name": "Xi'an Jiaotong University",
+      "tips_en": [
+        "Research the CSC Scholarships available at your target university.",
+        "Consider applying for scholarships that cover both tuition and living expenses."
+      ],
+      "tips_ar": [
+        "investigate المنح المقدمة من قبل جامعة هاي آنيانج تشي.",
+        "اختر المنح التي تغطي رسوم الدراسة وتكاليف الإقامة."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض هذه المنح قد تكون متاحة للمصريين أيضاً، خاصة إذا كنت ترغب في الحصول على منحة للدراسات العليا.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:308": {
+      "target_id": "uni:308",
+      "name": "Simon Fraser University",
+      "tips_en": [
+        "Explore the various scholarships offered by Simon Fraser University.",
+        "Consider applying for scholarships that fund both undergraduate and graduate studies."
+      ],
+      "tips_ar": [
+        "استكشف المنح المختلفة المقدمة من جامعة سيمون فارير.",
+        "اختر المنح التي تغطي الدراسات الجامعية البكالوريوس والماجستير."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض هذه المنح قد تكون متاحة للمصريين أيضاً، خاصة إذا كنت ترغب في الحصول على منحة للدراسات العليا.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:341": {
+      "target_id": "uni:341",
+      "name": "Xiamen University",
+      "tips_en": [
+        "Research the CSC Scholarships available at your target university.",
+        "Consider applying for scholarships that cover both tuition and living expenses."
+      ],
+      "tips_ar": [
+        "investigate المنح المقدمة من قبل جامعة شينامين.",
+        "اختر المنح التي تغطي رسوم الدراسة وتكاليف الإقامة."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض هذه المنح قد تكون متاحة للمصريين أيضاً، خاصة إذا كنت ترغب في الحصول على منحة للدراسات العليا.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    },
+    "uni:360": {
+      "target_id": "uni:360",
+      "name": "University of Victoria",
+      "tips_en": [
+        "Explore the scholarships offered by Victoria University of Wellington.",
+        "Consider applying for scholarships that fund both undergraduate and graduate studies."
+      ],
+      "tips_ar": [
+        "استكشف المنح المقدمة من جامعة ويلتشامبي.",
+        "اختر المنح التي تغطي الدراسات الجامعية البكالوريوس والماجستير."
+      ],
+      "egypt_quirks_ar": "تذكر أن بعض هذه المنح قد تكون متاحة للمصريين أيضاً، خاصة إذا كنت ترغب في الحصول على منحة للدراسات العليا.",
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+    }
+  },
+  "count": 143
+}

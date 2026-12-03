@@ -43,21 +43,25 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const primaryNav = isAr
   ? [
+      { id: 'home', label: 'الرئيسية', href: '/ar/' },
       { id: 'opps', label: 'الفرص', href: 'https://news.tfunions.com/ar/' },
       { id: 'guides', label: 'الأدلة', href: 'https://guides.tfunions.com/' },
       { id: 'chapters', label: 'الفروع', href: 'https://connect.tfunions.com/' },
-      { id: 'desk', label: 'مكتب الاتحاد', href: '/desk' },
-      { id: 'union', label: 'عنّا والميزانية', href: '/transparency' },
+      { id: 'team', label: 'الفريق', href: '/team' },
+      { id: 'ledger', label: 'الميزانية', href: '/transparency' },
     ]
   : [
+      { id: 'home', label: 'Home', href: '/' },
       { id: 'opps', label: 'Opportunities', href: 'https://news.tfunions.com/' },
       { id: 'guides', label: 'Guides', href: 'https://guides.tfunions.com/' },
       { id: 'chapters', label: 'Chapters', href: 'https://connect.tfunions.com/' },
-      { id: 'desk', label: 'Live Desk', href: '/desk' },
-      { id: 'union', label: 'About & Ledger', href: '/transparency' },
+      { id: 'team', label: 'Team', href: '/team' },
+      { id: 'ledger', label: 'Ledger', href: '/transparency' },
     ];
 
-const unionRoutes = new Set(['/transparency', '/about', '/team', '/roster', '/volunteer', '/ideas', '/support', '/charter', '/divisions', '/report-2026', '/ar/report-2026']);
+const normPath = pathname.replace(/\/+$/, '') || '/';
+const teamRoutes = new Set(['/team', '/roster']);
+const ledgerRoutes = new Set(['/transparency', '/about', '/volunteer', '/ideas', '/support', '/charter', '/divisions', '/report-2026', '/ar/report-2026']);
 
 const drawerLinks = isAr
   ? [
@@ -180,8 +184,9 @@ const faviconSvg = encodeURIComponent(
             <nav class="hidden lg:flex items-center gap-1 ms-2" aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
               {primaryNav.map((link) => {
                 const isActive =
-                  (link.id === 'desk' && pathname === '/desk') ||
-                  (link.id === 'union' && unionRoutes.has(pathname));
+                  (link.id === 'home' && (normPath === '/' || normPath === '/ar')) ||
+                  (link.id === 'team' && teamRoutes.has(normPath)) ||
+                  (link.id === 'ledger' && ledgerRoutes.has(normPath));
                 return (
                   <a
                     href={link.href}
@@ -375,7 +380,7 @@ const faviconSvg = encodeURIComponent(
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
         <span>{isAr ? 'المكتب' : 'Desk'}</span>
       </a>
-      <a href="/transparency" class={unionRoutes.has(pathname) ? 'is-active' : undefined} aria-current={unionRoutes.has(pathname) ? 'page' : undefined}>
+      <a href="/transparency" class={teamRoutes.has(normPath) || ledgerRoutes.has(normPath) ? 'is-active' : undefined} aria-current={teamRoutes.has(normPath) || ledgerRoutes.has(normPath) ? 'page' : undefined}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
         <span>{isAr ? 'الاتحاد' : 'Union'}</span>
       </a>
