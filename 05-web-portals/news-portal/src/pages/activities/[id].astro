@@ -1,0 +1,18 @@
+---
+import ActivityDetailView from '../../views/ActivityDetailView.astro';
+import { annualExtracurriculars, type AnnualExtracurricular } from '../../lib/extracurriculars';
+
+export function getStaticPaths() {
+  return annualExtracurriculars.map((ec) => ({
+    params: { id: ec.id },
+    props: { ec },
+  }));
+}
+
+interface Props {
+  ec: AnnualExtracurricular;
+}
+
+const { ec } = Astro.props;
+---
+<ActivityDetailView ec={ec} lang="en" />

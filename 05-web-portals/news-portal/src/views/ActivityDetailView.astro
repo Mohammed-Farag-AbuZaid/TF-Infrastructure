@@ -1,0 +1,544 @@
+---
+import NewsLayout from '../layouts/NewsLayout.astro';
+import { href, type Lang } from '../lib/i18n';
+import {
+  type AnnualExtracurricular,
+  EC_MONTHS,
+  ecTitle,
+  ecAltTitle,
+  ecSummary,
+  ecCatLabel,
+  ecTierLabel,
+  ecCostLabel,
+  ecDeliveryLabel,
+  ecAudienceLabel,
+  ecRecurrenceLabel,
+  ecEligibilityLabel,
+  ecMonthName,
+  ecMonthsList,
+  ecRelated,
+} from '../lib/extracurriculars';
+
+export interface Props {
+  ec: AnnualExtracurricular;
+  lang: Lang;
+}
+
+const { ec, lang } = Astro.props;
+const isAr = lang === 'ar';
+
+const title = ecTitle(ec, lang);
+const altTitle = ecAltTitle(ec, lang);
+const summary = ecSummary(ec, lang);
+const whatDo = isAr ? (ec.what_students_do_ar || ec.what_students_do_en) : ec.what_students_do_en;
+const prizes = isAr ? (ec.prizes_and_recognition_ar || ec.prizes_and_recognition_en) : ec.prizes_and_recognition_en;
+const howParticipate = isAr ? (ec.how_egyptians_participate_ar || ec.how_egyptians_participate_en) : ec.how_egyptians_participate_en;
+const costDetails = isAr ? (ec.cost_details_ar || ec.cost_details_en) : ec.cost_details_en;
+const timingNotes = isAr ? (ec.timing_notes_ar || ec.timing_notes_en) : ec.timing_notes_en;
+const statusEvidence = isAr ? (ec.status_evidence_ar || ec.status_evidence_en) : ec.status_evidence_en;
+const checklist = (isAr && ec.prep_checklist_ar.length ? ec.prep_checklist_ar : ec.prep_checklist_en) || [];
+const tips = (isAr && ec.egyptian_student_tips_ar.length ? ec.egyptian_student_tips_ar : ec.egyptian_student_tips_en) || [];
+const related = ecRelated(ec, 4);
+
+const maxHist = Math.max(1, ...(ec.month_histogram || [0]));
+const peakMonthIdx = (ec.month_histogram || []).reduce(
+  (best, val, i, arr) => (val > arr[best] ? i : best),
+  0,
+);
+const peakMonth = EC_MONTHS[peakMonthIdx];
+const totalMentions = ec.community_mentions_total || 0;
+
+const hasApplyUrl =
+  ec.official_apply_or_dates_url &&
+  ec.official_apply_or_dates_url !== ec.official_website;
+
+const backLabel = isAr ? 'الأنشطة اللامنهجية' : 'Extracurriculars';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOccupationalProgram',
+  name: title,
+  alternateName: altTitle && altTitle !== title ? altTitle : undefined,
+  description: summary,
+  provider: {
+    '@type': 'Organization',
+    name: ec.organizer,
+  },
+  url: `https://news.tfunions.com${href(lang, `/activities/${ec.id}`)}`,
+};
+---
+<NewsLayout
+  title={`${title} — TF News`}
+  description={summary}
+  lang={lang}
+  altPath={`/activities/${ec.id}`}
+  active="browse"
+  backHref={href(lang, '/activities')}
+  backLabel={backLabel}
+  jsonLd={ld}
+>
+  <div class="space-y-6 max-w-[980px] mx-auto" id="ec-detail-root" data-ec-id={ec.id} data-lang={lang} data-step-total={checklist.length}>
+    <!-- Hero Panel -->
+    <section class="panel-grad p-6 sm:p-8 space-y-6">
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted">
+          <span class="font-medium text-brand">
+            {ecCatLabel(ec.category, lang)} · {ecTierLabel(ec.prestige_tier, lang)}
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-mono text-tf-accent-text font-medium">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>
+              {isAr
+                ? `موثّق${ec.latest_confirmed_cycle_year ? ' · دورة ' + ec.latest_confirmed_cycle_year : ''}`
+                : `Active Verified${ec.latest_confirmed_cycle_year ? ' · ' + ec.latest_confirmed_cycle_year + ' Cycle' : ''}`}
+            </span>
+          </span>
+        </div>
+
+        <div>
+          <h1 class="font-display text-[clamp(1.7rem,3.4vw,2.5rem)] font-bold leading-[1.12] tracking-[-0.025em] text-primary">
+            {title}
+          </h1>
+          {altTitle && altTitle !== title && (
+            <p
+              dir={isAr ? 'ltr' : 'rtl'}
+              lang={isAr ? 'en' : 'ar'}
+              style={isAr ? undefined : 'font-family: var(--tf-font-arabic-body);'}
+              class="mt-1.5 text-[15px] font-medium text-muted"
+            >
+              {altTitle}
+            </p>
+          )}
+        </div>
+
+        <p class="text-[13.5px] font-medium text-secondary">
+          {isAr ? 'الجهة المنظمة:' : 'Organizer:'} <span class="text-primary">{ec.organizer}</span>
+        </p>
+
+        <p class="text-[15.5px] leading-[1.68] text-secondary max-w-[74ch]">
+          {summary}
+        </p>
+      </div>
+
+      <!-- Hairline Fact Grid -->
+      <div class="py-5 border-y border-hairline grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4">
+        <div>
+          <div class="text-[12px] text-muted">{isAr ? 'الفئة والعمر' : 'Audience & Age / Grade'}</div>
+          <div class="mt-0.5 text-[14px] font-semibold text-primary">
+            {ecAudienceLabel(ec.audience_bucket, lang)}
+            {ec.age_or_grade_range ? ` · ${ec.age_or_grade_range}` : ''}
+          </div>
+        </div>
+        <div>
+          <div class="text-[12px] text-muted">{isAr ? 'الأهلية في مصر' : 'Egypt Eligibility'}</div>
+          <div class="mt-0.5 text-[14px] font-semibold text-tf-accent-text">
+            {ecEligibilityLabel(ec.egypt_eligibility, lang)}
+          </div>
+        </div>
+        <div>
+          <div class="text-[12px] text-muted">{isAr ? 'نموذج التكلفة' : 'Cost & Funding'}</div>
+          <div class="mt-0.5 text-[14px] font-semibold text-primary">
+            {ecCostLabel(ec.cost_model || ec.cost_bucket, lang)}
+          </div>
+        </div>
+        <div>
+          <div class="text-[12px] text-muted">{isAr ? 'طريقة المشاركة والحضور' : 'Delivery & Format'}</div>
+          <div class="mt-0.5 text-[14px] font-semibold text-primary">
+            {ecDeliveryLabel(ec.delivery_mode || ec.delivery_bucket, lang)}
+            {ec.participation_format ? ` · ${ec.participation_format}` : ''}
+          </div>
+        </div>
+        <div>
+          <div class="text-[12px] text-muted">{isAr ? 'التكرار السنوي' : 'Annual Recurrence'}</div>
+          <div class="mt-0.5 text-[14px] font-semibold text-primary">
+            {ecRecurrenceLabel(ec.recurrence, lang)}
+          </div>
+        </div>
+        <div>
+          <div class="text-[12px] text-muted">{isAr ? 'تداول مجتمع الطلاب' : 'Student Community Signal'}</div>
+          <div class="mt-0.5 font-mono text-[14px] font-semibold text-primary tabular-nums">
+            {totalMentions.toLocaleString('en-US')} {isAr ? 'إشارة' : 'mentions'}
+            {ec.community_active_years.length > 0 ? ` (${ec.community_active_years[0]}–${ec.community_active_years[ec.community_active_years.length - 1]})` : ''}
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3">
+        {ec.official_website && (
+          <a
+            href={ec.official_website}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="btn-primary px-5 py-2.5 rounded-xl text-[13.5px] font-semibold inline-flex items-center gap-2"
+          >
+            <span>{isAr ? 'الموقع الرسمي' : 'Official website'}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        {hasApplyUrl && (
+          <a
+            href={ec.official_apply_or_dates_url}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="btn-secondary px-4 py-2.5 rounded-xl text-[13.5px] font-semibold inline-flex items-center gap-1.5"
+          >
+            <span>{isAr ? 'رابط التقديم والمواعيد' : 'Apply / cycle dates'}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        {ec.egypt_local_portal_url && (
+          <a
+            href={ec.egypt_local_portal_url}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="btn-secondary px-4 py-2.5 rounded-xl text-[13.5px] font-semibold inline-flex items-center gap-1.5"
+          >
+            <span>{isAr ? 'البوابة المحلية لمصر' : 'Egypt local portal'}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        <button
+          type="button"
+          id="copy-ec-link"
+          class="btn-secondary px-4 py-2.5 rounded-xl text-[13px] font-medium cursor-pointer"
+        >
+          {isAr ? 'نسخ الرابط' : 'Copy link'}
+        </button>
+      </div>
+    </section>
+
+    <!-- Live TF News Match Banner (when verified) -->
+    {ec.existing_tf_news_match && (
+      <section class="panel-grad-dark p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1 min-w-0">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-300">
+            <span class="status-dot pulse" aria-hidden="true"></span>
+            <span>{isAr ? 'إعلان تقديم مفتوح مرتبط' : 'LINKED LIVE BULLETIN'}</span>
+          </div>
+          <div class="font-display text-[17px] font-bold text-white">
+            {ec.existing_tf_news_match.title}
+            {ec.existing_tf_news_match.deadline ? ` · ${isAr ? 'الموعد النهائي' : 'Deadline'} ${ec.existing_tf_news_match.deadline.slice(0, 10)}` : ''}
+          </div>
+        </div>
+        <a
+          href={`/opportunity/${ec.existing_tf_news_match.id}`}
+          class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-[#0F172A] text-[13px] font-semibold inline-flex items-center gap-1.5 shrink-0 transition"
+        >
+          <span>{isAr ? 'عرض إعلان التقديم' : 'Open live bulletin'}</span>
+          <span class="dir-arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+    )}
+
+    <!-- Annual Cycle Timeline + 12-Month Community Peak Chart -->
+    <section class="panel-grad p-6 sm:p-7 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-[20px] font-bold text-primary">
+            {isAr ? 'الدورة السنوية وأشهر الذروة في مصر' : 'Annual Cycle & Egyptian Community Peak Months'}
+          </h2>
+          {ec.timing_confidence && (
+            <p class="text-[12.5px] font-mono text-muted mt-0.5">{ec.timing_confidence}</p>
+          )}
+        </div>
+        {totalMentions > 0 && peakMonth && (
+          <span class="text-[12.5px] font-mono text-tf-accent-text font-semibold">
+            {isAr
+              ? `أعلى تداول: ${peakMonth.ar}`
+              : `Peak chatter: ${peakMonth.en}`}
+          </span>
+        )}
+      </div>
+
+      <!-- 4-Stage Cycle Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-4 border-y border-hairline">
+        <div>
+          <div class="text-[11.5px] font-mono uppercase tracking-wider text-muted">{isAr ? '١. بداية التجهيز' : '1. Start Prep'}</div>
+          <div class="mt-1 text-[14.5px] font-semibold text-primary">
+            {ecMonthName(ec.recommended_prep_start_month, lang)}
+          </div>
+        </div>
+        <div>
+          <div class="text-[11.5px] font-mono uppercase tracking-wider text-muted">{isAr ? '٢. فتح التقديم عادةً' : '2. Usually Opens'}</div>
+          <div class="mt-1 text-[14.5px] font-semibold text-primary">
+            {ecMonthsList(ec.usual_launch_months, lang)}
+          </div>
+        </div>
+        <div>
+          <div class="text-[11.5px] font-mono uppercase tracking-wider text-muted">{isAr ? '٣. آخر موعد معتاد' : '3. Usual Deadlines'}</div>
+          <div class="mt-1 text-[14.5px] font-semibold text-brand">
+            {ecMonthsList(ec.usual_deadline_months, lang)}
+          </div>
+        </div>
+        <div>
+          <div class="text-[11.5px] font-mono uppercase tracking-wider text-muted">{isAr ? '٤. انعقاد النشاط' : '4. Event / Finals'}</div>
+          <div class="mt-1 text-[14.5px] font-semibold text-primary">
+            {ecMonthsList(ec.usual_event_months, lang)}
+          </div>
+        </div>
+      </div>
+
+      {timingNotes && (
+        <p class="text-[14px] leading-[1.65] text-secondary">{timingNotes}</p>
+      )}
+
+      <!-- 12-Month Community Mention Histogram -->
+      {totalMentions > 0 && (
+        <div class="space-y-2.5 pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted">
+            <span>{isAr ? 'توزيع الأسئلة والتداول الشهري بين طلاب مصر' : 'Monthly discussion frequency across Egyptian student chats'}</span>
+            <span class="font-mono">{totalMentions.toLocaleString('en-US')} {isAr ? 'رسالة موثّقة' : 'logged mentions'}</span>
+          </div>
+          <div class="grid grid-cols-12 gap-1 sm:gap-2 items-end h-28 pt-4" role="img" aria-label={isAr ? 'رسم بياني للتداول الشهري' : '12-month community mentions histogram'}>
+            {EC_MONTHS.map((m, idx) => {
+              const count = ec.month_histogram[idx] ?? 0;
+              const pct = count > 0 ? Math.max(10, Math.round((count / maxHist) * 100)) : 4;
+              const isPeak = count > 0 && count === maxHist;
+              return (
+                <div class="flex flex-col items-center justify-end h-full min-w-0" title={`${isAr ? m.ar : m.en}: ${count}`}>
+                  <div class="w-full flex-1 flex items-end">
+                    <div
+                      class="w-full rounded-t-sm transition-all"
+                      style={`height: ${pct}%; background-color: ${isPeak ? 'var(--status-dot)' : count > 0 ? 'var(--brand)' : 'var(--border-hairline)'}; opacity: ${count > 0 ? (isPeak ? '1' : '0.68') : '0.45'};`}
+                    ></div>
+                  </div>
+                  <span class="mt-1.5 font-mono text-[10px] text-muted truncate max-w-full">
+                    {isAr ? m.code : m.code}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </section>
+
+    <!-- Editorial Details 2-Column Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section class="panel-grad p-6 sm:p-7 space-y-5">
+        {whatDo && (
+          <div>
+            <h2 class="font-display text-[18.5px] font-bold text-primary">
+              {isAr ? 'ماذا يفعل الطلاب في هذا النشاط؟' : 'What students do'}
+            </h2>
+            <p class="mt-2 text-[14px] leading-[1.68] text-secondary">{whatDo}</p>
+          </div>
+        )}
+        {prizes && (
+          <div class={whatDo ? 'pt-4 border-t border-hairline' : ''}>
+            <h3 class="font-display text-[17px] font-bold text-primary">
+              {isAr ? 'الجوائز والاعتماد والفرص التالية' : 'Prizes & recognition'}
+            </h3>
+            <p class="mt-2 text-[14px] leading-[1.68] text-secondary">{prizes}</p>
+          </div>
+        )}
+      </section>
+
+      <section class="panel-grad p-6 sm:p-7 space-y-5">
+        {howParticipate && (
+          <div>
+            <h2 class="font-display text-[18.5px] font-bold text-primary">
+              {isAr ? 'كيف يشارك الطالب المصري؟' : 'How Egyptians participate'}
+            </h2>
+            <p class="mt-2 text-[14px] leading-[1.68] text-secondary">{howParticipate}</p>
+          </div>
+        )}
+        {costDetails && (
+          <div class={howParticipate ? 'pt-4 border-t border-hairline' : ''}>
+            <h3 class="font-display text-[17px] font-bold text-primary">
+              {isAr ? 'تفاصيل الرسوم والدعم المالي' : 'Cost & financial aid details'}
+            </h3>
+            <p class="mt-2 text-[14px] leading-[1.68] text-secondary">{costDetails}</p>
+          </div>
+        )}
+      </section>
+    </div>
+
+    <!-- Interactive Preparation Checklist -->
+    {checklist.length > 0 && (
+      <section class="panel-grad p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-[19px] font-bold text-primary">
+              {isAr ? 'قائمة التحضير خطوة بخطوة' : 'Step-by-step preparation checklist'}
+            </h2>
+            <p class="text-[13px] text-muted mt-0.5">
+              {isAr ? 'يُحفظ تقدمك محلياً على جهازك.' : 'Progress saves locally in your browser.'}
+            </p>
+          </div>
+          <span id="ec-prep-count" class="font-mono text-[13px] font-semibold text-tf-accent-text">
+            0 / {checklist.length}
+          </span>
+        </div>
+
+        <div class="h-1.5 rounded-full surface-subtle overflow-hidden">
+          <div id="ec-prep-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--status-dot);"></div>
+        </div>
+
+        <div class="divide-y divide-[var(--border-hairline)]">
+          {checklist.map((step, i) => (
+            <button
+              type="button"
+              data-ec-step={i}
+              aria-pressed="false"
+              class="ec-step-btn step-row w-full py-3.5 px-2 rounded-lg flex items-start gap-3 text-start cursor-pointer hover:bg-tf-band/50 transition"
+            >
+              <span class="ec-step-check w-5 h-5 mt-0.5 rounded-full border border-hairline text-muted flex items-center justify-center shrink-0 text-[11px] font-mono transition">
+                {i + 1}
+              </span>
+              <span class="ec-step-txt text-[14px] leading-[1.58] text-primary">{step}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Egyptian Student Tips & Verification Status -->
+    <section class="panel-grad p-6 sm:p-7 space-y-5">
+      {tips.length > 0 && (
+        <div class="space-y-3">
+          <h2 class="font-display text-[19px] font-bold text-primary">
+            {isAr ? 'نصائح من تجربة الطلاب المصريين' : 'Egyptian student tips'}
+          </h2>
+          <ul class="space-y-2.5 text-[14px] leading-[1.65] text-secondary">
+            {tips.map((tip) => (
+              <li class="flex items-start gap-2.5">
+                <span class="status-dot mt-2" aria-hidden="true"></span>
+                <span>{tip}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {(statusEvidence || ec.sub_tags.length > 0) && (
+        <div class={tips.length > 0 ? 'pt-4 border-t border-hairline space-y-3' : 'space-y-3'}>
+          {statusEvidence && (
+            <p class="text-[12.5px] leading-[1.6] text-muted">
+              <strong class="text-secondary">{isAr ? 'التحقق:' : 'Verification note:'}</strong> {statusEvidence}
+            </p>
+          )}
+          {ec.sub_tags.length > 0 && (
+            <div class="flex flex-wrap gap-1.5">
+              {ec.sub_tags.map((tag) => (
+                <span class="px-2.5 py-1 rounded-lg surface-subtle border border-hairline font-mono text-[11.5px] text-secondary">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+
+    <!-- Related Activities in Same Track -->
+    {related.length > 0 && (
+      <section class="space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="font-display text-[18.5px] font-bold text-primary">
+            {isAr ? `أنشطة أخرى في مسار ${ecCatLabel(ec.category, 'ar')}` : `More in ${ecCatLabel(ec.category, 'en')}`}
+          </h2>
+          <a href={`${href(lang, '/activities')}?cat=${encodeURIComponent(ec.category)}`} class="link-action text-[13px]">
+            <span>{isAr ? 'عرض الكل' : 'View track'}</span>
+            <span class="dir-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {related.map((r) => (
+            <a href={href(lang, `/activities/${r.id}`)} class="panel-grad p-5 flex flex-col justify-between gap-3 group">
+              <div>
+                <div class="text-[11.5px] font-mono text-muted">
+                  {ecTierLabel(r.prestige_tier, lang)} · {ecCostLabel(r.cost_bucket, lang)}
+                </div>
+                <h3 class="font-display text-[16.5px] font-bold text-primary mt-1 group-hover:text-tf-brand transition">
+                  {ecTitle(r, lang)}
+                </h3>
+                <p class="text-[13px] text-muted mt-1 line-clamp-2">{ecSummary(r, lang)}</p>
+              </div>
+              <span class="inline-flex items-center gap-1 text-[12.5px] font-semibold text-brand">
+                <span>{isAr ? 'التفاصيل' : 'Details'}</span>
+                <span class="dir-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+
+  <script is:inline>
+    (function () {
+      var root = document.getElementById('ec-detail-root');
+      if (!root) return;
+      var ecId = root.dataset.ecId || '';
+      var isAr = root.dataset.lang === 'ar';
+      var total = Number(root.dataset.stepTotal || 0);
+      var STORAGE_KEY = 'tf_ec_prep_v1';
+
+      function loadAll() {
+        try {
+          var parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch {
+          return {};
+        }
+      }
+
+      var store = loadAll();
+      var checked = Array.isArray(store[ecId]) ? store[ecId] : [];
+      var countEl = document.getElementById('ec-prep-count');
+      var barEl = document.getElementById('ec-prep-bar');
+      var btns = Array.prototype.slice.call(root.querySelectorAll('[data-ec-step]'));
+
+      function renderChecklist() {
+        var done = 0;
+        btns.forEach(function (btn) {
+          var idx = Number(btn.getAttribute('data-ec-step'));
+          var on = Boolean(checked[idx]);
+          if (on) done++;
+          btn.setAttribute('aria-pressed', String(on));
+          var badge = btn.querySelector('.ec-step-check');
+          var txt = btn.querySelector('.ec-step-txt');
+          if (badge) {
+            badge.textContent = on ? '✓' : String(idx + 1);
+            badge.style.backgroundColor = on ? 'var(--status-dot)' : 'transparent';
+            badge.style.borderColor = on ? 'var(--status-dot)' : 'var(--border-hairline)';
+            badge.style.color = on ? '#FFFFFF' : 'var(--ink-muted)';
+          }
+          if (txt) {
+            txt.style.opacity = on ? '0.72' : '1';
+          }
+        });
+        if (countEl && total > 0) countEl.textContent = done + ' / ' + total;
+        if (barEl && total > 0) barEl.style.width = Math.round((done / total) * 100) + '%';
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = Number(btn.getAttribute('data-ec-step'));
+          checked[idx] = !checked[idx];
+          store[ecId] = checked;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+          } catch {}
+          renderChecklist();
+        });
+      });
+      renderChecklist();
+
+      var copyBtn = document.getElementById('copy-ec-link');
+      copyBtn && copyBtn.addEventListener('click', function () {
+        var url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            copyBtn.textContent = isAr ? 'تم النسخ ✓' : 'Copied ✓';
+            setTimeout(function () {
+              copyBtn.textContent = isAr ? 'نسخ الرابط' : 'Copy link';
+            }, 1800);
+          }).catch(function () {});
+        }
+      });
+    })();
+  </script>
+</NewsLayout>

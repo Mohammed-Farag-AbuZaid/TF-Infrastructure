@@ -58,6 +58,7 @@ const primaryNav = isAr
 
 const subNav = [
   { label: isAr ? 'الكل' : 'All Opportunities', href: href(lang, '/'), match: isAr ? '/ar' : '/' },
+  { label: isAr ? 'الأنشطة اللامنهجية' : 'Extracurriculars', href: href(lang, '/activities'), match: href(lang, '/activities'), prefix: true },
   { label: isAr ? 'التقويم' : 'Prep Calendar', href: href(lang, '/calendar'), match: href(lang, '/calendar') },
   { label: isAr ? 'الأدلة والشعب' : 'Directories', href: href(lang, '/directories'), match: href(lang, '/directories') },
   { label: isAr ? 'النشرات' : 'Bulletins', href: href(lang, '/bulletins'), match: href(lang, '/bulletins') },
@@ -181,7 +182,11 @@ const subNav = [
 
         <nav class="tf-subnav-strip" aria-label={isAr ? 'أقسام أخبار الاتحاد' : 'News sections'}>
           {subNav.map((item) => {
-            const on = item.match && (pathname === item.match || pathname === item.match.replace(/\/$/, ''));
+            const target = item.match ? item.match.replace(/\/$/, '') : '';
+            const on = Boolean(
+              item.match &&
+              (pathname === item.match || pathname === target || (item.prefix && pathname.startsWith(target + '/'))),
+            );
             return (
               <a href={item.href} class={`tf-subnav-link ${on ? 'is-active' : ''}`}>
                 {item.label}

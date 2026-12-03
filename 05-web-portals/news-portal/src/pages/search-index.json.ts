@@ -1,8 +1,15 @@
 import type { APIRoute } from 'astro';
 import { opportunities, universities, programs } from '../lib/data';
+import { annualExtracurriculars } from '../lib/extracurriculars';
 
 export const GET: APIRoute = () => {
   const index = [
+    ...annualExtracurriculars.map((ec) => ({
+      t: ec.name_en,
+      u: `/activities/${ec.id}`,
+      k: 'Extracurricular',
+      x: [ec.name_ar, ec.category, ec.organizer, ...ec.aliases.slice(0, 4)].filter(Boolean).join(' · '),
+    })),
     ...opportunities.map((o) => ({
       t: o.title,
       u: `/opportunity/${o.id}`,

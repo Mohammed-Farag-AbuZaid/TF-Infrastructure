@@ -1,0 +1,594 @@
+---
+import NewsLayout from '../layouts/NewsLayout.astro';
+import OppRow from '../components/OppRow.astro';
+import { opportunitiesFor, sectionById, ALL_TOPICS } from '../lib/data';
+import { dateLabel, deadlineKey, openingKey } from '../lib/dates';
+import { t, href, catLabel, type Lang } from '../lib/i18n';
+import {
+  annualExtracurriculars,
+  EC_CATEGORIES,
+  EC_MONTHS,
+  ecTitle,
+  ecAltTitle,
+  ecSummary,
+  ecCatLabel,
+  ecTierLabel,
+  ecCostLabel,
+  ecDeliveryLabel,
+  ecMonthName,
+} from '../lib/extracurriculars';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isAr = lang === 'ar';
+const now = new Date();
+
+const liveSection = sectionById('activities')!;
+const liveItems = opportunitiesFor('activities')
+  .filter((o) => o && o.title && !/\?\?/.test(o.title))
+  .sort((a, b) => {
+    const la = dateLabel(a, now).isOpen ? 0 : 1;
+    const lb = dateLabel(b, now).isOpen ? 0 : 1;
+    if (la !== lb) return la - lb;
+    return la === 0 ? deadlineKey(a) - deadlineKey(b) : openingKey(a, now) - openingKey(b, now);
+  });
+
+const freeOrFundedCount = annualExtracurriculars.filter(
+  (ec) => ec.cost_bucket === 'Free' || ec.cost_bucket === 'Fully Funded',
+).length;
+
+const INITIAL_PAGE = 48;
+
+const pageTitle = isAr
+  ? 'الأنشطة اللامنهجية والأطلس السنوي — TF News'
+  : 'Extracurricular Activities Atlas — TF News';
+const pageDesc = isAr
+  ? 'أطلس شامل يضم ٢٨٣ نشاطاً لامنهجياً وأولمبياداً وبحثاً وتطوعاً للطلاب المصريين مع مواعيد التقديم المتوقعة وخطة التحضير.'
+  : 'Explore 283 verified annual extracurriculars, STEM competitions, Olympiads, volunteering, and summer programs for Egyptian students alongside live deadlines.';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: pageTitle,
+  numberOfItems: annualExtracurriculars.length,
+  itemListElement: annualExtracurriculars.slice(0, 50).map((ec, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: `https://news.tfunions.com${href(lang, `/activities/${ec.id}`)}`,
+    name: ecTitle(ec, lang),
+  })),
+};
+
+const chip = 'h-9 px-3.5 inline-flex items-center rounded-tf-pill border border-transparent text-[13px] font-medium text-tf-muted hover:text-tf-ink transition aria-pressed:bg-tf-surface aria-pressed:border-tf-border aria-pressed:text-tf-ink aria-pressed:font-semibold';
+const selectCls = 'w-full h-10 px-3 rounded-xl surface-subtle border border-hairline text-[13px] text-primary focus:border-tf-brand focus:outline-none min-w-0';
+---
+<NewsLayout
+  title={pageTitle}
+  description={pageDesc}
+  lang={lang}
+  altPath="/activities"
+  active="browse"
+  backHref={href(lang, '/directories')}
+  backLabel={isAr ? 'أدلّة الفرص' : 'Directories'}
+  jsonLd={ld}
+>
+  <div class="space-y-6" id="ec-atlas-root" data-page-size={INITIAL_PAGE} data-lang={lang}>
+    <!-- Top Hero & Metrics Panel -->
+    <section class="panel-grad p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="space-y-2.5 max-w-[70ch]">
+          <div class="inline-flex items-center gap-2 text-[12px] font-mono text-muted">
+            <span class="status-dot pulse" aria-hidden="true"></span>
+            <span>{isAr ? 'الأنشطة اللامنهجية · محدث ٢٠٢٦' : 'ACTIVITIES · VERIFIED ANNUAL ATLAS'}</span>
+          </div>
+          <h1 class="font-display text-[clamp(1.85rem,3.4vw,2.65rem)] font-bold leading-[1.1] tracking-[-0.025em] text-primary">
+            {isAr ? 'الأنشطة اللامنهجية والفرص السنوية' : 'Extracurricular Activities & Annual Atlas'}
+          </h1>
+          <p class="text-[15px] leading-[1.65] text-secondary">
+            {isAr
+              ? 'دليل متكامل يضم ٢٨٣ مسابقة علمية وأولمبياداً وبرامج بحث وتطوع وقيادة مفتوحة لطلاب مصر في المرحلتين الثانوية والجامعية، مع أشهر الذروة وخطة التحضير.'
+              : 'Browse 283 verified competitions, Olympiads, research programs, fellowships, and volunteering initiatives open to Egyptian students — complete with prep windows, costs, and active community insights.'}
+          </p>
+        </div>
+
+        <div class="inline-flex p-1 rounded-xl surface-subtle border border-hairline shrink-0" role="tablist" aria-label={isAr ? 'تبديل العرض' : 'Switch activities view'}>
+          <button
+            type="button"
+            role="tab"
+            id="tab-btn-atlas"
+            data-ec-tab="atlas"
+            aria-selected="true"
+            class="tab-pill active px-3.5 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap"
+          >
+            {isAr ? `الأطلس السنوي (${annualExtracurriculars.length})` : `Annual Atlas (${annualExtracurriculars.length})`}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-btn-live"
+            data-ec-tab="live"
+            aria-selected="false"
+            class="tab-pill px-3.5 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap"
+          >
+            {isAr ? `المواعيد المفتوحة (${liveItems.length})` : `Live Deadlines (${liveItems.length})`}
+          </button>
+        </div>
+      </div>
+
+      <!-- Borderless 4-Metric Typographic Strip -->
+      <div class="pt-5 border-t border-hairline grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
+        <div>
+          <div class="font-mono text-[26px] sm:text-[30px] font-bold text-primary tabular-nums">{annualExtracurriculars.length}</div>
+          <div class="text-[12.5px] text-muted mt-0.5">{isAr ? 'نشاطاً سنوياً موثّقاً' : 'Verified Annual Activities'}</div>
+        </div>
+        <div>
+          <div class="font-mono text-[26px] sm:text-[30px] font-bold text-brand tabular-nums">{EC_CATEGORIES.length}</div>
+          <div class="text-[12.5px] text-muted mt-0.5">{isAr ? 'مسارات وتخصصات' : 'Specialized Tracks'}</div>
+        </div>
+        <div>
+          <div class="font-mono text-[26px] sm:text-[30px] font-bold text-tf-accent-text tabular-nums">{freeOrFundedCount}</div>
+          <div class="text-[12.5px] text-muted mt-0.5">{isAr ? 'مجاني أو ممول بالكامل' : 'Free or Fully Funded'}</div>
+        </div>
+        <div>
+          <div class="font-mono text-[26px] sm:text-[30px] font-bold text-primary tabular-nums">{liveItems.length}</div>
+          <div class="text-[12.5px] text-muted mt-0.5">{isAr ? 'إعلاناً مفتوحاً حالياً' : 'Live Open Bulletins'}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANE 1: 283 Annual Extracurriculars Atlas -->
+    <section id="ec-atlas-pane" class="space-y-5" aria-labelledby="tab-btn-atlas">
+      <div class="panel-grad p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="flex-1 min-w-0">
+            <label for="ec-q" class="sr-only">{isAr ? 'ابحث في الأنشطة' : 'Search activities'}</label>
+            <input
+              id="ec-q"
+              type="search"
+              placeholder={isAr ? 'ابحث باسم النشاط، الجهة المنظمة، التخصص (مثل ISEF, YLY, ICPC)...' : 'Search activity name, Arabic title, organizer, or tag (e.g., ISEF, YLY, MUN)...'}
+              class="w-full h-11 px-4 rounded-xl surface-subtle border border-hairline text-[14px] text-primary placeholder:text-muted focus:border-tf-brand focus:outline-none"
+            />
+          </div>
+          <div class="sm:w-[220px] shrink-0">
+            <label for="ec-sort" class="sr-only">{isAr ? 'ترتيب' : 'Sort'}</label>
+            <select id="ec-sort" class={selectCls}>
+              <option value="mentions">{isAr ? 'الأكثر تداولاً في المجتمع' : 'Sort: Most Mentioned'}</option>
+              <option value="prestige">{isAr ? 'المستوى العالمي والوطني' : 'Sort: Prestige Tier'}</option>
+              <option value="name">{isAr ? 'أبجدياً' : 'Sort: A–Z'}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div id="ec-cat-pills" class="flex flex-wrap gap-1.5" role="group" aria-label={isAr ? 'تصفية حسب المسار' : 'Filter by category'}>
+          <button type="button" data-ec-cat="All" aria-pressed="true" class="tab-pill active px-3 py-1.5 rounded-lg text-[12.5px] font-semibold">
+            {isAr ? `الكل (${annualExtracurriculars.length})` : `All (${annualExtracurriculars.length})`}
+          </button>
+          {EC_CATEGORIES.map((c) => (
+            <button
+              type="button"
+              data-ec-cat={c.id}
+              aria-pressed="false"
+              class="tab-pill px-3 py-1.5 rounded-lg text-[12.5px] font-medium"
+            >
+              {isAr ? c.ar : c.en} <span class="opacity-70 font-mono text-[11px]">({c.count})</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Secondary Dropdown Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <div>
+            <label for="ec-audience" class="sr-only">{isAr ? 'الفئة المستهدفة' : 'Audience'}</label>
+            <select id="ec-audience" class={selectCls}>
+              <option value="">{isAr ? 'المرحلة: الكل' : 'Audience: All'}</option>
+              <option value="High School">{isAr ? 'المرحلة الثانوية' : 'High School'}</option>
+              <option value="University">{isAr ? 'الجامعيون' : 'University'}</option>
+              <option value="Both">{isAr ? 'الثانوي والجامعات' : 'Both High School & Uni'}</option>
+            </select>
+          </div>
+          <div>
+            <label for="ec-cost" class="sr-only">{isAr ? 'التكلفة والتمويل' : 'Cost'}</label>
+            <select id="ec-cost" class={selectCls}>
+              <option value="">{isAr ? 'التكلفة: الكل' : 'Cost: All'}</option>
+              <option value="Free">{isAr ? 'مجاني' : 'Free'}</option>
+              <option value="Fully Funded">{isAr ? 'ممول بالكامل' : 'Fully Funded'}</option>
+              <option value="Partially Funded">{isAr ? 'تمويل جزئي' : 'Partially Funded'}</option>
+              <option value="Paid / Financial Aid">{isAr ? 'رسوم / دعم مالي' : 'Paid / Financial Aid'}</option>
+              <option value="Varies">{isAr ? 'متغير' : 'Varies'}</option>
+            </select>
+          </div>
+          <div>
+            <label for="ec-delivery" class="sr-only">{isAr ? 'نظام الحضور' : 'Format'}</label>
+            <select id="ec-delivery" class={selectCls}>
+              <option value="">{isAr ? 'الحضور: الكل' : 'Format: All'}</option>
+              <option value="Online">{isAr ? 'أونلاين' : 'Online'}</option>
+              <option value="Hybrid">{isAr ? 'هجين' : 'Hybrid'}</option>
+              <option value="In-Person">{isAr ? 'حضوري' : 'In-Person'}</option>
+            </select>
+          </div>
+          <div>
+            <label for="ec-month" class="sr-only">{isAr ? 'شهر التقديم أو الإطلاق' : 'Peak / Launch Month'}</label>
+            <select id="ec-month" class={selectCls}>
+              <option value="">{isAr ? 'الموعد المعتاد: الكل' : 'Cycle Month: All'}</option>
+              <option value="ROLLING">{isAr ? 'متاح طوال العام (Rolling)' : 'Rolling Year-Round'}</option>
+              {EC_MONTHS.map((m) => (
+                <option value={m.code}>{isAr ? m.ar : m.en}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label for="ec-tier" class="sr-only">{isAr ? 'التصنيف والمكانة' : 'Prestige Tier'}</label>
+            <select id="ec-tier" class={selectCls}>
+              <option value="">{isAr ? 'المستوى: الكل' : 'Prestige: All'}</option>
+              <option value="Global Flagship">{ecTierLabel('Global Flagship', lang)}</option>
+              <option value="National Flagship">{ecTierLabel('National Flagship', lang)}</option>
+              <option value="Regional / International">{ecTierLabel('Regional / International', lang)}</option>
+              <option value="Specialized Track">{ecTierLabel('Specialized Track', lang)}</option>
+              <option value="International / Check Passport Rules">{ecTierLabel('International / Check Passport Rules', lang)}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-3 text-[13px]">
+          <span id="ec-count" class="font-mono text-muted">
+            {isAr
+              ? `عرض ${annualExtracurriculars.length} من ${annualExtracurriculars.length} نشاطاً`
+              : `Showing ${annualExtracurriculars.length} of ${annualExtracurriculars.length} activities`}
+          </span>
+          <button type="button" id="ec-reset" class="text-[12.5px] font-semibold text-brand hover:underline cursor-pointer">
+            {isAr ? 'إعادة ضبط الفلاتر' : 'Reset filters'}
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-Column Activity Cards Grid (Strictly 1-Level) -->
+      <ul id="ec-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {annualExtracurriculars.map((ec, idx) => {
+          const title = ecTitle(ec, lang);
+          const altTitle = ecAltTitle(ec, lang);
+          const summary = ecSummary(ec, lang);
+          const monthTokens = [
+            ec.is_rolling ? 'ROLLING' : '',
+            ...ec.active_months,
+          ].filter(Boolean);
+          const monthsAttr = `|${monthTokens.join('|')}|`;
+          const launchHint = ec.is_rolling
+            ? (isAr ? 'طوال العام' : 'Rolling')
+            : ec.usual_launch_months.slice(0, 2).map((m) => ecMonthName(m, lang, true)).join(' · ');
+          const prepHint = ec.recommended_prep_start_month
+            ? (isAr
+                ? `التجهيز ${ecMonthName(ec.recommended_prep_start_month, 'ar')}`
+                : `Prep ${ecMonthName(ec.recommended_prep_start_month, 'en', true)}`)
+            : '';
+          const haystack = [
+            ec.name_en,
+            ec.name_ar,
+            ec.short_name,
+            ec.organizer,
+            ec.category,
+            ec.summary_en,
+            ec.summary_ar,
+            ...ec.aliases,
+            ...ec.sub_tags,
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+
+          return (
+            <li
+              data-ec-row
+              hidden={idx >= INITIAL_PAGE}
+              data-text={haystack}
+              data-cat={ec.category}
+              data-tier={ec.prestige_tier}
+              data-audience={ec.audience_bucket}
+              data-cost={ec.cost_bucket}
+              data-delivery={ec.delivery_bucket}
+              data-months={monthsAttr}
+              data-mentions={ec.community_mentions_total}
+              data-rank={ec.prestige_rank}
+              data-name={title.toLowerCase()}
+              class="min-w-0"
+            >
+              <a
+                href={href(lang, `/activities/${ec.id}`)}
+                class="panel-grad h-full p-5 sm:p-6 flex flex-col justify-between gap-4 group"
+              >
+                <div class="min-w-0 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-mono text-muted">
+                    <span class="truncate text-brand font-medium">
+                      {ecCatLabel(ec.category, lang)} · {ecTierLabel(ec.prestige_tier, lang)}
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 shrink-0">
+                      <span class="text-tf-accent-text font-semibold">{ecCostLabel(ec.cost_bucket, lang)}</span>
+                      {ec.latest_confirmed_cycle_year && (
+                        <span>· {ec.latest_confirmed_cycle_year}</span>
+                      )}
+                    </span>
+                  </div>
+
+                  <div class="min-w-0">
+                    <h2 class="font-display text-[18px] sm:text-[19px] font-bold leading-snug text-primary group-hover:text-tf-brand transition">
+                      {title}
+                    </h2>
+                    {altTitle && altTitle !== title && (
+                      <div
+                        dir={isAr ? 'ltr' : 'rtl'}
+                        lang={isAr ? 'en' : 'ar'}
+                        style={isAr ? undefined : 'font-family: var(--tf-font-arabic-body);'}
+                        class="text-[12.5px] text-muted truncate mt-0.5"
+                      >
+                        {altTitle}
+                      </div>
+                    )}
+                  </div>
+
+                  <div class="text-[12.5px] font-medium text-secondary truncate">
+                    {ec.organizer}
+                  </div>
+
+                  <p class="text-[13.5px] leading-[1.6] text-muted line-clamp-2">
+                    {summary}
+                  </p>
+                </div>
+
+                <div class="pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-[12px]">
+                  <span class="font-mono text-muted truncate">
+                    {[prepHint, launchHint, ecDeliveryLabel(ec.delivery_bucket, lang)].filter(Boolean).join(' · ')}
+                  </span>
+                  <span class="inline-flex items-center gap-1 font-semibold text-brand shrink-0">
+                    <span>{isAr ? 'التفاصيل' : 'Details'}</span>
+                    <span class="dir-arrow" aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div id="ec-empty" hidden class="panel-grad p-8 text-center space-y-3">
+        <p class="text-[15px] text-secondary">
+          {isAr ? 'لا توجد أنشطة مطابقة لخيارات البحث الحالية.' : 'No extracurricular activities match your current filters.'}
+        </p>
+        <button type="button" id="ec-empty-reset" class="btn-secondary px-4 py-2 rounded-xl text-[13px] font-semibold">
+          {isAr ? 'عرض جميع الأنشطة (٢٨٣)' : `Show all ${annualExtracurriculars.length} activities`}
+        </button>
+      </div>
+
+      <div id="ec-more-wrap" class="pt-2 text-center">
+        <button type="button" id="ec-more-btn" class="btn-secondary px-6 py-2.5 rounded-xl text-[13.5px] font-semibold cursor-pointer">
+          {isAr ? 'عرض المزيد من الأنشطة' : 'Load more activities'}
+        </button>
+      </div>
+    </section>
+
+    <!-- PANE 2: Live Open Deadlines from TF News Bulletins -->
+    <section id="ec-live-pane" hidden class="space-y-4" aria-labelledby="tab-btn-live">
+      <div
+        data-listing
+        data-default-status="open"
+        data-topics-map={JSON.stringify(liveSection.topicsByCategory)}
+        data-default-topics={JSON.stringify(liveSection.defaultTopics)}
+      >
+        <div class="panel-grad p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center gap-2" data-ctl="status" role="group" aria-label={isAr ? 'الحالة' : 'Status'}>
+            <button type="button" data-value="open" aria-pressed="true" class={chip}>{t(lang, 'section.open')}</button>
+            <button type="button" data-value="upcoming" aria-pressed="false" class={chip}>{t(lang, 'section.upcoming')}</button>
+            <button type="button" data-value="all" aria-pressed="false" class={chip}>{t(lang, 'section.all')}</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" data-ctl="category" role="group" aria-label={isAr ? 'التصنيف' : 'Category'}>
+            {liveSection.categories.map((c) => (
+              <button type="button" data-value={c} aria-pressed={c === 'All' ? 'true' : 'false'} class={chip}>{catLabel(lang, c)}</button>
+            ))}
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <label class="sr-only" for="topic-sel">{liveSection.topicsLabel}</label>
+            <select
+              id="topic-sel"
+              data-ctl="topic"
+              data-all-label={isAr ? 'كل الفرص' : ALL_TOPICS}
+              class="h-10 px-3 rounded-xl surface-subtle border border-hairline text-[14px] text-primary focus:border-tf-brand focus:outline-none"
+            >
+              <option value={ALL_TOPICS}>{ALL_TOPICS}</option>
+            </select>
+            <label class="sr-only" for="list-q">{t(lang, 'section.search')}</label>
+            <input
+              id="list-q"
+              data-ctl="q"
+              type="search"
+              placeholder={t(lang, 'section.search')}
+              class="flex-1 min-w-[200px] h-10 px-3 rounded-xl surface-subtle border border-hairline text-[14px] text-primary placeholder:text-muted focus:border-tf-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="mt-5 panel-grad overflow-hidden">
+          <div class="px-5 py-3 surface-subtle border-b border-hairline flex items-center justify-between gap-3 text-[12.5px] text-muted font-mono">
+            <span><span data-count>{liveItems.length}</span> {t(lang, 'section.count')}</span>
+            <span class="hidden sm:inline text-[11px]">{isAr ? 'مواعيد التقديم المفتوحة حالياً' : 'Live dated announcements'}</span>
+          </div>
+          <ul data-list class="px-5">
+            {liveItems.map((o) => <OppRow o={o} lang={lang} />)}
+          </ul>
+          <div data-empty hidden class="p-10 text-center">
+            <p class="text-muted">{t(lang, 'section.empty')}</p>
+            <button type="button" data-reset class="mt-3 text-[13px] font-medium text-brand hover:underline">{t(lang, 'section.reset')}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var root = document.getElementById('ec-atlas-root');
+      if (!root) return;
+      var isAr = root.dataset.lang === 'ar';
+      var pageSize = Number(root.dataset.pageSize || 48);
+      var limit = pageSize;
+
+      var tabAtlasBtn = document.getElementById('tab-btn-atlas');
+      var tabLiveBtn = document.getElementById('tab-btn-live');
+      var atlasPane = document.getElementById('ec-atlas-pane');
+      var livePane = document.getElementById('ec-live-pane');
+
+      function setTab(mode) {
+        var isLive = mode === 'live';
+        atlasPane.hidden = isLive;
+        livePane.hidden = !isLive;
+        tabAtlasBtn.classList.toggle('active', !isLive);
+        tabAtlasBtn.setAttribute('aria-selected', String(!isLive));
+        tabLiveBtn.classList.toggle('active', isLive);
+        tabLiveBtn.setAttribute('aria-selected', String(isLive));
+      }
+
+      tabAtlasBtn && tabAtlasBtn.addEventListener('click', function () { setTab('atlas'); });
+      tabLiveBtn && tabLiveBtn.addEventListener('click', function () { setTab('live'); });
+
+      var qEl = document.getElementById('ec-q');
+      var sortEl = document.getElementById('ec-sort');
+      var audEl = document.getElementById('ec-audience');
+      var costEl = document.getElementById('ec-cost');
+      var delEl = document.getElementById('ec-delivery');
+      var monthEl = document.getElementById('ec-month');
+      var tierEl = document.getElementById('ec-tier');
+      var gridEl = document.getElementById('ec-grid');
+      var countEl = document.getElementById('ec-count');
+      var emptyEl = document.getElementById('ec-empty');
+      var moreWrapEl = document.getElementById('ec-more-wrap');
+      var moreBtn = document.getElementById('ec-more-btn');
+      var catButtons = Array.prototype.slice.call(document.querySelectorAll('[data-ec-cat]'));
+      var rows = Array.prototype.slice.call(gridEl.querySelectorAll('[data-ec-row]'));
+
+      var state = {
+        cat: 'All',
+        q: '',
+        audience: '',
+        cost: '',
+        delivery: '',
+        month: '',
+        tier: '',
+        sort: 'mentions',
+      };
+
+      function syncCatPills() {
+        catButtons.forEach(function (b) {
+          var on = b.getAttribute('data-ec-cat') === state.cat;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+      }
+
+      function apply(resetLimit) {
+        if (resetLimit !== false) limit = pageSize;
+        var q = state.q.trim().toLowerCase();
+        var matched = [];
+
+        rows.forEach(function (row) {
+          if (state.cat !== 'All' && row.dataset.cat !== state.cat) return;
+          if (state.audience && row.dataset.audience !== state.audience) return;
+          if (state.cost && row.dataset.cost !== state.cost) return;
+          if (state.delivery && row.dataset.delivery !== state.delivery) return;
+          if (state.tier && row.dataset.tier !== state.tier) return;
+          if (state.month && !(row.dataset.months || '').includes('|' + state.month + '|')) return;
+          if (q && !(row.dataset.text || '').includes(q)) return;
+          matched.push(row);
+        });
+
+        matched.sort(function (a, b) {
+          if (state.sort === 'name') {
+            return (a.dataset.name || '').localeCompare(b.dataset.name || '');
+          }
+          if (state.sort === 'prestige') {
+            var ra = Number(a.dataset.rank || 9);
+            var rb = Number(b.dataset.rank || 9);
+            if (ra !== rb) return ra - rb;
+            return Number(b.dataset.mentions || 0) - Number(a.dataset.mentions || 0);
+          }
+          return Number(b.dataset.mentions || 0) - Number(a.dataset.mentions || 0);
+        });
+
+        rows.forEach(function (row) {
+          row.hidden = true;
+        });
+
+        var shown = Math.min(matched.length, limit);
+        matched.slice(0, shown).forEach(function (row) {
+          row.hidden = false;
+          gridEl.appendChild(row);
+        });
+
+        if (countEl) {
+          countEl.textContent = isAr
+            ? 'عرض ' + shown + ' من ' + matched.length + ' (إجمالي ' + rows.length + ')'
+            : 'Showing ' + shown + ' of ' + matched.length + (matched.length === rows.length ? ' activities' : ' matching (' + rows.length + ' total)');
+        }
+        if (emptyEl) emptyEl.hidden = matched.length > 0;
+        if (moreWrapEl) moreWrapEl.hidden = shown >= matched.length;
+        if (moreBtn && shown < matched.length) {
+          var rem = matched.length - shown;
+          moreBtn.textContent = isAr
+            ? 'عرض المزيد (' + rem + ' متبقي)'
+            : 'Load more (' + rem + ' remaining)';
+        }
+      }
+
+      function resetFilters() {
+        state.cat = 'All';
+        state.q = '';
+        state.audience = '';
+        state.cost = '';
+        state.delivery = '';
+        state.month = '';
+        state.tier = '';
+        state.sort = 'mentions';
+        if (qEl) qEl.value = '';
+        if (audEl) audEl.value = '';
+        if (costEl) costEl.value = '';
+        if (delEl) delEl.value = '';
+        if (monthEl) monthEl.value = '';
+        if (tierEl) tierEl.value = '';
+        if (sortEl) sortEl.value = 'mentions';
+        syncCatPills();
+        apply(true);
+      }
+
+      catButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.cat = btn.getAttribute('data-ec-cat') || 'All';
+          syncCatPills();
+          apply(true);
+        });
+      });
+
+      qEl && qEl.addEventListener('input', function () { state.q = qEl.value; apply(true); });
+      audEl && audEl.addEventListener('change', function () { state.audience = audEl.value; apply(true); });
+      costEl && costEl.addEventListener('change', function () { state.cost = costEl.value; apply(true); });
+      delEl && delEl.addEventListener('change', function () { state.delivery = delEl.value; apply(true); });
+      monthEl && monthEl.addEventListener('change', function () { state.month = monthEl.value; apply(true); });
+      tierEl && tierEl.addEventListener('change', function () { state.tier = tierEl.value; apply(true); });
+      sortEl && sortEl.addEventListener('change', function () { state.sort = sortEl.value; apply(false); });
+      moreBtn && moreBtn.addEventListener('click', function () { limit += pageSize; apply(false); });
+      document.getElementById('ec-reset')?.addEventListener('click', resetFilters);
+      document.getElementById('ec-empty-reset')?.addEventListener('click', resetFilters);
+
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('tab') === 'live') setTab('live');
+      if (params.get('q') && qEl) { state.q = params.get('q'); qEl.value = state.q; }
+      if (params.get('cat')) { state.cat = params.get('cat'); syncCatPills(); }
+      if (params.get('month') && monthEl) { state.month = params.get('month'); monthEl.value = state.month; }
+      if (params.get('audience') && audEl) { state.audience = params.get('audience'); audEl.value = state.audience; }
+      if (params.get('cost') && costEl) { state.cost = params.get('cost'); costEl.value = state.cost; }
+
+      apply(true);
+    })();
+  </script>
+</NewsLayout>

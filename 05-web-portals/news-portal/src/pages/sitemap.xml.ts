@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { opportunities, universities, programs, dataMeta } from '../lib/data';
+import { annualExtracurriculars } from '../lib/extracurriculars';
 
 const SITE = 'https://news.tfunions.com';
 const CORE = [
@@ -24,6 +25,8 @@ export const GET: APIRoute = () => {
   const paths = [
     ...CORE,
     ...CORE.map((p) => (p === '/' ? '/ar/' : `/ar${p}`)),
+    ...annualExtracurriculars.map((ec) => `/activities/${ec.id}`),
+    ...annualExtracurriculars.map((ec) => `/ar/activities/${ec.id}`),
     ...opportunities.map((o) => `/opportunity/${o.id}`),
     ...programs.map((p) => `/admissions/program/${p.key}`),
     ...universities.map((u) => `/admissions/university/${u.uniId}`),
