@@ -1,0 +1,104 @@
+---
+import V3Layout from '../../layouts/V3Layout.astro';
+import { STAGES, PILLARS } from '../../data/pillars';
+---
+<V3Layout title="TF Guides v3 — Egyptian Student Playbooks" lang="en" currentPath="/en/">
+  <main class="container">
+    <section class="hub-header">
+      <h1>TF Guides for Egyptian Students</h1>
+      <p>136 practical student-voice playbooks — filter by your stage or pick a pillar</p>
+    </section>
+
+    <section class="hub-controls" aria-label="Search and stage filter">
+      <div>
+        <label for="hub-search-input" class="sr-only">Search topic or pillar</label>
+        <input
+          id="hub-search-input"
+          type="search"
+          class="search-input"
+          placeholder="Search exam, scholarship, or track (e.g. IELTS, Germany, Chevening)..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="stage-bar" id="stage-bar" role="group" aria-label="Filter by student stage">
+        {STAGES.map((st, i) => (
+          <button type="button" class="stage-btn" data-stage={st.en} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {st.en}
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <div class="section-divider">
+      <span>All 8 Pillars (136 Guides)</span>
+      <span id="visible-pillars-count">8 of 8 pillars visible</span>
+    </div>
+
+    <div class="pillars-grid" id="pillars-grid">
+      {PILLARS.map((p) => (
+        <a
+          id={p.id}
+          href={`/en/pillar/${p.slug}`}
+          class={`pillar-card ${p.slug === '01_standardized_tests' ? 'is-live' : ''}`}
+          data-stages={p.stagesEn.join('|')}
+          data-search={`${p.titleEn} ${p.title} ${p.keywords} ${p.stagesEn.join(' ')}`.toLowerCase()}
+          style="text-decoration:none;color:inherit;"
+        >
+          <div class="pillar-trigger">
+            <div class="pillar-top">
+              <span class="pillar-title">{p.titleEn}</span>
+              <span class="count-badge">{p.countTextEn}</span>
+            </div>
+            <div class="pillar-stages">
+              {p.stagesEn.map((s) => <span class="mini-tag">{s}</span>)}
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div id="hub-empty" class="empty-state hidden">
+      No pillars match your search or selected stage. Try clearing the search or selecting "All".
+    </div>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var selectedStage = 'All';
+      var hubQuery = '';
+      var stageBtns = document.querySelectorAll('#stage-bar .stage-btn');
+      var cards = document.querySelectorAll('#pillars-grid .pillar-card');
+      var countEl = document.getElementById('visible-pillars-count');
+      var emptyEl = document.getElementById('hub-empty');
+      var searchInput = document.getElementById('hub-search-input');
+
+      function applyFilters() {
+        var q = hubQuery.trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function (card) {
+          var stages = (card.getAttribute('data-stages') || '').split('|');
+          var text = card.getAttribute('data-search') || '';
+          var matchStage = selectedStage === 'All' || stages.indexOf(selectedStage) !== -1;
+          var matchQuery = !q || text.indexOf(q) !== -1;
+          var show = matchStage && matchQuery;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        if (countEl) countEl.textContent = visible + ' of 8 pillars visible';
+        if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+      }
+
+      stageBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedStage = btn.getAttribute('data-stage') || 'All';
+          stageBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+          applyFilters();
+        });
+      });
+      if (searchInput) {
+        searchInput.addEventListener('input', function (e) { hubQuery = e.target.value || ''; applyFilters(); });
+      }
+    })();
+  </script>
+</V3Layout>

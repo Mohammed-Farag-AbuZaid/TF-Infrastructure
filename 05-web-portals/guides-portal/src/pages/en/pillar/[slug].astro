@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import V3Layout from '../../../layouts/V3Layout.astro';
+import { PILLARS } from '../../../data/pillars';
+
+export async function getStaticPaths() {
+  const allGuides = await getCollection('guides');
+  return PILLARS.map((pillar) => ({
+    params: { slug: pillar.slug },
+    props: {
+      pillar,
+      guides: allGuides
+        .filter((g) => g.data.pillarId === pillar.id || g.data.pillarSlug === pillar.slug)
+        .map((g) => g.data)
+        .sort((a, b) => a.slug.localeCompare(b.slug)),
+    },
+  }));
+}
+
+const { pillar, guides } = Astro.props;
+---
+<V3Layout title={`${pillar.titleEn} — TF Guides v3`} lang="en" currentPath={`/en/pillar/${pillar.slug}`}>
+  <main class="container">
+    <section class="guide-header">
+      <div class="guide-breadcrumb">
+        <a href="/en/" class="back-btn">← Back to Home</a>
+        <span>{pillar.countTextEn}</span>
+      </div>
+      <h1 class="guide-title">{pillar.titleEn}</h1>
+      <div style="margin-top:10px;">
+        <input id="pillar-search" type="search" class="search-input" placeholder="Search inside this pillar..." autocomplete="off" />
+      </div>
+    </section>
+
+    <div class="guide-list-grid" id="pillar-guides-grid">
+      {guides.map((g) => (
+        <a
+          href={`/en/guide/${g.slug}`}
+          class="guide-card-link"
+          data-search={`${g.titleEn || ''} ${g.title} ${g.slug}`.toLowerCase()}
+        >
+          <span class="guide-card-title">{g.titleEn || g.title}</span>
+          <span class="guide-card-sub">{g.faqs.length} FAQs · Egyptian Arabic student-voice</span>
+        </a>
+      ))}
+    </div>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('pillar-search');
+      var cards = document.querySelectorAll('#pillar-guides-grid .guide-card-link');
+      if (!input) return;
+      input.addEventListener('input', function (e) {
+        var q = (e.target.value || '').trim().toLowerCase();
+        cards.forEach(function (c) {
+          var t = c.getAttribute('data-search') || '';
+          c.classList.toggle('hidden', Boolean(q && t.indexOf(q) === -1));
+        });
+      });
+    })();
+  </script>
+</V3Layout>

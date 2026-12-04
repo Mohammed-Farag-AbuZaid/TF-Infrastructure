@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import V3Layout from '../../../layouts/V3Layout.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((g) => ({
+    params: { slug: g.data.slug },
+    props: { guide: g.data },
+  }));
+}
+
+const { guide } = Astro.props;
+const backHref = guide.pillarSlug ? `/en/pillar/${guide.pillarSlug}` : '/en/';
+const enTitle = guide.titleEn || guide.title;
+---
+<V3Layout title={`${enTitle} — TF Guides v3`} description={`${enTitle} — Egyptian student playbook`} lang="en" currentPath={`/en/guide/${guide.slug}`}>
+  <main class="container">
+    <section class="guide-header">
+      <div class="guide-breadcrumb">
+        <a href={backHref} class="back-btn">← Back to Pillar</a>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span>{guide.updatedLabel}</span>
+          {guide.newsUrl && (
+            <a href={guide.newsUrl} target="_blank" rel="noopener noreferrer" class="back-btn">
+              Deadlines on TF News →
+            </a>
+          )}
+          <button type="button" class="icon-btn print-hide" onclick="window.print()" style="height:28px;font-size:12px;">
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+
+      <h1 class="guide-title">{enTitle}</h1>
+
+      <div class="info-box">
+        <strong>Authentic Egyptian Arabic Student Voice:</strong> The playbook prose below is kept in its original Egyptian Arabic so no student nuance or local phrasing is lost in machine translation.
+      </div>
+    </section>
+
+    <article class="guide-article" dir="rtl" lang="ar">
+      {guide.sections.map((sec) => (
+        <section class="guide-section" id={sec.id}>
+          <h2>
+            <span>{sec.title}</span>
+            <span class={`req-badge ${sec.badgeKind === 'required' ? 'is-required' : 'is-optional'}`}>
+              {sec.badge}
+            </span>
+          </h2>
+          <Fragment set:html={sec.html} />
+        </section>
+      ))}
+    </article>
+
+    <section class="tier-card" style="margin-top:16px;">
+      <h3>Official &amp; Open Resources</h3>
+      <div class="res-list">
+        {guide.resources.tier1.map((r) => (
+          <div class="res-item">
+            <div class="res-item-head">
+              <a class="res-title" href={r.url} target="_blank" rel="noopener noreferrer">{r.title} ↗</a>
+              <span class="req-badge is-required">Official</span>
+            </div>
+            {r.desc && <p class="res-desc">{r.desc}</p>}
+          </div>
+        ))}
+        {guide.resources.tier3.map((r) => (
+          <div class="res-item">
+            <div class="res-item-head">
+              <a class="res-title" href={r.url} target="_blank" rel="noopener noreferrer">{r.title} ↗</a>
+              <span class="req-badge is-optional">Platform</span>
+            </div>
+            {r.desc && <p class="res-desc">{r.desc}</p>}
+          </div>
+        ))}
+      </div>
+      <div class="warn-box" style="margin-top:10px;">{guide.resources.tier2Notice}</div>
+    </section>
+  </main>
+</V3Layout>

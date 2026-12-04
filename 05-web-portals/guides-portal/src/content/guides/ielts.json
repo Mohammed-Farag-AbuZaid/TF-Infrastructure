@@ -1,0 +1,433 @@
+{
+  "slug": "ielts",
+  "pillarId": "p1",
+  "pillarTitle": "الاختبارات القياسية والقبول",
+  "title": "الدليل الشامل لاختبار الأيلتس (IELTS Academic & General)",
+  "subtitle": "الاختبارات القياسية والقبول · النسخة التجريبية v3 (تحديث أواخر 2026)",
+  "updatedLabel": "تحديث أواخر 2026",
+  "fromZeroLabel": "مسار من الصفر (B1)",
+  "fastTrackLabel": "مسار التطوير السريع (B2 / C1)",
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "1. الخلاصة في 60 ثانية",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<p>امتحان <strong>IELTS</strong> هو اختبار لغة إنجليزية معترف به دولياً للقبول الجامعي والمنح الدراسية والهجرة. بينقسم لنوعين رئيسيين: <strong>Academic</strong> (المطلوب في الجامعات والمنح الدراسية والدراسات العليا) و<strong>General Training</strong> (للعمل والهجرة).</p><ul><li><strong>نظام الدرجات:</strong> من 0 إلى 9 (بأنصاف درجات مثل 6.5 و 7.5)، لكل مهارة درجة منفصلة والدرجة النهائية متوسط الأربع مهارات.</li><li><strong>المدة والصلاحية:</strong> حوالي ساعتين و45 دقيقة للـ 4 مهارات، والشهادة صالحة لمدة <strong>سنتين</strong> فقط من تاريخ الامتحان.</li><li><strong>نظام الامتحان في مصر (تحديث 2026):</strong> الامتحان في مصر بقى على <strong>الكمبيوتر</strong> بشكل أساسي منذ منتصف 2026، والنتيجة بتطلع أسرع خلال <strong>1 إلى 5 أيام</strong>، مع استمرار اختبار التحدث (Speaking) وجهاً لوجه.</li><li><strong>البديل الأشهر:</strong> اختبار <strong>TOEFL iBT</strong> (في المراكز المعتمدة مثل AMIDEAST أو من البيت Home Edition، وتكلفته العالمية غالباً بين 205 و 250 دولار، وصالح سنتين أيضاً).</li></ul>"
+    },
+    {
+      "id": "sec-2",
+      "title": "2. خطة مذاكرة واقعية (مش عشوائية)",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<p>قبل ما تبدأ، اعرف مستواك الحقيقي واختار المسار المناسب من أعلى الصفحة عشان التقدم يتحسب على خطوات مسارك فقط:</p><h3>مسار من الصفر (مستوى B1 — من شهرين لـ 3 شهور)</h3><ul><li><strong>التأسيس اللغوي (4–6 أسابيع):</strong> احفظ 10–15 كلمة يومياً في سياق جمل، واسمع مقاطع بلهجات بريطانية وأمريكية لتقوية الأذن، وراجع القواعد الأساسية قبل لمس نماذج الامتحان.</li><li><strong>التعرف على النماذج بدون تايمر:</strong> ابدأ بحل نماذج رسمية ببطء لفهم منطق الأسئلة وأنواعها.</li><li><strong>التدريب التدريجي على شاشة الكمبيوتر:</strong> اتعود على القراءة والكتابة على شاشة الكمبيوتر وحل 3 إلى 5 امتحانات محاكاة كاملة قبل الحجز.</li></ul><h3>مسار التطوير السريع (مستوى B2 / C1 — من 4 إلى 6 أسابيع)</h3><ul><li><strong>تحديد نقاط الضعف فوراً:</strong> حل امتحان محاكاة كامل بالتايمر على الكمبيوتر في أول يوم عشان تعرف أي مهارة محتاجة شغل أكتر.</li><li><strong>تكنيكات Band 7.0+:</strong> ركز على معايير التصحيح في Writing Task 1 &amp; 2 وتدريب Speaking بتسجيل صوتك يومياً.</li><li><strong>محاكاة كاملة بالتايمر:</strong> حل امتحان كامل أسبوعياً (ثم مرتين أسبوعياً في آخر أسبوعين) مع مراجعة كل خطأ بدقة.</li></ul>"
+    },
+    {
+      "id": "sec-3",
+      "title": "3. كل قسم وتكات المصريين فيه",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<ul><li><strong>Listening (الاستماع):</strong> اقرأ الأسئلة قبل بدء الصوت، وانتبه للـ <em>Distractors</em> (المتحدث يذكر معلومة ثم يصححها). لو فاتك سؤال انقل للي بعده فوراً، وراجع الـ Spelling مباشرة على الشاشة لأن أي حرف ناقص بيتحسب غلط.</li><li><strong>Reading (القراءة — 60 دقيقة على 3 قطع):</strong> استخدم <em>Skimming</em> للفكرة العامة ثم <em>Scanning</em> للكلمات المفتاحية، واستغل أداة التظليل (Highlighter) والملاحظات على شاشة الكمبيوتر. في أسئلة <em>True / False / Not Given</em>: لا تستنتج من خارج النص أبداً.</li><li><strong>Writing (الكتابة — 60 دقيقة):</strong> خصص 20 دقيقة لـ Task 1 و40 دقيقة لـ Task 2 لأن Task 2 وزنه ضعف Task 1. على الكمبيوتر بيظهرلك عداد كلمات مباشر (Live Word Count)، أو تقدر تختار خيار <strong>Writing on Paper</strong> لو بتفضل الكتابة بالقلم. تجنب القوالب المحفوظة تماماً لأن المصحح بيكشفها.</li><li><strong>Speaking (التحدث — Parts 1–3):</strong> المقابلة لا تزال وجهاً لوجه مع الممتحن. في Part 2 اكتب كلمات مفتاحية سريعة في دقيقة التحضير فقط، وفي Part 3 وسّع إجابتك بأسباب وأمثلة واقعية من غير حفظ.</li></ul>"
+    },
+    {
+      "id": "sec-4",
+      "title": "4. مصر، الأسعار، والحجز (تحديث أواخر 2026)",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<p>الجهات الرسمية الوحيدة المعتمدة لحجز IELTS في مصر هما <strong>British Council Egypt</strong> و<strong>IDP Egypt</strong> فقط.</p><div class=\"info-box\"><strong>تحديث مهم لنظام الامتحان في مصر (2026):</strong> تم إلغاء الامتحان الورقي الكامل عالمياً منذ منتصف 2026 (وانتقل المركز الثقافي البريطاني في مصر بالكامل للكمبيوتر من يوليو 2026). كل الامتحانات في مصر الآن <strong>على الكمبيوتر</strong> (النتيجة خلال 1–5 أيام)، مع توفر خيار <strong>Writing on Paper</strong> لـ Academic و General Training فقط (بينما Listening و Reading على الكمبيوتر، و UKVI على الكمبيوتر فقط). ميزة <strong>One Skill Retake (OSR)</strong> متاحة للامتحان على الكمبيوتر وأيضاً لخيار Writing on Paper بشرط الإعادة بنفس نظام الامتحان الأصلي.</div><div class=\"table-wrap\"><table><thead><tr><th>نوع الامتحان في مصر</th><th>British Council Egypt</th><th>IDP Egypt</th></tr></thead><tbody><tr><td>Academic / General (على الكمبيوتر)</td><td>10,200 جنيه مصري</td><td>10,200 جنيه مصري</td></tr><tr><td>Academic / General (Writing on Paper)</td><td>10,200 جنيه مصري</td><td>11,220 جنيه مصري</td></tr><tr><td>IELTS for UKVI (على الكمبيوتر فقط)</td><td>11,500 القاهرة / 10,650 الإسكندرية</td><td>11,500 جنيه مصري</td></tr><tr><td>IELTS Life Skills (A1 / B1)</td><td>6,900 جنيه مصري</td><td>6,900 جنيه مصري</td></tr><tr><td>One Skill Retake (OSR)</td><td>يظهر السعر داخل بوابة المتقدم (Test Taker Portal) بعد ظهور النتيجة — خلال 60 يوم (<a href=\"https://www.britishcouncil.org.eg/en/exam/ielts/one-skill-retake\" target=\"_blank\" rel=\"noopener noreferrer\">التفاصيل الرسمية</a>)</td><td>6,420 كمبيوتر · 7,070 Writing on Paper · 7,250 UKVI</td></tr></tbody></table></div><p class=\"todo-note\">تنبيه: الأسعار قابلة للتحديث الدوري — راجع السعر النهائي دائماً على بوابة الحجز الرسمية لحظة الدفع.</p>"
+    },
+    {
+      "id": "sec-5",
+      "title": "5. أخطاء قاتلة ونصايح من تجارب حقيقية",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<ul><li><strong>فخ الشهادات المضروبة (400$):</strong> أي وسيط يعرض بيع شهادة IELTS بدون امتحان نصب 100% — الجامعات والمنح تتحقق من النتيجة إلكترونياً مباشرة.</li><li><strong>التعامل مع IELTS كشرط قبول مش فلترة:</strong> لو المنحة تشترط Band 6.5، اللي جايب 6.5 واللي جايب 8 متساويين في الشرط ده — لا تضيع شهور بعد تحقيق الدرجة المطلوبة على حساب الـ CV والمقالات.</li><li><strong>التدريب على الورق فقط (خطأ شائع في 2026):</strong> بما إن Listening و Reading بقوا على الكمبيوتر بالكامل في مصر، لازم تتدرب على شاشة الكمبيوتر والـ Highlighter قبل الامتحان.</li><li><strong>إهمال الـ Word Count وحفظ القوالب:</strong> راقب عداد الكلمات المباشر في Writing وتجنب الجمل المحفوظة في Writing و Speaking.</li></ul>"
+    },
+    {
+      "id": "sec-6",
+      "title": "6. أشهر أسئلة الطلاب (س و ج)",
+      "badge": "اختياري",
+      "badgeKind": "optional",
+      "html": "<p>جمعنا أهم 6 أسئلة محدثة لنظام 2026 في مصر (إلغاء الورقي الكامل، خيار Writing on Paper، ميزة One Skill Retake، الفرق مع TOEFL، وموعد الحجز لمستوى B1).</p>",
+      "jumpTab": "faqs",
+      "jumpLabel": "فتح تبويب س و ج (6 أسئلة) ←"
+    },
+    {
+      "id": "sec-7",
+      "title": "7. خريطة المصادر والأدوات (5 مستويات)",
+      "badge": "اختياري",
+      "badgeKind": "optional",
+      "html": "<p>المصادر الرسمية المعتمدة للحجز في مصر، منصات التدريب المجانية المفتوحة، مع إخفاء ملفات Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "jumpTab": "resources",
+      "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
+    }
+  ],
+  "nodes": {
+    "start_overview": {
+      "id": "start_overview",
+      "title": "1. الخلاصة ونظام الامتحان (2026)",
+      "kind": "required",
+      "path": "shared",
+      "group": "البداية",
+      "prose": [
+        "IELTS Academic هو المطلوب للدراسة والمنح، وGeneral Training للعمل والهجرة. التقييم من 0 إلى 9 والمدة ~ساعتين و45 دقيقة والشهادة صالحة لسنتين.",
+        "في مصر (منذ منتصف 2026)، الامتحان بقى على الكمبيوتر بشكل أساسي والنتيجة خلال 1 إلى 5 أيام."
+      ],
+      "links": [
+        {
+          "title": "IELTS Official Portal (ielts.org)",
+          "url": "https://www.ielts.org"
+        }
+      ]
+    },
+    "alt_toefl": {
+      "id": "alt_toefl",
+      "title": "بديل: اختبار TOEFL iBT",
+      "kind": "alternative",
+      "path": "shared",
+      "group": "بدائل وخيارات إضافية",
+      "prose": [
+        "لو بتفضل الامتحان الكامل على الكمبيوتر بأسئلة Reading أكاديمية بحتة والتحدث عبر الميكروفون، TOEFL iBT بديل معتمد (صالح سنتين، والتكلفة العالمية غالباً بين 205 و 250 دولار)."
+      ],
+      "links": [
+        {
+          "title": "ETS TOEFL Official",
+          "url": "https://www.ets.org/toefl.html"
+        }
+      ]
+    },
+    "fz_foundation": {
+      "id": "fz_foundation",
+      "title": "تأسيس اللغة (4–6 أسابيع)",
+      "kind": "required",
+      "path": "from_zero",
+      "group": "مسار من الصفر (B1)",
+      "prose": [
+        "احفظ 10–15 كلمة يومياً في سياق جمل حقيقية، واسمع مقاطع يومية بلهجات بريطانية وأمريكية، وراجع القواعد الأساسية قبل ما تبدأ في نماذج الامتحان."
+      ],
+      "links": [
+        {
+          "title": "كورس IELTS الاحترافي — ZAmericanEnglish",
+          "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmL2wmHCHXvbbZWcQaTXIBTV"
+        }
+      ]
+    },
+    "fz_untimed": {
+      "id": "fz_untimed",
+      "title": "حل نماذج بدون تايمر لفهم الأسئلة",
+      "kind": "required",
+      "path": "from_zero",
+      "group": "مسار من الصفر (B1)",
+      "prose": [
+        "ابدأ بالتعرف على أنواع الأسئلة في الاستماع والقراءة والكتابة بهدوء وبدون ضغط وقت عشان تفهم المطلوب في كل سؤال قبل ما تسرّع رتمك."
+      ],
+      "links": [
+        {
+          "title": "IELTS Liz — Free Lessons",
+          "url": "https://ieltsliz.com"
+        }
+      ]
+    },
+    "fz_computer_mocks": {
+      "id": "fz_computer_mocks",
+      "title": "3–5 امتحانات محاكاة على الكمبيوتر",
+      "kind": "required",
+      "path": "from_zero",
+      "group": "مسار من الصفر (B1)",
+      "prose": [
+        "قبل ما تحجز الامتحان الرسمي، حل من 3 إلى 5 امتحانات كاملة بالتايمر على شاشة الكمبيوتر عشان تتأكد إن مستواك قرب من الـ Band المطلوب."
+      ],
+      "links": [
+        {
+          "title": "IELTS Online Tests (محاكاة كمبيوتر)",
+          "url": "https://ieltsonlinetests.com"
+        }
+      ]
+    },
+    "ft_diagnostic": {
+      "id": "ft_diagnostic",
+      "title": "امتحان تشخيصي فوري بالتايمر",
+      "kind": "required",
+      "path": "fast_track",
+      "group": "مسار التطوير السريع (B2 / C1)",
+      "prose": [
+        "ابدأ أول يوم بامتحان محاكاة كامل على الكمبيوتر بالتايمر عشان تحدد بالظبط أي مهارة بتسحب درجتك لتحت وتركز عليها."
+      ],
+      "links": [
+        {
+          "title": "IELTS Online Tests",
+          "url": "https://ieltsonlinetests.com"
+        }
+      ]
+    },
+    "ft_band7_tactics": {
+      "id": "ft_band7_tactics",
+      "title": "تكنيكات Band 7.0+ (Writing & Speaking)",
+      "kind": "required",
+      "path": "fast_track",
+      "group": "مسار التطوير السريع (B2 / C1)",
+      "prose": [
+        "ادرس معايير التصحيح الرسمية في Writing Task 1 & 2، وتدرب يومياً على Speaking بتسجيل صوتك ومقارنته بنماذج Band 7.5+."
+      ],
+      "links": [
+        {
+          "title": "IELTS Advantage (Band 7+ Strategies)",
+          "url": "https://www.ieltsadvantage.com"
+        },
+        {
+          "title": "E2 IELTS YouTube (@e2ielts)",
+          "url": "https://www.youtube.com/@e2ielts"
+        }
+      ]
+    },
+    "ft_timed_mocks": {
+      "id": "ft_timed_mocks",
+      "title": "مكثف محاكاة أسبوعية + تحليل أخطاء",
+      "kind": "required",
+      "path": "fast_track",
+      "group": "مسار التطوير السريع (B2 / C1)",
+      "prose": [
+        "حل امتحان كامل أسبوعياً (ومرتين أسبوعياً في آخر أسبوعين) على شاشة الكمبيوتر، وخصص وقت لتحليل سبب كل خطأ بدل الحل العشوائي."
+      ],
+      "links": [
+        {
+          "title": "E2 Full Mock Walkthrough",
+          "url": "https://www.youtube.com/watch?v=NXJa7GFjY3U"
+        }
+      ]
+    },
+    "skill_listening": {
+      "id": "skill_listening",
+      "title": "Listening (Distractors + Spelling)",
+      "kind": "required",
+      "path": "shared",
+      "group": "المهارات الأربعة",
+      "prose": [
+        "اقرأ الأسئلة قبل الصوت، انتبه لتغيير الإجابة في نص الجملة (Distractors)، لو فاتك سؤال كمّل للي بعده، وراجع الإملاء على الشاشة."
+      ],
+      "links": [
+        {
+          "title": "IELTS-Up Listening Practice",
+          "url": "https://ielts-up.com"
+        }
+      ]
+    },
+    "skill_reading": {
+      "id": "skill_reading",
+      "title": "Reading (60 دقيقة + Highlighter)",
+      "kind": "required",
+      "path": "shared",
+      "group": "المهارات الأربعة",
+      "prose": [
+        "60 دقيقة على 3 قطع. استخدم Skimming و Scanning وأداة التظليل على شاشة الكمبيوتر. في True / False / Not Given: اعتمد على النص فقط."
+      ],
+      "links": [
+        {
+          "title": "IELTS Liz — Reading Tips",
+          "url": "https://ieltsliz.com"
+        }
+      ]
+    },
+    "skill_writing": {
+      "id": "skill_writing",
+      "title": "Writing (Task 1 & Task 2)",
+      "kind": "required",
+      "path": "shared",
+      "group": "المهارات الأربعة",
+      "prose": [
+        "20 دقيقة لـ Task 1 و40 دقيقة لـ Task 2 (وزنه الضعف). استغل عداد الكلمات المباشر على الكمبيوتر أو خيار Writing on Paper، وابتعد عن القوالب المحفوظة."
+      ],
+      "links": [
+        {
+          "title": "IELTS Advantage Writing",
+          "url": "https://www.ieltsadvantage.com"
+        }
+      ]
+    },
+    "skill_speaking": {
+      "id": "skill_speaking",
+      "title": "Speaking (Parts 1–3 وجهاً لوجه)",
+      "kind": "required",
+      "path": "shared",
+      "group": "المهارات الأربعة",
+      "prose": [
+        "المقابلة في مصر لا تزال وجهاً لوجه. اكتب كلمات مفتاحية فقط في دقيقة تحضير Part 2، وتكلم بطبيعية وثقة بأمثلة شخصية في Part 3."
+      ],
+      "links": [
+        {
+          "title": "British Council IELTS YouTube",
+          "url": "https://www.youtube.com/@bcielts"
+        }
+      ]
+    },
+    "egypt_booking": {
+      "id": "egypt_booking",
+      "title": "الحجز والأسعار في مصر (2026)",
+      "kind": "required",
+      "path": "shared",
+      "group": "مصر والحجز والأخطاء",
+      "prose": [
+        "الحجز الرسمي عبر British Council Egypt أو IDP Egypt فقط. سعر Academic/General على الكمبيوتر 10,200 جنيه مصري (تأكد لحظة الدفع).",
+        "النتيجة تظهر خلال 1 إلى 5 أيام."
+      ],
+      "links": [
+        {
+          "title": "British Council Egypt — المواعيد والأسعار",
+          "url": "https://www.britishcouncil.org.eg/en/exam/ielts/dates-fees-locations"
+        },
+        {
+          "title": "IDP Egypt — المواعيد والأسعار",
+          "url": "https://ielts.idp.com/egypt/test-dates"
+        }
+      ]
+    },
+    "opt_wop_osr": {
+      "id": "opt_wop_osr",
+      "title": "خيار Writing on Paper و One Skill Retake",
+      "kind": "optional",
+      "path": "shared",
+      "group": "بدائل وخيارات إضافية",
+      "prose": [
+        "خيار Writing on Paper متاح في مصر لـ Academic و General (10,200 جنيه في BC و 11,220 جنيه في IDP) مع بقاء Listening و Reading على الكمبيوتر.",
+        "ميزة One Skill Retake متاحة للكمبيوتر وأيضاً لـ Writing on Paper بشرط الإعادة بنفس النظام (في IDP: 6,420 كمبيوتر / 7,070 Writing on Paper / 7,250 UKVI؛ وفي British Council يظهر السعر الحي داخل Test Taker Portal بعد النتيجة خلال 60 يوم)."
+      ],
+      "links": [
+        {
+          "title": "IDP Egypt — Test Dates & OSR",
+          "url": "https://ielts.idp.com/egypt/test-dates"
+        },
+        {
+          "title": "British Council Egypt — One Skill Retake",
+          "url": "https://www.britishcouncil.org.eg/en/exam/ielts/one-skill-retake"
+        }
+      ]
+    },
+    "deadly_mistakes": {
+      "id": "deadly_mistakes",
+      "title": "أخطاء قاتلة قبل يوم الامتحان",
+      "kind": "required",
+      "path": "shared",
+      "group": "مصر والحجز والأخطاء",
+      "prose": [
+        "تجنب وسطاء الشهادات المضروبة (400$)، وتدرب على شاشة الكمبيوتر مش الورق فقط، وراقب عداد الكلمات المباشر في Writing، وتذكر إن IELTS مرحلة فلترة مش ضمان قبول."
+      ],
+      "links": [
+        {
+          "title": "Cambridge English Official IELTS",
+          "url": "https://www.cambridgeenglish.org/exams-and-tests/ielts/"
+        }
+      ]
+    }
+  },
+  "resources": {
+    "tier1": [
+      {
+        "title": "IELTS Official Portal (ielts.org)",
+        "url": "https://www.ielts.org",
+        "badge": "رسمي",
+        "desc": "الموقع الرسمي العالمي للامتحان، نظام الدرجات، وقواعد الاختبار."
+      },
+      {
+        "title": "British Council Egypt — المواعيد والأسعار والحجز الرسمي",
+        "url": "https://www.britishcouncil.org.eg/en/exam/ielts/dates-fees-locations",
+        "badge": "حجز رسمي",
+        "desc": "صفحة المواعيد والرسوم والحجز الرسمية للمركز الثقافي البريطاني في مصر."
+      },
+      {
+        "title": "IDP IELTS Egypt — المواعيد والأسعار والحجز الرسمي",
+        "url": "https://ielts.idp.com/egypt/test-dates",
+        "badge": "حجز رسمي",
+        "desc": "صفحة المواعيد والرسوم والحجز الرسمية لمؤسسة IDP في مصر."
+      },
+      {
+        "title": "Cambridge English Official IELTS",
+        "url": "https://www.cambridgeenglish.org/exams-and-tests/ielts/",
+        "badge": "رسمي",
+        "desc": "الجهة المصممة لأسئلة الامتحان ومواصفات التقييم المعتمدة."
+      },
+      {
+        "title": "British Council IELTS Official YouTube (@bcielts)",
+        "url": "https://www.youtube.com/@bcielts",
+        "badge": "رسمي",
+        "desc": "القناة الرسمية للمركز الثقافي البريطاني لشرح نصائح وتجارب الامتحان."
+      }
+    ],
+    "tier2Notice": "تم إخفاء روابط فولدرات Google Drive مؤقتاً (5 فولدرات أساسية + 8 فولدرات تكميلية) لاحتوائها على كتب ومواد قد تكون محمية بحقوق النشر (مثل سلسلة Cambridge IELTS وكتب Collins/Oxford/Longman) لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier3": [
+      {
+        "title": "IELTS Liz",
+        "url": "https://ieltsliz.com",
+        "badge": "منصة مجانية",
+        "desc": "أفضل مرجع مجاني لتكنيكات Reading و Writing Task 1 & 2 ونصائح Speaking."
+      },
+      {
+        "title": "IELTS-Up",
+        "url": "https://ielts-up.com",
+        "badge": "تمارين مجانية",
+        "desc": "تمارين سريعة ومجانية على Reading و Listening مع نماذج إجابات محلولة."
+      },
+      {
+        "title": "IELTS Online Tests",
+        "url": "https://ieltsonlinetests.com",
+        "badge": "محاكاة كمبيوتر",
+        "desc": "أهم موقع للتدريب على امتحانات محاكاة كاملة أونلاين بالتايمر على شاشة الكمبيوتر."
+      },
+      {
+        "title": "E2 IELTS YouTube (@e2ielts)",
+        "url": "https://www.youtube.com/@e2ielts",
+        "badge": "يوتيوب",
+        "desc": "قناة قوية جداً لفهم تريكات الأسئلة والـ Mock Tests المحلولة خطوة بخطوة."
+      },
+      {
+        "title": "IELTS Advantage",
+        "url": "https://www.ieltsadvantage.com",
+        "badge": "استراتيجيات Band 7+",
+        "desc": "مقالات وأمثلة عملية لفهم معايير المصحح ورفع الدرجة فوق Band 7."
+      }
+    ],
+    "tier4": [
+      {
+        "title": "E2 IELTS Full Mock Test Walkthrough",
+        "url": "https://www.youtube.com/watch?v=NXJa7GFjY3U",
+        "badge": "فيديو",
+        "desc": "محاكاة امتحان كامل محلول عملياً لفهم إيقاع الامتحان الحقيقي."
+      },
+      {
+        "title": "كورس IELTS الاحترافي — ZAmericanEnglish",
+        "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmL2wmHCHXvbbZWcQaTXIBTV",
+        "badge": "بلايليست عربي",
+        "desc": "شرح عربي مبسط ومجاني مناسب للطلاب اللي بيفضلوا التأسيس بالعربي."
+      }
+    ],
+    "tier4Notice": "تم إخفاء ملفي Dropbox PDF (IELTS Target Band 7.pdf و IELTS Writing & Speaking Examples.pdf) مؤقتاً لاحتمال خضوعهما لحقوق النشر لحين المراجعة اليدوية.",
+    "tier5Notice": "تم إخفاء الـ 8 فولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر والموافقة على كل رابط يدوياً."
+  },
+  "faqs": [
+    {
+      "q": "1. هل الامتحان الورقي لسه موجود في مصر؟",
+      "aHtml": "لا، تم إلغاء الامتحان الورقي الكامل عالمياً منذ منتصف 2026 (وانتقل المركز الثقافي البريطاني في مصر بالكامل للكمبيوتر من يوليو 2026). كل الامتحانات في مصر حالياً على الكمبيوتر وتظهر النتيجة خلال 1 إلى 5 أيام، مع توفر خيار <strong>Writing on Paper</strong> للراغبين في كتابة قسم الكتابة بالقلم فقط (بينما Listening و Reading على الكمبيوتر)."
+    },
+    {
+      "q": "2. إزاي أستخدم ميزة One Skill Retake (OSR)؟",
+      "aHtml": "ميزة إعادة مهارة واحدة (One Skill Retake) متاحة للامتحان على الكمبيوتر وأيضاً لخيار Writing on Paper بشرط أن تكون الإعادة بنفس نظام الامتحان الأصلي (يجب الحجز وأداء الإعادة خلال 60 يوماً من تاريخ الامتحان). رسومها في IDP Egypt حالياً: 6,420 جنيه للكمبيوتر، 7,070 جنيه لـ Writing on Paper، و 7,250 جنيه لـ UKVI؛ أما British Council Egypt فيعرض السعر الحي داخل بوابة المتقدم (Test Taker Portal) بعد ظهور النتيجة (<a href=\"https://www.britishcouncil.org.eg/en/exam/ielts/one-skill-retake\" target=\"_blank\" rel=\"noopener noreferrer\">التفاصيل الرسمية</a>)."
+    },
+    {
+      "q": "3. إيه الفرق بين IELTS و TOEFL iBT؟",
+      "aHtml": "الاختباران معتمدان دولياً وصالحان لمدة سنتين. في TOEFL iBT الامتحان بالكامل على الكمبيوتر وأسئلة Reading أكاديمية بحتة والتحدث عبر الميكروفون (وسعره العالمي ~205–250 دولار). أما IELTS في مصر فـ Listening و Reading على الكمبيوتر، والـ Writing على الكمبيوتر أو عبر خيار Writing on Paper، والـ Speaking مقابلة حقيقية وجهاً لوجه مع الممتحن."
+    },
+    {
+      "q": "4. مستواي B1 دلوقتي، إمتى أحجز؟",
+      "aHtml": "لا تحجز قبل ما تخلص مرحلة تأسيس من شهر إلى شهرين وتحل من 3 إلى 5 امتحانات محاكاة كاملة (Mock Tests) بالتايمر على شاشة الكمبيوتر وتلاقي درجتك قربت من الـ Band المطلوب."
+    },
+    {
+      "q": "5. هل ينفع أحضر IELTS وأنا في تالتة ثانوي؟",
+      "aHtml": "أيوة ينفع تطور لغتك وتتدرب لو قادر توازن مع مذاكرة الثانوية، لكن خلي بالك إن شهادة IELTS صالحة لسنتين فقط — فالأفضل تمتحن في توقيت يضمن إن الشهادة تفضل سارية وقت التقديم الفعلي للجامعات والمنح."
+    },
+    {
+      "q": "6. إيه الفرق بين Academic و General Training؟",
+      "aHtml": "<strong>Academic</strong> مخصص للتقديم على الجامعات والمنح الدراسية والدراسات العليا. أما <strong>General Training</strong> فمخصص لأغراض الهجرة والعمل في الدول الناطقة بالإنجليزية. لو هدفك دراسة أو منحة، احجز Academic دائماً."
+    }
+  ],
+  "pillarSlug": "01_standardized_tests",
+  "titleEn": "IELTS Complete Guide (Academic & General)"
+}

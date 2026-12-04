@@ -1,0 +1,522 @@
+---
+import { getCollection } from 'astro:content';
+import V3Layout from '../../layouts/V3Layout.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((g) => ({
+    params: { slug: g.data.slug },
+    props: { guide: g.data },
+  }));
+}
+
+const { guide } = Astro.props;
+const guidePayload = JSON.stringify({
+  slug: guide.slug,
+  fromZeroLabel: guide.fromZeroLabel,
+  fastTrackLabel: guide.fastTrackLabel,
+  nodes: guide.nodes,
+});
+const backHref = guide.pillarSlug ? `/pillar/${guide.pillarSlug}` : '/';
+---
+<V3Layout title={`${guide.title} — TF Guides v3`} description={guide.subtitle} lang="ar" currentPath={`/guide/${guide.slug}`}>
+  <main class="container">
+    <section class="guide-header">
+      <div class="guide-breadcrumb">
+        <a href={backHref} class="back-btn">← الرجوع إلى {guide.pillarTitle}</a>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span>{guide.subtitle}</span>
+          {guide.newsUrl && (
+            <a href={guide.newsUrl} target="_blank" rel="noopener noreferrer" class="back-btn">
+              المواعيد والتقديم على TF News →
+            </a>
+          )}
+          <button type="button" class="icon-btn print-hide" onclick="window.print()" style="height:28px;font-size:12px;">
+            طباعة / حفظ PDF
+          </button>
+        </div>
+      </div>
+
+      <h1 class="guide-title">{guide.title}</h1>
+
+      <div class="guide-meta-bar">
+        <div class="path-group" role="group" aria-label="اختيار مسار المذاكرة لحساب التقدم">
+          <span class="path-label">اختار مسارك لحساب التقدم:</span>
+          <button type="button" class="path-btn" id="path-btn-from-zero" data-path="from_zero" aria-pressed="true">
+            {guide.fromZeroLabel}
+          </button>
+          <button type="button" class="path-btn" id="path-btn-fast-track" data-path="fast_track" aria-pressed="false">
+            {guide.fastTrackLabel}
+          </button>
+        </div>
+
+        <div class="progress-wrap">
+          <span class="progress-text" id="progress-pct">0%</span>
+          <div class="progress-track" role="progressbar" id="progress-bar-aria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-text" id="progress-count">0 / 10 خطوة أساسية مكتملة</span>
+          <button type="button" class="reset-btn" id="reset-progress-btn">إعادة ضبط التقدم</button>
+        </div>
+      </div>
+
+      <div class="tabs-bar" role="tablist" aria-label="أقسام عرض الدليل">
+        <button type="button" class="tab-btn" role="tab" id="tab-reader" aria-selected="true" aria-controls="panel-reader" data-tab="reader">
+          الدليل الكامل
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-map" aria-selected="false" aria-controls="panel-map" data-tab="map">
+          الخريطة الكاملة
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-resources" aria-selected="false" aria-controls="panel-resources" data-tab="resources">
+          المصادر (5 مستويات)
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-faqs" aria-selected="false" aria-controls="panel-faqs" data-tab="faqs">
+          س و ج (FAQs)
+        </button>
+      </div>
+    </section>
+
+    <!-- Tab 1: Default Readable 7-Section View + Sticky Spine -->
+    <section id="panel-reader" role="tabpanel" aria-labelledby="tab-reader">
+      <details class="spine-mobile" id="mobile-spine-details">
+        <summary>
+          <span>خريطة الخطوات وتتبع التقدم (اضغط للفتح)</span>
+          <span id="mobile-spine-summary-pct" class="count-badge">0%</span>
+        </summary>
+        <div class="spine-mobile-body" id="mobile-spine-container"></div>
+      </details>
+
+      <div class="reader-layout">
+        <aside class="spine-desktop" aria-label="خريطة خطوات الدليل">
+          <div id="desktop-spine-container"></div>
+        </aside>
+
+        <article class="guide-article">
+          {guide.sections.map((sec) => (
+            <section class="guide-section" id={sec.id}>
+              <h2>
+                <span>{sec.title}</span>
+                <span class={`req-badge ${sec.badgeKind === 'required' ? 'is-required' : 'is-optional'}`}>
+                  {sec.badge}
+                </span>
+              </h2>
+              <Fragment set:html={sec.html} />
+              {sec.jumpTab && (
+                <button type="button" class="inline-link-btn" data-jump-tab={sec.jumpTab}>
+                  {sec.jumpLabel}
+                </button>
+              )}
+            </section>
+          ))}
+        </article>
+      </div>
+    </section>
+
+    <!-- Tab 2: Full Interactive Branching Map -->
+    <section id="panel-map" role="tabpanel" aria-labelledby="tab-map" class="hidden">
+      <div class="map-canvas">
+        <div class="map-legend">
+          <div>
+            <strong>اضغط على أي خطوة</strong> لفتح الشرح وتحديث حالتها (غير مبدوء / شغال عليه / مكتمل / تخطي).
+          </div>
+          <div>
+            المسار النشط حالياً: <strong id="map-active-path-label">{guide.fromZeroLabel}</strong>
+          </div>
+        </div>
+        <div class="flow-wrap" id="full-map-container"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: 5-Tier Resources -->
+    <section id="panel-resources" role="tabpanel" aria-labelledby="tab-resources" class="hidden">
+      <div class="tier-card">
+        <h3>المستوى 1 — المصادر الرسمية المعتمدة (الحجز والمعلومات الرسمية)</h3>
+        <div class="res-list">
+          {guide.resources.tier1.map((r) => (
+            <div class="res-item">
+              <div class="res-item-head">
+                <a class="res-title" href={r.url} target="_blank" rel="noopener noreferrer">{r.title} ↗</a>
+                {r.badge && <span class="req-badge is-required">{r.badge}</span>}
+              </div>
+              {r.desc && <p class="res-desc">{r.desc}</p>}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="tier-card">
+        <h3>المستوى 2 — مكتبة Google Drive الأساسية</h3>
+        <div class="warn-box">{guide.resources.tier2Notice}</div>
+      </div>
+
+      <div class="tier-card">
+        <h3>المستوى 3 — أفضل المنصات وقنوات اليوتيوب الأساسية (مجانية ومفتوحة)</h3>
+        <div class="res-list">
+          {guide.resources.tier3.map((r) => (
+            <div class="res-item">
+              <div class="res-item-head">
+                <a class="res-title" href={r.url} target="_blank" rel="noopener noreferrer">{r.title} ↗</a>
+                {r.badge && <span class="req-badge is-optional">{r.badge}</span>}
+              </div>
+              {r.desc && <p class="res-desc">{r.desc}</p>}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="tier-card">
+        <h3>المستوى 4 — أفضل الفيديوهات والشروحات الإضافية</h3>
+        <div class="res-list">
+          {guide.resources.tier4.map((r) => (
+            <div class="res-item">
+              <div class="res-item-head">
+                <a class="res-title" href={r.url} target="_blank" rel="noopener noreferrer">{r.title} ↗</a>
+                {r.badge && <span class="req-badge is-optional">{r.badge}</span>}
+              </div>
+              {r.desc && <p class="res-desc">{r.desc}</p>}
+            </div>
+          ))}
+        </div>
+        {guide.resources.tier4Notice && (
+          <div class="warn-box">{guide.resources.tier4Notice}</div>
+        )}
+      </div>
+
+      <div class="tier-card">
+        <h3>المستوى 5 — فولدرات Google Drive إضافية</h3>
+        <p class="todo-note">{guide.resources.tier5Notice}</p>
+      </div>
+    </section>
+
+    <!-- Tab 4: FAQs -->
+    <section id="panel-faqs" role="tabpanel" aria-labelledby="tab-faqs" class="hidden">
+      <div class="faq-list">
+        {guide.faqs.map((f, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{f.q}</summary>
+            <div class="faq-body" set:html={f.aHtml} />
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Slide-Over Drawer -->
+  <div id="drawer-overlay" class="overlay hidden"></div>
+  <aside id="node-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+        <span id="drawer-req-badge" class="req-badge is-required">أساسي</span>
+        <span id="drawer-progress-note" style="font-size:11px;color:var(--text-muted);"></span>
+      </div>
+      <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="إغلاق النافذة">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <h2 id="drawer-title" style="margin:0;font-size:17px;line-height:1.4;"></h2>
+
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">حالة الخطوة:</div>
+        <div class="status-grid" id="drawer-status-group" role="group" aria-label="تحديث حالة الخطوة">
+          <button type="button" class="status-choice" data-status-val="not_started">غير مبدوء</button>
+          <button type="button" class="status-choice" data-status-val="in_progress">شغال عليه</button>
+          <button type="button" class="status-choice" data-status-val="done">مكتمل</button>
+          <button type="button" class="status-choice" data-status-val="skip">تخطي</button>
+        </div>
+      </div>
+
+      <div id="drawer-prose" style="font-size:14px;"></div>
+
+      <div id="drawer-links-wrap" class="hidden">
+        <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">روابط مفحوصة لهذه الخطوة:</div>
+        <div id="drawer-links" class="res-list"></div>
+      </div>
+    </div>
+
+    <!-- Live TF Advisor wired to verified https://n8n.tfunions.com/tf-rag -->
+    <div class="advisor-box">
+      <div style="font-size:12px;font-weight:700;color:var(--text);">مساعد TF الذكي (متصل بـ TF RAG)</div>
+      <form id="advisor-form" class="advisor-row">
+        <input id="advisor-input" type="text" placeholder="اسأل عن هذه الخطوة..." aria-label="اسأل مساعد TF الذكي" required />
+        <button id="advisor-send-btn" type="submit">إرسال</button>
+      </form>
+      <div id="advisor-reply" class="advisor-reply hidden"></div>
+    </div>
+  </aside>
+
+  <script id="guide-data-json" type="application/json" set:html={guidePayload} />
+
+  <script is:inline>
+    (function () {
+      var data = JSON.parse(document.getElementById('guide-data-json').textContent || '{}');
+      var NODES = data.nodes || {};
+      var STORAGE_KEY = 'tf_guides_v3_progress_' + data.slug;
+      var STATUS_LABELS = { not_started: 'غير مبدوء', in_progress: 'شغال عليه', done: 'مكتمل', skip: 'تخطي' };
+      var KIND_LABELS = { required: 'أساسي', optional: 'اختياري', alternative: 'بديل' };
+
+      var state = { path: 'from_zero', statuses: {} };
+      var activeDrawerNodeId = null;
+      var lastTriggerEl = null;
+
+      function loadProgress() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (parsed.path === 'from_zero' || parsed.path === 'fast_track') state.path = parsed.path;
+              if (parsed.statuses && typeof parsed.statuses === 'object') state.statuses = parsed.statuses;
+            }
+          }
+        } catch (e) { state.statuses = {}; }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 3, path: state.path, statuses: state.statuses }));
+        } catch (e) {}
+      }
+
+      function getNodeStatus(id) { return state.statuses[id] || 'not_started'; }
+
+      function isCountedInProgress(node) {
+        if (!node || node.kind !== 'required') return false;
+        return node.path === 'shared' || node.path === state.path;
+      }
+
+      function computeProgress() {
+        var eligible = Object.values(NODES).filter(isCountedInProgress);
+        var activeReq = eligible.filter(function (n) { return getNodeStatus(n.id) !== 'skip'; });
+        var doneCount = activeReq.filter(function (n) { return getNodeStatus(n.id) === 'done'; }).length;
+        var total = activeReq.length;
+        var pct = total === 0 ? 100 : Math.round((doneCount / total) * 100);
+        return { done: doneCount, total: total, pct: pct };
+      }
+
+      function renderNodeBtn(nodeId) {
+        var node = NODES[nodeId];
+        if (!node) return '';
+        var status = getNodeStatus(nodeId);
+        var kindCls = node.kind === 'required' ? 'is-required' : (node.kind === 'optional' ? 'is-optional' : 'is-alternative');
+        var pathCls = node.path !== 'shared' ? (node.path === state.path ? 'is-active-path' : 'is-inactive-path') : '';
+        var statusPill = status !== 'not_started' ? '<span class="status-pill ' + status + '">' + STATUS_LABELS[status] + '</span>' : '';
+        return '<button type="button" class="node-btn ' + (node.kind === 'required' ? 'is-core ' : '') + pathCls + '" data-node-id="' + node.id + '" data-status="' + status + '">' +
+          '<span class="node-row-top"><span class="node-title">' + node.title + '</span>' + statusPill + '</span>' +
+          '<span class="node-badges"><span class="req-badge ' + kindCls + '">' + KIND_LABELS[node.kind] + '</span></span>' +
+          '</button>';
+      }
+
+      function renderSpineHTML() {
+        var fzIds = Object.values(NODES).filter(function (n) { return n.path === 'from_zero'; }).map(function (n) { return n.id; });
+        var ftIds = Object.values(NODES).filter(function (n) { return n.path === 'fast_track'; }).map(function (n) { return n.id; });
+        var chosen = state.path === 'from_zero' ? fzIds : ftIds;
+        var chosenTitle = state.path === 'from_zero' ? data.fromZeroLabel : data.fastTrackLabel;
+        var sharedMid = Object.values(NODES).filter(function (n) {
+          return n.path === 'shared' && n.kind === 'required' && n.id !== 'start_overview' && n.id !== 'deadly_mistakes';
+        }).map(function (n) { return n.id; });
+        var optIds = Object.values(NODES).filter(function (n) { return n.kind !== 'required'; }).map(function (n) { return n.id; });
+        var groups = [
+          { title: '1. البداية', ids: NODES.start_overview ? ['start_overview'] : [] },
+          { title: '2. ' + chosenTitle, ids: chosen },
+          { title: '3. الخطوات الأساسية', ids: sharedMid },
+          { title: '4. الأخطاء القاتلة', ids: NODES.deadly_mistakes ? ['deadly_mistakes'] : [] },
+        ];
+        if (optIds.length) {
+          groups.push({ title: 'بدائل وخيارات إضافية (لا تُحسب في التقدم)', ids: optIds });
+        }
+        return groups.filter(function (g) { return g.ids.length; }).map(function (g) {
+          return '<div class="spine-group"><div class="spine-group-title">' + g.title + '</div><div class="spine-list">' +
+            g.ids.map(renderNodeBtn).join('') + '</div></div>';
+        }).join('');
+      }
+
+      function renderFullMapHTML() {
+        var isFZ = state.path === 'from_zero';
+        var fzIds = Object.values(NODES).filter(function (n) { return n.path === 'from_zero'; }).map(function (n) { return n.id; });
+        var ftIds = Object.values(NODES).filter(function (n) { return n.path === 'fast_track'; }).map(function (n) { return n.id; });
+        var sharedMid = Object.values(NODES).filter(function (n) {
+          return n.path === 'shared' && n.kind === 'required' && n.id !== 'start_overview' && n.id !== 'deadly_mistakes';
+        }).map(function (n) { return n.id; });
+        var optIds = Object.values(NODES).filter(function (n) { return n.kind !== 'required'; }).map(function (n) { return n.id; });
+        return '<div class="flow-row-single">' + (NODES.start_overview ? renderNodeBtn('start_overview') : '') + '</div>' +
+          '<div class="flow-connector" aria-hidden="true"></div>' +
+          '<div class="flow-paths-box">' +
+            '<div class="flow-path-col ' + (isFZ ? 'active-col' : '') + '"><div class="flow-col-head"><span>' + data.fromZeroLabel + '</span><span class="req-badge ' + (isFZ ? 'is-required' : 'is-optional') + '">' + (isFZ ? 'المسار النشط' : 'مسار غير نشط') + '</span></div>' +
+              fzIds.map(renderNodeBtn).join('') + '</div>' +
+            '<div class="flow-path-col ' + (!isFZ ? 'active-col' : '') + '"><div class="flow-col-head"><span>' + data.fastTrackLabel + '</span><span class="req-badge ' + (!isFZ ? 'is-required' : 'is-optional') + '">' + (!isFZ ? 'المسار النشط' : 'مسار غير نشط') + '</span></div>' +
+              ftIds.map(renderNodeBtn).join('') + '</div>' +
+          '</div>' +
+          '<div class="flow-connector" aria-hidden="true"></div>' +
+          '<div class="flow-skills-grid"><div class="flow-col-head"><span>الخطوات الأساسية</span><span class="req-badge is-required">أساسي</span></div><div class="flow-skills-inner">' +
+            sharedMid.map(renderNodeBtn).join('') +
+          '</div></div>' +
+          (optIds.length ? '<div class="flow-connector" aria-hidden="true"></div><div class="flow-skills-grid"><div class="flow-col-head"><span>بدائل وخيارات إضافية</span><span class="req-badge is-optional">اختياري / بديل</span></div><div class="flow-skills-inner">' + optIds.map(renderNodeBtn).join('') + '</div></div>' : '') +
+          '<div class="flow-connector" aria-hidden="true"></div>' +
+          '<div class="flow-row-single">' + (NODES.deadly_mistakes ? renderNodeBtn('deadly_mistakes') : '') + '</div>';
+      }
+
+      function bindNodes(root) {
+        root.querySelectorAll('[data-node-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () { openDrawer(btn.getAttribute('data-node-id'), btn); });
+        });
+      }
+
+      function renderUI() {
+        document.getElementById('path-btn-from-zero').setAttribute('aria-pressed', String(state.path === 'from_zero'));
+        document.getElementById('path-btn-fast-track').setAttribute('aria-pressed', String(state.path === 'fast_track'));
+        document.getElementById('map-active-path-label').textContent = state.path === 'from_zero' ? data.fromZeroLabel : data.fastTrackLabel;
+
+        var p = computeProgress();
+        document.getElementById('progress-pct').textContent = p.pct + '%';
+        document.getElementById('progress-fill').style.width = p.pct + '%';
+        document.getElementById('progress-count').textContent = p.done + ' / ' + p.total + ' خطوة أساسية مكتملة';
+        document.getElementById('progress-bar-aria').setAttribute('aria-valuenow', String(p.pct));
+        document.getElementById('mobile-spine-summary-pct').textContent = p.pct + '%';
+
+        var spineHTML = renderSpineHTML();
+        var dSpine = document.getElementById('desktop-spine-container');
+        var mSpine = document.getElementById('mobile-spine-container');
+        var fMap = document.getElementById('full-map-container');
+        dSpine.innerHTML = spineHTML;
+        mSpine.innerHTML = spineHTML;
+        fMap.innerHTML = renderFullMapHTML();
+        bindNodes(dSpine); bindNodes(mSpine); bindNodes(fMap);
+      }
+
+      function switchTab(name) {
+        ['reader', 'map', 'resources', 'faqs'].forEach(function (t) {
+          document.getElementById('panel-' + t).classList.toggle('hidden', t !== name);
+          document.getElementById('tab-' + t).setAttribute('aria-selected', String(t === name));
+        });
+      }
+
+      document.querySelectorAll('[data-tab]').forEach(function (b) {
+        b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
+      });
+      document.querySelectorAll('[data-jump-tab]').forEach(function (b) {
+        b.addEventListener('click', function () { switchTab(b.getAttribute('data-jump-tab')); window.scrollTo({ top: 0 }); });
+      });
+      document.querySelectorAll('.path-btn').forEach(function (b) {
+        b.addEventListener('click', function () { state.path = b.getAttribute('data-path'); saveProgress(); renderUI(); });
+      });
+      document.getElementById('reset-progress-btn').addEventListener('click', function () {
+        state.statuses = {}; saveProgress(); renderUI();
+        if (activeDrawerNodeId) refreshDrawerStatusUI();
+      });
+
+      // Drawer & Focus Trap
+      var drawerEl = document.getElementById('node-drawer');
+      var overlayEl = document.getElementById('drawer-overlay');
+
+      function getFocusable(c) {
+        return Array.from(c.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      }
+
+      function refreshDrawerStatusUI() {
+        var cur = getNodeStatus(activeDrawerNodeId);
+        document.querySelectorAll('#drawer-status-group .status-choice').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-status-val') === cur));
+        });
+      }
+
+      function openDrawer(nodeId, trigger) {
+        var node = NODES[nodeId];
+        if (!node) return;
+        activeDrawerNodeId = nodeId;
+        lastTriggerEl = trigger || document.activeElement;
+
+        var badge = document.getElementById('drawer-req-badge');
+        badge.textContent = KIND_LABELS[node.kind];
+        badge.className = 'req-badge ' + (node.kind === 'required' ? 'is-required' : (node.kind === 'optional' ? 'is-optional' : 'is-alternative'));
+        document.getElementById('drawer-progress-note').textContent = isCountedInProgress(node)
+          ? 'يُحسب في تقدم المسار النشط' : 'لا يُحسب في نسبة التقدم الحالية';
+        document.getElementById('drawer-title').textContent = node.title;
+        document.getElementById('drawer-prose').innerHTML = node.prose.map(function (p) { return '<p style="margin:0 0 8px;">' + p + '</p>'; }).join('');
+
+        var linksWrap = document.getElementById('drawer-links-wrap');
+        var linksEl = document.getElementById('drawer-links');
+        if (node.links && node.links.length) {
+          linksWrap.classList.remove('hidden');
+          linksEl.innerHTML = node.links.map(function (l) {
+            return '<div class="res-item"><a class="res-title" href="' + l.url + '" target="_blank" rel="noopener noreferrer">' + l.title + ' ↗</a></div>';
+          }).join('');
+        } else {
+          linksWrap.classList.add('hidden');
+        }
+
+        document.getElementById('advisor-reply').classList.add('hidden');
+        refreshDrawerStatusUI();
+        overlayEl.classList.remove('hidden');
+        drawerEl.classList.remove('hidden');
+        document.getElementById('drawer-close-btn').focus();
+      }
+
+      function closeDrawer() {
+        if (!activeDrawerNodeId) return;
+        activeDrawerNodeId = null;
+        overlayEl.classList.add('hidden');
+        drawerEl.classList.add('hidden');
+        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') lastTriggerEl.focus();
+        lastTriggerEl = null;
+      }
+
+      document.getElementById('drawer-close-btn').addEventListener('click', closeDrawer);
+      overlayEl.addEventListener('click', closeDrawer);
+
+      document.querySelectorAll('#drawer-status-group .status-choice').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (!activeDrawerNodeId) return;
+          state.statuses[activeDrawerNodeId] = b.getAttribute('data-status-val');
+          saveProgress(); refreshDrawerStatusUI(); renderUI();
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!activeDrawerNodeId) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
+        if (e.key === 'Tab') {
+          var f = getFocusable(drawerEl);
+          if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !drawerEl.contains(document.activeElement))) {
+            e.preventDefault(); last.focus();
+          } else if (!e.shiftKey && (document.activeElement === last || !drawerEl.contains(document.activeElement))) {
+            e.preventDefault(); first.focus();
+          }
+        }
+      });
+
+      // Live TF Advisor -> https://n8n.tfunions.com/tf-rag
+      var advisorForm = document.getElementById('advisor-form');
+      var advisorInput = document.getElementById('advisor-input');
+      var advisorBtn = document.getElementById('advisor-send-btn');
+      var advisorReply = document.getElementById('advisor-reply');
+
+      advisorForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var q = (advisorInput.value || '').trim();
+        if (!q) return;
+        var nodeTitle = activeDrawerNodeId && NODES[activeDrawerNodeId] ? NODES[activeDrawerNodeId].title : '';
+        advisorBtn.disabled = true;
+        advisorReply.classList.remove('hidden');
+        advisorReply.textContent = 'جاري البحث في قاعدة بيانات TF...';
+        try {
+          var res = await fetch('https://n8n.tfunions.com/tf-rag/api/rag/ask', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query: q, guide_slug: data.slug, step_title: nodeTitle })
+          });
+          var json = await res.json();
+          advisorReply.textContent = json.answer || json.response || json.text || 'تم استلام الرد.';
+        } catch (err) {
+          advisorReply.textContent = 'تعذر الاتصال بمساعد TF حالياً — جرّب مرة تانية.';
+        } finally {
+          advisorBtn.disabled = false;
+        }
+      });
+
+      loadProgress();
+      renderUI();
+    })();
+  </script>
+</V3Layout>
