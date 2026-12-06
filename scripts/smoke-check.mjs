@@ -9,7 +9,7 @@ const PORTALS = [
   { dir: '05-web-portals/foundation-portal', isPublic: true, hasAr: true },
   { dir: '05-web-portals/news-portal', isPublic: true, hasAr: true },
   { dir: '05-web-portals/verify-portal', isPublic: true, hasAr: false },
-  { dir: '05-web-portals/docs-portal', isPublic: true, hasAr: false },
+  { dir: '05-web-portals/forms-portal', isPublic: false, hasAr: false },
   { dir: '05-web-portals/connect-portal', isPublic: true, hasAr: false },
   { dir: '05-web-portals/guides-portal', isPublic: true, hasAr: false },
   { dir: '05-web-portals/dashboard-portal', isPublic: false, hasAr: false },

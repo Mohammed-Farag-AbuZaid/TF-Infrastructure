@@ -9,7 +9,8 @@ const PORTALS = [
   { dir: '05-web-portals/guides-portal', portal: 'guides', portalLabel: 'TF Guides', origin: 'https://guides.tfunions.com' },
   { dir: '05-web-portals/connect-portal', portal: 'connect', portalLabel: 'TF Connect', origin: 'https://connect.tfunions.com' },
   { dir: '05-web-portals/verify-portal', portal: 'verify', portalLabel: 'TF Verify', origin: 'https://verify.tfunions.com' },
-  { dir: '05-web-portals/docs-portal', portal: 'docs', portalLabel: 'TF Docs', origin: 'https://docs.tfunions.com' },
+  { dir: '05-web-portals/forms-portal', portal: 'forms', portalLabel: 'TF Forms', origin: 'https://forms.tfunions.com' },
+  { dir: '03-sso-auth-hub/web-portal', portal: 'auth', portalLabel: 'TF Passport', origin: 'https://auth.tfunions.com' },
 ];
 
 const ENTITY_MAP = {
@@ -101,6 +102,21 @@ function routeFromRel(rel) {
 const CUSTOM_PAGE_LABELS = {
   home: 'Foundation Home (EN)',
   home_ar: 'Foundation Home (AR)',
+  about: 'About (EN)',
+  about_ar: 'About (AR)',
+  team: 'Team (EN)',
+  team_ar: 'Team (AR)',
+  ledger: 'Open Ledger (EN)',
+  ledger_ar: 'Open Ledger (AR)',
+  volunteer: 'Volunteer (EN)',
+  volunteer_ar: 'Volunteer (AR)',
+  verify: 'Verify Certificate (EN)',
+  verify_ar: 'Verify Certificate (AR)',
+  forms_hub: 'Forms Hub',
+  forms_vol: 'Volunteering Form (EN)',
+  forms_vol_ar: 'Volunteering Form (AR)',
+  auth: 'Passport Sign-In (EN)',
+  auth_ar: 'Passport Sign-In (AR)',
   footer: 'Global Ecosystem Footer',
   news_footer: 'TF News Footer (EN)',
   news_footer_ar: 'TF News Footer (AR)',
@@ -116,7 +132,7 @@ for (const cfg of PORTALS) {
     // Only scan outside inline <script> blocks so JS template strings aren't mistakenly matched
     const cleanedHtml = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     const titleMatch = cleanedHtml.match(/<title>([\s\S]*?)<\/title>/i);
-    const rawTitle = titleMatch ? decodeHtml(titleMatch[1]).replace(/\s*[—-]\s*(TF Unions|TF News|TF Guides|TF Connect|TF Docs)\s*$/i, '').trim() : file.rel;
+    const rawTitle = titleMatch ? decodeHtml(titleMatch[1]).replace(/\s*[—-]\s*(TF Unions|TF News|TF Guides|TF Connect|TF Verify|TF Forms|TF Passport|TF Docs)\s*$/i, '').trim() : file.rel;
     const route = routeFromRel(file.rel);
     const pageUrl = cfg.origin + (route === '/' ? '/' : route);
     const isRtl = /<html[^>]*\bdir=["']rtl["']/i.test(cleanedHtml) || file.rel.startsWith('ar/');
@@ -134,8 +150,8 @@ for (const cfg of PORTALS) {
 
       let defText = '';
       if (tag === 'input' || tag === 'textarea') {
-        const ph = attrs.match(/\bplaceholder=["']([^"']*)["']/i);
-        defText = ph ? decodeHtml(ph[1]).trim() : '';
+        const ph = attrs.match(/\bplaceholder=(?:"([^"]*)"|'([^']*)')/i);
+        defText = ph ? decodeHtml(ph[1] ?? ph[2] ?? '').trim() : '';
       } else {
         const endIdx = findClosingIndex(cleanedHtml, tagRe.lastIndex, tag);
         if (endIdx > tagRe.lastIndex) {
@@ -169,6 +185,38 @@ for (const cfg of PORTALS) {
           def: defText,
         });
       }
+
+      if (!pageKey.endsWith('_ar')) {
+        const i18nArMatch = attrs.match(/\bdata-i18n-ar=(?:"([^"]*)"|'([^']*)')/i);
+        const i18nPhArMatch = attrs.match(/\bdata-i18n-ph-ar=(?:"([^"]*)"|'([^']*)')/i);
+        const arRaw = (i18nPhArMatch && (i18nPhArMatch[1] ?? i18nPhArMatch[2])) || (i18nArMatch && (i18nArMatch[1] ?? i18nArMatch[2])) || '';
+        const arDef = decodeHtml(arRaw).trim();
+        if (arDef) {
+          const arPageKey = `${pageKey}_ar`;
+          if (!pagesMap.has(arPageKey)) {
+            pagesMap.set(arPageKey, {
+              portal: cfg.portal,
+              portalLabel: cfg.portalLabel,
+              pageKey: arPageKey,
+              label: CUSTOM_PAGE_LABELS[arPageKey] || `${rawTitle || pageKey} (AR)`,
+              url: pageUrl,
+              rtl: true,
+              fields: [],
+              _seen: new Set(),
+            });
+          }
+          const arEntry = pagesMap.get(arPageKey);
+          if (!arEntry._seen.has(fieldKey)) {
+            arEntry._seen.add(fieldKey);
+            arEntry.fields.push({
+              key: fieldKey,
+              label: toFieldLabel(fieldKey),
+              kind: inferKind(tag, fieldKey),
+              def: arDef,
+            });
+          }
+        }
+      }
     }
   }
 }
@@ -177,7 +225,6 @@ const EXTRA_FIELDS = {
   ledger: [{ key: 'empty_state', label: 'Empty State Message', kind: 'p', def: 'No verified financial entries recorded yet.' }],
   connect: [{ key: 'empty_state', label: 'Empty State Message', kind: 'p', def: 'No chapters published yet. Add chapters from TF Dashboard.' }],
   guides: [{ key: 'empty_state', label: 'Empty State Message', kind: 'p', def: 'No study guides published yet. Add guides from TF Dashboard.' }],
-  ideas: [{ key: 'empty_state', label: 'Empty State Message', kind: 'p', def: 'No proposals submitted yet.' }],
 };
 
 for (const [pk, extras] of Object.entries(EXTRA_FIELDS)) {

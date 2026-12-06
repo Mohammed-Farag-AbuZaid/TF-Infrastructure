@@ -7,38 +7,36 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <section class="mt-2 sm:mt-4" aria-label="Introduction">
       <div class="fellows-hero-grid">
         <div>
-          <h1 data-tf-copy="home.headline" class="fellows-serif fellows-h1">
-            We back Egyptian students like <em>you.</em>
+          <h1 class="fellows-serif fellows-h1">
+            <span data-tf-copy="home.headline_prefix">We back Egyptian students like </span><em data-tf-copy="home.headline_em">you.</em>
           </h1>
 
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 sm:mt-8">
             <a
-              data-tf-copy="home.cta_secondary"
               href="https://guides.tfunions.com/"
               class="fellows-cta"
             >
-              <span>Explore 158 Field Guides</span>
+              <span data-tf-copy="home.cta_secondary">Explore 158 Field Guides</span>
             </a>
             <a
-              data-tf-copy="home.cta_primary"
               href="https://news.tfunions.com/"
               class="fellows-link"
             >
-              <span>Browse Scholarships &amp; Deadlines →</span>
+              <span data-tf-copy="home.cta_primary">Browse Scholarships &amp; Deadlines →</span>
             </a>
           </div>
         </div>
 
         <div class="fellows-hero-aside">
-          <h2 class="fellows-serif text-[18px] font-bold text-tf-ink m-0">
+          <h2 data-tf-copy="home.why_heading" class="fellows-serif text-[18px] font-bold text-tf-ink m-0">
             Why TF Unions?
           </h2>
 
           <ul class="fellows-bullets">
-            <li>Verified scholarships &amp; 283 competitions tracked with honest Egyptian eligibility</li>
-            <li>158 student-written field guides for ISEF, Olympiads, Digital SAT, and IELTS</li>
-            <li>Free peer study chapters running across all 27 Egyptian governorates</li>
-            <li>100% free, ad-free, and built by Egyptian students for every school track</li>
+            <li data-tf-copy="home.why_bullet_0">Verified scholarships &amp; 283 competitions tracked with honest Egyptian eligibility</li>
+            <li data-tf-copy="home.why_bullet_1">158 student-written field guides for ISEF, Olympiads, Digital SAT, and IELTS</li>
+            <li data-tf-copy="home.why_bullet_2">Free peer study chapters running across all 27 Egyptian governorates</li>
+            <li data-tf-copy="home.why_bullet_3">100% free, ad-free, and built by Egyptian students for every school track</li>
           </ul>
         </div>
       </div>
@@ -46,7 +44,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <!-- 2. What's inside TF Unions: 6 Self-Explanatory Platform Cards -->
     <section class="mt-14" aria-label="What is inside TF Unions">
-      <h2 class="fellows-serif fellows-section-title">What’s inside TF Unions</h2>
+      <h2 data-tf-copy="home.inside_heading" class="fellows-serif fellows-section-title">What’s inside TF Unions</h2>
 
       <div class="fellows-grid">
         <a href="https://news.tfunions.com/" class="fellows-card">
@@ -58,7 +56,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               Verified scholarships, university admissions, and 283 competitions &amp; activities with clear Egyptian eligibility.
             </p>
           </div>
-          <span class="text-[13.5px] font-semibold text-tf-brand">news.tfunions.com →</span>
+          <span data-tf-copy="home.dest_0_cta" class="text-[13.5px] font-semibold text-tf-brand">news.tfunions.com →</span>
         </a>
 
         <a href="https://guides.tfunions.com/" class="fellows-card">
@@ -70,7 +68,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               158 free student-written step-by-step guides for ISEF, Olympiads, Digital SAT, and IELTS.
             </p>
           </div>
-          <span class="text-[13.5px] font-semibold text-tf-brand">guides.tfunions.com →</span>
+          <span data-tf-copy="home.dest_1_cta" class="text-[13.5px] font-semibold text-tf-brand">guides.tfunions.com →</span>
         </a>
 
         <a href="https://connect.tfunions.com/" class="fellows-card">
@@ -82,31 +80,31 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               Local student chapters and peer study circles across all 27 Egyptian governorates.
             </p>
           </div>
-          <span class="text-[13.5px] font-semibold text-tf-brand">connect.tfunions.com →</span>
+          <span data-tf-copy="home.dest_2_cta" class="text-[13.5px] font-semibold text-tf-brand">connect.tfunions.com →</span>
         </a>
 
         <a href="https://guides.tfunions.com/ask" class="fellows-card">
           <div>
-            <h3 class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
+            <h3 data-tf-copy="home.dest_3_title" class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
               Zain AI
             </h3>
-            <p class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
+            <p data-tf-copy="home.dest_3_desc" class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
               Our bilingual AI study assistant for instant answers on exams, research fairs, and scholarships.
             </p>
           </div>
-          <span class="text-[13.5px] font-semibold text-tf-brand">guides.tfunions.com/ask →</span>
+          <span data-tf-copy="home.dest_3_cta" class="text-[13.5px] font-semibold text-tf-brand">guides.tfunions.com/ask →</span>
         </a>
 
         <a href="/transparency" class="fellows-card">
           <div>
-            <h3 class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
+            <h3 data-tf-copy="home.dest_4_title" class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
               Open Ledger
             </h3>
-            <p class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
+            <p data-tf-copy="home.dest_4_desc" class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
               Our public non-profit financial log where every receipt and expense is published openly.
             </p>
           </div>
-          <span class="text-[13.5px] font-semibold text-tf-brand">View public ledger →</span>
+          <span data-tf-copy="home.dest_4_cta" class="text-[13.5px] font-semibold text-tf-brand">View public ledger →</span>
         </a>
 
         <a
@@ -116,31 +114,31 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           class="fellows-card"
         >
           <div>
-            <h3 class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
+            <h3 data-tf-copy="home.dest_5_title" class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
               Student Community
             </h3>
-            <p class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
+            <p data-tf-copy="home.dest_5_desc" class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
               Join our official WhatsApp community for daily scholarship alerts, study groups, and peer Q&amp;A.
             </p>
           </div>
-          <span class="text-[13.5px] font-semibold text-tf-brand">Join WhatsApp Community →</span>
+          <span data-tf-copy="home.dest_5_cta" class="text-[13.5px] font-semibold text-tf-brand">Join WhatsApp Community →</span>
         </a>
       </div>
     </section>
 
     <!-- 3. FAQ: Exclusive Click Accordion (Beest Pattern) -->
     <section class="mt-14" aria-label="FAQ">
-      <h2 class="fellows-serif fellows-section-title">FAQ</h2>
+      <h2 data-tf-copy="home.faq_heading" class="fellows-serif fellows-section-title">FAQ</h2>
 
       <div class="fellows-faq-list">
         <div class="fellows-faq" data-faq-item data-open="false">
           <button type="button" class="fellows-faq-trigger" aria-expanded="false">
-            <span>What is TF Unions?</span>
+            <span data-tf-copy="home.faq_0_q">What is TF Unions?</span>
             <span class="fellows-faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="fellows-faq-collapse">
             <div class="fellows-faq-inner">
-              <div class="fellows-faq-body">
+              <div data-tf-copy="home.faq_0_a" class="fellows-faq-body">
                 TF Unions (اتحاد طلاب مصر) is an independent, student-run non-profit academic union helping pre-university and university students across Egypt access verified scholarships, research fairs, Olympiads, and structured preparation roadmaps without ads or fees.
               </div>
             </div>
@@ -149,12 +147,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <div class="fellows-faq" data-faq-item data-open="false">
           <button type="button" class="fellows-faq-trigger" aria-expanded="false">
-            <span>Who can join? (Thanaweya Amma, STEM, IGCSE, American, Al-Azhar)</span>
+            <span data-tf-copy="home.faq_1_q">Who can join? (Thanaweya Amma, STEM, IGCSE, American, Al-Azhar)</span>
             <span class="fellows-faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="fellows-faq-collapse">
             <div class="fellows-faq-inner">
-              <div class="fellows-faq-body">
+              <div data-tf-copy="home.faq_1_a" class="fellows-faq-body">
                 Every Egyptian student across Thanaweya Amma, STEM schools, IGCSE, American Diploma, Al-Azhar, Nile Schools, prep, and university programs can browse every guide, join governorate study circles, and apply to volunteer teams freely.
               </div>
             </div>
@@ -163,15 +161,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <div class="fellows-faq" data-faq-item data-open="false">
           <button type="button" class="fellows-faq-trigger" aria-expanded="false">
-            <span>How do I access the 158 guides and 283 activities?</span>
+            <span data-tf-copy="home.faq_2_q">How do I access the 158 guides and 283 activities?</span>
             <span class="fellows-faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="fellows-faq-collapse">
             <div class="fellows-faq-inner">
               <div class="fellows-faq-body">
-                Browse step-by-step manuals anytime at{' '}
+                <span data-tf-copy="home.faq_2_a_prefix">Browse step-by-step manuals anytime at</span>{' '}
                 <a href="https://guides.tfunions.com/" class="underline text-tf-brand font-semibold">guides.tfunions.com</a>
-                {' '}or filter the 283 competitions and extracurricular activities by deadline and track at{' '}
+                {' '}<span data-tf-copy="home.faq_2_a_mid">or filter the 283 competitions and extracurricular activities by deadline and track at</span>{' '}
                 <a href="https://news.tfunions.com/" class="underline text-tf-brand font-semibold">news.tfunions.com</a>.
               </div>
             </div>
@@ -180,14 +178,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <div class="fellows-faq" data-faq-item data-open="false">
           <button type="button" class="fellows-faq-trigger" aria-expanded="false">
-            <span>Is it really 100% free and financially open?</span>
+            <span data-tf-copy="home.faq_3_q">Is it really 100% free and financially open?</span>
             <span class="fellows-faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="fellows-faq-collapse">
             <div class="fellows-faq-inner">
               <div class="fellows-faq-body">
-                Yes. All platforms run ad-free with zero paid walls, and every EGP receipt or infrastructure expense is logged publicly in the{' '}
-                <a href="/transparency" class="underline text-tf-brand font-semibold">Open Financial Ledger</a>.
+                <span data-tf-copy="home.faq_3_a_prefix">Yes. All platforms run ad-free with zero paid walls, and every EGP receipt or infrastructure expense is logged publicly in the</span>{' '}
+                <a href="/transparency" data-tf-copy="home.faq_3_a_link" class="underline text-tf-brand font-semibold">Open Financial Ledger</a>.
               </div>
             </div>
           </div>
@@ -195,13 +193,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <div class="fellows-faq" data-faq-item data-open="false" id="faq-ask-zain">
           <button type="button" class="fellows-faq-trigger" aria-expanded="false">
-            <span>How do I ask Zain AI a question?</span>
+            <span data-tf-copy="home.faq_4_q">How do I ask Zain AI a question?</span>
             <span class="fellows-faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="fellows-faq-collapse">
             <div class="fellows-faq-inner">
               <div class="fellows-faq-body">
-                <p class="mt-0 mb-3">
+                <p data-tf-copy="home.faq_4_a" class="mt-0 mb-3">
                   Zain AI searches 118K+ verified chunks across our 158 guides and Egyptian student policies. Type your question below to open Zain directly:
                 </p>
                 <form
@@ -215,11 +213,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     type="text"
                     name="q"
                     required
+                    data-tf-copy="home.zain_placeholder"
                     placeholder="Ask Zain — IELTS Egypt 2026, ISEF forms, Digital SAT..."
                     class="flex-1 min-w-0 h-11 px-3 bg-tf-canvas border border-tf-border-strong rounded-[2px] text-[14.5px] text-tf-ink placeholder:text-tf-muted"
                   />
                   <button type="submit" class="fellows-cta shrink-0">
-                    <span>Ask Zain →</span>
+                    <span data-tf-copy="home.zain_btn">Ask Zain →</span>
                   </button>
                 </form>
               </div>

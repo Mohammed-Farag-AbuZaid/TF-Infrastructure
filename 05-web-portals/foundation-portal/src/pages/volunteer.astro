@@ -202,11 +202,12 @@ const orgTeams = [
             <div class="vol-notice-bar" role="status">
               <span class="inline-flex items-center gap-2 font-bold text-tf-ink">
                 <span class="vol-notice-dot" aria-hidden="true"></span>
-                <span data-i18n-en="Season 2 Closed" data-i18n-ar="الموسم الثاني مغلق">Season 2 Closed</span>
+                <span data-tf-copy="volunteer.notice_status" data-i18n-en="Season 2 Closed" data-i18n-ar="الموسم الثاني مغلق">Season 2 Closed</span>
               </span>
               <span class="vol-notice-divider" aria-hidden="true"></span>
               <span
                 class="font-medium text-tf-muted"
+                data-tf-copy="volunteer.notice_detail"
                 data-i18n-en="Season 3 Early Consideration Open"
                 data-i18n-ar="التقديم المبكر للموسم الثالث متاح"
               >
@@ -216,11 +217,12 @@ const orgTeams = [
           </div>
 
           <h1 class="fellows-serif fellows-h1">
-            <span data-i18n-en="Volunteer with TF " data-i18n-ar="تطوّع مع اتحاد ">Volunteer with TF </span>
-            <em data-i18n-en="Unions." data-i18n-ar="TF Unions.">Unions.</em>
+            <span data-tf-copy="volunteer.headline_prefix" data-i18n-en="Volunteer with TF " data-i18n-ar="تطوّع مع اتحاد ">Volunteer with TF </span>
+            <em data-tf-copy="volunteer.headline_em" data-i18n-en="Unions." data-i18n-ar="TF Unions.">Unions.</em>
           </h1>
 
           <p
+            data-tf-copy="volunteer.subtitle"
             data-i18n-en="Our volunteer program is currently not available for Season 2. However, if you want higher priority when recruitment opens, you can submit your application now for early consideration for Season 3."
             data-i18n-ar="برنامج التطوّع غير متاح حالياً للموسم الثاني. لكن إذا كنت ترغب في الحصول على أولوية أعلى عند فتح باب الانضمام، يمكنك التقديم الآن للدراسة المبكرة ضمن الموسم الثالث."
             class="text-[16px] leading-[1.72] text-tf-muted mt-4 max-w-[58ch] mb-0"
@@ -235,10 +237,10 @@ const orgTeams = [
               rel="noopener noreferrer"
               class="fellows-cta"
             >
-              <span data-i18n-en="Apply for Season 3 Early Priority ↗" data-i18n-ar="قدّم لأولوية الموسم الثالث ↗">Apply for Season 3 Early Priority ↗</span>
+              <span data-tf-copy="volunteer.cta_primary" data-i18n-en="Apply for Season 3 Early Priority ↗" data-i18n-ar="قدّم لأولوية الموسم الثالث ↗">Apply for Season 3 Early Priority ↗</span>
             </a>
             <a href="https://verify.tfunions.com/" class="fellows-link">
-              <span data-i18n-en="Verify credentials →" data-i18n-ar="التحقق من الشهادات ←">Verify credentials →</span>
+              <span data-tf-copy="volunteer.cta_verify" data-i18n-en="Verify credentials →" data-i18n-ar="التحقق من الشهادات ←">Verify credentials →</span>
             </a>
           </div>
         </div>
@@ -246,6 +248,7 @@ const orgTeams = [
         <div class="fellows-hero-aside">
           <div class="rounded-[8px] bg-tf-surface border border-tf-border p-5 sm:p-6">
             <h2
+              data-tf-copy="volunteer.aside_heading"
               data-i18n-en="How Season 3 Early Priority Works"
               data-i18n-ar="كيف تعمل الأولوية المبكرة للموسم الثالث"
               class="fellows-serif text-[18px] font-extrabold text-tf-ink mt-0 mb-4"
@@ -262,9 +265,9 @@ const orgTeams = [
                   </svg>
                 </span>
                 <div>
-                  <div data-i18n-en="Submit Early" data-i18n-ar="قدّم مبكراً" class="text-[14px] font-bold text-tf-ink">Submit Early</div>
+                  <div data-tf-copy="volunteer.step_0_title" data-i18n-en="Submit Early" data-i18n-ar="قدّم مبكراً" class="text-[14px] font-bold text-tf-ink">Submit Early</div>
                   <p class="text-[13px] leading-[1.55] text-tf-muted m-0">
-                    <span data-i18n-en="Choose a Field Tutor track or an Operational Team at " data-i18n-ar="اختر مسار محاضر مجال أو فريقاً تنظيمياً عبر ">
+                    <span data-tf-copy="volunteer.step_0_body" data-i18n-en="Choose a Field Tutor track or an Operational Team at " data-i18n-ar="اختر مسار محاضر مجال أو فريقاً تنظيمياً عبر ">
                       Choose a Field Tutor track or an Operational Team at{' '}
                     </span>
                     <a href="https://forms.tfunions.com/volunteering" target="_blank" rel="noopener noreferrer" class="text-tf-brand font-semibold hover:underline">
@@ -281,8 +284,9 @@ const orgTeams = [
                   </svg>
                 </span>
                 <div>
-                  <div data-i18n-en="Priority Review" data-i18n-ar="أولوية المراجعة" class="text-[14px] font-bold text-tf-ink">Priority Review</div>
+                  <div data-tf-copy="volunteer.step_1_title" data-i18n-en="Priority Review" data-i18n-ar="أولوية المراجعة" class="text-[14px] font-bold text-tf-ink">Priority Review</div>
                   <p
+                    data-tf-copy="volunteer.step_1_body"
                     data-i18n-en="Early consideration entries are screened first before public Season 3 onboarding opens."
                     data-i18n-ar="تُراجع طلبات التقديم المبكر أولاً قبل فتح باب التقديم العام للموسم الثالث."
                     class="text-[13px] leading-[1.55] text-tf-muted m-0"
@@ -300,8 +304,9 @@ const orgTeams = [
                   </svg>
                 </span>
                 <div>
-                  <div data-i18n-en="Verified Credential" data-i18n-ar="شهادة موثّقة" class="text-[14px] font-bold text-tf-ink">Verified Credential</div>
+                  <div data-tf-copy="volunteer.step_2_title" data-i18n-en="Verified Credential" data-i18n-ar="شهادة موثّقة" class="text-[14px] font-bold text-tf-ink">Verified Credential</div>
                   <p
+                    data-tf-copy="volunteer.step_2_body"
                     data-i18n-en="Accepted contributors receive a verifiable TF Unions credential on verify.tfunions.com."
                     data-i18n-ar="يحصل المتطوعون المقبولون على شهادة موثّقة يمكن التحقق منها عبر verify.tfunions.com."
                     class="text-[13px] leading-[1.55] text-tf-muted m-0"
@@ -321,14 +326,15 @@ const orgTeams = [
   <section id="tutors" class="vol-band-tinted py-14 sm:py-16 scroll-mt-24" aria-label="Field Tutors for Guidance and Guides">
     <div class="fellows-wrap">
       <div class="text-center max-w-[68ch] mx-auto mb-10">
-        <span data-i18n-en="Guidance & Guides · Season 3" data-i18n-ar="الإرشاد والأدلة · الموسم الثالث" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+        <span data-tf-copy="volunteer.tutors_eyebrow" data-i18n-en="Guidance & Guides · Season 3" data-i18n-ar="الإرشاد والأدلة · الموسم الثالث" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
           Guidance &amp; Guides · Season 3
         </span>
-        <h2 data-i18n-en="Field Tutors" data-i18n-ar="مُحاضرو المجالات العلمية" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+        <h2 data-tf-copy="volunteer.tutors_heading" data-i18n-en="Field Tutors" data-i18n-ar="مُحاضرو المجالات العلمية" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
           Field Tutors
         </h2>
         <div class="vol-accent-rule" aria-hidden="true"></div>
         <p
+          data-tf-copy="volunteer.tutors_sub"
           data-i18n-en="For Season 3, we are looking for tutors across eight core fields to produce visual content for TF Guides. Each tutor explains the fundamentals of their field, then provides full guidance: how to study, where to begin, the future of the field, and the best sources to trust."
           data-i18n-ar="نبحث للموسم الثالث عن مُحاضرين في ثمانية مجالات رئيسية لإنتاج محتوى مرئي ضمن أدلة TF Guides. يشرح كل مُحاضر أساسيات مجاله، ثم يقدّم إرشاداً متكاملاً: كيف تدرس، ومن أين تبدأ، وما مستقبل هذا المجال، وأفضل المصادر الموثوقة."
           class="text-[15.5px] leading-[1.7] text-tf-muted mt-4 mb-0"
@@ -338,10 +344,11 @@ const orgTeams = [
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {tutorFields.map((field) => (
+        {tutorFields.map((field, idx) => (
           <article class="vol-card">
             <div>
               <h3
+                data-tf-copy={`volunteer.tutor_${idx}_title`}
                 data-i18n-en={field.nameEn}
                 data-i18n-ar={field.nameAr}
                 class="fellows-serif text-[20px] font-extrabold text-tf-ink m-0 leading-snug"
@@ -349,6 +356,7 @@ const orgTeams = [
                 {field.nameEn}
               </h3>
               <p
+                data-tf-copy={`volunteer.tutor_${idx}_desc`}
                 data-i18n-en={field.descEn}
                 data-i18n-ar={field.descAr}
                 class="text-[14.5px] leading-[1.66] text-tf-muted mt-2.5 mb-0"
@@ -363,7 +371,7 @@ const orgTeams = [
                 rel="noopener noreferrer"
                 class="text-[13.5px] font-semibold text-tf-brand hover:underline"
               >
-                <span data-i18n-en={`Apply for ${field.nameEn} Tutor ↗`} data-i18n-ar={`قدّم كمُحاضر في ${field.nameAr} ↗`}>
+                <span data-tf-copy={`volunteer.tutor_${idx}_cta`} data-i18n-en={`Apply for ${field.nameEn} Tutor ↗`} data-i18n-ar={`قدّم كمُحاضر في ${field.nameAr} ↗`}>
                   Apply for {field.nameEn} Tutor ↗
                 </span>
               </a>
@@ -377,6 +385,7 @@ const orgTeams = [
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="max-w-[66ch]">
             <h3
+              data-tf-copy="volunteer.criteria_heading"
               data-i18n-en="How Tutors Are Selected"
               data-i18n-ar="معايير اختيار مُحاضري المجالات"
               class="fellows-serif text-[20px] font-extrabold text-tf-ink m-0"
@@ -384,6 +393,7 @@ const orgTeams = [
               How Tutors Are Selected
             </h3>
             <p
+              data-tf-copy="volunteer.criteria_body"
               data-i18n-en="Because each field tutor shapes how thousands of students approach a discipline, selection is based on distinct, proven academic characteristics — not general interest alone."
               data-i18n-ar="لأن مُحاضر كل مجال يوجّه آلاف الطلاب نحو بداية صحيحة، يتم الاختيار بناءً على تميّز علمي واضح ومُثبت في المجال نفسه، وليس بمجرد الرغبة العامة."
               class="text-[14.5px] leading-[1.68] text-tf-muted mt-2 mb-0"
@@ -392,9 +402,9 @@ const orgTeams = [
             </p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
-            <span class="vol-pill" data-i18n-en="Published Research Paper" data-i18n-ar="نشر ورقة بحثية في المجال">Published Research Paper</span>
-            <span class="vol-pill" data-i18n-en="High International Rank" data-i18n-ar="ترتيب دولي متقدّم">High International Rank</span>
-            <span class="vol-pill" data-i18n-en="Visual Teaching Ability" data-i18n-ar="قدرة على الشرح المرئي">Visual Teaching Ability</span>
+            <span class="vol-pill" data-tf-copy="volunteer.criteria_pill_0" data-i18n-en="Published Research Paper" data-i18n-ar="نشر ورقة بحثية في المجال">Published Research Paper</span>
+            <span class="vol-pill" data-tf-copy="volunteer.criteria_pill_1" data-i18n-en="High International Rank" data-i18n-ar="ترتيب دولي متقدّم">High International Rank</span>
+            <span class="vol-pill" data-tf-copy="volunteer.criteria_pill_2" data-i18n-en="Visual Teaching Ability" data-i18n-ar="قدرة على الشرح المرئي">Visual Teaching Ability</span>
           </div>
         </div>
       </div>
@@ -405,14 +415,15 @@ const orgTeams = [
   <section id="teams" class="py-14 sm:py-16 scroll-mt-24" aria-label="Operational Teams">
     <div class="fellows-wrap">
       <div class="text-center max-w-[66ch] mx-auto mb-10">
-        <span data-i18n-en="Organization Teams · Season 3" data-i18n-ar="الفرق التنظيمية · الموسم الثالث" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+        <span data-tf-copy="volunteer.teams_eyebrow" data-i18n-en="Organization Teams · Season 3" data-i18n-ar="الفرق التنظيمية · الموسم الثالث" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
           Organization Teams · Season 3
         </span>
-        <h2 data-i18n-en="Operational & Creative Teams" data-i18n-ar="الفرق التنظيمية والإبداعية" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+        <h2 data-tf-copy="volunteer.teams_heading" data-i18n-en="Operational & Creative Teams" data-i18n-ar="الفرق التنظيمية والإبداعية" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
           Operational &amp; Creative Teams
         </h2>
         <div class="vol-accent-rule" aria-hidden="true"></div>
         <p
+          data-tf-copy="volunteer.teams_sub"
           data-i18n-en="Alongside the Guidance & Guides tutors, our core operational teams keep TF Unions running cleanly. Apply early to receive priority consideration when Season 3 opens."
           data-i18n-ar="إلى جانب مُحاضري الإرشاد والأدلة، تدير فرقنا التنظيمية عمل الاتحاد يومياً. يمكنك التقديم المبكر للحصول على أولوية عند انطلاق الموسم الثالث."
           class="text-[15.5px] leading-[1.7] text-tf-muted mt-4 mb-0"
@@ -422,10 +433,11 @@ const orgTeams = [
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {orgTeams.map((team) => (
+        {orgTeams.map((team, idx) => (
           <article class="vol-card">
             <div>
               <h3
+                data-tf-copy={`volunteer.team_${idx}_title`}
                 data-i18n-en={team.nameEn}
                 data-i18n-ar={team.nameAr}
                 class="fellows-serif text-[20px] font-extrabold text-tf-ink m-0 leading-snug"
@@ -433,6 +445,7 @@ const orgTeams = [
                 {team.nameEn}
               </h3>
               <p
+                data-tf-copy={`volunteer.team_${idx}_desc`}
                 data-i18n-en={team.descEn}
                 data-i18n-ar={team.descAr}
                 class="text-[14.5px] leading-[1.66] text-tf-muted mt-2.5 mb-0"
@@ -447,7 +460,7 @@ const orgTeams = [
                 rel="noopener noreferrer"
                 class="text-[13.5px] font-semibold text-tf-brand hover:underline"
               >
-                <span data-i18n-en={`Apply for ${team.key} ↗`} data-i18n-ar={`قدّم في فريق ${team.nameAr} ↗`}>
+                <span data-tf-copy={`volunteer.team_${idx}_cta`} data-i18n-en={`Apply for ${team.key} ↗`} data-i18n-ar={`قدّم في فريق ${team.nameAr} ↗`}>
                   Apply for {team.key} ↗
                 </span>
               </a>
@@ -462,10 +475,11 @@ const orgTeams = [
   <section id="apply" class="vol-band-tinted py-14 sm:py-16 scroll-mt-24" aria-label="Season 3 Early Consideration Form">
     <div class="fellows-wrap">
       <div class="max-w-[780px] mx-auto rounded-[8px] bg-tf-surface border border-tf-border-strong p-7 sm:p-10 text-center">
-        <span data-i18n-en="Season 3 Early Priority" data-i18n-ar="الأولوية المبكرة للموسم الثالث" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+        <span data-tf-copy="volunteer.band4_eyebrow" data-i18n-en="Season 3 Early Priority" data-i18n-ar="الأولوية المبكرة للموسم الثالث" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
           Season 3 Early Priority
         </span>
         <h2
+          data-tf-copy="volunteer.band4_heading"
           data-i18n-en="Ready to apply early for Season 3?"
           data-i18n-ar="مستعد للتقديم المبكر للموسم الثالث؟"
           class="fellows-serif text-[26px] sm:text-[32px] font-extrabold text-tf-ink mt-2 mb-3"
@@ -473,6 +487,7 @@ const orgTeams = [
           Ready to apply early for Season 3?
         </h2>
         <p
+          data-tf-copy="volunteer.band4_sub"
           data-i18n-en="All Season 3 early consideration applications — both for Field Tutors (Guidance & Guides) and Operational Teams (HR, PR, Marketing, Social Media, Content, Tech) — are collected on our dedicated forms portal."
           data-i18n-ar="تُستقبل جميع طلبات الأولوية المبكرة للموسم الثالث — سواء لمُحاضري المجالات أو للفرق التنظيمية (HR, PR, التسويق، التواصل، المحتوى، والتقنية) — عبر بوابة النماذج المخصّصة."
           class="text-[15px] leading-[1.7] text-tf-muted max-w-[58ch] mx-auto mb-6"
@@ -486,7 +501,7 @@ const orgTeams = [
             rel="noopener noreferrer"
             class="fellows-cta"
           >
-            <span data-i18n-en="Open forms.tfunions.com/volunteering ↗" data-i18n-ar="افتح نموذج التقديم ↗">Open forms.tfunions.com/volunteering ↗</span>
+            <span data-tf-copy="volunteer.band4_cta" data-i18n-en="Open forms.tfunions.com/volunteering ↗" data-i18n-ar="افتح نموذج التقديم ↗">Open forms.tfunions.com/volunteering ↗</span>
           </a>
         </div>
       </div>

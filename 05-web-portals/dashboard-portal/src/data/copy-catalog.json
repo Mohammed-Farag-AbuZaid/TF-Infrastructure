@@ -3,27 +3,45 @@
     "portal": "foundation",
     "portalLabel": "TF Unions",
     "pageKey": "about",
-    "label": "About",
+    "label": "About (EN)",
     "url": "https://www.tfunions.com/about",
     "rtl": false,
     "fields": [
       {
-        "key": "eyebrow",
-        "label": "Eyebrow",
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
         "kind": "p",
-        "def": "Institutional dossier"
+        "def": "About TF"
       },
       {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "About TF Unions"
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "Unions."
       },
       {
         "key": "subtitle",
         "label": "Subtitle",
         "kind": "p",
-        "def": "Formerly Altafawwoq Union. An independent, student-governed educational foundation operating across all 27 Egyptian governorates."
+        "def": "TF Unions is an independent non-profit community for standout Egyptian students in science, STEM, research, and academic competitions — built so every member has a clear gate to start, connect, and be proud to belong."
+      },
+      {
+        "key": "cta_journey",
+        "label": "Cta Journey",
+        "kind": "p",
+        "def": "Explore our journey ↓"
+      },
+      {
+        "key": "cta_contact",
+        "label": "Cta Contact",
+        "kind": "p",
+        "def": "Contact Us →"
+      },
+      {
+        "key": "fact_founded_label",
+        "label": "Fact Founded Label",
+        "kind": "p",
+        "def": "Founded"
       },
       {
         "key": "cohort",
@@ -32,58 +50,632 @@
         "def": "July 2025"
       },
       {
+        "key": "fact_founders_label",
+        "label": "Fact Founders Label",
+        "kind": "p",
+        "def": "Founders"
+      },
+      {
         "key": "founders",
         "label": "Founders",
         "kind": "p",
         "def": "Mohammed Farag & Mohammed Abdelghany"
       },
       {
-        "key": "model",
-        "label": "Model",
+        "key": "fact_scope_label",
+        "label": "Fact Scope Label",
         "kind": "p",
-        "def": "Self-hosted Open Student Infrastructure"
+        "def": "Scope"
       },
       {
-        "key": "cta_commitments",
-        "label": "Cta Commitments",
+        "key": "scope",
+        "label": "Scope",
         "kind": "p",
-        "def": "Operating commitments"
+        "def": "Science, STEM, Research & Competitions in Egypt"
       },
       {
-        "key": "cta_team",
-        "label": "Cta Team",
+        "key": "fact_sponsor_label",
+        "label": "Fact Sponsor Label",
         "kind": "p",
-        "def": "Team directory & timeline"
+        "def": "Non-Profit"
       },
       {
-        "key": "cta_charter",
-        "label": "Cta Charter",
+        "key": "sponsor_prefix",
+        "label": "Sponsor Prefix",
         "kind": "p",
-        "def": "Read non-profit charter"
+        "def": "Fiscally sponsored by"
       },
       {
-        "key": "manifesto_title",
-        "label": "Manifesto Title",
+        "key": "mv_eyebrow",
+        "label": "Mv Eyebrow",
+        "kind": "p",
+        "def": "Purpose & Direction"
+      },
+      {
+        "key": "mv_heading",
+        "label": "Mv Heading",
         "kind": "h2",
-        "def": "Answer before they ask"
+        "def": "Mission & Vision"
       },
       {
-        "key": "manifesto_body",
-        "label": "Manifesto Body",
+        "key": "mission_title",
+        "label": "Mission Title",
+        "kind": "h2",
+        "def": "Mission"
+      },
+      {
+        "key": "mission_body",
+        "label": "Mission Body",
         "kind": "p",
-        "def": "Most ambitious high school and university students in Egypt lose critical scholarship deadlines, Olympiad training plans, or research mentors simply because information sits scattered across private chats. TF Unions centralizes admissions intelligence, scientific writing guides, and chapter networks into open, fast, permanent public infrastructure."
+        "def": "To give Egyptian students a unified academic home where they can discover opportunities beyond standard college tracks, rely on shared community-built roadmaps instead of scattered links, and feel proud to belong to a community of peers pushing forward together."
       },
       {
-        "key": "track_note",
-        "label": "Track Note",
+        "key": "vision_title",
+        "label": "Vision Title",
+        "kind": "h2",
+        "def": "Vision"
+      },
+      {
+        "key": "vision_body",
+        "label": "Vision Body",
         "kind": "p",
-        "def": "Open across Thanaweya Amma, STEM, IGCSE, American, and Azhar tracks."
+        "def": "To be the starting gate for every standout student in Egypt — whether their goal is winning an international science medal, earning a scholarship, building an invention, or publishing their first research paper — regardless of school track or governorate."
       },
       {
-        "key": "commitments_link",
-        "label": "Commitments Link",
-        "kind": "link",
-        "def": "Explore operating commitments →"
+        "key": "story_eyebrow",
+        "label": "Story Eyebrow",
+        "kind": "p",
+        "def": "Story · Our Journey"
+      },
+      {
+        "key": "story_heading",
+        "label": "Story Heading",
+        "kind": "h2",
+        "def": "Our Journey"
+      },
+      {
+        "key": "story_sub",
+        "label": "Story Sub",
+        "kind": "p",
+        "def": "From a student peer idea in July 2025 to permanent, open-access infrastructure across all 27 Egyptian governorates."
+      },
+      {
+        "key": "milestone_0_tag",
+        "label": "Milestone 0 Tag",
+        "kind": "p",
+        "def": "July 2025 · Founding"
+      },
+      {
+        "key": "milestone_0_title",
+        "label": "Milestone 0 Title",
+        "kind": "h2",
+        "def": "Altafawwoq Union launches"
+      },
+      {
+        "key": "milestone_0_body",
+        "label": "Milestone 0 Body",
+        "kind": "p",
+        "def": "Mohammed Farag and Mohammed Abdelghany started TF Unions to end scattered chat links and bring serious academic peer mentorship into one reliable home."
+      },
+      {
+        "key": "milestone_1_tag",
+        "label": "Milestone 1 Tag",
+        "kind": "p",
+        "def": "Season 1 · 2025–2026"
+      },
+      {
+        "key": "milestone_1_title",
+        "label": "Milestone 1 Title",
+        "kind": "h2",
+        "def": "Listening to 533,789 student messages"
+      },
+      {
+        "key": "milestone_1_body",
+        "label": "Milestone 1 Body",
+        "kind": "p",
+        "def": "Contributors across Egypt documented real student bottlenecks — turning isolated study advice into structured competition roadmaps and the 2026 Youth Report."
+      },
+      {
+        "key": "milestone_2_tag",
+        "label": "Milestone 2 Tag",
+        "kind": "p",
+        "def": "Season 2 · 2026–2027"
+      },
+      {
+        "key": "milestone_2_title",
+        "label": "Milestone 2 Title",
+        "kind": "h2",
+        "def": "Unified TF Unions Network"
+      },
+      {
+        "key": "milestone_2_body",
+        "label": "Milestone 2 Body",
+        "kind": "p",
+        "def": "Expanded into dedicated free portals: TF News for verified opportunities, 158 TF Guides, Zain AI advisor, TF Connect across 27 governorates, and TF Verify for certificates."
+      },
+      {
+        "key": "milestone_3_tag",
+        "label": "Milestone 3 Tag",
+        "kind": "p",
+        "def": "Today · Open Non-Profit"
+      },
+      {
+        "key": "milestone_3_title",
+        "label": "Milestone 3 Title",
+        "kind": "h2",
+        "def": "Fiscally sponsored by HCB"
+      },
+      {
+        "key": "milestone_3_prefix",
+        "label": "Milestone 3 Prefix",
+        "kind": "p",
+        "def": "Operates transparently as a non-profit organization fiscally sponsored by"
+      },
+      {
+        "key": "milestone_3_suffix",
+        "label": "Milestone 3 Suffix",
+        "kind": "p",
+        "def": "so every resource remains free and permanent for the next generation."
+      },
+      {
+        "key": "problems_eyebrow",
+        "label": "Problems Eyebrow",
+        "kind": "p",
+        "def": "Why We Exist"
+      },
+      {
+        "key": "problems_heading",
+        "label": "Problems Heading",
+        "kind": "h2",
+        "def": "The problem we are trying to solve"
+      },
+      {
+        "key": "problems_sub",
+        "label": "Problems Sub",
+        "kind": "p",
+        "def": "When students feel grateful and proud to be part of TF Unions, it is because we tackle three real barriers that hold back ambitious students across Egypt."
+      },
+      {
+        "key": "problem_0_title",
+        "label": "Problem 0 Title",
+        "kind": "h2",
+        "def": "The &ldquo;Unknown Unknown&rdquo; problem"
+      },
+      {
+        "key": "problem_0_body",
+        "label": "Problem 0 Body",
+        "kind": "p",
+        "def": "A high-achieving student can pass every school exam with top grades and still assume only two traditional college paths exist — because nobody ever showed them international scholarships, olympiads, or scientific research. Reaching students before they even know what to search for is hard, and it is our top priority."
+      },
+      {
+        "key": "problem_1_title",
+        "label": "Problem 1 Title",
+        "kind": "h2",
+        "def": "Resource overload & scattered paths"
+      },
+      {
+        "key": "problem_1_body",
+        "label": "Problem 1 Body",
+        "kind": "p",
+        "def": "Massive Drive folders, conflicting websites, and endless resource lists often make learning harder instead of clearer. Students get lost trying to figure out which competition fits them, how to prepare step by step, and which guide they can actually trust."
+      },
+      {
+        "key": "problem_2_title",
+        "label": "Problem 2 Title",
+        "kind": "h2",
+        "def": "Reinventing the wheel alone"
+      },
+      {
+        "key": "problem_2_body",
+        "label": "Problem 2 Body",
+        "kind": "p",
+        "def": "Every school, club, and student team ends up building the exact same admission guide or utility from scratch in isolation — splitting effort and lowering quality. Instead of starting over each year, we unite contributors to improve one shared work so every cohort moves forward together."
+      },
+      {
+        "key": "contact_eyebrow",
+        "label": "Contact Eyebrow",
+        "kind": "p",
+        "def": "Get in touch"
+      },
+      {
+        "key": "contact_heading",
+        "label": "Contact Heading",
+        "kind": "h2",
+        "def": "Contact Us"
+      },
+      {
+        "key": "contact_email_title",
+        "label": "Contact Email Title",
+        "kind": "h2",
+        "def": "Email the Team"
+      },
+      {
+        "key": "contact_email_desc",
+        "label": "Contact Email Desc",
+        "kind": "p",
+        "def": "Partnerships, questions, school chapters, and press."
+      },
+      {
+        "key": "contact_wa_title",
+        "label": "Contact Wa Title",
+        "kind": "h2",
+        "def": "WhatsApp Student Community"
+      },
+      {
+        "key": "contact_wa_cta",
+        "label": "Contact Wa Cta",
+        "kind": "btn",
+        "def": "Join the official WhatsApp community ↗"
+      },
+      {
+        "key": "contact_wa_desc",
+        "label": "Contact Wa Desc",
+        "kind": "p",
+        "def": "Daily student announcements, peer help, and study groups across Egypt."
+      },
+      {
+        "key": "social_heading",
+        "label": "Social Heading",
+        "kind": "p",
+        "def": "Social channels (coming soon)"
+      },
+      {
+        "key": "direct_card_title",
+        "label": "Direct Card Title",
+        "kind": "h2",
+        "def": "Write to us directly"
+      },
+      {
+        "key": "direct_card_body",
+        "label": "Direct Card Body",
+        "kind": "p",
+        "def": "Have an idea to collaborate, want to bring TF Connect to your school, or have a question? Send us a message anytime."
+      },
+      {
+        "key": "direct_card_cta",
+        "label": "Direct Card Cta",
+        "kind": "p",
+        "def": "Email Team@tfunions.com →"
+      }
+    ]
+  },
+  {
+    "portal": "foundation",
+    "portalLabel": "TF Unions",
+    "pageKey": "about_ar",
+    "label": "About (AR)",
+    "url": "https://www.tfunions.com/about",
+    "rtl": true,
+    "fields": [
+      {
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "عن اتحاد"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "TF Unions."
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "kind": "p",
+        "def": "اتحاد TF Unions مجتمع طلابي مستقل غير هادف للربح للطلاب المتميزين في مصر في العلوم وSTEM والبحث العلمي والمسابقات الأكاديمية — بُني ليكون البوابة الأولى التي يبدأ منها كل طالب وهو فخور بانتمائه."
+      },
+      {
+        "key": "cta_journey",
+        "label": "Cta Journey",
+        "kind": "p",
+        "def": "تعرّف على رحلتنا ↓"
+      },
+      {
+        "key": "cta_contact",
+        "label": "Cta Contact",
+        "kind": "p",
+        "def": "تواصل معنا ←"
+      },
+      {
+        "key": "fact_founded_label",
+        "label": "Fact Founded Label",
+        "kind": "p",
+        "def": "التأسيس"
+      },
+      {
+        "key": "cohort",
+        "label": "Cohort",
+        "kind": "p",
+        "def": "يوليو ٢٠٢٥"
+      },
+      {
+        "key": "fact_founders_label",
+        "label": "Fact Founders Label",
+        "kind": "p",
+        "def": "المؤسّسان"
+      },
+      {
+        "key": "founders",
+        "label": "Founders",
+        "kind": "p",
+        "def": "محمد فرج ومحمد عبد الغني"
+      },
+      {
+        "key": "fact_scope_label",
+        "label": "Fact Scope Label",
+        "kind": "p",
+        "def": "النطاق"
+      },
+      {
+        "key": "scope",
+        "label": "Scope",
+        "kind": "p",
+        "def": "العلوم، STEM، البحث العلمي والمسابقات في مصر"
+      },
+      {
+        "key": "fact_sponsor_label",
+        "label": "Fact Sponsor Label",
+        "kind": "p",
+        "def": "الرعاية المالية"
+      },
+      {
+        "key": "sponsor_prefix",
+        "label": "Sponsor Prefix",
+        "kind": "p",
+        "def": "برعاية مالية من"
+      },
+      {
+        "key": "mv_eyebrow",
+        "label": "Mv Eyebrow",
+        "kind": "p",
+        "def": "الغاية والوجهة"
+      },
+      {
+        "key": "mv_heading",
+        "label": "Mv Heading",
+        "kind": "h2",
+        "def": "الرسالة والرؤية"
+      },
+      {
+        "key": "mission_title",
+        "label": "Mission Title",
+        "kind": "h2",
+        "def": "الرسالة"
+      },
+      {
+        "key": "mission_body",
+        "label": "Mission Body",
+        "kind": "p",
+        "def": "توفير بيت علمي موحّد للطلاب في مصر يفتح أمامهم آفاقاً تتجاوز المسارات التقليدية، ويقدّم أدلة مشتركة عالية الجودة بدلاً من التشتّت، ليعتزّ كل طالب بانتمائه إلى مجتمع يدفع بعضه نحو الإنجاز."
+      },
+      {
+        "key": "vision_title",
+        "label": "Vision Title",
+        "kind": "h2",
+        "def": "الرؤية"
+      },
+      {
+        "key": "vision_body",
+        "label": "Vision Body",
+        "kind": "p",
+        "def": "أن نكون البوابة الأولى لكل طالب متميز في مصر — سواء كان هدفه حصد ميدالية علمية، أو الحصول على منحة دراسية، أو بناء مشروع واختراع، أو نشر ورقة بحثية — أياً كانت مدرسته أو محافظته."
+      },
+      {
+        "key": "story_eyebrow",
+        "label": "Story Eyebrow",
+        "kind": "p",
+        "def": "قصتنا · رحلتنا"
+      },
+      {
+        "key": "story_heading",
+        "label": "Story Heading",
+        "kind": "h2",
+        "def": "قصتنا ورحلتنا"
+      },
+      {
+        "key": "story_sub",
+        "label": "Story Sub",
+        "kind": "p",
+        "def": "من مبادرة طلابية بسيطة في يوليو ٢٠٢٥ إلى بنية تعليمية مجانية مفتوحة في جميع محافظات مصر الـ ٢٧."
+      },
+      {
+        "key": "milestone_0_tag",
+        "label": "Milestone 0 Tag",
+        "kind": "p",
+        "def": "يوليو ٢٠٢٥ · التأسيس"
+      },
+      {
+        "key": "milestone_0_title",
+        "label": "Milestone 0 Title",
+        "kind": "h2",
+        "def": "انطلاق اتحاد التفوّق"
+      },
+      {
+        "key": "milestone_0_body",
+        "label": "Milestone 0 Body",
+        "kind": "p",
+        "def": "أطلق محمد فرج ومحمد عبد الغني المبادرة لإنهاء فوضى الروابط المتناثرة وجمع الإرشاد الأكاديمي الجاد في مكان واحد موثوق."
+      },
+      {
+        "key": "milestone_1_tag",
+        "label": "Milestone 1 Tag",
+        "kind": "p",
+        "def": "الموسم الأول · ٢٠٢٥–٢٠٢٦"
+      },
+      {
+        "key": "milestone_1_title",
+        "label": "Milestone 1 Title",
+        "kind": "h2",
+        "def": "الاستماع إلى 533,789 رسالة طلابية"
+      },
+      {
+        "key": "milestone_1_body",
+        "label": "Milestone 1 Body",
+        "kind": "p",
+        "def": "رصد مساهمون من مختلف المحافظات التحديات الفعلية للطلاب، وحوّلوا النصائح الفردية إلى أدلة منظمة وتقرير الشباب ٢٠٢٦."
+      },
+      {
+        "key": "milestone_2_tag",
+        "label": "Milestone 2 Tag",
+        "kind": "p",
+        "def": "الموسم الثاني · ٢٠٢٦–٢٠٢٧"
+      },
+      {
+        "key": "milestone_2_title",
+        "label": "Milestone 2 Title",
+        "kind": "h2",
+        "def": "شبكة TF Unions الموحّدة"
+      },
+      {
+        "key": "milestone_2_body",
+        "label": "Milestone 2 Body",
+        "kind": "p",
+        "def": "توسّعنا إلى منظومة منصات مجانية متكاملة: TF News للمنح، ١٥٨ دليل في TF Guides، المستشار زين AI، فصول المحافظات في TF Connect، وبوابة الشهادات TF Verify."
+      },
+      {
+        "key": "milestone_3_tag",
+        "label": "Milestone 3 Tag",
+        "kind": "p",
+        "def": "اليوم · مؤسسة مفتوحة"
+      },
+      {
+        "key": "milestone_3_title",
+        "label": "Milestone 3 Title",
+        "kind": "h2",
+        "def": "برعاية مالية مفتوحة من HCB"
+      },
+      {
+        "key": "milestone_3_prefix",
+        "label": "Milestone 3 Prefix",
+        "kind": "p",
+        "def": "تعمل المنظمة بشفافية كاملة كمؤسسة غير هادفة للربح برعاية مالية من"
+      },
+      {
+        "key": "milestone_3_suffix",
+        "label": "Milestone 3 Suffix",
+        "kind": "p",
+        "def": "لتظل جميع الموارد مجانية ودائمة للأجيال القادمة."
+      },
+      {
+        "key": "problems_eyebrow",
+        "label": "Problems Eyebrow",
+        "kind": "p",
+        "def": "لماذا نعمل"
+      },
+      {
+        "key": "problems_heading",
+        "label": "Problems Heading",
+        "kind": "h2",
+        "def": "المشكلة التي نسعى لحلها"
+      },
+      {
+        "key": "problems_sub",
+        "label": "Problems Sub",
+        "kind": "p",
+        "def": "شعور الطالب بالامتنان والفخر لانتمائه إلى TF Unions ينبع من معالجتنا لثلاث عقبات حقيقية تواجه الطلاب الطموحين في مصر."
+      },
+      {
+        "key": "problem_0_title",
+        "label": "Problem 0 Title",
+        "kind": "h2",
+        "def": "مشكلة «المجهول غير المعروف»"
+      },
+      {
+        "key": "problem_0_body",
+        "label": "Problem 0 Body",
+        "kind": "p",
+        "def": "قد يحصل الطالب المتفوق على أعلى الدرجات في مدرسته وهو يظن أن الأفق ينحصر في المسارات التقليدية فقط، لأنه لا يعلم أصلاً بوجود منح دولية أو أولمبيادات أو بحث علمي. الوصول للطالب قبل أن يعرف حتى عمّا يبحث هو التحدي الأصعب والأهم لدينا."
+      },
+      {
+        "key": "problem_1_title",
+        "label": "Problem 1 Title",
+        "kind": "h2",
+        "def": "تشتّت الموارد وضوضاء البداية"
+      },
+      {
+        "key": "problem_1_body",
+        "label": "Problem 1 Body",
+        "kind": "p",
+        "def": "المجلدات الضخمة على Drive وكثرة المواقع والقوائم المتعارضة تجعل البداية أصعب لا أسهل؛ إذ يحتار الطالب بين المنافسات، ولا يعرف كيف يستعد خطوة بخطوة أو أي مصدر يثق به."
+      },
+      {
+        "key": "problem_2_title",
+        "label": "Problem 2 Title",
+        "kind": "h2",
+        "def": "إعادة اختراع العجلة في جزر منعزلة"
+      },
+      {
+        "key": "problem_2_body",
+        "label": "Problem 2 Body",
+        "kind": "p",
+        "def": "كثيراً ما يبني كل نادٍ أو فريق أو مدرسة نفس الدليل أو الأداة من الصفر بمعزل عن الآخرين، مما يشتّت الجهد ويُضعف النتيجة. بدلاً من تكرار البداية، نجمع المساهمين لتطوير مرجع واحد مشترك نرتقي به معاً."
+      },
+      {
+        "key": "contact_eyebrow",
+        "label": "Contact Eyebrow",
+        "kind": "p",
+        "def": "تواصل معنا"
+      },
+      {
+        "key": "contact_heading",
+        "label": "Contact Heading",
+        "kind": "h2",
+        "def": "تواصل معنا"
+      },
+      {
+        "key": "contact_email_title",
+        "label": "Contact Email Title",
+        "kind": "h2",
+        "def": "راسل الفريق"
+      },
+      {
+        "key": "contact_email_desc",
+        "label": "Contact Email Desc",
+        "kind": "p",
+        "def": "للشراكات والاستفسارات وفصول المدارس والتواصل المباشر."
+      },
+      {
+        "key": "contact_wa_title",
+        "label": "Contact Wa Title",
+        "kind": "h2",
+        "def": "مجتمع واتساب للطلاب"
+      },
+      {
+        "key": "contact_wa_cta",
+        "label": "Contact Wa Cta",
+        "kind": "btn",
+        "def": "انضم إلى مجتمع واتساب الرسمي ↗"
+      },
+      {
+        "key": "contact_wa_desc",
+        "label": "Contact Wa Desc",
+        "kind": "p",
+        "def": "إعلانات يومية، وتبادل خبرات ومجموعات مذاكرة مع طلاب من كل المحافظات."
+      },
+      {
+        "key": "social_heading",
+        "label": "Social Heading",
+        "kind": "p",
+        "def": "حسابات التواصل (قريباً)"
+      },
+      {
+        "key": "direct_card_title",
+        "label": "Direct Card Title",
+        "kind": "h2",
+        "def": "راسلنا مباشرة"
+      },
+      {
+        "key": "direct_card_body",
+        "label": "Direct Card Body",
+        "kind": "p",
+        "def": "لديك فكرة للتعاون، أو ترغب في إطلاق فصل لـ TF Connect في مدرستك، أو لديك أي سؤال؟ يسعدنا تواصلك في أي وقت."
+      },
+      {
+        "key": "direct_card_cta",
+        "label": "Direct Card Cta",
+        "kind": "p",
+        "def": "راسل Team@tfunions.com ←"
       }
     ]
   },
@@ -129,13 +721,59 @@
         "key": "copyright",
         "label": "Copyright",
         "kind": "p",
-        "def": "© 2025–2026 TF Unions Foundation. Open access and ad-free for all students."
+        "def": "© 2025–2026 TF Unions Foundation. Open access and ad-free."
       },
       {
         "key": "support_cta",
         "label": "Support Cta",
         "kind": "btn",
-        "def": "Support the mission →"
+        "def": "Support the mission ↗"
+      }
+    ]
+  },
+  {
+    "portal": "foundation",
+    "portalLabel": "TF Unions",
+    "pageKey": "footer_ar",
+    "label": "About (AR)",
+    "url": "https://www.tfunions.com/about",
+    "rtl": true,
+    "fields": [
+      {
+        "key": "tagline",
+        "label": "Tagline",
+        "kind": "p",
+        "def": "اتحاد طلابي مستقل غير هادف للربح يدعم طلاب مصر في جميع المحافظات الـ ٢٧ مجاناً وبدون إعلانات."
+      },
+      {
+        "key": "founded_by",
+        "label": "Founded By",
+        "kind": "p",
+        "def": "أسّسه محمد فرج ومحمد عبد الغني."
+      },
+      {
+        "key": "col_platforms",
+        "label": "Col Platforms",
+        "kind": "p",
+        "def": "منصات الطلاب"
+      },
+      {
+        "key": "col_foundation",
+        "label": "Col Foundation",
+        "kind": "p",
+        "def": "الاتحاد"
+      },
+      {
+        "key": "col_accountability",
+        "label": "Col Accountability",
+        "kind": "p",
+        "def": "الشفافية والتوثيق"
+      },
+      {
+        "key": "copyright",
+        "label": "Copyright",
+        "kind": "p",
+        "def": "© 2025–2026 مؤسسة اتحاد طلاب مصر TF Unions. مجاني وبدون إعلانات."
       }
     ]
   },
@@ -148,446 +786,262 @@
     "rtl": true,
     "fields": [
       {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "بوابتك للبحث العلمي، الأولمبياد، والقبول الجامعي العالمي."
-      },
-      {
-        "key": "subtitle",
-        "label": "Subtitle",
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
         "kind": "p",
-        "def": "بإدارة طلابية ومجاني ١٠٠٪ بدون إعلانات — استكشف المنح الموثّقة، خرائط البحث العلمي التفاعلية، فصول المحافظات، وسجلّاً مالياً مفتوحاً."
+        "def": "اتحاد طلاب مصر للبحث العلمي، الأولمبياد، والقبول"
       },
       {
-        "key": "cta_primary",
-        "label": "Cta Primary",
-        "kind": "btn",
-        "def": "تصفّح المنح والفرص →"
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "العالمي."
       },
       {
         "key": "cta_secondary",
         "label": "Cta Secondary",
-        "kind": "btn",
-        "def": "استكشف الأدلة والمسارات →"
+        "kind": "p",
+        "def": "استكشف 158 دليلاً عملياً"
       },
       {
-        "key": "inclusivity_line",
-        "label": "Inclusivity Line",
+        "key": "cta_primary",
+        "label": "Cta Primary",
         "kind": "p",
-        "def": "مفتوح لطلاب الثانوية العامة، مدارس STEM، IGCSE، الدبلومة الأمريكية، الأزهر، الإعدادية، والجامعات"
+        "def": "تصفّح المنح والفرص ←"
+      },
+      {
+        "key": "why_heading",
+        "label": "Why Heading",
+        "kind": "h2",
+        "def": "لماذا اتحاد طلاب مصر؟"
+      },
+      {
+        "key": "why_bullet_0",
+        "label": "Why Bullet 0",
+        "kind": "p",
+        "def": "منح موثقة و283 مسابقة ونشاطاً سنوياً بشروط واضحة لطلاب مصر"
+      },
+      {
+        "key": "why_bullet_1",
+        "label": "Why Bullet 1",
+        "kind": "p",
+        "def": "158 دليلاً عملياً مكتوباً بأيدي طلاب مصريين في آيسف والأولمبياد وSAT وأيلتس"
+      },
+      {
+        "key": "why_bullet_2",
+        "label": "Why Bullet 2",
+        "kind": "p",
+        "def": "فصول مجانية وحلقات مذاكرة طلابية عبر جميع محافظات مصر الـ 27"
+      },
+      {
+        "key": "why_bullet_3",
+        "label": "Why Bullet 3",
+        "kind": "p",
+        "def": "مجاني 100% بدون إعلانات وبأيدي طلاب مصريين لجميع المسارات الدراسية"
+      },
+      {
+        "key": "inside_heading",
+        "label": "Inside Heading",
+        "kind": "h2",
+        "def": "ماذا ستجد داخل الاتحاد؟"
       },
       {
         "key": "dest_0_title",
         "label": "Card 1 Title",
         "kind": "h2",
-        "def": "رادار المنح الدراسية والقبول الجامعي"
+        "def": "TF News"
       },
       {
         "key": "dest_0_desc",
         "label": "Card 1 Desc",
         "kind": "p",
-        "def": "تصفّح المنح والمسابقات الموثّقة ومسارات الجامعات بمواعيد إغلاق دقيقة وبدون أي روابط منتهية."
+        "def": "منح دراسية موثقة، قبول جامعي، و283 مسابقة ونشاطاً بشروط واضحة لطلاب مصر."
+      },
+      {
+        "key": "dest_0_cta",
+        "label": "Card 1 Cta",
+        "kind": "p",
+        "def": "news.tfunions.com →"
       },
       {
         "key": "dest_1_title",
         "label": "Card 2 Title",
         "kind": "h2",
-        "def": "خرائط البحث العلمي والأولمبياد خطوة بخطوة"
+        "def": "TF Guides"
       },
       {
         "key": "dest_1_desc",
         "label": "Card 2 Desc",
         "kind": "p",
-        "def": "مسارات إرشادية واضحة تفصل بين المراحل الأساسية والخطوات الموصى بها مع حفظ تقدّمك محلياً."
+        "def": "158 دليلاً مجانياً خطوة بخطوة في ISEF والأولمبياد وDigital SAT وأيلتس بأيدي طلاب مصريين."
+      },
+      {
+        "key": "dest_1_cta",
+        "label": "Card 2 Cta",
+        "kind": "p",
+        "def": "guides.tfunions.com →"
       },
       {
         "key": "dest_2_title",
         "label": "Card 3 Title",
         "kind": "h2",
-        "def": "فصول المحافظات وحلقات الدراسة"
+        "def": "TF Connect"
       },
       {
         "key": "dest_2_desc",
         "label": "Card 3 Desc",
         "kind": "p",
-        "def": "استكشف حلقات الدراسة النشطة عبر خريطة مصر كاملة أو أسّس الفرع الطلابي الأول في محافظتك."
+        "def": "فصول طلابية وحلقات مذاكرة مجانية في جميع محافظات مصر الـ 27."
       },
       {
-        "key": "dest_5_title",
-        "label": "Card 6 Title",
-        "kind": "h2",
-        "def": "السجل المالي المفتوح وتوثيق الشهادات"
-      },
-      {
-        "key": "dest_5_desc",
-        "label": "Card 6 Desc",
+        "key": "dest_2_cta",
+        "label": "Card 3 Cta",
         "kind": "p",
-        "def": "مشروع تطوّعي بالكامل بتكلفة SaaS تجارية صفرية — كل إيصال ومصروف منشور علناً وكل شهادة قابلة للتحقق الفوري."
+        "def": "connect.tfunions.com →"
       },
       {
         "key": "dest_3_title",
         "label": "Card 4 Title",
         "kind": "h2",
-        "def": "اسأل بالعامية المصرية أو الإنجليزية واحصل على إجابة موثّقة."
+        "def": "زين AI"
       },
       {
         "key": "dest_3_desc",
         "label": "Card 4 Desc",
         "kind": "p",
-        "def": "يدمج اللوائح الرسمية مع ٥٣٣٬٧٨٩ تجربة طلابية لاكتشاف الثغرات المخفية مثل ترجمة الأوراق والإعفاءات المالية قبل التقديم."
+        "def": "المساعد الدراسي الذكي ثنائي اللغة لإجابات فورية عن الامتحانات والمنح والمسابقات."
+      },
+      {
+        "key": "dest_3_cta",
+        "label": "Card 4 Cta",
+        "kind": "p",
+        "def": "guides.tfunions.com/ask →"
       },
       {
         "key": "dest_4_title",
         "label": "Card 5 Title",
         "kind": "h2",
-        "def": "مكتب الاتحاد وقائمة الأفكار"
+        "def": "السجل المالي"
       },
       {
         "key": "dest_4_desc",
         "label": "Card 5 Desc",
         "kind": "p",
-        "def": "متابعة فورية لأقرب المنح الدراسية، فصول المحافظات قيد التأسيس، ومقترحات الأدوات الطلابية."
-      }
-    ]
-  },
-  {
-    "portal": "foundation",
-    "portalLabel": "TF Unions",
-    "pageKey": "charter",
-    "label": "Charter",
-    "url": "https://www.tfunions.com/charter",
-    "rtl": false,
-    "fields": [
+        "def": "سجلنا المالي العلني غير الربحي حيث يُنشر كل إيصال ومصروف بشفافية كاملة."
+      },
       {
-        "key": "eyebrow",
-        "label": "Eyebrow",
+        "key": "dest_4_cta",
+        "label": "Card 5 Cta",
         "kind": "p",
-        "def": "Governance framework"
+        "def": "تصفّح السجل المفتوح ←"
       },
       {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "Non-Profit Charter"
-      },
-      {
-        "key": "subtitle",
-        "label": "Subtitle",
-        "kind": "p",
-        "def": "Binding institutional rules covering free student access, data sovereignty, verifiable service records, and open finances."
-      },
-      {
-        "key": "art_0_title",
-        "label": "Article 1 Title",
+        "key": "dest_5_title",
+        "label": "Card 6 Title",
         "kind": "h2",
-        "def": "Independent non-profit mandate"
+        "def": "مجتمع الطلاب"
       },
       {
-        "key": "art_0_body",
-        "label": "Article 1 Body",
+        "key": "dest_5_desc",
+        "label": "Card 6 Desc",
         "kind": "p",
-        "def": "TF Unions operates strictly as a non-profit student educational foundation. Core student access to university admission data, scholarships, roadmaps, and study circles will never be paywalled or monetized with third-party advertising."
+        "def": "انضم لمجتمعنا الرسمي على واتساب لمتابعة المنح اليومية وحلقات المذاكرة وتبادل الخبرات."
       },
       {
-        "key": "art_1_title",
-        "label": "Article 2 Title",
+        "key": "dest_5_cta",
+        "label": "Card 6 Cta",
+        "kind": "p",
+        "def": "انضم لمجتمع واتساب ←"
+      },
+      {
+        "key": "faq_heading",
+        "label": "Faq Heading",
         "kind": "h2",
-        "def": "Student data sovereignty & single TF Passport"
+        "def": "الأسئلة الشائعة"
       },
       {
-        "key": "art_1_body",
-        "label": "Article 2 Body",
+        "key": "faq_0_q",
+        "label": "Faq 0 Q",
         "kind": "p",
-        "def": "Student identity records reside in our self-hosted PostgreSQL database rather than commercial tracking networks. One session cookie scoped to *.tfunions.com grants access across portals and is never sold or shared."
+        "def": "ما هو اتحاد طلاب مصر (TF Unions)؟"
       },
       {
-        "key": "art_2_title",
-        "label": "Article 3 Title",
-        "kind": "h2",
-        "def": "Cryptographically verifiable contributor credentials"
-      },
-      {
-        "key": "art_2_body",
-        "label": "Article 3 Body",
+        "key": "faq_0_a",
+        "label": "Faq 0 A",
         "kind": "p",
-        "def": "Every volunteer, research author, and officer certificate issued by TF Unions carries a permanent serial code verifiable publicly at verify.tfunions.com."
+        "def": "كيان طلابي مستقل غير ربحي يجمع المنح الموثقة ومسارات البحث العلمي والأولمبياد في أدلة مكتوبة بأيدي طلاب مصريين مجاناً بالكامل وبدون إعلانات."
       },
       {
-        "key": "art_3_title",
-        "label": "Article 4 Title",
-        "kind": "h2",
-        "def": "Open-book treasury & infrastructure accountability"
-      },
-      {
-        "key": "art_3_body",
-        "label": "Article 4 Body",
+        "key": "faq_1_q",
+        "label": "Faq 1 Q",
         "kind": "p",
-        "def": "Every incoming community contribution, hardware grant, and server expenditure is published with verification status and channel provenance on the public Open Financial Ledger."
-      }
-    ]
-  },
-  {
-    "portal": "foundation",
-    "portalLabel": "TF Unions",
-    "pageKey": "desk",
-    "label": "Live Union Desk",
-    "url": "https://www.tfunions.com/desk",
-    "rtl": false,
-    "fields": [
+        "def": "هل الاتحاد متاح لثانوية عامة وSTEM والأزهر وIGCSE والدبلومة الأمريكية؟"
+      },
       {
-        "key": "eyebrow",
-        "label": "Eyebrow",
+        "key": "faq_1_a",
+        "label": "Faq 1 A",
         "kind": "p",
-        "def": "REAL-TIME ECOSYSTEM FEED"
+        "def": "نعم. كل الأدلة والمسابقات وحلقات المذاكرة مفتوحة لجميع المسارات الدراسية المصرية: الثانوية العامة، مدارس المتفوقين STEM، IGCSE، الدبلومة الأمريكية، الأزهر الشريف، مدارس النيل، والمرحلة الإعدادية والجامعية."
       },
       {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "Live union desk"
-      },
-      {
-        "key": "subtitle",
-        "label": "Subtitle",
+        "key": "faq_2_q",
+        "label": "Faq 2 Q",
         "kind": "p",
-        "def": "Inspect synchronized opportunity deadlines, 27-governorate chapter coverage, and public treasury efficiency snapshots."
+        "def": "كيف أصل إلى الـ 158 دليلاً والـ 283 نشاطاً سنوياً؟"
       },
       {
-        "key": "season_badge",
-        "label": "Season Badge",
+        "key": "faq_2_a_prefix",
+        "label": "Faq 2 A Prefix",
         "kind": "p",
-        "def": "Season 2 · 2026"
+        "def": "تصفّح الأدلة العملية مباشرة عبر"
       },
       {
-        "key": "ledger_note",
-        "label": "Ledger Note",
+        "key": "faq_2_a_mid",
+        "label": "Faq 2 A Mid",
         "kind": "p",
-        "def": "Every verified contribution inflow and infrastructure receipt is audited publicly on the Open Financial Ledger."
-      }
-    ]
-  },
-  {
-    "portal": "foundation",
-    "portalLabel": "TF Unions",
-    "pageKey": "divisions",
-    "label": "Divisions & Platforms",
-    "url": "https://www.tfunions.com/divisions",
-    "rtl": false,
-    "fields": [
+        "def": "أو تابع مواعيد المنح والمسابقات في"
+      },
       {
-        "key": "eyebrow",
-        "label": "Eyebrow",
+        "key": "faq_3_q",
+        "label": "Faq 3 Q",
         "kind": "p",
-        "def": "Public ecosystem registries"
+        "def": "هل المنصات مجانية بالكامل وميزانيتها مفتوحة؟"
       },
       {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "Union divisions and platforms"
-      },
-      {
-        "key": "subtitle",
-        "label": "Subtitle",
+        "key": "faq_3_a_prefix",
+        "label": "Faq 3 A Prefix",
         "kind": "p",
-        "def": "Purpose-built student systems running under one unified TF Passport session."
+        "def": "نعم، 100% مجاني بدون اشتراكات أو روابط مقفولة، وكل إيصال أو مصروف يُنشر علناً في"
       },
       {
-        "key": "arch_link",
-        "label": "Arch Link",
+        "key": "faq_3_a_link",
+        "label": "Faq 3 A Link",
         "kind": "link",
-        "def": "System architecture reference →"
+        "def": "السجل المالي المفتوح"
       },
       {
-        "key": "item_0_title",
-        "label": "Item 1 Title",
-        "kind": "h2",
-        "def": "TF News & Admissions"
-      },
-      {
-        "key": "item_0_desc",
-        "label": "Item 1 Desc",
+        "key": "faq_4_q",
+        "label": "Faq 4 Q",
         "kind": "p",
-        "def": "Searchable database of verified full-need university scholarships, summer research institutes, internships, and Olympiad competitions with deadline tracking."
+        "def": "كيف أسأل زين المستشار الذكي مباشرة؟"
       },
       {
-        "key": "item_0_metric",
-        "label": "Item 1 Metric",
+        "key": "faq_4_a",
+        "label": "Faq 4 A",
         "kind": "p",
-        "def": "Updated daily"
+        "def": "يبحث زين في أكثر من 118 ألف مقطع مفحوص داخل أدلة الاتحاد. اكتب سؤالك هنا للانتقال مباشرةً للإجابة:"
       },
       {
-        "key": "item_0_cta",
-        "label": "Item 1 Cta",
-        "kind": "btn",
-        "def": "Open TF News →"
-      },
-      {
-        "key": "item_1_title",
-        "label": "Item 2 Title",
-        "kind": "h2",
-        "def": "TF Guides & Roadmaps"
-      },
-      {
-        "key": "item_1_desc",
-        "label": "Item 2 Desc",
-        "kind": "p",
-        "def": "20 bilingual playbooks covering ISEF research, EOI/ICPC, IELTS, scholarships, plus 74 myth busters, 54 blind-spot rules, and 2,841 verified resource links."
-      },
-      {
-        "key": "item_1_metric",
-        "label": "Item 2 Metric",
-        "kind": "p",
-        "def": "Live study roadmaps"
-      },
-      {
-        "key": "item_1_cta",
-        "label": "Item 2 Cta",
-        "kind": "btn",
-        "def": "Browse Guides →"
-      },
-      {
-        "key": "item_2_title",
-        "label": "Item 3 Title",
-        "kind": "h2",
-        "def": "TF Connect Chapters"
-      },
-      {
-        "key": "item_2_desc",
-        "label": "Item 3 Desc",
-        "kind": "p",
-        "def": "Directory of STEM school chapters, governorate study circles, and student-built technical guilds coordinating peer mentorship across Egypt."
-      },
-      {
-        "key": "item_2_metric",
-        "label": "Item 3 Metric",
-        "kind": "p",
-        "def": "Synchronized network"
-      },
-      {
-        "key": "item_2_cta",
-        "label": "Item 3 Cta",
-        "kind": "btn",
-        "def": "Explore Chapters →"
-      },
-      {
-        "key": "item_3_title",
-        "label": "Item 4 Title",
-        "kind": "h2",
-        "def": "Volunteer & Onboarding"
-      },
-      {
-        "key": "item_3_desc",
-        "label": "Item 4 Desc",
-        "kind": "p",
-        "def": "Join our contributor onboarding pipeline for builders, researchers, and organizers across high school and university teams."
-      },
-      {
-        "key": "item_3_metric",
-        "label": "Item 4 Metric",
-        "kind": "p",
-        "def": "Open applications"
-      },
-      {
-        "key": "item_3_cta",
-        "label": "Item 4 Cta",
-        "kind": "btn",
-        "def": "Join Cohort →"
-      },
-      {
-        "key": "item_4_title",
-        "label": "Item 5 Title",
-        "kind": "h2",
-        "def": "TF Bilingual AI Advisor & Radar"
-      },
-      {
-        "key": "item_4_desc",
-        "label": "Item 5 Desc",
-        "kind": "p",
-        "def": "4-tier hybrid semantic + FTS5 RAG engine (MRR@10 0.9084) separating official university facts from 12k+ peer wisdom, paired with a 5-tap blind-spot PDF blueprint."
-      },
-      {
-        "key": "item_4_metric",
-        "label": "Item 5 Metric",
-        "kind": "p",
-        "def": "Live on VPS + CDN"
-      },
-      {
-        "key": "item_4_cta",
-        "label": "Item 5 Cta",
-        "kind": "btn",
-        "def": "Ask Advisor →"
-      },
-      {
-        "key": "item_5_title",
-        "label": "Item 6 Title",
-        "kind": "h2",
-        "def": "State of Egyptian Youth 2026"
-      },
-      {
-        "key": "item_5_desc",
-        "label": "Item 6 Desc",
-        "kind": "p",
-        "def": "Empirical youth observatory built across 533,789 community messages and 100,549 high-signal threads mapping bottlenecks and surging trends (2020–2026)."
-      },
-      {
-        "key": "item_5_metric",
-        "label": "Item 6 Metric",
-        "kind": "p",
-        "def": "2026 Annual Edition"
-      },
-      {
-        "key": "item_5_cta",
-        "label": "Item 6 Cta",
-        "kind": "btn",
-        "def": "Read Report →"
-      }
-    ]
-  },
-  {
-    "portal": "foundation",
-    "portalLabel": "TF Unions",
-    "pageKey": "ideas",
-    "label": "Ideas Backlog",
-    "url": "https://www.tfunions.com/ideas",
-    "rtl": false,
-    "fields": [
-      {
-        "key": "eyebrow",
-        "label": "Eyebrow",
-        "kind": "p",
-        "def": "Community engineering backlog"
-      },
-      {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "Student Idea Incubator"
-      },
-      {
-        "key": "subtitle",
-        "label": "Subtitle",
-        "kind": "p",
-        "def": "Browse and pitch open-source student utilities, scholarship filters, and study resources built by volunteers."
-      },
-      {
-        "key": "cta_propose",
-        "label": "Cta Propose",
-        "kind": "btn",
-        "def": "Propose an idea →"
-      },
-      {
-        "key": "search_placeholder",
-        "label": "Search Placeholder",
+        "key": "zain_placeholder",
+        "label": "Zain Placeholder",
         "kind": "input",
-        "def": "Filter proposals..."
+        "def": "اسأل زين — حجز أيلتس 2026، آيسف ISEF، ديجيتال SAT..."
       },
       {
-        "key": "empty_state",
-        "label": "Empty State Message",
+        "key": "zain_btn",
+        "label": "Zain Btn",
         "kind": "p",
-        "def": "No proposals submitted yet."
+        "def": "اسأل زين ←"
       }
     ]
   },
@@ -600,188 +1054,262 @@
     "rtl": false,
     "fields": [
       {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "Built for every Egyptian student aiming for research, Olympiads & global admissions."
-      },
-      {
-        "key": "subtitle",
-        "label": "Subtitle",
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
         "kind": "p",
-        "def": "Student-run, verified, and 100% ad-free — navigate scholarships, interactive research roadmaps, governorate study chapters, and open finances in one calm ecosystem."
+        "def": "We back Egyptian students like"
       },
       {
-        "key": "cta_primary",
-        "label": "Cta Primary",
-        "kind": "btn",
-        "def": "Browse opportunities →"
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "you."
       },
       {
         "key": "cta_secondary",
         "label": "Cta Secondary",
-        "kind": "btn",
-        "def": "Explore roadmaps →"
+        "kind": "p",
+        "def": "Explore 158 Field Guides"
       },
       {
-        "key": "inclusivity_line",
-        "label": "Inclusivity Line",
+        "key": "cta_primary",
+        "label": "Cta Primary",
         "kind": "p",
-        "def": "Open to Thanaweya Amma, STEM, IGCSE, American Diploma, Al-Azhar, Preparatory & University"
+        "def": "Browse Scholarships & Deadlines →"
+      },
+      {
+        "key": "why_heading",
+        "label": "Why Heading",
+        "kind": "h2",
+        "def": "Why TF Unions?"
+      },
+      {
+        "key": "why_bullet_0",
+        "label": "Why Bullet 0",
+        "kind": "p",
+        "def": "Verified scholarships & 283 competitions tracked with honest Egyptian eligibility"
+      },
+      {
+        "key": "why_bullet_1",
+        "label": "Why Bullet 1",
+        "kind": "p",
+        "def": "158 student-written field guides for ISEF, Olympiads, Digital SAT, and IELTS"
+      },
+      {
+        "key": "why_bullet_2",
+        "label": "Why Bullet 2",
+        "kind": "p",
+        "def": "Free peer study chapters running across all 27 Egyptian governorates"
+      },
+      {
+        "key": "why_bullet_3",
+        "label": "Why Bullet 3",
+        "kind": "p",
+        "def": "100% free, ad-free, and built by Egyptian students for every school track"
+      },
+      {
+        "key": "inside_heading",
+        "label": "Inside Heading",
+        "kind": "h2",
+        "def": "What’s inside TF Unions"
       },
       {
         "key": "dest_0_title",
         "label": "Card 1 Title",
         "kind": "h2",
-        "def": "Scholarships & global admissions radar"
+        "def": "TF News"
       },
       {
         "key": "dest_0_desc",
         "label": "Card 1 Desc",
         "kind": "p",
-        "def": "Filter verified STEM scholarships, competitions, and Egyptian university pathways with clear eligibility and zero expired spam."
+        "def": "Verified scholarships, university admissions, and 283 competitions & activities with clear Egyptian eligibility."
+      },
+      {
+        "key": "dest_0_cta",
+        "label": "Card 1 Cta",
+        "kind": "p",
+        "def": "news.tfunions.com →"
       },
       {
         "key": "dest_1_title",
         "label": "Card 2 Title",
         "kind": "h2",
-        "def": "Step-by-step ISEF, Olympiad & research roadmaps"
+        "def": "TF Guides"
       },
       {
         "key": "dest_1_desc",
         "label": "Card 2 Desc",
         "kind": "p",
-        "def": "Structured milestone paths distinguishing core requirements from bonus steps — save your checklist progress locally as you go."
+        "def": "158 free student-written step-by-step guides for ISEF, Olympiads, Digital SAT, and IELTS."
+      },
+      {
+        "key": "dest_1_cta",
+        "label": "Card 2 Cta",
+        "kind": "p",
+        "def": "guides.tfunions.com →"
       },
       {
         "key": "dest_2_title",
         "label": "Card 3 Title",
         "kind": "h2",
-        "def": "Student chapters across Egypt"
+        "def": "TF Connect"
       },
       {
         "key": "dest_2_desc",
         "label": "Card 3 Desc",
         "kind": "p",
-        "def": "Find local STEM study circles across all 27 Egyptian governorates or propose a new chapter at your school or university."
+        "def": "Local student chapters and peer study circles across all 27 Egyptian governorates."
       },
       {
-        "key": "dest_5_title",
-        "label": "Card 6 Title",
-        "kind": "h2",
-        "def": "Open financial ledger & credential trust"
-      },
-      {
-        "key": "dest_5_desc",
-        "label": "Card 6 Desc",
+        "key": "dest_2_cta",
+        "label": "Card 3 Cta",
         "kind": "p",
-        "def": "100% volunteer-run on zero-cost self-hosted infrastructure — every verified receipt publishes live, and every certificate is auditable."
+        "def": "connect.tfunions.com →"
       },
       {
         "key": "dest_3_title",
         "label": "Card 4 Title",
         "kind": "h2",
-        "def": "Ask grounded questions in Arabic or English."
+        "def": "Zain AI"
       },
       {
         "key": "dest_3_desc",
         "label": "Card 4 Desc",
         "kind": "p",
-        "def": "Combines official university bylaws with 533,789 Egyptian student experiences to catch hidden fee-waiver, translation, and bureaucracy traps before you apply."
+        "def": "Our bilingual AI study assistant for instant answers on exams, research fairs, and scholarships."
+      },
+      {
+        "key": "dest_3_cta",
+        "label": "Card 4 Cta",
+        "kind": "p",
+        "def": "guides.tfunions.com/ask →"
       },
       {
         "key": "dest_4_title",
         "label": "Card 5 Title",
         "kind": "h2",
-        "def": "Live Union Desk & Idea Backlog"
+        "def": "Open Ledger"
       },
       {
         "key": "dest_4_desc",
         "label": "Card 5 Desc",
         "kind": "p",
-        "def": "Real-time feed of priority admissions deadlines, forming governorate chapters, and open student utility proposals."
-      }
-    ]
-  },
-  {
-    "portal": "foundation",
-    "portalLabel": "TF Unions",
-    "pageKey": "support",
-    "label": "Support",
-    "url": "https://www.tfunions.com/support",
-    "rtl": false,
-    "fields": [
+        "def": "Our public non-profit financial log where every receipt and expense is published openly."
+      },
       {
-        "key": "eyebrow",
-        "label": "Eyebrow",
+        "key": "dest_4_cta",
+        "label": "Card 5 Cta",
         "kind": "p",
-        "def": "Community infrastructure funding"
+        "def": "View public ledger →"
       },
       {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "Support the mission"
-      },
-      {
-        "key": "subtitle",
-        "label": "Subtitle",
-        "kind": "p",
-        "def": "Every contribution directly supports student infrastructure, domain renewals, and competition access. Every verified entry appears on our public Open Ledger."
-      },
-      {
-        "key": "pledge_title",
-        "label": "Pledge Title",
-        "kind": "p",
-        "def": "100% infrastructure allocation"
-      },
-      {
-        "key": "pledge_desc",
-        "label": "Pledge Desc",
-        "kind": "p",
-        "def": "Zero executive salaries and open financial accountability."
-      },
-      {
-        "key": "channels_heading",
-        "label": "Channels Heading",
+        "key": "dest_5_title",
+        "label": "Card 6 Title",
         "kind": "h2",
-        "def": "Direct contribution channels"
+        "def": "Student Community"
       },
       {
-        "key": "instapay_label",
-        "label": "Instapay Label",
+        "key": "dest_5_desc",
+        "label": "Card 6 Desc",
         "kind": "p",
-        "def": "InstaPay (Egypt Instant Network)"
+        "def": "Join our official WhatsApp community for daily scholarship alerts, study groups, and peer Q&A."
       },
       {
-        "key": "instapay_value",
-        "label": "Instapay Value",
+        "key": "dest_5_cta",
+        "label": "Card 6 Cta",
         "kind": "p",
-        "def": "tfunions@instapay"
+        "def": "Join WhatsApp Community →"
       },
       {
-        "key": "wallet_label",
-        "label": "Wallet Label",
+        "key": "faq_heading",
+        "label": "Faq Heading",
+        "kind": "h2",
+        "def": "FAQ"
+      },
+      {
+        "key": "faq_0_q",
+        "label": "Faq 0 Q",
         "kind": "p",
-        "def": "Mobile Wallet Channel"
+        "def": "What is TF Unions?"
       },
       {
-        "key": "wallet_value",
-        "label": "Wallet Value",
+        "key": "faq_0_a",
+        "label": "Faq 0 A",
         "kind": "p",
-        "def": "Available via receipt form"
+        "def": "TF Unions (اتحاد طلاب مصر) is an independent, student-run non-profit academic union helping pre-university and university students across Egypt access verified scholarships, research fairs, Olympiads, and structured preparation roadmaps without ads or fees."
       },
       {
-        "key": "receipt_prompt",
-        "label": "Receipt Prompt",
+        "key": "faq_1_q",
+        "label": "Faq 1 Q",
         "kind": "p",
-        "def": "Already sent a contribution?"
+        "def": "Who can join? (Thanaweya Amma, STEM, IGCSE, American, Al-Azhar)"
       },
       {
-        "key": "receipt_cta",
-        "label": "Receipt Cta",
-        "kind": "btn",
-        "def": "Log transfer receipt →"
+        "key": "faq_1_a",
+        "label": "Faq 1 A",
+        "kind": "p",
+        "def": "Every Egyptian student across Thanaweya Amma, STEM schools, IGCSE, American Diploma, Al-Azhar, Nile Schools, prep, and university programs can browse every guide, join governorate study circles, and apply to volunteer teams freely."
+      },
+      {
+        "key": "faq_2_q",
+        "label": "Faq 2 Q",
+        "kind": "p",
+        "def": "How do I access the 158 guides and 283 activities?"
+      },
+      {
+        "key": "faq_2_a_prefix",
+        "label": "Faq 2 A Prefix",
+        "kind": "p",
+        "def": "Browse step-by-step manuals anytime at"
+      },
+      {
+        "key": "faq_2_a_mid",
+        "label": "Faq 2 A Mid",
+        "kind": "p",
+        "def": "or filter the 283 competitions and extracurricular activities by deadline and track at"
+      },
+      {
+        "key": "faq_3_q",
+        "label": "Faq 3 Q",
+        "kind": "p",
+        "def": "Is it really 100% free and financially open?"
+      },
+      {
+        "key": "faq_3_a_prefix",
+        "label": "Faq 3 A Prefix",
+        "kind": "p",
+        "def": "Yes. All platforms run ad-free with zero paid walls, and every EGP receipt or infrastructure expense is logged publicly in the"
+      },
+      {
+        "key": "faq_3_a_link",
+        "label": "Faq 3 A Link",
+        "kind": "link",
+        "def": "Open Financial Ledger"
+      },
+      {
+        "key": "faq_4_q",
+        "label": "Faq 4 Q",
+        "kind": "p",
+        "def": "How do I ask Zain AI a question?"
+      },
+      {
+        "key": "faq_4_a",
+        "label": "Faq 4 A",
+        "kind": "p",
+        "def": "Zain AI searches 118K+ verified chunks across our 158 guides and Egyptian student policies. Type your question below to open Zain directly:"
+      },
+      {
+        "key": "zain_placeholder",
+        "label": "Zain Placeholder",
+        "kind": "input",
+        "def": "Ask Zain — IELTS Egypt 2026, ISEF forms, Digital SAT..."
+      },
+      {
+        "key": "zain_btn",
+        "label": "Zain Btn",
+        "kind": "p",
+        "def": "Ask Zain →"
       }
     ]
   },
@@ -789,27 +1317,235 @@
     "portal": "foundation",
     "portalLabel": "TF Unions",
     "pageKey": "team",
-    "label": "Team",
+    "label": "Team (EN)",
     "url": "https://www.tfunions.com/team",
     "rtl": false,
     "fields": [
       {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "From Season 1 roots to an AI-augmented core."
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "Meet the TF"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "Team."
       },
       {
         "key": "subtitle",
         "label": "Subtitle",
         "kind": "p",
-        "def": "Two co-founders launched TF Unions in July 2025, grew Season 1 to 118 student leaders across Egypt through November 2025, welcomed Zain as our first AI teammate in October 2026, and continue leading Season 2 today."
+        "def": "Built by Egyptian students for Egyptian students — pairing our Season 2 founders and autonomous AI advisor with the 118 Season 1 student leaders who helped establish TF Unions across the country."
       },
       {
-        "key": "founders_heading",
-        "label": "Founders Heading",
+        "key": "cta_timeline",
+        "label": "Cta Timeline",
+        "kind": "p",
+        "def": "Explore Timeline ↓"
+      },
+      {
+        "key": "cta_directory",
+        "label": "Cta Directory",
+        "kind": "p",
+        "def": "Browse Directory ↓"
+      },
+      {
+        "key": "stat_core_label",
+        "label": "Stat Core Label",
+        "kind": "p",
+        "def": "Season 2 Core"
+      },
+      {
+        "key": "stat_alumni_label",
+        "label": "Stat Alumni Label",
+        "kind": "p",
+        "def": "Season 1 Alumni"
+      },
+      {
+        "key": "stat_divisions_label",
+        "label": "Stat Divisions Label",
+        "kind": "p",
+        "def": "Divisions"
+      },
+      {
+        "key": "stat_open_label",
+        "label": "Stat Open Label",
+        "kind": "p",
+        "def": "Volunteering"
+      },
+      {
+        "key": "stat_open_cta",
+        "label": "Stat Open Cta",
+        "kind": "p",
+        "def": "Season 3 Early Priority →"
+      },
+      {
+        "key": "timeline_eyebrow",
+        "label": "Timeline Eyebrow",
+        "kind": "p",
+        "def": "Season 1 → Season 2 · Interactive Timeline"
+      },
+      {
+        "key": "timeline_heading",
+        "label": "Timeline Heading",
         "kind": "h2",
-        "def": "Core leadership & first AI teammate"
+        "def": "How the Team Grew"
+      },
+      {
+        "key": "timeline_sub",
+        "label": "Timeline Sub",
+        "kind": "p",
+        "def": "Replay TF Unions from its two-founder launch in July 2025 to 120 Season 1 student leaders and Season 2's autonomous AI operations. Click any node or division to inspect."
+      },
+      {
+        "key": "core_eyebrow",
+        "label": "Core Eyebrow",
+        "kind": "p",
+        "def": "Season 2 · Active Core"
+      },
+      {
+        "key": "core_heading",
+        "label": "Core Heading",
+        "kind": "h2",
+        "def": "Founders & Core Leadership"
+      },
+      {
+        "key": "dir_eyebrow",
+        "label": "Dir Eyebrow",
+        "kind": "p",
+        "def": "Full Roster · Seasons 1 & 2"
+      },
+      {
+        "key": "dir_heading",
+        "label": "Dir Heading",
+        "kind": "h2",
+        "def": "Contributors & Season 1 Alumni"
+      },
+      {
+        "key": "search_placeholder",
+        "label": "Search Placeholder",
+        "kind": "input",
+        "def": "Search name, school, division..."
+      }
+    ]
+  },
+  {
+    "portal": "foundation",
+    "portalLabel": "TF Unions",
+    "pageKey": "team_ar",
+    "label": "Team (AR)",
+    "url": "https://www.tfunions.com/team",
+    "rtl": true,
+    "fields": [
+      {
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "فريق اتحاد"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "TF Unions."
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "kind": "p",
+        "def": "بُني بأيدي طلاب مصر لطلاب مصر — يجمع بين مؤسسي الموسم الثاني ومساعدنا الذكي زين، و١١٨ قائداً ومساهماً من الموسم الأول الذين وضعوا حجر الأساس للاتحاد."
+      },
+      {
+        "key": "cta_timeline",
+        "label": "Cta Timeline",
+        "kind": "p",
+        "def": "استعرض الخط الزمني ↓"
+      },
+      {
+        "key": "cta_directory",
+        "label": "Cta Directory",
+        "kind": "p",
+        "def": "تصفّح الدليل ↓"
+      },
+      {
+        "key": "stat_core_label",
+        "label": "Stat Core Label",
+        "kind": "p",
+        "def": "الفريق الأساسي"
+      },
+      {
+        "key": "stat_alumni_label",
+        "label": "Stat Alumni Label",
+        "kind": "p",
+        "def": "خريجو الموسم الأول"
+      },
+      {
+        "key": "stat_divisions_label",
+        "label": "Stat Divisions Label",
+        "kind": "p",
+        "def": "الأقسام واللجان"
+      },
+      {
+        "key": "stat_open_label",
+        "label": "Stat Open Label",
+        "kind": "p",
+        "def": "التطوّع"
+      },
+      {
+        "key": "stat_open_cta",
+        "label": "Stat Open Cta",
+        "kind": "p",
+        "def": "أولوية مبكرة للموسم ٣ ←"
+      },
+      {
+        "key": "timeline_eyebrow",
+        "label": "Timeline Eyebrow",
+        "kind": "p",
+        "def": "الموسم الأول ← الموسم الثاني · خط زمني تفاعلي"
+      },
+      {
+        "key": "timeline_heading",
+        "label": "Timeline Heading",
+        "kind": "h2",
+        "def": "كيف نما فريق الاتحاد"
+      },
+      {
+        "key": "timeline_sub",
+        "label": "Timeline Sub",
+        "kind": "p",
+        "def": "استعرض مسيرة TF Unions من انطلاقة المؤسّسين في يوليو ٢٠٢٥ إلى ١٢٠ قائداً ومساهماً في الموسم الأول ثم انضمام زين AI في الموسم الثاني. اضغط على أي نقطة أو قسم لاستعراض التفاصيل."
+      },
+      {
+        "key": "core_eyebrow",
+        "label": "Core Eyebrow",
+        "kind": "p",
+        "def": "الموسم الثاني · القيادة الحالية"
+      },
+      {
+        "key": "core_heading",
+        "label": "Core Heading",
+        "kind": "h2",
+        "def": "المؤسسون والقيادة الأساسية"
+      },
+      {
+        "key": "dir_eyebrow",
+        "label": "Dir Eyebrow",
+        "kind": "p",
+        "def": "السجل الكامل · الموسمان ١ و ٢"
+      },
+      {
+        "key": "dir_heading",
+        "label": "Dir Heading",
+        "kind": "h2",
+        "def": "المساهمون وخريجو الموسم الأول"
+      },
+      {
+        "key": "search_placeholder",
+        "label": "Search Placeholder",
+        "kind": "input",
+        "def": "ابحث بالاسم، المدرسة، القسم..."
       }
     ]
   },
@@ -817,33 +1553,33 @@
     "portal": "foundation",
     "portalLabel": "TF Unions",
     "pageKey": "ledger",
-    "label": "Open Ledger",
+    "label": "Open Ledger (EN)",
     "url": "https://www.tfunions.com/transparency",
     "rtl": false,
     "fields": [
       {
-        "key": "eyebrow",
-        "label": "Eyebrow",
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
         "kind": "p",
-        "def": "Financial accountability registry · 100% Public Audit"
+        "def": "Open Financial"
       },
       {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "Open financial ledger"
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "Ledger."
       },
       {
         "key": "subtitle",
         "label": "Subtitle",
         "kind": "p",
-        "def": "100% volunteer-run with $0/mo commercial SaaS overhead. Every contribution receipt and server infrastructure expense publishes publicly in Egyptian Pounds."
+        "def": "100% volunteer-run with $0/mo commercial SaaS overhead. Every contribution receipt and infrastructure expense publishes publicly in Egyptian Pounds."
       },
       {
-        "key": "support_cta",
-        "label": "Support Cta",
-        "kind": "btn",
-        "def": "Support TF Unions →"
+        "key": "hcb_cta",
+        "label": "Hcb Cta",
+        "kind": "p",
+        "def": "View on HCB ↗"
       },
       {
         "key": "metric_reserve_label",
@@ -876,10 +1612,46 @@
         "def": "$0 / mo"
       },
       {
+        "key": "chart_heading",
+        "label": "Chart Heading",
+        "kind": "h2",
+        "def": "Treasury Ratio"
+      },
+      {
         "key": "chart_caption",
         "label": "Chart Caption",
         "kind": "p",
-        "def": "Direct-labeled comparison of verified inflows, server infrastructure expenses, and net reserve."
+        "def": "Direct comparison of verified inflows, infrastructure expenses, and net reserve."
+      },
+      {
+        "key": "chart_badge",
+        "label": "Chart Badge",
+        "kind": "p",
+        "def": "Live Public Ledger"
+      },
+      {
+        "key": "tab_all",
+        "label": "Tab All",
+        "kind": "btn",
+        "def": "All transactions"
+      },
+      {
+        "key": "tab_inflow",
+        "label": "Tab Inflow",
+        "kind": "btn",
+        "def": "Raised (+)"
+      },
+      {
+        "key": "tab_outflow",
+        "label": "Tab Outflow",
+        "kind": "btn",
+        "def": "Spent (-)"
+      },
+      {
+        "key": "search_placeholder",
+        "label": "Search Placeholder",
+        "kind": "input",
+        "def": "Search memo, contributor, vendor, channel..."
       },
       {
         "key": "empty_state",
@@ -892,76 +1664,972 @@
   {
     "portal": "foundation",
     "portalLabel": "TF Unions",
-    "pageKey": "volunteer",
-    "label": "Volunteer Tracks",
-    "url": "https://www.tfunions.com/volunteer",
-    "rtl": false,
+    "pageKey": "ledger_ar",
+    "label": "Open Ledger (AR)",
+    "url": "https://www.tfunions.com/transparency",
+    "rtl": true,
     "fields": [
       {
-        "key": "eyebrow",
-        "label": "Eyebrow",
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
         "kind": "p",
-        "def": "Contributor tracks"
+        "def": "السجل المالي"
       },
       {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "Choose a volunteer track"
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "المفتوح."
       },
       {
         "key": "subtitle",
         "label": "Subtitle",
         "kind": "p",
-        "def": "Select any contributor division below to proceed directly to the application form. Approved contributors receive a verifiable TF Unions credential."
+        "def": "تشغيل تطوّعي ١٠٠٪ بتكلفة اشتراكات تجارية $0 شهرياً. كل إيصال تبرّع وكل مصروف بنية تحتية يُنشر علناً بالجنيه المصري."
       },
       {
-        "key": "track_0_name",
-        "label": "Track 1 Name",
-        "kind": "h2",
-        "def": "TF News Researcher"
-      },
-      {
-        "key": "track_0_summary",
-        "label": "Track 1 Summary",
+        "key": "hcb_cta",
+        "label": "Hcb Cta",
         "kind": "p",
-        "def": "Audit global university scholarship rules, full-need aid requirements, and summer fellowship deadlines across verified sources."
+        "def": "عرض على HCB ↗"
       },
       {
-        "key": "track_1_name",
-        "label": "Track 2 Name",
-        "kind": "h2",
-        "def": "TF Guides Author"
-      },
-      {
-        "key": "track_1_summary",
-        "label": "Track 2 Summary",
+        "key": "metric_reserve_label",
+        "label": "Metric Reserve Label",
         "kind": "p",
-        "def": "Author structured ISEF research blueprints, Olympiad problem checklists, and LaTeX manuscript templates."
+        "def": "الرصيد الحالي"
       },
       {
-        "key": "track_2_name",
-        "label": "Track 3 Name",
-        "kind": "h2",
-        "def": "Engineering & Flutter"
-      },
-      {
-        "key": "track_2_summary",
-        "label": "Track 3 Summary",
+        "key": "metric_inflows_label",
+        "label": "Metric Inflows Label",
         "kind": "p",
-        "def": "Build fast student web portals in Astro, cloud APIs, and responsive Dart/Flutter clients."
+        "def": "إجمالي الوارد"
       },
       {
-        "key": "track_3_name",
-        "label": "Track 4 Name",
-        "kind": "h2",
-        "def": "Community & Chapters"
-      },
-      {
-        "key": "track_3_summary",
-        "label": "Track 4 Summary",
+        "key": "metric_outflows_label",
+        "label": "Metric Outflows Label",
         "kind": "p",
-        "def": "Coordinate STEM school circles, governorate onboarding workshops, and peer review sessions on TF Connect."
+        "def": "إجمالي المنصرف"
+      },
+      {
+        "key": "metric_saas_label",
+        "label": "Metric Saas Label",
+        "kind": "p",
+        "def": "الإنفاق التجاري"
+      },
+      {
+        "key": "chart_heading",
+        "label": "Chart Heading",
+        "kind": "h2",
+        "def": "نسب الخزانة"
+      },
+      {
+        "key": "chart_caption",
+        "label": "Chart Caption",
+        "kind": "p",
+        "def": "مقارنة مباشرة للواردات الموثقة ومصروفات البنية التحتية والرصيد الصافي."
+      },
+      {
+        "key": "chart_badge",
+        "label": "Chart Badge",
+        "kind": "p",
+        "def": "سجل علني مباشر"
+      },
+      {
+        "key": "tab_all",
+        "label": "Tab All",
+        "kind": "btn",
+        "def": "جميع المعاملات"
+      },
+      {
+        "key": "tab_inflow",
+        "label": "Tab Inflow",
+        "kind": "btn",
+        "def": "الوارد (+)"
+      },
+      {
+        "key": "tab_outflow",
+        "label": "Tab Outflow",
+        "kind": "btn",
+        "def": "المنصرف (-)"
+      },
+      {
+        "key": "search_placeholder",
+        "label": "Search Placeholder",
+        "kind": "input",
+        "def": "ابحث في الوصف أو المتبرع أو القناة..."
+      }
+    ]
+  },
+  {
+    "portal": "foundation",
+    "portalLabel": "TF Unions",
+    "pageKey": "volunteer",
+    "label": "Volunteer (EN)",
+    "url": "https://www.tfunions.com/volunteer",
+    "rtl": false,
+    "fields": [
+      {
+        "key": "notice_status",
+        "label": "Notice Status",
+        "kind": "p",
+        "def": "Season 2 Closed"
+      },
+      {
+        "key": "notice_detail",
+        "label": "Notice Detail",
+        "kind": "p",
+        "def": "Season 3 Early Consideration Open"
+      },
+      {
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "Volunteer with TF"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "Unions."
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "kind": "p",
+        "def": "Our volunteer program is currently not available for Season 2. However, if you want higher priority when recruitment opens, you can submit your application now for early consideration for Season 3."
+      },
+      {
+        "key": "cta_primary",
+        "label": "Cta Primary",
+        "kind": "p",
+        "def": "Apply for Season 3 Early Priority ↗"
+      },
+      {
+        "key": "cta_verify",
+        "label": "Cta Verify",
+        "kind": "p",
+        "def": "Verify credentials →"
+      },
+      {
+        "key": "aside_heading",
+        "label": "Aside Heading",
+        "kind": "h2",
+        "def": "How Season 3 Early Priority Works"
+      },
+      {
+        "key": "step_0_title",
+        "label": "Step 0 Title",
+        "kind": "p",
+        "def": "Submit Early"
+      },
+      {
+        "key": "step_0_body",
+        "label": "Step 0 Body",
+        "kind": "p",
+        "def": "Choose a Field Tutor track or an Operational Team at"
+      },
+      {
+        "key": "step_1_title",
+        "label": "Step 1 Title",
+        "kind": "p",
+        "def": "Priority Review"
+      },
+      {
+        "key": "step_1_body",
+        "label": "Step 1 Body",
+        "kind": "p",
+        "def": "Early consideration entries are screened first before public Season 3 onboarding opens."
+      },
+      {
+        "key": "step_2_title",
+        "label": "Step 2 Title",
+        "kind": "p",
+        "def": "Verified Credential"
+      },
+      {
+        "key": "step_2_body",
+        "label": "Step 2 Body",
+        "kind": "p",
+        "def": "Accepted contributors receive a verifiable TF Unions credential on verify.tfunions.com."
+      },
+      {
+        "key": "tutors_eyebrow",
+        "label": "Tutors Eyebrow",
+        "kind": "p",
+        "def": "Guidance & Guides · Season 3"
+      },
+      {
+        "key": "tutors_heading",
+        "label": "Tutors Heading",
+        "kind": "h2",
+        "def": "Field Tutors"
+      },
+      {
+        "key": "tutors_sub",
+        "label": "Tutors Sub",
+        "kind": "p",
+        "def": "For Season 3, we are looking for tutors across eight core fields to produce visual content for TF Guides. Each tutor explains the fundamentals of their field, then provides full guidance: how to study, where to begin, the future of the field, and the best sources to trust."
+      },
+      {
+        "key": "tutor_0_title",
+        "label": "Tutor 0 Title",
+        "kind": "h2",
+        "def": "Math"
+      },
+      {
+        "key": "tutor_0_desc",
+        "label": "Tutor 0 Desc",
+        "kind": "p",
+        "def": "Olympiad problem-solving, proof foundations, contest progression paths, future academic careers, and vetted textbook/problem sources."
+      },
+      {
+        "key": "tutor_0_cta",
+        "label": "Tutor 0 Cta",
+        "kind": "p",
+        "def": "Apply for Math Tutor ↗"
+      },
+      {
+        "key": "tutor_1_title",
+        "label": "Tutor 1 Title",
+        "kind": "h2",
+        "def": "Physics"
+      },
+      {
+        "key": "tutor_1_desc",
+        "label": "Tutor 1 Desc",
+        "kind": "p",
+        "def": "Core mechanics through modern physics, experimental thinking, how to prepare for IPhO/national tracks, and structured study sources."
+      },
+      {
+        "key": "tutor_1_cta",
+        "label": "Tutor 1 Cta",
+        "kind": "p",
+        "def": "Apply for Physics Tutor ↗"
+      },
+      {
+        "key": "tutor_2_title",
+        "label": "Tutor 2 Title",
+        "kind": "h2",
+        "def": "Chemistry"
+      },
+      {
+        "key": "tutor_2_desc",
+        "label": "Tutor 2 Desc",
+        "kind": "p",
+        "def": "Organic, physical, and analytical foundations, reaction reasoning, preparing for IChO tracks, future chemical fields, and trusted books."
+      },
+      {
+        "key": "tutor_2_cta",
+        "label": "Tutor 2 Cta",
+        "kind": "p",
+        "def": "Apply for Chemistry Tutor ↗"
+      },
+      {
+        "key": "tutor_3_title",
+        "label": "Tutor 3 Title",
+        "kind": "h2",
+        "def": "Biology"
+      },
+      {
+        "key": "tutor_3_desc",
+        "label": "Tutor 3 Desc",
+        "kind": "p",
+        "def": "Foundations from cellular logic to genetics, visual study breakdowns, where to start for IBO & USABO-style tracks, and trusted references."
+      },
+      {
+        "key": "tutor_3_cta",
+        "label": "Tutor 3 Cta",
+        "kind": "p",
+        "def": "Apply for Biology Tutor ↗"
+      },
+      {
+        "key": "tutor_4_title",
+        "label": "Tutor 4 Title",
+        "kind": "h2",
+        "def": "Computer Science (CS)"
+      },
+      {
+        "key": "tutor_4_desc",
+        "label": "Tutor 4 Desc",
+        "kind": "p",
+        "def": "Algorithms, competitive programming, systems thinking, building real engineering portfolios, future tech tracks, and guided resources."
+      },
+      {
+        "key": "tutor_4_cta",
+        "label": "Tutor 4 Cta",
+        "kind": "p",
+        "def": "Apply for Computer Science (CS) Tutor ↗"
+      },
+      {
+        "key": "tutor_5_title",
+        "label": "Tutor 5 Title",
+        "kind": "h2",
+        "def": "Robotics"
+      },
+      {
+        "key": "tutor_5_desc",
+        "label": "Tutor 5 Desc",
+        "kind": "p",
+        "def": "Embedded systems, kinematics, sensors, control loops, competitive robotics (VEX/FRC/RoboCup), engineering roadmaps, and hardware sources."
+      },
+      {
+        "key": "tutor_5_cta",
+        "label": "Tutor 5 Cta",
+        "kind": "p",
+        "def": "Apply for Robotics Tutor ↗"
+      },
+      {
+        "key": "tutor_6_title",
+        "label": "Tutor 6 Title",
+        "kind": "h2",
+        "def": "Research"
+      },
+      {
+        "key": "tutor_6_desc",
+        "label": "Tutor 6 Desc",
+        "kind": "p",
+        "def": "How to frame a research question, read academic papers, run experiments or literature reviews, prepare for ISEF, and publish ethically."
+      },
+      {
+        "key": "tutor_6_cta",
+        "label": "Tutor 6 Cta",
+        "kind": "p",
+        "def": "Apply for Research Tutor ↗"
+      },
+      {
+        "key": "tutor_7_title",
+        "label": "Tutor 7 Title",
+        "kind": "h2",
+        "def": "Admissions"
+      },
+      {
+        "key": "tutor_7_desc",
+        "label": "Tutor 7 Desc",
+        "kind": "p",
+        "def": "Navigating international admissions, full-need financial aid, personal statements, honors lists, timelines, and verified country guides."
+      },
+      {
+        "key": "tutor_7_cta",
+        "label": "Tutor 7 Cta",
+        "kind": "p",
+        "def": "Apply for Admissions Tutor ↗"
+      },
+      {
+        "key": "criteria_heading",
+        "label": "Criteria Heading",
+        "kind": "h2",
+        "def": "How Tutors Are Selected"
+      },
+      {
+        "key": "criteria_body",
+        "label": "Criteria Body",
+        "kind": "p",
+        "def": "Because each field tutor shapes how thousands of students approach a discipline, selection is based on distinct, proven academic characteristics — not general interest alone."
+      },
+      {
+        "key": "criteria_pill_0",
+        "label": "Criteria Pill 0",
+        "kind": "p",
+        "def": "Published Research Paper"
+      },
+      {
+        "key": "criteria_pill_1",
+        "label": "Criteria Pill 1",
+        "kind": "p",
+        "def": "High International Rank"
+      },
+      {
+        "key": "criteria_pill_2",
+        "label": "Criteria Pill 2",
+        "kind": "p",
+        "def": "Visual Teaching Ability"
+      },
+      {
+        "key": "teams_eyebrow",
+        "label": "Teams Eyebrow",
+        "kind": "p",
+        "def": "Organization Teams · Season 3"
+      },
+      {
+        "key": "teams_heading",
+        "label": "Teams Heading",
+        "kind": "h2",
+        "def": "Operational & Creative Teams"
+      },
+      {
+        "key": "teams_sub",
+        "label": "Teams Sub",
+        "kind": "p",
+        "def": "Alongside the Guidance & Guides tutors, our core operational teams keep TF Unions running cleanly. Apply early to receive priority consideration when Season 3 opens."
+      },
+      {
+        "key": "team_0_title",
+        "label": "Team 0 Title",
+        "kind": "h2",
+        "def": "Human Resources (HR)"
+      },
+      {
+        "key": "team_0_desc",
+        "label": "Team 0 Desc",
+        "kind": "p",
+        "def": "Manage applicant screening, onboarding cohorts, contributor follow-ups, and volunteer team health across TF Unions."
+      },
+      {
+        "key": "team_0_cta",
+        "label": "Team 0 Cta",
+        "kind": "p",
+        "def": "Apply for HR ↗"
+      },
+      {
+        "key": "team_1_title",
+        "label": "Team 1 Title",
+        "kind": "h2",
+        "def": "Public Relations (PR)"
+      },
+      {
+        "key": "team_1_desc",
+        "label": "Team 1 Desc",
+        "kind": "p",
+        "def": "Build partnerships with academic tutors, schools, scientific competitions, and guest speakers across Egypt."
+      },
+      {
+        "key": "team_1_cta",
+        "label": "Team 1 Cta",
+        "kind": "p",
+        "def": "Apply for PR ↗"
+      },
+      {
+        "key": "team_2_title",
+        "label": "Team 2 Title",
+        "kind": "h2",
+        "def": "Marketing"
+      },
+      {
+        "key": "team_2_desc",
+        "label": "Team 2 Desc",
+        "kind": "p",
+        "def": "Design outreach campaigns so standout students across all 27 governorates discover TF Guides, TF News, and TF Connect."
+      },
+      {
+        "key": "team_2_cta",
+        "label": "Team 2 Cta",
+        "kind": "p",
+        "def": "Apply for Marketing ↗"
+      },
+      {
+        "key": "team_3_title",
+        "label": "Team 3 Title",
+        "kind": "h2",
+        "def": "Social Media"
+      },
+      {
+        "key": "team_3_desc",
+        "label": "Team 3 Desc",
+        "kind": "p",
+        "def": "Manage community presence, deadline reminders, and student engagement across social platforms."
+      },
+      {
+        "key": "team_3_cta",
+        "label": "Team 3 Cta",
+        "kind": "p",
+        "def": "Apply for Social Media ↗"
+      },
+      {
+        "key": "team_4_title",
+        "label": "Team 4 Title",
+        "kind": "h2",
+        "def": "Content Production"
+      },
+      {
+        "key": "team_4_desc",
+        "label": "Team 4 Desc",
+        "kind": "p",
+        "def": "Write, edit, and structure visual explainers, student field guides, and bilingual educational scripts."
+      },
+      {
+        "key": "team_4_cta",
+        "label": "Team 4 Cta",
+        "kind": "p",
+        "def": "Apply for Content Production ↗"
+      },
+      {
+        "key": "team_5_title",
+        "label": "Team 5 Title",
+        "kind": "h2",
+        "def": "Tech & Systems"
+      },
+      {
+        "key": "team_5_desc",
+        "label": "Team 5 Desc",
+        "kind": "p",
+        "def": "Build and maintain student portals, automation tools, and open infrastructure powering TF Unions."
+      },
+      {
+        "key": "team_5_cta",
+        "label": "Team 5 Cta",
+        "kind": "p",
+        "def": "Apply for Tech & Systems ↗"
+      },
+      {
+        "key": "band4_eyebrow",
+        "label": "Band4 Eyebrow",
+        "kind": "p",
+        "def": "Season 3 Early Priority"
+      },
+      {
+        "key": "band4_heading",
+        "label": "Band4 Heading",
+        "kind": "h2",
+        "def": "Ready to apply early for Season 3?"
+      },
+      {
+        "key": "band4_sub",
+        "label": "Band4 Sub",
+        "kind": "p",
+        "def": "All Season 3 early consideration applications — both for Field Tutors (Guidance & Guides) and Operational Teams (HR, PR, Marketing, Social Media, Content, Tech) — are collected on our dedicated forms portal."
+      },
+      {
+        "key": "band4_cta",
+        "label": "Band4 Cta",
+        "kind": "p",
+        "def": "Open forms.tfunions.com/volunteering ↗"
+      }
+    ]
+  },
+  {
+    "portal": "foundation",
+    "portalLabel": "TF Unions",
+    "pageKey": "volunteer_ar",
+    "label": "Volunteer (AR)",
+    "url": "https://www.tfunions.com/volunteer",
+    "rtl": true,
+    "fields": [
+      {
+        "key": "notice_status",
+        "label": "Notice Status",
+        "kind": "p",
+        "def": "الموسم الثاني مغلق"
+      },
+      {
+        "key": "notice_detail",
+        "label": "Notice Detail",
+        "kind": "p",
+        "def": "التقديم المبكر للموسم الثالث متاح"
+      },
+      {
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "تطوّع مع اتحاد"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "TF Unions."
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "kind": "p",
+        "def": "برنامج التطوّع غير متاح حالياً للموسم الثاني. لكن إذا كنت ترغب في الحصول على أولوية أعلى عند فتح باب الانضمام، يمكنك التقديم الآن للدراسة المبكرة ضمن الموسم الثالث."
+      },
+      {
+        "key": "cta_primary",
+        "label": "Cta Primary",
+        "kind": "p",
+        "def": "قدّم لأولوية الموسم الثالث ↗"
+      },
+      {
+        "key": "cta_verify",
+        "label": "Cta Verify",
+        "kind": "p",
+        "def": "التحقق من الشهادات ←"
+      },
+      {
+        "key": "aside_heading",
+        "label": "Aside Heading",
+        "kind": "h2",
+        "def": "كيف تعمل الأولوية المبكرة للموسم الثالث"
+      },
+      {
+        "key": "step_0_title",
+        "label": "Step 0 Title",
+        "kind": "p",
+        "def": "قدّم مبكراً"
+      },
+      {
+        "key": "step_0_body",
+        "label": "Step 0 Body",
+        "kind": "p",
+        "def": "اختر مسار محاضر مجال أو فريقاً تنظيمياً عبر"
+      },
+      {
+        "key": "step_1_title",
+        "label": "Step 1 Title",
+        "kind": "p",
+        "def": "أولوية المراجعة"
+      },
+      {
+        "key": "step_1_body",
+        "label": "Step 1 Body",
+        "kind": "p",
+        "def": "تُراجع طلبات التقديم المبكر أولاً قبل فتح باب التقديم العام للموسم الثالث."
+      },
+      {
+        "key": "step_2_title",
+        "label": "Step 2 Title",
+        "kind": "p",
+        "def": "شهادة موثّقة"
+      },
+      {
+        "key": "step_2_body",
+        "label": "Step 2 Body",
+        "kind": "p",
+        "def": "يحصل المتطوعون المقبولون على شهادة موثّقة يمكن التحقق منها عبر verify.tfunions.com."
+      },
+      {
+        "key": "tutors_eyebrow",
+        "label": "Tutors Eyebrow",
+        "kind": "p",
+        "def": "الإرشاد والأدلة · الموسم الثالث"
+      },
+      {
+        "key": "tutors_heading",
+        "label": "Tutors Heading",
+        "kind": "h2",
+        "def": "مُحاضرو المجالات العلمية"
+      },
+      {
+        "key": "tutors_sub",
+        "label": "Tutors Sub",
+        "kind": "p",
+        "def": "نبحث للموسم الثالث عن مُحاضرين في ثمانية مجالات رئيسية لإنتاج محتوى مرئي ضمن أدلة TF Guides. يشرح كل مُحاضر أساسيات مجاله، ثم يقدّم إرشاداً متكاملاً: كيف تدرس، ومن أين تبدأ، وما مستقبل هذا المجال، وأفضل المصادر الموثوقة."
+      },
+      {
+        "key": "tutor_0_title",
+        "label": "Tutor 0 Title",
+        "kind": "h2",
+        "def": "الرياضيات"
+      },
+      {
+        "key": "tutor_0_desc",
+        "label": "Tutor 0 Desc",
+        "kind": "p",
+        "def": "أساسيات البراهين وأولمبياد الرياضيات، مسارات التدرّج في المسابقات، المستقبل الأكاديمي للمجال، وأهم المصادر والكتب الموثوقة."
+      },
+      {
+        "key": "tutor_0_cta",
+        "label": "Tutor 0 Cta",
+        "kind": "p",
+        "def": "قدّم كمُحاضر في الرياضيات ↗"
+      },
+      {
+        "key": "tutor_1_title",
+        "label": "Tutor 1 Title",
+        "kind": "h2",
+        "def": "الفيزياء"
+      },
+      {
+        "key": "tutor_1_desc",
+        "label": "Tutor 1 Desc",
+        "kind": "p",
+        "def": "من الميكانيكا للفيزياء الحديثة، طريقة بناء الفهم النظري والعملي، الاستعداد للمسابقات الدولية، وأفضل المراجع للدراسة."
+      },
+      {
+        "key": "tutor_1_cta",
+        "label": "Tutor 1 Cta",
+        "kind": "p",
+        "def": "قدّم كمُحاضر في الفيزياء ↗"
+      },
+      {
+        "key": "tutor_2_title",
+        "label": "Tutor 2 Title",
+        "kind": "h2",
+        "def": "الكيمياء"
+      },
+      {
+        "key": "tutor_2_desc",
+        "label": "Tutor 2 Desc",
+        "kind": "p",
+        "def": "الأساسيات العضوية والفيزيائية والتحليلية، فهم التفاعلات، التحضير لمسارات أولمبياد الكيمياء IChO، مستقبل التخصص، وأهم المصادر."
+      },
+      {
+        "key": "tutor_2_cta",
+        "label": "Tutor 2 Cta",
+        "kind": "p",
+        "def": "قدّم كمُحاضر في الكيمياء ↗"
+      },
+      {
+        "key": "tutor_3_title",
+        "label": "Tutor 3 Title",
+        "kind": "h2",
+        "def": "الأحياء"
+      },
+      {
+        "key": "tutor_3_desc",
+        "label": "Tutor 3 Desc",
+        "kind": "p",
+        "def": "من البيولوجيا الخلوية إلى الوراثة، تبسيط مرئي للمفاهيم، خريطة البداية في الأولمبياد والمسابقات، والمصادر المعتمدة."
+      },
+      {
+        "key": "tutor_3_cta",
+        "label": "Tutor 3 Cta",
+        "kind": "p",
+        "def": "قدّم كمُحاضر في الأحياء ↗"
+      },
+      {
+        "key": "tutor_4_title",
+        "label": "Tutor 4 Title",
+        "kind": "h2",
+        "def": "علوم الحاسب"
+      },
+      {
+        "key": "tutor_4_desc",
+        "label": "Tutor 4 Desc",
+        "kind": "p",
+        "def": "الخوارزميات والبرمجة التنافسية، التفكير الهندسي وبناء المشاريع الحقيقية، مستقبل تخصصات الحاسب، وأهم منصات التعلم."
+      },
+      {
+        "key": "tutor_4_cta",
+        "label": "Tutor 4 Cta",
+        "kind": "p",
+        "def": "قدّم كمُحاضر في علوم الحاسب ↗"
+      },
+      {
+        "key": "tutor_5_title",
+        "label": "Tutor 5 Title",
+        "kind": "h2",
+        "def": "الروبوتات"
+      },
+      {
+        "key": "tutor_5_desc",
+        "label": "Tutor 5 Desc",
+        "kind": "p",
+        "def": "الأنظمة المدمجة، الميكانيكا والحساسات والتحكم، الاستعداد لمسابقات الروبوتات، مسار التعلم الهندسي، وأفضل مصادر العتاد والبرمجة."
+      },
+      {
+        "key": "tutor_5_cta",
+        "label": "Tutor 5 Cta",
+        "kind": "p",
+        "def": "قدّم كمُحاضر في الروبوتات ↗"
+      },
+      {
+        "key": "tutor_6_title",
+        "label": "Tutor 6 Title",
+        "kind": "h2",
+        "def": "البحث العلمي"
+      },
+      {
+        "key": "tutor_6_desc",
+        "label": "Tutor 6 Desc",
+        "kind": "p",
+        "def": "كيفية صياغة سؤال بحثي، قراءة الأوراق العلمية، تصميم التجارب أو المراجعات العلمية، التحضير لـ ISEF، والنشر الأكاديمي السليم."
+      },
+      {
+        "key": "tutor_6_cta",
+        "label": "Tutor 6 Cta",
+        "kind": "p",
+        "def": "قدّم كمُحاضر في البحث العلمي ↗"
+      },
+      {
+        "key": "tutor_7_title",
+        "label": "Tutor 7 Title",
+        "kind": "h2",
+        "def": "القبول والمنح"
+      },
+      {
+        "key": "tutor_7_desc",
+        "label": "Tutor 7 Desc",
+        "kind": "p",
+        "def": "فهم منظومة التقديم للجامعات الدولية والمنح الكاملة، كتابة المقالات الشخصية، ترتيب الإنجازات، والمواعيد والمصادر الدقيقة."
+      },
+      {
+        "key": "tutor_7_cta",
+        "label": "Tutor 7 Cta",
+        "kind": "p",
+        "def": "قدّم كمُحاضر في القبول والمنح ↗"
+      },
+      {
+        "key": "criteria_heading",
+        "label": "Criteria Heading",
+        "kind": "h2",
+        "def": "معايير اختيار مُحاضري المجالات"
+      },
+      {
+        "key": "criteria_body",
+        "label": "Criteria Body",
+        "kind": "p",
+        "def": "لأن مُحاضر كل مجال يوجّه آلاف الطلاب نحو بداية صحيحة، يتم الاختيار بناءً على تميّز علمي واضح ومُثبت في المجال نفسه، وليس بمجرد الرغبة العامة."
+      },
+      {
+        "key": "criteria_pill_0",
+        "label": "Criteria Pill 0",
+        "kind": "p",
+        "def": "نشر ورقة بحثية في المجال"
+      },
+      {
+        "key": "criteria_pill_1",
+        "label": "Criteria Pill 1",
+        "kind": "p",
+        "def": "ترتيب دولي متقدّم"
+      },
+      {
+        "key": "criteria_pill_2",
+        "label": "Criteria Pill 2",
+        "kind": "p",
+        "def": "قدرة على الشرح المرئي"
+      },
+      {
+        "key": "teams_eyebrow",
+        "label": "Teams Eyebrow",
+        "kind": "p",
+        "def": "الفرق التنظيمية · الموسم الثالث"
+      },
+      {
+        "key": "teams_heading",
+        "label": "Teams Heading",
+        "kind": "h2",
+        "def": "الفرق التنظيمية والإبداعية"
+      },
+      {
+        "key": "teams_sub",
+        "label": "Teams Sub",
+        "kind": "p",
+        "def": "إلى جانب مُحاضري الإرشاد والأدلة، تدير فرقنا التنظيمية عمل الاتحاد يومياً. يمكنك التقديم المبكر للحصول على أولوية عند انطلاق الموسم الثالث."
+      },
+      {
+        "key": "team_0_title",
+        "label": "Team 0 Title",
+        "kind": "h2",
+        "def": "الموارد البشرية (HR)"
+      },
+      {
+        "key": "team_0_desc",
+        "label": "Team 0 Desc",
+        "kind": "p",
+        "def": "إدارة فرز المتقدمين، وتهيئة الدفعات الجديدة، ومتابعة أداء وتكامل المتطوعين عبر فرق الاتحاد."
+      },
+      {
+        "key": "team_0_cta",
+        "label": "Team 0 Cta",
+        "kind": "p",
+        "def": "قدّم في فريق الموارد البشرية (HR) ↗"
+      },
+      {
+        "key": "team_1_title",
+        "label": "Team 1 Title",
+        "kind": "h2",
+        "def": "العلاقات العامة (PR)"
+      },
+      {
+        "key": "team_1_desc",
+        "label": "Team 1 Desc",
+        "kind": "p",
+        "def": "بناء الشراكات مع الموجهين الأكاديميين والمدارس والمسابقات العلمية والمتحدثين في مصر."
+      },
+      {
+        "key": "team_1_cta",
+        "label": "Team 1 Cta",
+        "kind": "p",
+        "def": "قدّم في فريق العلاقات العامة (PR) ↗"
+      },
+      {
+        "key": "team_2_title",
+        "label": "Team 2 Title",
+        "kind": "h2",
+        "def": "التسويق"
+      },
+      {
+        "key": "team_2_desc",
+        "label": "Team 2 Desc",
+        "kind": "p",
+        "def": "تصميم حملات الوصول للطلاب المتميزين في جميع المحافظات للتعريف بأدلة ومنصات الاتحاد المجانية."
+      },
+      {
+        "key": "team_2_cta",
+        "label": "Team 2 Cta",
+        "kind": "p",
+        "def": "قدّم في فريق التسويق ↗"
+      },
+      {
+        "key": "team_3_title",
+        "label": "Team 3 Title",
+        "kind": "h2",
+        "def": "التواصل الاجتماعي"
+      },
+      {
+        "key": "team_3_desc",
+        "label": "Team 3 Desc",
+        "kind": "p",
+        "def": "إدارة الحضور الرقمي للاتحاد، والتذكير بمواعيد الفرص والمنح، والتفاعل مع المجتمع الطلابي."
+      },
+      {
+        "key": "team_3_cta",
+        "label": "Team 3 Cta",
+        "kind": "p",
+        "def": "قدّم في فريق التواصل الاجتماعي ↗"
+      },
+      {
+        "key": "team_4_title",
+        "label": "Team 4 Title",
+        "kind": "h2",
+        "def": "إنتاج المحتوى"
+      },
+      {
+        "key": "team_4_desc",
+        "label": "Team 4 Desc",
+        "kind": "p",
+        "def": "كتابة وتحرير وتنسيق الشروحات المرئية والأدلة الطلابية والمحتوى التعليمي باللغتين."
+      },
+      {
+        "key": "team_4_cta",
+        "label": "Team 4 Cta",
+        "kind": "p",
+        "def": "قدّم في فريق إنتاج المحتوى ↗"
+      },
+      {
+        "key": "team_5_title",
+        "label": "Team 5 Title",
+        "kind": "h2",
+        "def": "التقنية والأنظمة"
+      },
+      {
+        "key": "team_5_desc",
+        "label": "Team 5 Desc",
+        "kind": "p",
+        "def": "تطوير وصيانة المنصات الطلابية وأدوات الأتمتة والبنية التقنية المفتوحة لاتحاد TF Unions."
+      },
+      {
+        "key": "team_5_cta",
+        "label": "Team 5 Cta",
+        "kind": "p",
+        "def": "قدّم في فريق التقنية والأنظمة ↗"
+      },
+      {
+        "key": "band4_eyebrow",
+        "label": "Band4 Eyebrow",
+        "kind": "p",
+        "def": "الأولوية المبكرة للموسم الثالث"
+      },
+      {
+        "key": "band4_heading",
+        "label": "Band4 Heading",
+        "kind": "h2",
+        "def": "مستعد للتقديم المبكر للموسم الثالث؟"
+      },
+      {
+        "key": "band4_sub",
+        "label": "Band4 Sub",
+        "kind": "p",
+        "def": "تُستقبل جميع طلبات الأولوية المبكرة للموسم الثالث — سواء لمُحاضري المجالات أو للفرق التنظيمية (HR, PR, التسويق، التواصل، المحتوى، والتقنية) — عبر بوابة النماذج المخصّصة."
+      },
+      {
+        "key": "band4_cta",
+        "label": "Band4 Cta",
+        "kind": "p",
+        "def": "افتح نموذج التقديم ↗"
       }
     ]
   },
@@ -984,53 +2652,9 @@
   {
     "portal": "news",
     "portalLabel": "TF News",
-    "pageKey": "news_sec_activities",
-    "label": "Extracurricular Activities",
-    "url": "https://news.tfunions.com/activities",
-    "rtl": false,
-    "fields": [
-      {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "Extracurricular Activities"
-      },
-      {
-        "key": "subtitle",
-        "label": "Subtitle",
-        "kind": "p",
-        "def": "Volunteering, competitions, clubs, teams, and everything beyond academics"
-      }
-    ]
-  },
-  {
-    "portal": "news",
-    "portalLabel": "TF News",
-    "pageKey": "news_sec_activities_ar",
-    "label": "الأنشطة اللامنهجية (AR)",
-    "url": "https://news.tfunions.com/ar/activities",
-    "rtl": true,
-    "fields": [
-      {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "الأنشطة اللامنهجية"
-      },
-      {
-        "key": "subtitle",
-        "label": "Subtitle",
-        "kind": "p",
-        "def": "تطوع ومسابقات ونوادٍ وفرق وكل ما هو خارج الدراسة"
-      }
-    ]
-  },
-  {
-    "portal": "news",
-    "portalLabel": "TF News",
     "pageKey": "news_footer_ar",
     "label": "TF News Footer (AR)",
-    "url": "https://news.tfunions.com/ar/activities",
+    "url": "https://news.tfunions.com/ar/activities/1000-girls-1000-futures",
     "rtl": true,
     "fields": [
       {
@@ -1187,7 +2811,7 @@
         "key": "card_1_desc",
         "label": "Card 2 Desc",
         "kind": "p",
-        "def": "الأنشطة والتدريبات وبرامج البحث."
+        "def": "أكثر من ٢٨٣ نشاطاً لامنهجياً سنوياً موثّقاً، وتدريبات وبرامج بحث."
       },
       {
         "key": "card_2_title",
@@ -1505,7 +3129,7 @@
         "key": "card_1_desc",
         "label": "Card 2 Desc",
         "kind": "p",
-        "def": "Activities, internships and research programs."
+        "def": "283+ verified annual extracurriculars, internships and research programs."
       },
       {
         "key": "card_2_title",
@@ -1678,52 +3302,6 @@
     ]
   },
   {
-    "portal": "guides",
-    "portalLabel": "TF Guides",
-    "pageKey": "guides",
-    "label": "TF Guides — Bilingual Workbooks & Student Intelligence",
-    "url": "https://guides.tfunions.com/",
-    "rtl": false,
-    "fields": [
-      {
-        "key": "eyebrow",
-        "label": "Eyebrow",
-        "kind": "p",
-        "def": "Curatorial & Peer Syllabus"
-      },
-      {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "Research, scholarship & career playbooks"
-      },
-      {
-        "key": "subtitle",
-        "label": "Subtitle",
-        "kind": "p",
-        "def": "Interactive milestone trees blending mentor STEM roadmaps with verified guidance from Egyptian student communities."
-      },
-      {
-        "key": "search_placeholder",
-        "label": "Search Placeholder",
-        "kind": "input",
-        "def": "Search topic or skill..."
-      },
-      {
-        "key": "list_heading",
-        "label": "List Heading",
-        "kind": "p",
-        "def": "Active roadmaps & playbooks"
-      },
-      {
-        "key": "empty_state",
-        "label": "Empty State Message",
-        "kind": "p",
-        "def": "No study guides published yet. Add guides from TF Dashboard."
-      }
-    ]
-  },
-  {
     "portal": "connect",
     "portalLabel": "TF Connect",
     "pageKey": "connect",
@@ -1772,6 +3350,40 @@
   {
     "portal": "connect",
     "portalLabel": "TF Connect",
+    "pageKey": "connect_ar",
+    "label": "TF Connect — 27-Governorate Chapters & Guilds (AR)",
+    "url": "https://connect.tfunions.com/",
+    "rtl": true,
+    "fields": [
+      {
+        "key": "eyebrow",
+        "label": "Eyebrow",
+        "kind": "p",
+        "def": "٢٧ محافظة مصرية · شبكة الفروع الطلابية"
+      },
+      {
+        "key": "headline",
+        "label": "Headline",
+        "kind": "h1",
+        "def": "فصول طلابية وحلقات دراسة في جميع محافظات مصر الـ ٢٧."
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "kind": "p",
+        "def": "اضغط على أي محافظة على الخريطة أو اختر منطقتك للانضمام إلى حلقات الدراسة النشطة أو لتأسيس الفرع الأول في محافظتك."
+      },
+      {
+        "key": "list_heading",
+        "label": "List Heading",
+        "kind": "p",
+        "def": "الفروع ومنصات التأسيس"
+      }
+    ]
+  },
+  {
+    "portal": "connect",
+    "portalLabel": "TF Connect",
     "pageKey": "connect_propose",
     "label": "Propose a Study Group",
     "url": "https://connect.tfunions.com/propose",
@@ -1801,27 +3413,57 @@
     "portal": "verify",
     "portalLabel": "TF Verify",
     "pageKey": "verify",
-    "label": "Verify Credential",
+    "label": "Verify Certificate (EN)",
     "url": "https://verify.tfunions.com/",
     "rtl": false,
     "fields": [
       {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "Verify a certificate"
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "Verify a"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "Certificate."
       },
       {
         "key": "subtitle",
         "label": "Subtitle",
         "kind": "p",
-        "def": "Enter the permanent serial code printed on any TF Unions volunteer or leadership credential (TFU-YYYY-XXXXXX)."
+        "def": "Enter the permanent serial code printed on any TF Unions volunteer, field tutor, or leadership credential (TFU-YYYY-XXXXXX)."
+      },
+      {
+        "key": "input_label",
+        "label": "Input Label",
+        "kind": "p",
+        "def": "Certificate Serial Code"
+      },
+      {
+        "key": "input_placeholder",
+        "label": "Input Placeholder",
+        "kind": "input",
+        "def": "TFU-YYYY-XXXXXX"
       },
       {
         "key": "submit_btn",
         "label": "Submit Btn",
         "kind": "btn",
-        "def": "Inspect credential record"
+        "def": "Inspect credential"
+      },
+      {
+        "key": "format_hint",
+        "label": "Format Hint",
+        "kind": "p",
+        "def": "Format: TFU-YYYY-XXXXXX · Press / to search"
+      },
+      {
+        "key": "volunteer_link",
+        "label": "Volunteer Link",
+        "kind": "link",
+        "def": "Volunteer program ↗"
       },
       {
         "key": "dossier_title",
@@ -1839,77 +3481,697 @@
         "key": "empty_prompt",
         "label": "Empty Prompt",
         "kind": "p",
-        "def": "Enter a certificate serial code to verify authenticity directly against the TF Unions Credential Registry."
-      },
-      {
-        "key": "footer_note",
-        "label": "Footer Note",
-        "kind": "p",
-        "def": "TF Unions Official Credential Verification Registry"
+        "def": "Enter a certificate serial code above to verify authenticity directly against the TF Unions Credential Registry."
       }
     ]
   },
   {
-    "portal": "docs",
-    "portalLabel": "TF Docs",
-    "pageKey": "docs",
-    "label": "Platform Directory",
-    "url": "https://docs.tfunions.com/",
-    "rtl": false,
+    "portal": "verify",
+    "portalLabel": "TF Verify",
+    "pageKey": "verify_ar",
+    "label": "Verify Certificate (AR)",
+    "url": "https://verify.tfunions.com/",
+    "rtl": true,
     "fields": [
       {
-        "key": "headline",
-        "label": "Headline",
-        "kind": "h1",
-        "def": "TF Unions platform directory"
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "التحقق من"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "شهادة رسمية."
       },
       {
         "key": "subtitle",
         "label": "Subtitle",
         "kind": "p",
-        "def": "Active student subdomains and unified authentication services."
+        "def": "أدخل الرقم التسلسلي الدائم المطبوع على أي شهادة تطوّع أو تدريس أو قيادة صادرة عن TF Unions بصيغة (TFU-YYYY-XXXXXX)."
       },
       {
-        "key": "item_foundation",
-        "label": "Item Foundation",
+        "key": "input_label",
+        "label": "Input Label",
         "kind": "p",
-        "def": "Foundation Hub, Interactive Team Graph & Open Ledger"
+        "def": "الرقم التسلسلي للشهادة"
       },
       {
-        "key": "item_dashboard",
-        "label": "Item Dashboard",
-        "kind": "p",
-        "def": "TF Dashboard — Team Operations & Owner Content Hub"
+        "key": "submit_btn",
+        "label": "Submit Btn",
+        "kind": "btn",
+        "def": "فحص الشهادة"
       },
       {
-        "key": "item_news",
-        "label": "Item News",
+        "key": "format_hint",
+        "label": "Format Hint",
         "kind": "p",
-        "def": "TF News — Scholarships, University Admissions & Programs"
+        "def": "الصيغة: TFU-YYYY-XXXXXX · اضغط / للبحث"
       },
       {
-        "key": "item_guides",
-        "label": "Item Guides",
-        "kind": "p",
-        "def": "TF Guides — STEM, Olympiad & Research Workbooks"
+        "key": "volunteer_link",
+        "label": "Volunteer Link",
+        "kind": "link",
+        "def": "برنامج التطوّع ↗"
       },
       {
-        "key": "item_connect",
-        "label": "Item Connect",
+        "key": "dossier_title",
+        "label": "Dossier Title",
         "kind": "p",
-        "def": "TF Connect — Egyptian Governorate Chapters & Project Guilds"
+        "def": "ملف الشهادة الرسمي"
       },
       {
-        "key": "item_verify",
-        "label": "Item Verify",
+        "key": "awaiting_label",
+        "label": "Awaiting Label",
         "kind": "p",
-        "def": "Official Credential & Certificate Registrar"
+        "def": "بانتظار إدخال الرقم"
       },
       {
-        "key": "item_auth",
-        "label": "Item Auth",
+        "key": "empty_prompt",
+        "label": "Empty Prompt",
         "kind": "p",
-        "def": "TF Passport — Unified Firebase Authentication Hub"
+        "def": "أدخل الرقم التسلسلي للشهادة أعلاه للتحقق مباشرةً من صحتها عبر سجل شهادات اتحاد طلاب مصر."
+      }
+    ]
+  },
+  {
+    "portal": "forms",
+    "portalLabel": "TF Forms",
+    "pageKey": "forms_hub",
+    "label": "Forms Hub",
+    "url": "https://forms.tfunions.com/",
+    "rtl": false,
+    "fields": [
+      {
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "TF Unions"
+      },
+      {
+        "key": "headline_accent",
+        "label": "Headline Accent",
+        "kind": "p",
+        "def": "Forms"
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "kind": "p",
+        "def": "Official application portal for TF Unions programs and Season 3 early consideration."
+      },
+      {
+        "key": "vol_eyebrow",
+        "label": "Vol Eyebrow",
+        "kind": "p",
+        "def": "SEASON 3 · EARLY PRIORITY"
+      },
+      {
+        "key": "vol_title",
+        "label": "Vol Title",
+        "kind": "h2",
+        "def": "Volunteering & Field Tutors Application"
+      },
+      {
+        "key": "vol_desc",
+        "label": "Vol Desc",
+        "kind": "p",
+        "def": "Apply early for Season 3 — either as a Field Tutor (Math, Physics, Chemistry, Biology, CS, Robotics, Research, Admissions) or in an Operational Team (HR, PR, Marketing, Social Media, Content, Tech)."
+      },
+      {
+        "key": "vol_cta",
+        "label": "Vol Cta",
+        "kind": "p",
+        "def": "Open Volunteering Form →"
+      }
+    ]
+  },
+  {
+    "portal": "forms",
+    "portalLabel": "TF Forms",
+    "pageKey": "forms_vol",
+    "label": "Volunteering Form (EN)",
+    "url": "https://forms.tfunions.com/volunteering",
+    "rtl": false,
+    "fields": [
+      {
+        "key": "notice_title",
+        "label": "Notice Title",
+        "kind": "p",
+        "def": "Season 2 Closed · Applying for Season 3 Early Priority"
+      },
+      {
+        "key": "notice_desc",
+        "label": "Notice Desc",
+        "kind": "p",
+        "def": "Our volunteer program is currently closed for Season 2. Submitting this form enters your profile into the Season 3 early consideration queue for priority review."
+      },
+      {
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "Season 3 Early"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "Application."
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "kind": "p",
+        "def": "Choose whether you are applying as a Field Tutor for Guidance & Guides or joining one of our operational teams."
+      },
+      {
+        "key": "tutor_box_title",
+        "label": "Tutor Box Title",
+        "kind": "h2",
+        "def": "Field Tutor Role (Guidance & Guides)"
+      },
+      {
+        "key": "tutor_box_li_0",
+        "label": "Tutor Box Li 0",
+        "kind": "p",
+        "def": "Fields: Math, Physics, Chemistry, Biology, CS, Robotics, Research, Admissions."
+      },
+      {
+        "key": "tutor_box_li_1",
+        "label": "Tutor Box Li 1",
+        "kind": "p",
+        "def": "Create visual content covering field basics, how to study, where to start, field future, and vetted sources."
+      },
+      {
+        "key": "tutor_box_li_2",
+        "label": "Tutor Box Li 2",
+        "kind": "p",
+        "def": "Selection requires standout merit (published paper, international rank/medal, or equivalent proof)."
+      },
+      {
+        "key": "team_box_title",
+        "label": "Team Box Title",
+        "kind": "h2",
+        "def": "Operational & Creative Teams"
+      },
+      {
+        "key": "team_box_li_0",
+        "label": "Team Box Li 0",
+        "kind": "p",
+        "def": "HR, PR, Marketing, Social Media, Content Production, and Tech & Systems."
+      },
+      {
+        "key": "team_box_li_1",
+        "label": "Team Box Li 1",
+        "kind": "p",
+        "def": "Early Season 3 applicants are reviewed first when onboarding opens."
+      },
+      {
+        "key": "track_label",
+        "label": "Track Label",
+        "kind": "p",
+        "def": "Select Application Track"
+      },
+      {
+        "key": "tab_tutor_title",
+        "label": "Tab Tutor Title",
+        "kind": "p",
+        "def": "Field Tutor (Guidance & Guides)"
+      },
+      {
+        "key": "tab_tutor_sub",
+        "label": "Tab Tutor Sub",
+        "kind": "p",
+        "def": "Math, Physics, Chemistry, Bio, CS, Robotics, Research, Admissions"
+      },
+      {
+        "key": "tab_team_title",
+        "label": "Tab Team Title",
+        "kind": "p",
+        "def": "Operational Team"
+      },
+      {
+        "key": "tab_team_sub",
+        "label": "Tab Team Sub",
+        "kind": "p",
+        "def": "HR, PR, Marketing, Social Media, Content, Tech"
+      },
+      {
+        "key": "field_tutor_label",
+        "label": "Field Tutor Label",
+        "kind": "p",
+        "def": "Field to Tutor"
+      },
+      {
+        "key": "field_creds_label",
+        "label": "Field Creds Label",
+        "kind": "p",
+        "def": "Standout Achievements & Distinction (Published Paper, International Rank, etc.)"
+      },
+      {
+        "key": "creds_placeholder",
+        "label": "Creds Placeholder",
+        "kind": "input",
+        "def": "List published papers (with DOI/journal), international Olympiad/competition ranks, university admissions outcomes, or verifiable research honors."
+      },
+      {
+        "key": "field_team_label",
+        "label": "Field Team Label",
+        "kind": "p",
+        "def": "Preferred Operational Team"
+      },
+      {
+        "key": "field_name_label",
+        "label": "Field Name Label",
+        "kind": "p",
+        "def": "Full Name"
+      },
+      {
+        "key": "name_placeholder",
+        "label": "Name Placeholder",
+        "kind": "input",
+        "def": "Your full name"
+      },
+      {
+        "key": "field_email_label",
+        "label": "Field Email Label",
+        "kind": "p",
+        "def": "Email Address"
+      },
+      {
+        "key": "field_phone_label",
+        "label": "Field Phone Label",
+        "kind": "p",
+        "def": "Phone / WhatsApp"
+      },
+      {
+        "key": "field_school_label",
+        "label": "Field School Label",
+        "kind": "p",
+        "def": "School / University"
+      },
+      {
+        "key": "school_placeholder",
+        "label": "School Placeholder",
+        "kind": "input",
+        "def": "e.g. STEM October / Cairo Uni"
+      },
+      {
+        "key": "field_gov_label",
+        "label": "Field Gov Label",
+        "kind": "p",
+        "def": "Governorate"
+      },
+      {
+        "key": "gov_placeholder",
+        "label": "Gov Placeholder",
+        "kind": "input",
+        "def": "e.g. Giza"
+      },
+      {
+        "key": "field_link_label",
+        "label": "Field Link Label",
+        "kind": "p",
+        "def": "Proof, Portfolio, Paper, or LinkedIn URL"
+      },
+      {
+        "key": "submit_btn",
+        "label": "Submit Btn",
+        "kind": "btn",
+        "def": "Submit for Season 3 Early Priority"
+      }
+    ]
+  },
+  {
+    "portal": "forms",
+    "portalLabel": "TF Forms",
+    "pageKey": "forms_vol_ar",
+    "label": "Volunteering Form (AR)",
+    "url": "https://forms.tfunions.com/volunteering",
+    "rtl": true,
+    "fields": [
+      {
+        "key": "notice_title",
+        "label": "Notice Title",
+        "kind": "p",
+        "def": "الموسم الثاني مغلق · التقديم لأولوية الموسم الثالث"
+      },
+      {
+        "key": "notice_desc",
+        "label": "Notice Desc",
+        "kind": "p",
+        "def": "برنامج التطوّع غير متاح حالياً للموسم الثاني. إرسال هذا النموذج يضع طلبك في قائمة الأولوية المبكرة للموسم الثالث."
+      },
+      {
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "أولوية الموسم الثالث"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "للتطوّع."
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "kind": "p",
+        "def": "اختر ما إذا كنت تتقدّم كمُحاضر مجال علمي لقسم الإرشاد والأدلة، أو للانضمام لأحد الفرق التنظيمية."
+      },
+      {
+        "key": "tutor_box_title",
+        "label": "Tutor Box Title",
+        "kind": "h2",
+        "def": "دور مُحاضر المجال (الإرشاد والأدلة)"
+      },
+      {
+        "key": "tutor_box_li_0",
+        "label": "Tutor Box Li 0",
+        "kind": "p",
+        "def": "المجالات: الرياضيات، الفيزياء، الكيمياء، الأحياء، علوم الحاسب، الروبوتات، البحث العلمي، القبول والمنح."
+      },
+      {
+        "key": "tutor_box_li_1",
+        "label": "Tutor Box Li 1",
+        "kind": "p",
+        "def": "إنتاج محتوى مرئي يشرح أساسيات المجال، كيف تدرس، من أين تبدأ، مستقبل المجال، وأهم المصادر."
+      },
+      {
+        "key": "tutor_box_li_2",
+        "label": "Tutor Box Li 2",
+        "kind": "p",
+        "def": "الاختيار يتطلب تميّزاً علمياً مُثبتاً (ورقة بحثية منشورة، ترتيب دولي متقدم، أو إنجاز مكافئ)."
+      },
+      {
+        "key": "team_box_title",
+        "label": "Team Box Title",
+        "kind": "h2",
+        "def": "الفرق التنظيمية والإبداعية"
+      },
+      {
+        "key": "team_box_li_0",
+        "label": "Team Box Li 0",
+        "kind": "p",
+        "def": "الموارد البشرية (HR)، العلاقات العامة (PR)، التسويق، التواصل الاجتماعي، إنتاج المحتوى، والتقنية."
+      },
+      {
+        "key": "team_box_li_1",
+        "label": "Team Box Li 1",
+        "kind": "p",
+        "def": "تُراجع طلبات التقديم المبكر للموسم الثالث أولاً عند فتح الانضمام."
+      },
+      {
+        "key": "track_label",
+        "label": "Track Label",
+        "kind": "p",
+        "def": "اختر مسار التقديم"
+      },
+      {
+        "key": "tab_tutor_title",
+        "label": "Tab Tutor Title",
+        "kind": "p",
+        "def": "مُحاضر مجال (الإرشاد والأدلة)"
+      },
+      {
+        "key": "tab_tutor_sub",
+        "label": "Tab Tutor Sub",
+        "kind": "p",
+        "def": "رياضيات، فيزياء، كيمياء، أحياء، حاسب، روبوتات، بحث، منح"
+      },
+      {
+        "key": "tab_team_title",
+        "label": "Tab Team Title",
+        "kind": "p",
+        "def": "فريق تنظيمي / تشغيلي"
+      },
+      {
+        "key": "tab_team_sub",
+        "label": "Tab Team Sub",
+        "kind": "p",
+        "def": "HR، PR، تسويق، سوشيال ميديا، محتوى، تقنية"
+      },
+      {
+        "key": "field_tutor_label",
+        "label": "Field Tutor Label",
+        "kind": "p",
+        "def": "المجال الذي ستُحاضر فيه"
+      },
+      {
+        "key": "field_creds_label",
+        "label": "Field Creds Label",
+        "kind": "p",
+        "def": "الإنجازات والتميّز في المجال (ورقة بحثية منشورة، ترتيب دولي، إلخ)"
+      },
+      {
+        "key": "creds_placeholder",
+        "label": "Creds Placeholder",
+        "kind": "input",
+        "def": "اذكر الأوراق البحثية المنشورة، أو الترتيب والميداليات في المسابقات الدولية، أو الإنجازات الأكاديمية الموثقة في هذا المجال."
+      },
+      {
+        "key": "field_team_label",
+        "label": "Field Team Label",
+        "kind": "p",
+        "def": "الفريق التنظيمي المطلوب"
+      },
+      {
+        "key": "field_name_label",
+        "label": "Field Name Label",
+        "kind": "p",
+        "def": "الاسم الكامل"
+      },
+      {
+        "key": "name_placeholder",
+        "label": "Name Placeholder",
+        "kind": "input",
+        "def": "اسمك بالكامل"
+      },
+      {
+        "key": "field_email_label",
+        "label": "Field Email Label",
+        "kind": "p",
+        "def": "البريد الإلكتروني"
+      },
+      {
+        "key": "field_phone_label",
+        "label": "Field Phone Label",
+        "kind": "p",
+        "def": "رقم الهاتف / واتساب"
+      },
+      {
+        "key": "field_school_label",
+        "label": "Field School Label",
+        "kind": "p",
+        "def": "المدرسة / الجامعة"
+      },
+      {
+        "key": "school_placeholder",
+        "label": "School Placeholder",
+        "kind": "input",
+        "def": "مثال: STEM أكتوبر / جامعة القاهرة"
+      },
+      {
+        "key": "field_gov_label",
+        "label": "Field Gov Label",
+        "kind": "p",
+        "def": "المحافظة"
+      },
+      {
+        "key": "gov_placeholder",
+        "label": "Gov Placeholder",
+        "kind": "input",
+        "def": "مثال: الجيزة"
+      },
+      {
+        "key": "field_link_label",
+        "label": "Field Link Label",
+        "kind": "p",
+        "def": "رابط الأعمال، الورقة البحثية، أو LinkedIn"
+      },
+      {
+        "key": "submit_btn",
+        "label": "Submit Btn",
+        "kind": "btn",
+        "def": "إرسال طلب الأولوية للموسم الثالث"
+      }
+    ]
+  },
+  {
+    "portal": "auth",
+    "portalLabel": "TF Passport",
+    "pageKey": "auth",
+    "label": "Passport Sign-In (EN)",
+    "url": "https://auth.tfunions.com/",
+    "rtl": false,
+    "fields": [
+      {
+        "key": "eyebrow",
+        "label": "Eyebrow",
+        "kind": "p",
+        "def": "Free for every Egyptian student"
+      },
+      {
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "One profile across every TF"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "Unions"
+      },
+      {
+        "key": "headline_suffix",
+        "label": "Headline Suffix",
+        "kind": "p",
+        "def": "platform."
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "kind": "p",
+        "def": "One free account for TF News, TF Guides, Zain AI, 27-governorate TF Connect chapters, and volunteer certificates."
+      },
+      {
+        "key": "sso_note",
+        "label": "Sso Note",
+        "kind": "p",
+        "def": "Single sign-on across *.tfunions.com · Zero ads ·"
+      },
+      {
+        "key": "privacy_link",
+        "label": "Privacy Link",
+        "kind": "link",
+        "def": "Privacy Policy"
+      },
+      {
+        "key": "form_title",
+        "label": "Form Title",
+        "kind": "h2",
+        "def": "Welcome back"
+      },
+      {
+        "key": "continue_prefix",
+        "label": "Continue Prefix",
+        "kind": "p",
+        "def": "Continue to"
+      },
+      {
+        "key": "google_btn",
+        "label": "Google Btn",
+        "kind": "p",
+        "def": "Continue with Google"
+      },
+      {
+        "key": "or_email",
+        "label": "Or Email",
+        "kind": "p",
+        "def": "or continue with email"
+      },
+      {
+        "key": "tab_signin",
+        "label": "Tab Signin",
+        "kind": "btn",
+        "def": "Sign in"
+      },
+      {
+        "key": "tab_register",
+        "label": "Tab Register",
+        "kind": "btn",
+        "def": "Create account"
+      }
+    ]
+  },
+  {
+    "portal": "auth",
+    "portalLabel": "TF Passport",
+    "pageKey": "auth_ar",
+    "label": "Passport Sign-In (AR)",
+    "url": "https://auth.tfunions.com/",
+    "rtl": true,
+    "fields": [
+      {
+        "key": "eyebrow",
+        "label": "Eyebrow",
+        "kind": "p",
+        "def": "مجاني لكل طالب في مصر"
+      },
+      {
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "ملف واحد يفتح لك جميع منصات"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "TF Unions"
+      },
+      {
+        "key": "headline_suffix",
+        "label": "Headline Suffix",
+        "kind": "p",
+        "def": "."
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "kind": "p",
+        "def": "حساب مجاني واحد يفتح لك أخبار المنح (TF News)، الأدلة والمسارات (TF Guides)، المستشار زين، فصول المحافظات (TF Connect)، وشهادات التطوع."
+      },
+      {
+        "key": "sso_note",
+        "label": "Sso Note",
+        "kind": "p",
+        "def": "تسجيل دخول موحّد عبر نطاقات tfunions.com · بدون إعلانات ·"
+      },
+      {
+        "key": "privacy_link",
+        "label": "Privacy Link",
+        "kind": "link",
+        "def": "سياسة الخصوصية"
+      },
+      {
+        "key": "form_title",
+        "label": "Form Title",
+        "kind": "h2",
+        "def": "مرحباً بعودتك"
+      },
+      {
+        "key": "continue_prefix",
+        "label": "Continue Prefix",
+        "kind": "p",
+        "def": "المتابعة إلى"
+      },
+      {
+        "key": "google_btn",
+        "label": "Google Btn",
+        "kind": "p",
+        "def": "المتابعة عبر Google"
+      },
+      {
+        "key": "or_email",
+        "label": "Or Email",
+        "kind": "p",
+        "def": "أو المتابعة بالبريد الإلكتروني"
+      },
+      {
+        "key": "tab_signin",
+        "label": "Tab Signin",
+        "kind": "btn",
+        "def": "تسجيل الدخول"
+      },
+      {
+        "key": "tab_register",
+        "label": "Tab Register",
+        "kind": "btn",
+        "def": "إنشاء حساب جديد"
       }
     ]
   }

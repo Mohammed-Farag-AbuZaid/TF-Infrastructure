@@ -586,6 +586,74 @@
   // Live visual copy + global text replacement hydration from Firestore siteCopy/{pageKey}
   if (typeof document !== 'undefined' && !document.getElementById('dash-shell')) {
     var lastCopyFetch = 0;
+    function applyCachedSiteCopy() {
+      var flat = window.__tfCopyFlat || {};
+      var globalRules = window.__tfGlobalRules || [];
+      var isAr = document.documentElement && document.documentElement.lang === 'ar';
+
+      document.querySelectorAll('[data-tf-copy]').forEach(function (el) {
+        var isInput = el.tagName === 'INPUT' || el.tagName === 'TEXTAREA';
+        if (!el.dataset.tfOrigSet) {
+          el.dataset.tfOrig = isInput ? (el.getAttribute('placeholder') || '') : (el.textContent || '');
+          el.dataset.tfOrigSet = '1';
+        }
+        var key = el.getAttribute('data-tf-copy');
+        var val = null;
+        var hasArFallback = el.hasAttribute('data-i18n-ar') || (isInput && el.hasAttribute('data-i18n-ph-ar'));
+        if (key) {
+          if (isAr) {
+            var dotIdx = key.indexOf('.');
+            var arKey = dotIdx !== -1 ? (key.slice(0, dotIdx) + '_ar' + key.slice(dotIdx)) : '';
+            if (arKey && Object.prototype.hasOwnProperty.call(flat, arKey)) {
+              val = flat[arKey];
+            } else if (Object.prototype.hasOwnProperty.call(flat, key) && !hasArFallback) {
+              val = flat[key];
+            } else if (hasArFallback) {
+              val = (isInput ? el.getAttribute('data-i18n-ph-ar') : null) || el.getAttribute('data-i18n-ar') || el.dataset.tfOrig;
+            }
+          } else {
+            if (Object.prototype.hasOwnProperty.call(flat, key)) {
+              val = flat[key];
+            } else if (el.hasAttribute('data-i18n-en') || (isInput && el.hasAttribute('data-i18n-ph-en'))) {
+              val = (isInput ? el.getAttribute('data-i18n-ph-en') : null) || el.getAttribute('data-i18n-en') || el.dataset.tfOrig;
+            }
+          }
+        }
+        if (val === null) val = el.dataset.tfOrig;
+        if (isInput) {
+          if (el.getAttribute('placeholder') !== val) el.setAttribute('placeholder', val);
+        } else {
+          if (el.textContent !== val) el.textContent = val;
+        }
+      });
+
+      if ((globalRules.length > 0 || window.__tfHadGlobalRules) && document.body && document.createTreeWalker) {
+        window.__tfHadGlobalRules = globalRules.length > 0;
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        var textNodes = [];
+        var current;
+        while ((current = walker.nextNode())) {
+          var parent = current.parentElement;
+          if (!parent || parent.closest('script, style, noscript, input, textarea, code, pre')) continue;
+          textNodes.push(current);
+        }
+        textNodes.forEach(function (node) {
+          if (typeof node.__tfOrigText !== 'string') {
+            node.__tfOrigText = node.nodeValue || '';
+          }
+          var baseTxt = node.__tfOrigText;
+          if (!baseTxt || !baseTxt.trim()) return;
+          var nextTxt = baseTxt;
+          globalRules.forEach(function (rule) {
+            if (nextTxt.indexOf(rule.from) !== -1) {
+              nextTxt = nextTxt.split(rule.from).join(rule.to);
+            }
+          });
+          if (node.nodeValue !== nextTxt) node.nodeValue = nextTxt;
+        });
+      }
+    }
+
     function hydrateSiteCopy(force) {
       if (document.getElementById('dash-shell')) return;
       var now = Date.now();
@@ -625,46 +693,9 @@
             });
           });
 
-          document.querySelectorAll('[data-tf-copy]').forEach(function (el) {
-            var isInput = el.tagName === 'INPUT' || el.tagName === 'TEXTAREA';
-            if (!el.dataset.tfOrigSet) {
-              el.dataset.tfOrig = isInput ? (el.getAttribute('placeholder') || '') : (el.textContent || '');
-              el.dataset.tfOrigSet = '1';
-            }
-            var key = el.getAttribute('data-tf-copy');
-            var val = (key && Object.prototype.hasOwnProperty.call(flat, key)) ? flat[key] : el.dataset.tfOrig;
-            if (isInput) {
-              if (el.getAttribute('placeholder') !== val) el.setAttribute('placeholder', val);
-            } else {
-              if (el.textContent !== val) el.textContent = val;
-            }
-          });
-
-          if ((globalRules.length > 0 || window.__tfHadGlobalRules) && document.body && document.createTreeWalker) {
-            window.__tfHadGlobalRules = globalRules.length > 0;
-            var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-            var textNodes = [];
-            var current;
-            while ((current = walker.nextNode())) {
-              var parent = current.parentElement;
-              if (!parent || parent.closest('script, style, noscript, input, textarea, code, pre')) continue;
-              textNodes.push(current);
-            }
-            textNodes.forEach(function (node) {
-              if (typeof node.__tfOrigText !== 'string') {
-                node.__tfOrigText = node.nodeValue || '';
-              }
-              var baseTxt = node.__tfOrigText;
-              if (!baseTxt || !baseTxt.trim()) return;
-              var nextTxt = baseTxt;
-              globalRules.forEach(function (rule) {
-                if (nextTxt.indexOf(rule.from) !== -1) {
-                  nextTxt = nextTxt.split(rule.from).join(rule.to);
-                }
-              });
-              if (node.nodeValue !== nextTxt) node.nodeValue = nextTxt;
-            });
-          }
+          window.__tfCopyFlat = flat;
+          window.__tfGlobalRules = globalRules;
+          applyCachedSiteCopy();
         })
         .catch(function () {});
     }
@@ -678,6 +709,7 @@
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) hydrateSiteCopy(false);
     });
+    document.addEventListener('tf:langchange', applyCachedSiteCopy);
     window.tfRefreshCopy = function () { hydrateSiteCopy(true); };
   }
 })();

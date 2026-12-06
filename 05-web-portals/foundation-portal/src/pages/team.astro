@@ -436,11 +436,12 @@ function getInitials(name: string): string {
       <div class="fellows-hero-grid">
         <div>
           <h1 class="fellows-serif fellows-h1">
-            <span data-i18n-en="Meet the TF " data-i18n-ar="فريق اتحاد ">Meet the TF </span>
-            <em data-i18n-en="Team." data-i18n-ar="TF Unions.">Team.</em>
+            <span data-tf-copy="team.headline_prefix" data-i18n-en="Meet the TF " data-i18n-ar="فريق اتحاد ">Meet the TF </span>
+            <em data-tf-copy="team.headline_em" data-i18n-en="Team." data-i18n-ar="TF Unions.">Team.</em>
           </h1>
 
           <p
+            data-tf-copy="team.subtitle"
             data-i18n-en="Built by Egyptian students for Egyptian students — pairing our Season 2 founders and autonomous AI advisor with the 118 Season 1 student leaders who helped establish TF Unions across the country."
             data-i18n-ar="بُني بأيدي طلاب مصر لطلاب مصر — يجمع بين مؤسسي الموسم الثاني ومساعدنا الذكي زين، و١١٨ قائداً ومساهماً من الموسم الأول الذين وضعوا حجر الأساس للاتحاد."
             class="text-[16px] leading-[1.72] text-tf-muted mt-4 max-w-[58ch] mb-0"
@@ -450,10 +451,10 @@ function getInitials(name: string): string {
 
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 sm:mt-8">
             <a href="#team-timeline" class="fellows-cta">
-              <span data-i18n-en="Explore Timeline ↓" data-i18n-ar="استعرض الخط الزمني ↓">Explore Timeline ↓</span>
+              <span data-tf-copy="team.cta_timeline" data-i18n-en="Explore Timeline ↓" data-i18n-ar="استعرض الخط الزمني ↓">Explore Timeline ↓</span>
             </a>
             <a href="#directory" class="fellows-link">
-              <span data-i18n-en="Browse Directory ↓" data-i18n-ar="تصفّح الدليل ↓">Browse Directory ↓</span>
+              <span data-tf-copy="team.cta_directory" data-i18n-en="Browse Directory ↓" data-i18n-ar="تصفّح الدليل ↓">Browse Directory ↓</span>
             </a>
           </div>
         </div>
@@ -461,28 +462,28 @@ function getInitials(name: string): string {
         <div class="fellows-hero-aside">
           <dl class="divide-y divide-tf-border m-0">
             <div class="py-3 first:pt-0 flex items-baseline justify-between gap-4">
-              <dt data-i18n-en="Season 2 Core" data-i18n-ar="الفريق الأساسي" class="text-[13.5px] font-medium text-tf-muted shrink-0">Season 2 Core</dt>
-              <dd data-i18n-en={`${activeCoreCount} (Founders & Zain AI)`} data-i18n-ar={`${activeCoreCount} (المؤسسان وزين AI)`} class="text-[14.5px] font-bold text-tf-ink text-end m-0">
+              <dt data-tf-copy="team.stat_core_label" data-i18n-en="Season 2 Core" data-i18n-ar="الفريق الأساسي" class="text-[13.5px] font-medium text-tf-muted shrink-0">Season 2 Core</dt>
+              <dd id="hero-core-val" data-i18n-en={`${activeCoreCount} (Founders & Zain AI)`} data-i18n-ar={`${activeCoreCount} (المؤسسان وزين AI)`} class="text-[14.5px] font-bold text-tf-ink text-end m-0">
                 {activeCoreCount} (Founders &amp; Zain AI)
               </dd>
             </div>
             <div class="py-3 flex items-baseline justify-between gap-4">
-              <dt data-i18n-en="Season 1 Alumni" data-i18n-ar="خريجو الموسم الأول" class="text-[13.5px] font-medium text-tf-muted shrink-0">Season 1 Alumni</dt>
-              <dd data-i18n-en={`${alumniCount} student contributors`} data-i18n-ar={`${alumniCount} مساهماً طلابياً`} class="text-[14.5px] font-bold text-tf-ink text-end m-0">
+              <dt data-tf-copy="team.stat_alumni_label" data-i18n-en="Season 1 Alumni" data-i18n-ar="خريجو الموسم الأول" class="text-[13.5px] font-medium text-tf-muted shrink-0">Season 1 Alumni</dt>
+              <dd id="hero-alumni-val" data-i18n-en={`${alumniCount} student contributors`} data-i18n-ar={`${alumniCount} مساهماً طلابياً`} class="text-[14.5px] font-bold text-tf-ink text-end m-0">
                 {alumniCount} student contributors
               </dd>
             </div>
             <div class="py-3 flex items-baseline justify-between gap-4">
-              <dt data-i18n-en="Divisions" data-i18n-ar="الأقسام واللجان" class="text-[13.5px] font-medium text-tf-muted shrink-0">Divisions</dt>
-              <dd data-i18n-en={`${teamCount} specialized teams`} data-i18n-ar={`${teamCount} فرق متخصصة`} class="text-[14.5px] font-bold text-tf-ink text-end m-0">
+              <dt data-tf-copy="team.stat_divisions_label" data-i18n-en="Divisions" data-i18n-ar="الأقسام واللجان" class="text-[13.5px] font-medium text-tf-muted shrink-0">Divisions</dt>
+              <dd id="hero-divisions-val" data-i18n-en={`${teamCount} specialized teams`} data-i18n-ar={`${teamCount} فرق متخصصة`} class="text-[14.5px] font-bold text-tf-ink text-end m-0">
                 {teamCount} specialized teams
               </dd>
             </div>
             <div class="py-3 last:pb-0 flex items-baseline justify-between gap-4">
-              <dt data-i18n-en="Open Calls" data-i18n-ar="التطوّع" class="text-[13.5px] font-medium text-tf-muted shrink-0">Open Calls</dt>
+              <dt data-tf-copy="team.stat_open_label" data-i18n-en="Volunteering" data-i18n-ar="التطوّع" class="text-[13.5px] font-medium text-tf-muted shrink-0">Volunteering</dt>
               <dd class="text-[14.5px] font-bold text-end m-0">
                 <a href="/volunteer" class="text-tf-brand hover:underline">
-                  <span data-i18n-en="Apply for Season 2 →" data-i18n-ar="قدّم للموسم الثاني ←">Apply for Season 2 →</span>
+                  <span data-tf-copy="team.stat_open_cta" data-i18n-en="Season 3 Early Priority →" data-i18n-ar="أولوية مبكرة للموسم ٣ ←">Season 3 Early Priority →</span>
                 </a>
               </dd>
             </div>
@@ -496,14 +497,15 @@ function getInitials(name: string): string {
   <section id="team-timeline" class="team-band-tinted py-14 sm:py-16 scroll-mt-24" aria-label="Interactive Team Timeline">
     <div class="fellows-wrap">
       <div class="text-center max-w-[64ch] mx-auto mb-10">
-        <span data-i18n-en="Season 1 → Season 2 · Interactive Timeline" data-i18n-ar="الموسم الأول ← الموسم الثاني · خط زمني تفاعلي" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+        <span data-tf-copy="team.timeline_eyebrow" data-i18n-en="Season 1 → Season 2 · Interactive Timeline" data-i18n-ar="الموسم الأول ← الموسم الثاني · خط زمني تفاعلي" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
           Season 1 → Season 2 · Interactive Timeline
         </span>
-        <h2 data-i18n-en="How the Team Grew" data-i18n-ar="كيف نما فريق الاتحاد" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+        <h2 data-tf-copy="team.timeline_heading" data-i18n-en="How the Team Grew" data-i18n-ar="كيف نما فريق الاتحاد" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
           How the Team Grew
         </h2>
         <div class="team-accent-rule" aria-hidden="true"></div>
         <p
+          data-tf-copy="team.timeline_sub"
           data-i18n-en="Replay TF Unions from its two-founder launch in July 2025 to 120 Season 1 student leaders and Season 2's autonomous AI operations. Click any node or division to inspect."
           data-i18n-ar="استعرض مسيرة TF Unions من انطلاقة المؤسّسين في يوليو ٢٠٢٥ إلى ١٢٠ قائداً ومساهماً في الموسم الأول ثم انضمام زين AI في الموسم الثاني. اضغط على أي نقطة أو قسم لاستعراض التفاصيل."
           class="text-[15px] leading-[1.65] text-tf-muted mt-4 mb-0"
@@ -697,10 +699,10 @@ function getInitials(name: string): string {
   <section id="core-team" class="py-14 sm:py-16" aria-label="Core Leadership">
     <div class="fellows-wrap">
       <div class="text-center max-w-[60ch] mx-auto mb-10">
-        <span data-i18n-en="Season 2 · Active Core" data-i18n-ar="الموسم الثاني · القيادة الحالية" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+        <span data-tf-copy="team.core_eyebrow" data-i18n-en="Season 2 · Active Core" data-i18n-ar="الموسم الثاني · القيادة الحالية" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
           Season 2 · Active Core
         </span>
-        <h2 data-i18n-en="Founders & Core Leadership" data-i18n-ar="المؤسسون والقيادة الأساسية" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+        <h2 data-tf-copy="team.core_heading" data-i18n-en="Founders & Core Leadership" data-i18n-ar="المؤسسون والقيادة الأساسية" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
           Founders &amp; Core Leadership
         </h2>
         <div class="team-accent-rule" aria-hidden="true"></div>
@@ -799,10 +801,10 @@ function getInitials(name: string): string {
   <section id="directory" class="team-band-tinted py-14 sm:py-16 scroll-mt-24" aria-label="Member Directory">
     <div class="fellows-wrap">
       <div class="text-center max-w-[64ch] mx-auto mb-10">
-        <span data-i18n-en="Full Roster · Seasons 1 & 2" data-i18n-ar="السجل الكامل · الموسمان ١ و ٢" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+        <span data-tf-copy="team.dir_eyebrow" data-i18n-en="Full Roster · Seasons 1 & 2" data-i18n-ar="السجل الكامل · الموسمان ١ و ٢" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
           Full Roster · Seasons 1 &amp; 2
         </span>
-        <h2 data-i18n-en="Contributors & Season 1 Alumni" data-i18n-ar="المساهمون وخريجو الموسم الأول" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+        <h2 data-tf-copy="team.dir_heading" data-i18n-en="Contributors & Season 1 Alumni" data-i18n-ar="المساهمون وخريجو الموسم الأول" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
           Contributors &amp; Season 1 Alumni
         </h2>
         <div class="team-accent-rule" aria-hidden="true"></div>
@@ -815,13 +817,13 @@ function getInitials(name: string): string {
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 mb-4">
         <div class="team-status-group" role="group" aria-label="Filter by season status">
           <button type="button" data-status-filter="all" aria-pressed="true" class="team-status-btn">
-            <span data-i18n-en={`All (${publicMembers.length})`} data-i18n-ar={`الكل (${publicMembers.length})`}>All ({publicMembers.length})</span>
+            <span id="status-all-label" data-i18n-en={`All (${publicMembers.length})`} data-i18n-ar={`الكل (${publicMembers.length})`}>All ({publicMembers.length})</span>
           </button>
           <button type="button" data-status-filter="active" aria-pressed="false" class="team-status-btn">
-            <span data-i18n-en={`Season 2 Core (${activeCoreCount})`} data-i18n-ar={`الموسم الثاني (${activeCoreCount})`}>Season 2 Core ({activeCoreCount})</span>
+            <span id="status-active-label" data-i18n-en={`Season 2 Core (${activeCoreCount})`} data-i18n-ar={`الموسم الثاني (${activeCoreCount})`}>Season 2 Core ({activeCoreCount})</span>
           </button>
           <button type="button" data-status-filter="alumni" aria-pressed="false" class="team-status-btn">
-            <span data-i18n-en={`Season 1 Alumni (${alumniCount})`} data-i18n-ar={`خريجو الموسم الأول (${alumniCount})`}>Season 1 Alumni ({alumniCount})</span>
+            <span id="status-alumni-label" data-i18n-en={`Season 1 Alumni (${alumniCount})`} data-i18n-ar={`خريجو الموسم الأول (${alumniCount})`}>Season 1 Alumni ({alumniCount})</span>
           </button>
         </div>
 
@@ -831,6 +833,7 @@ function getInitials(name: string): string {
               id="team-search"
               type="search"
               placeholder="Search name, school, division..."
+              data-tf-copy="team.search_placeholder"
               data-i18n-ph-en="Search name, school, division..."
               data-i18n-ph-ar="ابحث بالاسم، المدرسة، القسم..."
               aria-label="Search team directory"
@@ -2127,11 +2130,166 @@ function getInitials(name: string): string {
         renderAll();
       });
 
+      function syncLiveTeamCounts() {
+        var totalCount = members.length;
+        var alumni = members.filter(function (m) {
+          return Boolean(m.endDate) || m.status === 'alumni';
+        }).length;
+        var activeCore = Math.max(0, totalCount - alumni);
+        var divCount = new Set(members.map(function (m) { return m.team; }).filter(Boolean)).size;
+
+        var coreEl = document.getElementById('hero-core-val');
+        if (coreEl) {
+          var cEn = activeCore + ' (Founders & Zain AI)';
+          var cAr = activeCore + ' (المؤسسان وزين AI)';
+          coreEl.setAttribute('data-i18n-en', cEn);
+          coreEl.setAttribute('data-i18n-ar', cAr);
+          coreEl.textContent = isAr() ? cAr : cEn;
+        }
+        var alumEl = document.getElementById('hero-alumni-val');
+        if (alumEl) {
+          var aEn = alumni + ' student contributors';
+          var aAr = alumni + ' مساهماً طلابياً';
+          alumEl.setAttribute('data-i18n-en', aEn);
+          alumEl.setAttribute('data-i18n-ar', aAr);
+          alumEl.textContent = isAr() ? aAr : aEn;
+        }
+        var divEl = document.getElementById('hero-divisions-val');
+        if (divEl) {
+          var dEn = divCount + ' specialized teams';
+          var dAr = divCount + ' فرق متخصصة';
+          divEl.setAttribute('data-i18n-en', dEn);
+          divEl.setAttribute('data-i18n-ar', dAr);
+          divEl.textContent = isAr() ? dAr : dEn;
+        }
+
+        var allLbl = document.getElementById('status-all-label');
+        if (allLbl) {
+          allLbl.setAttribute('data-i18n-en', 'All (' + totalCount + ')');
+          allLbl.setAttribute('data-i18n-ar', 'الكل (' + totalCount + ')');
+          allLbl.textContent = isAr() ? 'الكل (' + totalCount + ')' : 'All (' + totalCount + ')';
+        }
+        var actLbl = document.getElementById('status-active-label');
+        if (actLbl) {
+          actLbl.setAttribute('data-i18n-en', 'Season 2 Core (' + activeCore + ')');
+          actLbl.setAttribute('data-i18n-ar', 'الموسم الثاني (' + activeCore + ')');
+          actLbl.textContent = isAr() ? 'الموسم الثاني (' + activeCore + ')' : 'Season 2 Core (' + activeCore + ')';
+        }
+        var almLbl = document.getElementById('status-alumni-label');
+        if (almLbl) {
+          almLbl.setAttribute('data-i18n-en', 'Season 1 Alumni (' + alumni + ')');
+          almLbl.setAttribute('data-i18n-ar', 'خريجو الموسم الأول (' + alumni + ')');
+          almLbl.textContent = isAr() ? 'خريجو الموسم الأول (' + alumni + ')' : 'Season 1 Alumni (' + alumni + ')';
+        }
+      }
+
+      function sanitizeBioClient(text) {
+        return String(text || '')
+          .replace(/\*\*(.*?)\*\*/g, '$1')
+          .replace(/(^|\s)__(.*?)__(\s|$)/g, '$1$2$3')
+          .replace(/\*(.*?)\*/g, '$1')
+          .replace(/\*/g, '')
+          .replace(/^\s*[-•*]\s+/gm, '')
+          .replace(/\s*->\s*/g, ' — ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function fromFsVal(v) {
+        if (!v || typeof v !== 'object') return undefined;
+        if ('stringValue' in v) return v.stringValue;
+        if ('integerValue' in v) return Number(v.integerValue);
+        if ('doubleValue' in v) return Number(v.doubleValue);
+        if ('booleanValue' in v) return Boolean(v.booleanValue);
+        return undefined;
+      }
+
+      function normalizeFsMember(doc) {
+        if (!doc || !doc.fields) return null;
+        var f = doc.fields;
+        var g = function (k) { return fromFsVal(f[k]); };
+        var id = g('id') || (doc.name ? doc.name.split('/').pop() : '');
+        var name = g('name') || '';
+        var archived = Boolean(g('archived'));
+        if (!id) return null;
+        var startDate = g('startDate') || g('cohortDate') || '2025-07-01';
+        var endDate = g('endDate') || '';
+        return {
+          id: String(id),
+          name: String(name),
+          arabicName: String(g('arabicName') || ''),
+          role: String(g('role') || 'Contributor'),
+          team: String(g('team') || 'Academic Fields'),
+          subTrack: String(g('subTrack') || ''),
+          tier: typeof g('tier') === 'number' ? g('tier') : 4,
+          isAI: Boolean(g('isAI')),
+          school: String(g('school') || 'TF Unions'),
+          grade: String(g('grade') || ''),
+          cohortDate: String(startDate),
+          startDate: String(startDate),
+          endDate: String(endDate),
+          status: endDate || g('status') === 'alumni' ? 'alumni' : 'active',
+          replacedBy: String(g('replacedBy') || ''),
+          replaces: String(g('replaces') || ''),
+          cohortLabel: String(g('cohortLabel') || ''),
+          bio: sanitizeBioClient(g('bio') || ''),
+          parent: g('parent') ? String(g('parent')) : null,
+          hub: String(g('hub') || g('team') || 'Academic Fields'),
+          archived: archived,
+        };
+      }
+
+      function loadLiveTeamMembers() {
+        var fsUrl = 'https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/teamMembers?pageSize=250';
+        Promise.all([
+          fetch(fsUrl, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+          fetch('/team.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        ]).then(function (results) {
+          var fsData = results[0];
+          var jsonData = results[1];
+          var baseList = (jsonData && Array.isArray(jsonData.members)) ? jsonData.members.slice() : members.slice();
+          var byId = new Map();
+          baseList.forEach(function (m) {
+            if (m && m.id && m.name) byId.set(m.id, m);
+          });
+
+          var changed = false;
+          if (fsData && Array.isArray(fsData.documents) && fsData.documents.length > 0) {
+            fsData.documents.forEach(function (doc) {
+              var m = normalizeFsMember(doc);
+              if (!m) return;
+              if (m.archived) {
+                if (byId.has(m.id)) {
+                  byId.delete(m.id);
+                  changed = true;
+                }
+                return;
+              }
+              if (!m.name) return;
+              var prev = byId.get(m.id);
+              byId.set(m.id, prev ? Object.assign({}, prev, m) : m);
+              changed = true;
+            });
+          } else if (jsonData && Array.isArray(jsonData.members) && jsonData.members.length > 0) {
+            changed = true;
+          }
+
+          if (changed && byId.size > 0) {
+            members = Array.from(byId.values());
+            computePositions();
+            buildConstellationSvg();
+            syncLiveTeamCounts();
+            renderAll();
+          }
+        }).catch(function () {});
+      }
+
       computePositions();
       buildConstellationSvg();
       setupPanZoom();
       applyCamera();
       renderAll();
+      loadLiveTeamMembers();
     })();
   </script>
 </BaseLayout>

@@ -90,16 +90,47 @@
   </head>
   <body>
     <main class="wrap">
-      <h1 style="margin:0 0 8px; font-size: clamp(1.8rem, 4vw, 2.6rem);">TF Unions <span style="color: var(--accent);">Forms</span></h1>
-      <p style="margin:0; color: var(--muted);">Official application portal for TF Unions programs and Season 3 early consideration.</p>
+      <h1 style="margin:0 0 8px; font-size: clamp(1.8rem, 4vw, 2.6rem);">
+        <span data-tf-copy="forms_hub.headline_prefix">TF Unions </span>
+        <span data-tf-copy="forms_hub.headline_accent" style="color: var(--accent);">Forms</span>
+      </h1>
+      <p data-tf-copy="forms_hub.subtitle" style="margin:0; color: var(--muted);">Official application portal for TF Unions programs and Season 3 early consideration.</p>
       <a class="card" href="/volunteering">
-        <div style="font-size: 12px; font-family: 'IBM Plex Mono', monospace; color: var(--accent); font-weight: 600;">SEASON 3 · EARLY PRIORITY</div>
-        <h2 style="margin: 6px 0 8px; font-size: 22px;">Volunteering &amp; Field Tutors Application</h2>
-        <p style="margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6;">
+        <div data-tf-copy="forms_hub.vol_eyebrow" style="font-size: 12px; font-family: 'IBM Plex Mono', monospace; color: var(--accent); font-weight: 600;">SEASON 3 · EARLY PRIORITY</div>
+        <h2 data-tf-copy="forms_hub.vol_title" style="margin: 6px 0 8px; font-size: 22px;">Volunteering &amp; Field Tutors Application</h2>
+        <p data-tf-copy="forms_hub.vol_desc" style="margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6;">
           Apply early for Season 3 — either as a Field Tutor (Math, Physics, Chemistry, Biology, CS, Robotics, Research, Admissions) or in an Operational Team (HR, PR, Marketing, Social Media, Content, Tech).
         </p>
-        <span class="cta">Open Volunteering Form →</span>
+        <span data-tf-copy="forms_hub.vol_cta" class="cta">Open Volunteering Form →</span>
       </a>
     </main>
+    <script is:inline>
+      (function () {
+        var url = 'https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/siteCopy?pageSize=200';
+        fetch(url, { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || !Array.isArray(data.documents)) return;
+            var flat = {};
+            data.documents.forEach(function (doc) {
+              var pageKey = doc.name.split('/').pop();
+              var fields = doc.fields || {};
+              Object.keys(fields).forEach(function (k) {
+                var v = fields[k];
+                if (v && typeof v.stringValue === 'string' && v.stringValue.trim()) {
+                  flat[pageKey + '.' + k] = v.stringValue;
+                }
+              });
+            });
+            document.querySelectorAll('[data-tf-copy]').forEach(function (el) {
+              var key = el.getAttribute('data-tf-copy');
+              if (key && Object.prototype.hasOwnProperty.call(flat, key)) {
+                el.textContent = flat[key];
+              }
+            });
+          })
+          .catch(function () {});
+      })();
+    </script>
   </body>
 </html>

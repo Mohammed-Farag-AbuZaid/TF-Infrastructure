@@ -69,8 +69,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div class="max-w-[64ch]">
           <h1 class="fellows-serif fellows-h1">
-            <span data-i18n-en="Open Financial " data-i18n-ar="السجل المالي ">Open Financial </span>
-            <em data-i18n-en="Ledger." data-i18n-ar="المفتوح.">Ledger.</em>
+            <span data-tf-copy="ledger.headline_prefix" data-i18n-en="Open Financial " data-i18n-ar="السجل المالي ">Open Financial </span>
+            <em data-tf-copy="ledger.headline_em" data-i18n-en="Ledger." data-i18n-ar="المفتوح.">Ledger.</em>
           </h1>
           <p
             data-tf-copy="ledger.subtitle"
@@ -89,7 +89,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             rel="noopener noreferrer"
             class="fellows-cta"
           >
-            <span data-i18n-en="View on HCB ↗" data-i18n-ar="عرض على HCB ↗">View on HCB ↗</span>
+            <span data-tf-copy="ledger.hcb_cta" data-i18n-en="View on HCB ↗" data-i18n-ar="عرض على HCB ↗">View on HCB ↗</span>
           </a>
         </div>
       </div>
@@ -134,7 +134,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="rounded-[8px] bg-tf-surface border border-tf-border p-6 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
-            <h2 data-i18n-en="Treasury Ratio" data-i18n-ar="نسب الخزانة" class="fellows-serif text-[20px] font-bold text-tf-ink m-0">
+            <h2 data-tf-copy="ledger.chart_heading" data-i18n-en="Treasury Ratio" data-i18n-ar="نسب الخزانة" class="fellows-serif text-[20px] font-bold text-tf-ink m-0">
               Treasury Ratio
             </h2>
             <p
@@ -147,6 +147,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </p>
           </div>
           <span
+            data-tf-copy="ledger.chart_badge"
             data-i18n-en="Live Public Ledger"
             data-i18n-ar="سجل علني مباشر"
             class="font-mono text-[12px] font-semibold text-tf-brand"
@@ -188,9 +189,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="px-5 sm:px-6 py-4 border-b border-tf-border space-y-3" style="background: var(--paper-2);">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="inline-flex flex-wrap gap-1.5" role="group" aria-label="Filter transactions by type">
-              <button type="button" data-ledger-filter="all" data-i18n-en="All transactions" data-i18n-ar="جميع المعاملات" class="ledger-tab active">All transactions</button>
-              <button type="button" data-ledger-filter="inflow" data-i18n-en="Raised (+)" data-i18n-ar="الوارد (+)" class="ledger-tab">Raised (+)</button>
-              <button type="button" data-ledger-filter="outflow" data-i18n-en="Spent (-)" data-i18n-ar="المنصرف (-)" class="ledger-tab">Spent (-)</button>
+              <button type="button" data-ledger-filter="all" data-tf-copy="ledger.tab_all" data-i18n-en="All transactions" data-i18n-ar="جميع المعاملات" class="ledger-tab active">All transactions</button>
+              <button type="button" data-ledger-filter="inflow" data-tf-copy="ledger.tab_inflow" data-i18n-en="Raised (+)" data-i18n-ar="الوارد (+)" class="ledger-tab">Raised (+)</button>
+              <button type="button" data-ledger-filter="outflow" data-tf-copy="ledger.tab_outflow" data-i18n-en="Spent (-)" data-i18n-ar="المنصرف (-)" class="ledger-tab">Spent (-)</button>
             </div>
             <span id="ledger-status-label" class="font-mono text-[12px] text-tf-muted">Loading ledger...</span>
           </div>
@@ -200,6 +201,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               id="ledger-search"
               type="search"
               placeholder="Search memo, contributor, vendor, channel..."
+              data-tf-copy="ledger.search_placeholder"
               data-i18n-ph-en="Search memo, contributor, vendor, channel..."
               data-i18n-ph-ar="ابحث في الوصف أو المتبرع أو القناة..."
               aria-label="Search financial records"

@@ -99,8 +99,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="fellows-hero-grid">
         <div>
           <h1 class="fellows-serif fellows-h1">
-            <span data-i18n-en="About TF " data-i18n-ar="عن اتحاد ">About TF </span>
-            <em data-i18n-en="Unions." data-i18n-ar="TF Unions.">Unions.</em>
+            <span data-tf-copy="about.headline_prefix" data-i18n-en="About TF " data-i18n-ar="عن اتحاد ">About TF </span>
+            <em data-tf-copy="about.headline_em" data-i18n-en="Unions." data-i18n-ar="TF Unions.">Unions.</em>
           </h1>
 
           <p
@@ -114,10 +114,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 sm:mt-8">
             <a href="#story" class="fellows-cta">
-              <span data-i18n-en="Explore our journey ↓" data-i18n-ar="تعرّف على رحلتنا ↓">Explore our journey ↓</span>
+              <span data-tf-copy="about.cta_journey" data-i18n-en="Explore our journey ↓" data-i18n-ar="تعرّف على رحلتنا ↓">Explore our journey ↓</span>
             </a>
             <a href="#contact" class="fellows-link">
-              <span data-i18n-en="Contact Us →" data-i18n-ar="تواصل معنا ←">Contact Us →</span>
+              <span data-tf-copy="about.cta_contact" data-i18n-en="Contact Us →" data-i18n-ar="تواصل معنا ←">Contact Us →</span>
             </a>
           </div>
         </div>
@@ -125,21 +125,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="fellows-hero-aside">
           <dl class="divide-y divide-tf-border m-0">
             <div class="py-3 first:pt-0 flex items-baseline justify-between gap-4">
-              <dt data-i18n-en="Founded" data-i18n-ar="التأسيس" class="text-[13.5px] font-medium text-tf-muted shrink-0">Founded</dt>
+              <dt data-tf-copy="about.fact_founded_label" data-i18n-en="Founded" data-i18n-ar="التأسيس" class="text-[13.5px] font-medium text-tf-muted shrink-0">Founded</dt>
               <dd data-tf-copy="about.cohort" data-i18n-en="July 2025" data-i18n-ar="يوليو ٢٠٢٥" class="text-[14.5px] font-bold text-tf-ink text-end m-0">July 2025</dd>
             </div>
             <div class="py-3 flex items-baseline justify-between gap-4">
-              <dt data-i18n-en="Founders" data-i18n-ar="المؤسّسان" class="text-[13.5px] font-medium text-tf-muted shrink-0">Founders</dt>
+              <dt data-tf-copy="about.fact_founders_label" data-i18n-en="Founders" data-i18n-ar="المؤسّسان" class="text-[13.5px] font-medium text-tf-muted shrink-0">Founders</dt>
               <dd data-tf-copy="about.founders" data-i18n-en="Mohammed Farag & Mohammed Abdelghany" data-i18n-ar="محمد فرج ومحمد عبد الغني" class="text-[14.5px] font-bold text-tf-ink text-end m-0">Mohammed Farag &amp; Mohammed Abdelghany</dd>
             </div>
             <div class="py-3 flex items-baseline justify-between gap-4">
-              <dt data-i18n-en="Scope" data-i18n-ar="النطاق" class="text-[13.5px] font-medium text-tf-muted shrink-0">Scope</dt>
-              <dd data-i18n-en="Science, STEM, Research & Competitions in Egypt" data-i18n-ar="العلوم، STEM، البحث العلمي والمسابقات في مصر" class="text-[14.5px] font-bold text-tf-ink text-end m-0">Science, STEM, Research &amp; Competitions in Egypt</dd>
+              <dt data-tf-copy="about.fact_scope_label" data-i18n-en="Scope" data-i18n-ar="النطاق" class="text-[13.5px] font-medium text-tf-muted shrink-0">Scope</dt>
+              <dd data-tf-copy="about.scope" data-i18n-en="Science, STEM, Research & Competitions in Egypt" data-i18n-ar="العلوم، STEM، البحث العلمي والمسابقات في مصر" class="text-[14.5px] font-bold text-tf-ink text-end m-0">Science, STEM, Research &amp; Competitions in Egypt</dd>
             </div>
             <div class="py-3 last:pb-0 flex items-baseline justify-between gap-4">
-              <dt data-i18n-en="Non-Profit" data-i18n-ar="الرعاية المالية" class="text-[13.5px] font-medium text-tf-muted shrink-0">Non-Profit</dt>
+              <dt data-tf-copy="about.fact_sponsor_label" data-i18n-en="Non-Profit" data-i18n-ar="الرعاية المالية" class="text-[13.5px] font-medium text-tf-muted shrink-0">Non-Profit</dt>
               <dd class="text-[14.5px] font-bold text-end m-0">
-                <span data-i18n-en="Fiscally sponsored by " data-i18n-ar="برعاية مالية من " class="text-tf-ink">Fiscally sponsored by </span>
+                <span data-tf-copy="about.sponsor_prefix" data-i18n-en="Fiscally sponsored by " data-i18n-ar="برعاية مالية من " class="text-tf-ink">Fiscally sponsored by </span>
                 <a
                   href="https://hcb.hackclub.com/tfunions"
                   target="_blank"
@@ -160,10 +160,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="about-band-tinted py-14 sm:py-16" aria-label="Mission and Vision">
     <div class="fellows-wrap">
       <div class="text-center max-w-[60ch] mx-auto mb-10">
-        <span data-i18n-en="Purpose & Direction" data-i18n-ar="الغاية والوجهة" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+        <span data-tf-copy="about.mv_eyebrow" data-i18n-en="Purpose & Direction" data-i18n-ar="الغاية والوجهة" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
           Purpose &amp; Direction
         </span>
-        <h2 data-i18n-en="Mission & Vision" data-i18n-ar="الرسالة والرؤية" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+        <h2 data-tf-copy="about.mv_heading" data-i18n-en="Mission & Vision" data-i18n-ar="الرسالة والرؤية" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
           Mission &amp; Vision
         </h2>
         <div class="about-accent-rule" aria-hidden="true"></div>
@@ -181,9 +181,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   <path d="M12 3v2M12 19v2M3 12h2M19 12h2" />
                 </svg>
               </span>
-              <h3 data-i18n-en="Mission" data-i18n-ar="الرسالة" class="fellows-serif text-[24px] font-extrabold text-tf-ink m-0 leading-tight">Mission</h3>
+              <h3 data-tf-copy="about.mission_title" data-i18n-en="Mission" data-i18n-ar="الرسالة" class="fellows-serif text-[24px] font-extrabold text-tf-ink m-0 leading-tight">Mission</h3>
             </div>
             <p
+              data-tf-copy="about.mission_body"
               data-i18n-en="To give Egyptian students a unified academic home where they can discover opportunities beyond standard college tracks, rely on shared community-built roadmaps instead of scattered links, and feel proud to belong to a community of peers pushing forward together."
               data-i18n-ar="توفير بيت علمي موحّد للطلاب في مصر يفتح أمامهم آفاقاً تتجاوز المسارات التقليدية، ويقدّم أدلة مشتركة عالية الجودة بدلاً من التشتّت، ليعتزّ كل طالب بانتمائه إلى مجتمع يدفع بعضه نحو الإنجاز."
               class="text-[15.5px] leading-[1.75] text-tf-muted m-0"
@@ -201,9 +202,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   <circle cx="12" cy="12" r="3" />
                 </svg>
               </span>
-              <h3 data-i18n-en="Vision" data-i18n-ar="الرؤية" class="fellows-serif text-[24px] font-extrabold text-tf-ink m-0 leading-tight">Vision</h3>
+              <h3 data-tf-copy="about.vision_title" data-i18n-en="Vision" data-i18n-ar="الرؤية" class="fellows-serif text-[24px] font-extrabold text-tf-ink m-0 leading-tight">Vision</h3>
             </div>
             <p
+              data-tf-copy="about.vision_body"
               data-i18n-en="To be the starting gate for every standout student in Egypt — whether their goal is winning an international science medal, earning a scholarship, building an invention, or publishing their first research paper — regardless of school track or governorate."
               data-i18n-ar="أن نكون البوابة الأولى لكل طالب متميز في مصر — سواء كان هدفه حصد ميدالية علمية، أو الحصول على منحة دراسية، أو بناء مشروع واختراع، أو نشر ورقة بحثية — أياً كانت مدرسته أو محافظته."
               class="text-[15.5px] leading-[1.75] text-tf-muted m-0"
@@ -220,14 +222,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section id="story" class="py-14 sm:py-16 scroll-mt-24" aria-label="Our Story and Journey">
     <div class="fellows-wrap">
       <div class="text-center max-w-[64ch] mx-auto mb-12">
-        <span data-i18n-en="Story · Our Journey" data-i18n-ar="قصتنا · رحلتنا" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+        <span data-tf-copy="about.story_eyebrow" data-i18n-en="Story · Our Journey" data-i18n-ar="قصتنا · رحلتنا" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
           Story · Our Journey
         </span>
-        <h2 data-i18n-en="Our Journey" data-i18n-ar="قصتنا ورحلتنا" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+        <h2 data-tf-copy="about.story_heading" data-i18n-en="Our Journey" data-i18n-ar="قصتنا ورحلتنا" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
           Our Journey
         </h2>
         <div class="about-accent-rule" aria-hidden="true"></div>
         <p
+          data-tf-copy="about.story_sub"
           data-i18n-en="From a student peer idea in July 2025 to permanent, open-access infrastructure across all 27 Egyptian governorates."
           data-i18n-ar="من مبادرة طلابية بسيطة في يوليو ٢٠٢٥ إلى بنية تعليمية مجانية مفتوحة في جميع محافظات مصر الـ ٢٧."
           class="text-[15.5px] leading-[1.7] text-tf-muted mt-4 mb-0"
@@ -248,11 +251,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
           <article class="journey-card fellows-card">
             <div>
-              <span data-i18n-en="July 2025 · Founding" data-i18n-ar="يوليو ٢٠٢٥ · التأسيس" class="font-mono text-[12px] font-semibold text-tf-brand">July 2025 · Founding</span>
-              <h3 data-i18n-en="Altafawwoq Union launches" data-i18n-ar="انطلاق اتحاد التفوّق" class="fellows-serif text-[20px] font-bold text-tf-ink mt-1.5 mb-2">
+              <span data-tf-copy="about.milestone_0_tag" data-i18n-en="July 2025 · Founding" data-i18n-ar="يوليو ٢٠٢٥ · التأسيس" class="font-mono text-[12px] font-semibold text-tf-brand">July 2025 · Founding</span>
+              <h3 data-tf-copy="about.milestone_0_title" data-i18n-en="Altafawwoq Union launches" data-i18n-ar="انطلاق اتحاد التفوّق" class="fellows-serif text-[20px] font-bold text-tf-ink mt-1.5 mb-2">
                 Altafawwoq Union launches
               </h3>
               <p
+                data-tf-copy="about.milestone_0_body"
                 data-i18n-en="Mohammed Farag and Mohammed Abdelghany started TF Unions to end scattered chat links and bring serious academic peer mentorship into one reliable home."
                 data-i18n-ar="أطلق محمد فرج ومحمد عبد الغني المبادرة لإنهاء فوضى الروابط المتناثرة وجمع الإرشاد الأكاديمي الجاد في مكان واحد موثوق."
                 class="text-[14.5px] leading-[1.68] text-tf-muted m-0"
@@ -275,11 +279,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
           <article class="journey-card fellows-card">
             <div>
-              <span data-i18n-en="Season 1 · 2025–2026" data-i18n-ar="الموسم الأول · ٢٠٢٥–٢٠٢٦" class="font-mono text-[12px] font-semibold text-tf-brand">Season 1 · 2025–2026</span>
-              <h3 data-i18n-en="Listening to 533,789 student messages" data-i18n-ar="الاستماع إلى 533,789 رسالة طلابية" class="fellows-serif text-[20px] font-bold text-tf-ink mt-1.5 mb-2">
+              <span data-tf-copy="about.milestone_1_tag" data-i18n-en="Season 1 · 2025–2026" data-i18n-ar="الموسم الأول · ٢٠٢٥–٢٠٢٦" class="font-mono text-[12px] font-semibold text-tf-brand">Season 1 · 2025–2026</span>
+              <h3 data-tf-copy="about.milestone_1_title" data-i18n-en="Listening to 533,789 student messages" data-i18n-ar="الاستماع إلى 533,789 رسالة طلابية" class="fellows-serif text-[20px] font-bold text-tf-ink mt-1.5 mb-2">
                 Listening to 533,789 student messages
               </h3>
               <p
+                data-tf-copy="about.milestone_1_body"
                 data-i18n-en="Contributors across Egypt documented real student bottlenecks — turning isolated study advice into structured competition roadmaps and the 2026 Youth Report."
                 data-i18n-ar="رصد مساهمون من مختلف المحافظات التحديات الفعلية للطلاب، وحوّلوا النصائح الفردية إلى أدلة منظمة وتقرير الشباب ٢٠٢٦."
                 class="text-[14.5px] leading-[1.68] text-tf-muted m-0"
@@ -302,11 +307,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
           <article class="journey-card fellows-card">
             <div>
-              <span data-i18n-en="Season 2 · 2026–2027" data-i18n-ar="الموسم الثاني · ٢٠٢٦–٢٠٢٧" class="font-mono text-[12px] font-semibold text-tf-brand">Season 2 · 2026–2027</span>
-              <h3 data-i18n-en="Unified TF Unions Network" data-i18n-ar="شبكة TF Unions الموحّدة" class="fellows-serif text-[20px] font-bold text-tf-ink mt-1.5 mb-2">
+              <span data-tf-copy="about.milestone_2_tag" data-i18n-en="Season 2 · 2026–2027" data-i18n-ar="الموسم الثاني · ٢٠٢٦–٢٠٢٧" class="font-mono text-[12px] font-semibold text-tf-brand">Season 2 · 2026–2027</span>
+              <h3 data-tf-copy="about.milestone_2_title" data-i18n-en="Unified TF Unions Network" data-i18n-ar="شبكة TF Unions الموحّدة" class="fellows-serif text-[20px] font-bold text-tf-ink mt-1.5 mb-2">
                 Unified TF Unions Network
               </h3>
               <p
+                data-tf-copy="about.milestone_2_body"
                 data-i18n-en="Expanded into dedicated free portals: TF News for verified opportunities, 158 TF Guides, Zain AI advisor, TF Connect across 27 governorates, and TF Verify for certificates."
                 data-i18n-ar="توسّعنا إلى منظومة منصات مجانية متكاملة: TF News للمنح، ١٥٨ دليل في TF Guides، المستشار زين AI، فصول المحافظات في TF Connect، وبوابة الشهادات TF Verify."
                 class="text-[14.5px] leading-[1.68] text-tf-muted m-0"
@@ -327,12 +333,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
           <article class="journey-card fellows-card">
             <div>
-              <span data-i18n-en="Today · Open Non-Profit" data-i18n-ar="اليوم · مؤسسة مفتوحة" class="font-mono text-[12px] font-semibold text-tf-brand">Today · Open Non-Profit</span>
-              <h3 data-i18n-en="Fiscally sponsored by HCB" data-i18n-ar="برعاية مالية مفتوحة من HCB" class="fellows-serif text-[20px] font-bold text-tf-ink mt-1.5 mb-2">
+              <span data-tf-copy="about.milestone_3_tag" data-i18n-en="Today · Open Non-Profit" data-i18n-ar="اليوم · مؤسسة مفتوحة" class="font-mono text-[12px] font-semibold text-tf-brand">Today · Open Non-Profit</span>
+              <h3 data-tf-copy="about.milestone_3_title" data-i18n-en="Fiscally sponsored by HCB" data-i18n-ar="برعاية مالية مفتوحة من HCB" class="fellows-serif text-[20px] font-bold text-tf-ink mt-1.5 mb-2">
                 Fiscally sponsored by HCB
               </h3>
               <p class="text-[14.5px] leading-[1.68] text-tf-muted m-0">
                 <span
+                  data-tf-copy="about.milestone_3_prefix"
                   data-i18n-en="Operates transparently as a non-profit organization fiscally sponsored by "
                   data-i18n-ar="تعمل المنظمة بشفافية كاملة كمؤسسة غير هادفة للربح برعاية مالية من "
                 >
@@ -342,6 +349,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   HCB (hcb.hackclub.com/tfunions) ↗
                 </a>
                 <span
+                  data-tf-copy="about.milestone_3_suffix"
                   data-i18n-en=" so every resource remains free and permanent for the next generation."
                   data-i18n-ar=" لتظل جميع الموارد مجانية ودائمة للأجيال القادمة."
                 >
@@ -359,14 +367,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section id="problems" class="about-band-tinted py-14 sm:py-16 scroll-mt-24" aria-label="The problem we are trying to solve">
     <div class="fellows-wrap">
       <div class="text-center max-w-[66ch] mx-auto mb-10">
-        <span data-i18n-en="Why We Exist" data-i18n-ar="لماذا نعمل" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+        <span data-tf-copy="about.problems_eyebrow" data-i18n-en="Why We Exist" data-i18n-ar="لماذا نعمل" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
           Why We Exist
         </span>
-        <h2 data-i18n-en="The problem we are trying to solve" data-i18n-ar="المشكلة التي نسعى لحلها" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+        <h2 data-tf-copy="about.problems_heading" data-i18n-en="The problem we are trying to solve" data-i18n-ar="المشكلة التي نسعى لحلها" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
           The problem we are trying to solve
         </h2>
         <div class="about-accent-rule" aria-hidden="true"></div>
         <p
+          data-tf-copy="about.problems_sub"
           data-i18n-en="When students feel grateful and proud to be part of TF Unions, it is because we tackle three real barriers that hold back ambitious students across Egypt."
           data-i18n-ar="شعور الطالب بالامتنان والفخر لانتمائه إلى TF Unions ينبع من معالجتنا لثلاث عقبات حقيقية تواجه الطلاب الطموحين في مصر."
           class="text-[15.5px] leading-[1.7] text-tf-muted mt-4 mb-0"
@@ -378,10 +387,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="fellows-grid">
         <article class="fellows-card">
           <div>
-            <h3 data-i18n-en='The "Unknown Unknown" problem' data-i18n-ar="مشكلة «المجهول غير المعروف»" class="fellows-serif text-[20px] font-bold text-tf-ink mt-0 mb-2.5">
+            <h3 data-tf-copy="about.problem_0_title" data-i18n-en='The "Unknown Unknown" problem' data-i18n-ar="مشكلة «المجهول غير المعروف»" class="fellows-serif text-[20px] font-bold text-tf-ink mt-0 mb-2.5">
               The &ldquo;Unknown Unknown&rdquo; problem
             </h3>
             <p
+              data-tf-copy="about.problem_0_body"
               data-i18n-en="A high-achieving student can pass every school exam with top grades and still assume only two traditional college paths exist — because nobody ever showed them international scholarships, olympiads, or scientific research. Reaching students before they even know what to search for is hard, and it is our top priority."
               data-i18n-ar="قد يحصل الطالب المتفوق على أعلى الدرجات في مدرسته وهو يظن أن الأفق ينحصر في المسارات التقليدية فقط، لأنه لا يعلم أصلاً بوجود منح دولية أو أولمبيادات أو بحث علمي. الوصول للطالب قبل أن يعرف حتى عمّا يبحث هو التحدي الأصعب والأهم لدينا."
               class="text-[14.5px] leading-[1.68] text-tf-muted m-0"
@@ -393,10 +403,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <article class="fellows-card">
           <div>
-            <h3 data-i18n-en="Resource overload & scattered paths" data-i18n-ar="تشتّت الموارد وضوضاء البداية" class="fellows-serif text-[20px] font-bold text-tf-ink mt-0 mb-2.5">
+            <h3 data-tf-copy="about.problem_1_title" data-i18n-en="Resource overload & scattered paths" data-i18n-ar="تشتّت الموارد وضوضاء البداية" class="fellows-serif text-[20px] font-bold text-tf-ink mt-0 mb-2.5">
               Resource overload &amp; scattered paths
             </h3>
             <p
+              data-tf-copy="about.problem_1_body"
               data-i18n-en="Massive Drive folders, conflicting websites, and endless resource lists often make learning harder instead of clearer. Students get lost trying to figure out which competition fits them, how to prepare step by step, and which guide they can actually trust."
               data-i18n-ar="المجلدات الضخمة على Drive وكثرة المواقع والقوائم المتعارضة تجعل البداية أصعب لا أسهل؛ إذ يحتار الطالب بين المنافسات، ولا يعرف كيف يستعد خطوة بخطوة أو أي مصدر يثق به."
               class="text-[14.5px] leading-[1.68] text-tf-muted m-0"
@@ -408,10 +419,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <article class="fellows-card">
           <div>
-            <h3 data-i18n-en="Reinventing the wheel alone" data-i18n-ar="إعادة اختراع العجلة في جزر منعزلة" class="fellows-serif text-[20px] font-bold text-tf-ink mt-0 mb-2.5">
+            <h3 data-tf-copy="about.problem_2_title" data-i18n-en="Reinventing the wheel alone" data-i18n-ar="إعادة اختراع العجلة في جزر منعزلة" class="fellows-serif text-[20px] font-bold text-tf-ink mt-0 mb-2.5">
               Reinventing the wheel alone
             </h3>
             <p
+              data-tf-copy="about.problem_2_body"
               data-i18n-en="Every school, club, and student team ends up building the exact same admission guide or utility from scratch in isolation — splitting effort and lowering quality. Instead of starting over each year, we unite contributors to improve one shared work so every cohort moves forward together."
               data-i18n-ar="كثيراً ما يبني كل نادٍ أو فريق أو مدرسة نفس الدليل أو الأداة من الصفر بمعزل عن الآخرين، مما يشتّت الجهد ويُضعف النتيجة. بدلاً من تكرار البداية، نجمع المساهمين لتطوير مرجع واحد مشترك نرتقي به معاً."
               class="text-[14.5px] leading-[1.68] text-tf-muted m-0"
@@ -428,10 +440,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section id="contact" class="py-14 sm:py-16 scroll-mt-24" aria-label="Contact Us">
     <div class="fellows-wrap">
       <div class="text-center max-w-[60ch] mx-auto mb-12">
-        <span data-i18n-en="Get in touch" data-i18n-ar="تواصل معنا" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+        <span data-tf-copy="about.contact_eyebrow" data-i18n-en="Get in touch" data-i18n-ar="تواصل معنا" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
           Get in touch
         </span>
-        <h2 data-i18n-en="Contact Us" data-i18n-ar="تواصل معنا" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+        <h2 data-tf-copy="about.contact_heading" data-i18n-en="Contact Us" data-i18n-ar="تواصل معنا" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
           Contact Us
         </h2>
         <div class="about-accent-rule" aria-hidden="true"></div>
@@ -450,11 +462,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </svg>
               </span>
               <div class="min-w-0">
-                <h3 data-i18n-en="Email the Team" data-i18n-ar="راسل الفريق" class="text-[16px] font-bold text-tf-ink m-0">Email the Team</h3>
+                <h3 data-tf-copy="about.contact_email_title" data-i18n-en="Email the Team" data-i18n-ar="راسل الفريق" class="text-[16px] font-bold text-tf-ink m-0">Email the Team</h3>
                 <a href="mailto:Team@tfunions.com" class="font-mono text-[14.5px] font-semibold text-tf-brand hover:underline break-all inline-block mt-0.5">
                   Team@tfunions.com
                 </a>
-                <p data-i18n-en="Partnerships, questions, school chapters, and press." data-i18n-ar="للشراكات والاستفسارات وفصول المدارس والتواصل المباشر." class="text-[13.5px] text-tf-muted mt-1 mb-0">
+                <p data-tf-copy="about.contact_email_desc" data-i18n-en="Partnerships, questions, school chapters, and press." data-i18n-ar="للشراكات والاستفسارات وفصول المدارس والتواصل المباشر." class="text-[13.5px] text-tf-muted mt-1 mb-0">
                   Partnerships, questions, school chapters, and press.
                 </p>
               </div>
@@ -468,18 +480,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </svg>
               </span>
               <div class="min-w-0">
-                <h3 data-i18n-en="WhatsApp Student Community" data-i18n-ar="مجتمع واتساب للطلاب" class="text-[16px] font-bold text-tf-ink m-0">WhatsApp Student Community</h3>
+                <h3 data-tf-copy="about.contact_wa_title" data-i18n-en="WhatsApp Student Community" data-i18n-ar="مجتمع واتساب للطلاب" class="text-[16px] font-bold text-tf-ink m-0">WhatsApp Student Community</h3>
                 <a
                   href="https://chat.whatsapp.com/DSiidKAP0TP84vXA9Pand7"
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-tf-copy="about.contact_wa_cta"
                   data-i18n-en="Join the official WhatsApp community ↗"
                   data-i18n-ar="انضم إلى مجتمع واتساب الرسمي ↗"
                   class="text-[14.5px] font-semibold text-tf-brand hover:underline inline-block mt-0.5"
                 >
                   Join the official WhatsApp community ↗
                 </a>
-                <p data-i18n-en="Daily student announcements, peer help, and study groups across Egypt." data-i18n-ar="إعلانات يومية، وتبادل خبرات ومجموعات مذاكرة مع طلاب من كل المحافظات." class="text-[13.5px] text-tf-muted mt-1 mb-0">
+                <p data-tf-copy="about.contact_wa_desc" data-i18n-en="Daily student announcements, peer help, and study groups across Egypt." data-i18n-ar="إعلانات يومية، وتبادل خبرات ومجموعات مذاكرة مع طلاب من كل المحافظات." class="text-[13.5px] text-tf-muted mt-1 mb-0">
                   Daily student announcements, peer help, and study groups across Egypt.
                 </p>
               </div>
@@ -488,7 +501,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
           <!-- Social Media Placeholders -->
           <div class="pt-5 border-t border-tf-border">
-            <div data-i18n-en="Social channels (coming soon)" data-i18n-ar="حسابات التواصل (قريباً)" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-muted mb-3">
+            <div data-tf-copy="about.social_heading" data-i18n-en="Social channels (coming soon)" data-i18n-ar="حسابات التواصل (قريباً)" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-muted mb-3">
               Social channels (coming soon)
             </div>
             <div class="flex flex-wrap gap-2.5">
@@ -553,10 +566,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <path d="M22 2 15 22 11 13 2 9 22 2z" />
             </svg>
           </span>
-          <h3 data-i18n-en="Write to us directly" data-i18n-ar="راسلنا مباشرة" class="fellows-serif text-[22px] font-extrabold text-tf-ink m-0">
+          <h3 data-tf-copy="about.direct_card_title" data-i18n-en="Write to us directly" data-i18n-ar="راسلنا مباشرة" class="fellows-serif text-[22px] font-extrabold text-tf-ink m-0">
             Write to us directly
           </h3>
           <p
+            data-tf-copy="about.direct_card_body"
             data-i18n-en="Have an idea to collaborate, want to bring TF Connect to your school, or have a question? Send us a message anytime."
             data-i18n-ar="لديك فكرة للتعاون، أو ترغب في إطلاق فصل لـ TF Connect في مدرستك، أو لديك أي سؤال؟ يسعدنا تواصلك في أي وقت."
             class="text-[14.5px] leading-[1.68] text-tf-muted max-w-[40ch] m-0"
@@ -564,7 +578,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             Have an idea to collaborate, want to bring TF Connect to your school, or have a question? Send us a message anytime.
           </p>
           <a href="mailto:Team@tfunions.com" class="fellows-cta">
-            <span data-i18n-en="Email Team@tfunions.com →" data-i18n-ar="راسل Team@tfunions.com ←">Email Team@tfunions.com →</span>
+            <span data-tf-copy="about.direct_card_cta" data-i18n-en="Email Team@tfunions.com →" data-i18n-ar="راسل Team@tfunions.com ←">Email Team@tfunions.com →</span>
           </a>
           <span class="font-mono text-[12px] text-tf-subtle">Team@tfunions.com</span>
         </div>

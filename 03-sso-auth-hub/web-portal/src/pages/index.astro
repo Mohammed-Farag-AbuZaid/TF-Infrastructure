@@ -372,7 +372,7 @@ const faviconSvg = encodeURIComponent(
   </head>
   <body class="min-h-screen flex flex-col">
     <!-- Minimal Hairline Masthead -->
-    <header class="masthead-bar" role="banner">
+    <div class="masthead-bar" role="banner">
       <div class="bar-inner">
         <div class="flex items-center gap-3 min-w-0">
           <a href="https://www.tfunions.com/" class="brand" aria-label="TF Unions">
@@ -440,30 +440,32 @@ const faviconSvg = encodeURIComponent(
           </a>
         </div>
       </div>
-    </header>
+    </div>
 
     <!-- Main Full-Width Two-Column Passport Canvas -->
     <main class="flex-1 w-full">
       <div class="passport-wrap grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-14 items-start lg:items-center">
         <!-- Left 6 Cols: Clean Intro -->
         <section class="lg:col-span-6 space-y-2.5 lg:space-y-5">
-          <div class="font-code text-[12px] sm:text-[12.5px] font-semibold text-[var(--accent)]" data-i18n-en="Free for every Egyptian student" data-i18n-ar="مجاني لكل طالب في مصر">
+          <div data-tf-copy="auth.eyebrow" class="font-code text-[12px] sm:text-[12.5px] font-semibold text-[var(--accent)]" data-i18n-en="Free for every Egyptian student" data-i18n-ar="مجاني لكل طالب في مصر">
             Free for every Egyptian student
           </div>
 
-          <h1 class="fellows-h1" data-i18n-en="One profile across every TF Unions platform." data-i18n-ar="ملف واحد يفتح لك جميع منصات TF Unions.">
-            One profile across every TF <em>Unions</em> platform.
+          <h1 class="fellows-h1">
+            <span data-tf-copy="auth.headline_prefix" data-i18n-en="One profile across every TF " data-i18n-ar="ملف واحد يفتح لك جميع منصات ">One profile across every TF </span>
+            <em data-tf-copy="auth.headline_em" data-i18n-en="Unions" data-i18n-ar="TF Unions">Unions</em>
+            <span data-tf-copy="auth.headline_suffix" data-i18n-en=" platform." data-i18n-ar="."> platform.</span>
           </h1>
 
-          <p class="text-[14.5px] sm:text-[16px] leading-[1.65] text-[var(--muted)] max-w-[52ch] m-0" data-i18n-en="One free account for TF News, TF Guides, Zain AI, 27-governorate TF Connect chapters, and volunteer certificates." data-i18n-ar="حساب مجاني واحد يفتح لك أخبار المنح (TF News)، الأدلة والمسارات (TF Guides)، المستشار زين، فصول المحافظات (TF Connect)، وشهادات التطوع.">
+          <p data-tf-copy="auth.subtitle" class="text-[14.5px] sm:text-[16px] leading-[1.65] text-[var(--muted)] max-w-[52ch] m-0" data-i18n-en="One free account for TF News, TF Guides, Zain AI, 27-governorate TF Connect chapters, and volunteer certificates." data-i18n-ar="حساب مجاني واحد يفتح لك أخبار المنح (TF News)، الأدلة والمسارات (TF Guides)، المستشار زين، فصول المحافظات (TF Connect)، وشهادات التطوع.">
             One free account for TF News, TF Guides, Zain AI, 27-governorate TF Connect chapters, and volunteer certificates.
           </p>
 
           <p class="hidden lg:block text-[13px] text-[var(--subtle)] pt-3 border-t border-[var(--rule)] max-w-[52ch]">
-            <span data-i18n-en="Single sign-on across *.tfunions.com · Zero ads ·" data-i18n-ar="تسجيل دخول موحّد عبر نطاقات tfunions.com · بدون إعلانات ·">
+            <span data-tf-copy="auth.sso_note" data-i18n-en="Single sign-on across *.tfunions.com · Zero ads ·" data-i18n-ar="تسجيل دخول موحّد عبر نطاقات tfunions.com · بدون إعلانات ·">
               Single sign-on across *.tfunions.com · Zero ads ·
             </span>{' '}
-            <a href="https://www.tfunions.com/about#privacy" class="underline underline-offset-4 text-[var(--muted)] hover:text-[var(--ink)]" data-i18n-en="Privacy Policy" data-i18n-ar="سياسة الخصوصية">
+            <a data-tf-copy="auth.privacy_link" href="https://www.tfunions.com/about#privacy" class="underline underline-offset-4 text-[var(--muted)] hover:text-[var(--ink)]" data-i18n-en="Privacy Policy" data-i18n-ar="سياسة الخصوصية">
               Privacy Policy
             </a>
           </p>
@@ -512,11 +514,11 @@ const faviconSvg = encodeURIComponent(
           <!-- Primary Auth Card -->
           <div class="auth-card p-4 sm:p-8">
             <div class="pb-4 border-b border-[var(--rule)]">
-              <h2 id="form-title" data-i18n-en="Welcome back" data-i18n-ar="مرحباً بعودتك" class="font-display text-[24px] sm:text-[26px] font-extrabold text-[var(--ink)] leading-tight m-0">
+              <h2 id="form-title" data-tf-copy="auth.form_title" data-i18n-en="Welcome back" data-i18n-ar="مرحباً بعودتك" class="font-display text-[24px] sm:text-[26px] font-extrabold text-[var(--ink)] leading-tight m-0">
                 Welcome back
               </h2>
               <p id="form-subtitle" class="mt-1.5 text-[13.5px] text-[var(--muted)] m-0">
-                <span data-i18n-en="Continue to" data-i18n-ar="المتابعة إلى">Continue to</span>{' '}
+                <span data-tf-copy="auth.continue_prefix" data-i18n-en="Continue to" data-i18n-ar="المتابعة إلى">Continue to</span>{' '}
                 <span id="target-service-name" class="font-code text-[var(--accent)] font-semibold">www.tfunions.com</span>
               </p>
             </div>
@@ -540,12 +542,12 @@ const faviconSvg = encodeURIComponent(
                   <path fill="#FBBC05" d="M5.27 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.37-2.28V6.63H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.37l4-3.09z"/>
                   <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.63l4 3.09c.95-2.85 3.6-4.97 6.73-4.97z"/>
                 </svg>
-                <span data-i18n-en="Continue with Google" data-i18n-ar="المتابعة عبر Google">Continue with Google</span>
+                <span data-tf-copy="auth.google_btn" data-i18n-en="Continue with Google" data-i18n-ar="المتابعة عبر Google">Continue with Google</span>
               </button>
 
               <div class="relative my-4 flex items-center">
                 <div class="flex-grow border-t border-[var(--rule)]"></div>
-                <span class="mx-3 text-[12px] font-medium text-[var(--subtle)]" data-i18n-en="or continue with email" data-i18n-ar="أو المتابعة بالبريد الإلكتروني">or continue with email</span>
+                <span data-tf-copy="auth.or_email" class="mx-3 text-[12px] font-medium text-[var(--subtle)]" data-i18n-en="or continue with email" data-i18n-ar="أو المتابعة بالبريد الإلكتروني">or continue with email</span>
                 <div class="flex-grow border-t border-[var(--rule)]"></div>
               </div>
             </div>
@@ -555,6 +557,7 @@ const faviconSvg = encodeURIComponent(
               <button
                 id="tab-signin"
                 type="button"
+                data-tf-copy="auth.tab_signin"
                 data-i18n-en="Sign in"
                 data-i18n-ar="تسجيل الدخول"
                 class="py-2 px-3 text-[13.5px] font-bold rounded-md bg-[var(--surface)] text-[var(--ink)] border border-[var(--rule-strong)] cursor-pointer transition"
@@ -564,6 +567,7 @@ const faviconSvg = encodeURIComponent(
               <button
                 id="tab-register"
                 type="button"
+                data-tf-copy="auth.tab_register"
                 data-i18n-en="Create account"
                 data-i18n-ar="إنشاء حساب جديد"
                 class="py-2 px-3 text-[13.5px] font-semibold rounded-md text-[var(--muted)] border border-transparent hover:text-[var(--ink)] cursor-pointer transition"
@@ -1294,6 +1298,6 @@ const faviconSvg = encodeURIComponent(
         });
       })();
     </script>
-    <script src="/js/tf-chrome.js?v=20261206v9" defer></script>
+    <script src="/js/tf-chrome.js?v=20261207v10" defer></script>
   </body>
 </html>

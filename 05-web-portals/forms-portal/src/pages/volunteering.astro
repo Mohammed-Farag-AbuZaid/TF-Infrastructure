@@ -488,7 +488,7 @@ const faviconSvg = encodeURIComponent(
     </style>
   </head>
   <body>
-    <header class="topbar">
+    <div class="topbar" role="banner">
       <div class="topbar-inner">
         <a href="https://www.tfunions.com/volunteer" class="brand">
           <span class="brand-box" aria-hidden="true">TF</span>
@@ -511,18 +511,19 @@ const faviconSvg = encodeURIComponent(
           </div>
         </div>
       </div>
-    </header>
+    </div>
 
     <main class="wrap">
       <div class="mobile-back-wrap">
         <a href="https://www.tfunions.com/volunteer" style="color: var(--accent); text-decoration: none; font-size: 13.5px; font-weight: 600;" data-i18n-en="← Volunteer Info" data-i18n-ar="صفحة التطوّع →">← Volunteer Info</a>
       </div>
       <div class="status-banner" role="note">
-        <p class="status-title" data-i18n-en="Season 2 Closed · Applying for Season 3 Early Priority" data-i18n-ar="الموسم الثاني مغلق · التقديم لأولوية الموسم الثالث">
+        <p class="status-title" data-tf-copy="forms_vol.notice_title" data-i18n-en="Season 2 Closed · Applying for Season 3 Early Priority" data-i18n-ar="الموسم الثاني مغلق · التقديم لأولوية الموسم الثالث">
           Season 2 Closed · Applying for Season 3 Early Priority
         </p>
         <p
           class="status-desc"
+          data-tf-copy="forms_vol.notice_desc"
           data-i18n-en="Our volunteer program is currently closed for Season 2. Submitting this form enters your profile into the Season 3 early consideration queue for priority review."
           data-i18n-ar="برنامج التطوّع غير متاح حالياً للموسم الثاني. إرسال هذا النموذج يضع طلبك في قائمة الأولوية المبكرة للموسم الثالث."
         >
@@ -534,11 +535,12 @@ const faviconSvg = encodeURIComponent(
         <!-- Left Context Column -->
         <div>
           <h1 class="hero-h1">
-            <span data-i18n-en="Season 3 Early " data-i18n-ar="أولوية الموسم الثالث ">Season 3 Early </span>
-            <em data-i18n-en="Application." data-i18n-ar="للتطوّع.">Application.</em>
+            <span data-tf-copy="forms_vol.headline_prefix" data-i18n-en="Season 3 Early " data-i18n-ar="أولوية الموسم الثالث ">Season 3 Early </span>
+            <em data-tf-copy="forms_vol.headline_em" data-i18n-en="Application." data-i18n-ar="للتطوّع.">Application.</em>
           </h1>
           <p
             style="margin:0; color: var(--muted);"
+            data-tf-copy="forms_vol.subtitle"
             data-i18n-en="Choose whether you are applying as a Field Tutor for Guidance & Guides or joining one of our operational teams."
             data-i18n-ar="اختر ما إذا كنت تتقدّم كمُحاضر مجال علمي لقسم الإرشاد والأدلة، أو للانضمام لأحد الفرق التنظيمية."
           >
@@ -546,27 +548,27 @@ const faviconSvg = encodeURIComponent(
           </p>
 
           <div class="info-box">
-            <h2 data-i18n-en="Field Tutor Role (Guidance & Guides)" data-i18n-ar="دور مُحاضر المجال (الإرشاد والأدلة)">Field Tutor Role (Guidance &amp; Guides)</h2>
+            <h2 data-tf-copy="forms_vol.tutor_box_title" data-i18n-en="Field Tutor Role (Guidance & Guides)" data-i18n-ar="دور مُحاضر المجال (الإرشاد والأدلة)">Field Tutor Role (Guidance &amp; Guides)</h2>
             <ul>
-              <li data-i18n-en="Fields: Math, Physics, Chemistry, Biology, CS, Robotics, Research, Admissions." data-i18n-ar="المجالات: الرياضيات، الفيزياء، الكيمياء، الأحياء، علوم الحاسب، الروبوتات، البحث العلمي، القبول والمنح.">
+              <li data-tf-copy="forms_vol.tutor_box_li_0" data-i18n-en="Fields: Math, Physics, Chemistry, Biology, CS, Robotics, Research, Admissions." data-i18n-ar="المجالات: الرياضيات، الفيزياء، الكيمياء، الأحياء، علوم الحاسب، الروبوتات، البحث العلمي، القبول والمنح.">
                 Fields: Math, Physics, Chemistry, Biology, CS, Robotics, Research, Admissions.
               </li>
-              <li data-i18n-en="Create visual content covering field basics, how to study, where to start, field future, and vetted sources." data-i18n-ar="إنتاج محتوى مرئي يشرح أساسيات المجال، كيف تدرس، من أين تبدأ، مستقبل المجال، وأهم المصادر.">
+              <li data-tf-copy="forms_vol.tutor_box_li_1" data-i18n-en="Create visual content covering field basics, how to study, where to start, field future, and vetted sources." data-i18n-ar="إنتاج محتوى مرئي يشرح أساسيات المجال، كيف تدرس، من أين تبدأ، مستقبل المجال، وأهم المصادر.">
                 Create visual content covering field basics, how to study, where to start, field future, and vetted sources.
               </li>
-              <li data-i18n-en="Selection requires standout merit (published paper, international rank/medal, or equivalent proof)." data-i18n-ar="الاختيار يتطلب تميّزاً علمياً مُثبتاً (ورقة بحثية منشورة، ترتيب دولي متقدم، أو إنجاز مكافئ).">
+              <li data-tf-copy="forms_vol.tutor_box_li_2" data-i18n-en="Selection requires standout merit (published paper, international rank/medal, or equivalent proof)." data-i18n-ar="الاختيار يتطلب تميّزاً علمياً مُثبتاً (ورقة بحثية منشورة، ترتيب دولي متقدم، أو إنجاز مكافئ).">
                 Selection requires standout merit (published paper, international rank/medal, or equivalent proof).
               </li>
             </ul>
           </div>
 
           <div class="info-box">
-            <h2 data-i18n-en="Operational & Creative Teams" data-i18n-ar="الفرق التنظيمية والإبداعية">Operational &amp; Creative Teams</h2>
+            <h2 data-tf-copy="forms_vol.team_box_title" data-i18n-en="Operational & Creative Teams" data-i18n-ar="الفرق التنظيمية والإبداعية">Operational &amp; Creative Teams</h2>
             <ul>
-              <li data-i18n-en="HR, PR, Marketing, Social Media, Content Production, and Tech & Systems." data-i18n-ar="الموارد البشرية (HR)، العلاقات العامة (PR)، التسويق، التواصل الاجتماعي، إنتاج المحتوى، والتقنية.">
+              <li data-tf-copy="forms_vol.team_box_li_0" data-i18n-en="HR, PR, Marketing, Social Media, Content Production, and Tech & Systems." data-i18n-ar="الموارد البشرية (HR)، العلاقات العامة (PR)، التسويق، التواصل الاجتماعي، إنتاج المحتوى، والتقنية.">
                 HR, PR, Marketing, Social Media, Content Production, and Tech &amp; Systems.
               </li>
-              <li data-i18n-en="Early Season 3 applicants are reviewed first when onboarding opens." data-i18n-ar="تُراجع طلبات التقديم المبكر للموسم الثالث أولاً عند فتح الانضمام.">
+              <li data-tf-copy="forms_vol.team_box_li_1" data-i18n-en="Early Season 3 applicants are reviewed first when onboarding opens." data-i18n-ar="تُراجع طلبات التقديم المبكر للموسم الثالث أولاً عند فتح الانضمام.">
                 Early Season 3 applicants are reviewed first when onboarding opens.
               </li>
             </ul>
@@ -580,15 +582,15 @@ const faviconSvg = encodeURIComponent(
           <form id="volunteering-form">
             <!-- Track Switcher -->
             <div class="field-group">
-              <label data-i18n-en="Select Application Track" data-i18n-ar="اختر مسار التقديم">Select Application Track <span class="req">*</span></label>
+              <label><span data-tf-copy="forms_vol.track_label" data-i18n-en="Select Application Track" data-i18n-ar="اختر مسار التقديم">Select Application Track</span> <span class="req">*</span></label>
               <div class="track-tabs" role="group" aria-label="Application track selector">
                 <button type="button" class="track-tab" data-track-tab="tutor" aria-pressed="true">
-                  <span class="track-tab-title" data-i18n-en="Field Tutor (Guidance & Guides)" data-i18n-ar="مُحاضر مجال (الإرشاد والأدلة)">Field Tutor (Guidance &amp; Guides)</span>
-                  <span class="track-tab-sub" data-i18n-en="Math, Physics, Chemistry, Bio, CS, Robotics, Research, Admissions" data-i18n-ar="رياضيات، فيزياء، كيمياء، أحياء، حاسب، روبوتات، بحث، منح">Math, Physics, Chemistry, Bio, CS, Robotics, Research, Admissions</span>
+                  <span class="track-tab-title" data-tf-copy="forms_vol.tab_tutor_title" data-i18n-en="Field Tutor (Guidance & Guides)" data-i18n-ar="مُحاضر مجال (الإرشاد والأدلة)">Field Tutor (Guidance &amp; Guides)</span>
+                  <span class="track-tab-sub" data-tf-copy="forms_vol.tab_tutor_sub" data-i18n-en="Math, Physics, Chemistry, Bio, CS, Robotics, Research, Admissions" data-i18n-ar="رياضيات، فيزياء، كيمياء، أحياء، حاسب، روبوتات، بحث، منح">Math, Physics, Chemistry, Bio, CS, Robotics, Research, Admissions</span>
                 </button>
                 <button type="button" class="track-tab" data-track-tab="team" aria-pressed="false">
-                  <span class="track-tab-title" data-i18n-en="Operational Team" data-i18n-ar="فريق تنظيمي / تشغيلي">Operational Team</span>
-                  <span class="track-tab-sub" data-i18n-en="HR, PR, Marketing, Social Media, Content, Tech" data-i18n-ar="HR، PR، تسويق، سوشيال ميديا، محتوى، تقنية">HR, PR, Marketing, Social Media, Content, Tech</span>
+                  <span class="track-tab-title" data-tf-copy="forms_vol.tab_team_title" data-i18n-en="Operational Team" data-i18n-ar="فريق تنظيمي / تشغيلي">Operational Team</span>
+                  <span class="track-tab-sub" data-tf-copy="forms_vol.tab_team_sub" data-i18n-en="HR, PR, Marketing, Social Media, Content, Tech" data-i18n-ar="HR، PR، تسويق، سوشيال ميديا، محتوى، تقنية">HR, PR, Marketing, Social Media, Content, Tech</span>
                 </button>
               </div>
               <input id="track-input" type="hidden" value="tutor" />
@@ -598,7 +600,7 @@ const faviconSvg = encodeURIComponent(
             <div id="tutor-section">
               <div class="field-group">
                 <label for="tutor-field">
-                  <span data-i18n-en="Field to Tutor" data-i18n-ar="المجال الذي ستُحاضر فيه">Field to Tutor</span><span class="req">*</span>
+                  <span data-tf-copy="forms_vol.field_tutor_label" data-i18n-en="Field to Tutor" data-i18n-ar="المجال الذي ستُحاضر فيه">Field to Tutor</span><span class="req">*</span>
                 </label>
                 <select id="tutor-field">
                   <option value="Math" data-i18n-en="Math" data-i18n-ar="الرياضيات">Math</option>
@@ -614,7 +616,7 @@ const faviconSvg = encodeURIComponent(
 
               <div class="field-group">
                 <label for="tutor-credentials">
-                  <span data-i18n-en="Standout Achievements & Distinction (Published Paper, International Rank, etc.)" data-i18n-ar="الإنجازات والتميّز في المجال (ورقة بحثية منشورة، ترتيب دولي، إلخ)">
+                  <span data-tf-copy="forms_vol.field_creds_label" data-i18n-en="Standout Achievements & Distinction (Published Paper, International Rank, etc.)" data-i18n-ar="الإنجازات والتميّز في المجال (ورقة بحثية منشورة، ترتيب دولي، إلخ)">
                     Standout Achievements &amp; Distinction (Published Paper, International Rank, etc.)
                   </span><span class="req">*</span>
                 </label>
@@ -622,6 +624,7 @@ const faviconSvg = encodeURIComponent(
                   id="tutor-credentials"
                   required
                   minlength="15"
+                  data-tf-copy="forms_vol.creds_placeholder"
                   placeholder="List published papers (with DOI/journal), international Olympiad/competition ranks, university admissions outcomes, or verifiable research honors."
                   data-i18n-ph-en="List published papers (with DOI/journal), international Olympiad/competition ranks, university admissions outcomes, or verifiable research honors."
                   data-i18n-ph-ar="اذكر الأوراق البحثية المنشورة، أو الترتيب والميداليات في المسابقات الدولية، أو الإنجازات الأكاديمية الموثقة في هذا المجال."
@@ -633,7 +636,7 @@ const faviconSvg = encodeURIComponent(
             <div id="team-section" class="hidden">
               <div class="field-group">
                 <label for="org-team">
-                  <span data-i18n-en="Preferred Operational Team" data-i18n-ar="الفريق التنظيمي المطلوب">Preferred Operational Team</span><span class="req">*</span>
+                  <span data-tf-copy="forms_vol.field_team_label" data-i18n-en="Preferred Operational Team" data-i18n-ar="الفريق التنظيمي المطلوب">Preferred Operational Team</span><span class="req">*</span>
                 </label>
                 <select id="org-team">
                   <option value="HR" data-i18n-en="Human Resources (HR)" data-i18n-ar="الموارد البشرية (HR)">Human Resources (HR)</option>
@@ -649,44 +652,47 @@ const faviconSvg = encodeURIComponent(
             <!-- Applicant Info -->
             <div class="row-2 field-group">
               <div>
-                <label for="app-name"><span data-i18n-en="Full Name" data-i18n-ar="الاسم الكامل">Full Name</span><span class="req">*</span></label>
+                <label for="app-name"><span data-tf-copy="forms_vol.field_name_label" data-i18n-en="Full Name" data-i18n-ar="الاسم الكامل">Full Name</span><span class="req">*</span></label>
                 <input
                   id="app-name"
                   type="text"
                   required
                   minlength="2"
                   maxlength="120"
+                  data-tf-copy="forms_vol.name_placeholder"
                   placeholder="Your full name"
                   data-i18n-ph-en="Your full name"
                   data-i18n-ph-ar="اسمك بالكامل"
                 />
               </div>
               <div>
-                <label for="app-email"><span data-i18n-en="Email Address" data-i18n-ar="البريد الإلكتروني">Email Address</span><span class="req">*</span></label>
+                <label for="app-email"><span data-tf-copy="forms_vol.field_email_label" data-i18n-en="Email Address" data-i18n-ar="البريد الإلكتروني">Email Address</span><span class="req">*</span></label>
                 <input id="app-email" type="email" required placeholder="you@example.com" />
               </div>
             </div>
 
             <div class="row-3 field-group">
               <div>
-                <label for="app-phone"><span data-i18n-en="Phone / WhatsApp" data-i18n-ar="رقم الهاتف / واتساب">Phone / WhatsApp</span><span class="req">*</span></label>
+                <label for="app-phone"><span data-tf-copy="forms_vol.field_phone_label" data-i18n-en="Phone / WhatsApp" data-i18n-ar="رقم الهاتف / واتساب">Phone / WhatsApp</span><span class="req">*</span></label>
                 <input id="app-phone" type="tel" required placeholder="01xxxxxxxxx" class="mono" />
               </div>
               <div>
-                <label for="app-school"><span data-i18n-en="School / University" data-i18n-ar="المدرسة / الجامعة">School / University</span></label>
+                <label for="app-school"><span data-tf-copy="forms_vol.field_school_label" data-i18n-en="School / University" data-i18n-ar="المدرسة / الجامعة">School / University</span></label>
                 <input
                   id="app-school"
                   type="text"
+                  data-tf-copy="forms_vol.school_placeholder"
                   placeholder="e.g. STEM October / Cairo Uni"
                   data-i18n-ph-en="e.g. STEM October / Cairo Uni"
                   data-i18n-ph-ar="مثال: STEM أكتوبر / جامعة القاهرة"
                 />
               </div>
               <div>
-                <label for="app-gov"><span data-i18n-en="Governorate" data-i18n-ar="المحافظة">Governorate</span></label>
+                <label for="app-gov"><span data-tf-copy="forms_vol.field_gov_label" data-i18n-en="Governorate" data-i18n-ar="المحافظة">Governorate</span></label>
                 <input
                   id="app-gov"
                   type="text"
+                  data-tf-copy="forms_vol.gov_placeholder"
                   placeholder="e.g. Giza"
                   data-i18n-ph-en="e.g. Giza"
                   data-i18n-ph-ar="مثال: الجيزة"
@@ -696,7 +702,7 @@ const faviconSvg = encodeURIComponent(
 
             <div class="field-group">
               <label for="app-link">
-                <span data-i18n-en="Proof, Portfolio, Paper, or LinkedIn URL" data-i18n-ar="رابط الأعمال، الورقة البحثية، أو LinkedIn">
+                <span data-tf-copy="forms_vol.field_link_label" data-i18n-en="Proof, Portfolio, Paper, or LinkedIn URL" data-i18n-ar="رابط الأعمال، الورقة البحثية، أو LinkedIn">
                   Proof, Portfolio, Paper, or LinkedIn URL
                 </span>
               </label>
@@ -728,6 +734,7 @@ const faviconSvg = encodeURIComponent(
               id="submit-btn"
               type="submit"
               class="submit-btn"
+              data-tf-copy="forms_vol.submit_btn"
               data-i18n-en="Submit for Season 3 Early Priority"
               data-i18n-ar="إرسال طلب الأولوية للموسم الثالث"
             >
@@ -826,7 +833,54 @@ const faviconSvg = encodeURIComponent(
             var ph = el.getAttribute(arabic ? 'data-i18n-ph-ar' : 'data-i18n-ph-en');
             if (ph !== null) el.setAttribute('placeholder', ph);
           });
+
+          applyFormsSiteCopy();
         }
+
+        function applyFormsSiteCopy() {
+          var flat = window.__tfFormsCopyFlat || {};
+          var ar = isAr();
+          document.querySelectorAll('[data-tf-copy]').forEach(function (el) {
+            var key = el.getAttribute('data-tf-copy');
+            if (!key) return;
+            var lookup = key;
+            if (ar) {
+              var dot = key.indexOf('.');
+              lookup = dot !== -1 ? key.slice(0, dot) + '_ar' + key.slice(dot) : '';
+            }
+            if (!lookup || !Object.prototype.hasOwnProperty.call(flat, lookup)) return;
+            var val = flat[lookup];
+            var isInput = el.tagName === 'INPUT' || el.tagName === 'TEXTAREA';
+            if (isInput) {
+              if (el.getAttribute('placeholder') !== val) el.setAttribute('placeholder', val);
+            } else {
+              if (el.textContent !== val) el.textContent = val;
+            }
+          });
+        }
+
+        function loadFormsSiteCopy() {
+          fetch('https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/siteCopy?pageSize=200', { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+              if (!data || !Array.isArray(data.documents)) return;
+              var flat = {};
+              data.documents.forEach(function (doc) {
+                var pk = doc.name.split('/').pop();
+                var flds = doc.fields || {};
+                Object.keys(flds).forEach(function (k) {
+                  var v = flds[k];
+                  if (v && typeof v.stringValue === 'string' && v.stringValue.trim()) {
+                    flat[pk + '.' + k] = v.stringValue;
+                  }
+                });
+              });
+              window.__tfFormsCopyFlat = flat;
+              applyFormsSiteCopy();
+            })
+            .catch(function () {});
+        }
+        loadFormsSiteCopy();
 
         document.querySelectorAll('[data-track-tab]').forEach(function (btn) {
           btn.addEventListener('click', function () {

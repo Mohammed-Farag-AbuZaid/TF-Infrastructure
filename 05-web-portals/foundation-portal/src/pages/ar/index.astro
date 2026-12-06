@@ -7,38 +7,36 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <section class="mt-2 sm:mt-4" aria-label="مقدمة اتحاد طلاب مصر">
       <div class="fellows-hero-grid">
         <div>
-          <h1 data-tf-copy="home_ar.headline" class="fellows-serif fellows-h1">
-            اتحاد طلاب مصر للبحث العلمي، الأولمبياد، والقبول <em>العالمي.</em>
+          <h1 class="fellows-serif fellows-h1">
+            <span data-tf-copy="home_ar.headline_prefix">اتحاد طلاب مصر للبحث العلمي، الأولمبياد، والقبول </span><em data-tf-copy="home_ar.headline_em">العالمي.</em>
           </h1>
 
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 sm:mt-8">
             <a
-              data-tf-copy="home_ar.cta_secondary"
               href="https://guides.tfunions.com/"
               class="fellows-cta"
             >
-              <span>استكشف 158 دليلاً عملياً</span>
+              <span data-tf-copy="home_ar.cta_secondary">استكشف 158 دليلاً عملياً</span>
             </a>
             <a
-              data-tf-copy="home_ar.cta_primary"
               href="https://news.tfunions.com/ar/"
               class="fellows-link"
             >
-              <span>تصفّح المنح والفرص ←</span>
+              <span data-tf-copy="home_ar.cta_primary">تصفّح المنح والفرص ←</span>
             </a>
           </div>
         </div>
 
         <div class="fellows-hero-aside">
-          <h2 class="fellows-serif text-[19px] font-bold text-tf-ink m-0">
+          <h2 data-tf-copy="home_ar.why_heading" class="fellows-serif text-[19px] font-bold text-tf-ink m-0">
             لماذا اتحاد طلاب مصر؟
           </h2>
 
           <ul class="fellows-bullets">
-            <li>منح موثقة و283 مسابقة ونشاطاً سنوياً بشروط واضحة لطلاب مصر</li>
-            <li>158 دليلاً عملياً مكتوباً بأيدي طلاب مصريين في آيسف والأولمبياد وSAT وأيلتس</li>
-            <li>فصول مجانية وحلقات مذاكرة طلابية عبر جميع محافظات مصر الـ 27</li>
-            <li>مجاني 100% بدون إعلانات وبأيدي طلاب مصريين لجميع المسارات الدراسية</li>
+            <li data-tf-copy="home_ar.why_bullet_0">منح موثقة و283 مسابقة ونشاطاً سنوياً بشروط واضحة لطلاب مصر</li>
+            <li data-tf-copy="home_ar.why_bullet_1">158 دليلاً عملياً مكتوباً بأيدي طلاب مصريين في آيسف والأولمبياد وSAT وأيلتس</li>
+            <li data-tf-copy="home_ar.why_bullet_2">فصول مجانية وحلقات مذاكرة طلابية عبر جميع محافظات مصر الـ 27</li>
+            <li data-tf-copy="home_ar.why_bullet_3">مجاني 100% بدون إعلانات وبأيدي طلاب مصريين لجميع المسارات الدراسية</li>
           </ul>
         </div>
       </div>
@@ -46,7 +44,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
     <!-- 2. What's inside TF Unions: 6 Self-Explanatory Platform Cards -->
     <section class="mt-14" aria-label="ماذا ستجد داخل الاتحاد؟">
-      <h2 class="fellows-serif fellows-section-title">ماذا ستجد داخل الاتحاد؟</h2>
+      <h2 data-tf-copy="home_ar.inside_heading" class="fellows-serif fellows-section-title">ماذا ستجد داخل الاتحاد؟</h2>
 
       <div class="fellows-grid">
         <a href="https://news.tfunions.com/ar/" class="fellows-card">
@@ -58,7 +56,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               منح دراسية موثقة، قبول جامعي، و283 مسابقة ونشاطاً بشروط واضحة لطلاب مصر.
             </p>
           </div>
-          <span class="text-[13.5px] font-semibold text-tf-brand" dir="ltr">news.tfunions.com →</span>
+          <span data-tf-copy="home_ar.dest_0_cta" class="text-[13.5px] font-semibold text-tf-brand" dir="ltr">news.tfunions.com →</span>
         </a>
 
         <a href="https://guides.tfunions.com/" class="fellows-card">
@@ -70,7 +68,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               158 دليلاً مجانياً خطوة بخطوة في ISEF والأولمبياد وDigital SAT وأيلتس بأيدي طلاب مصريين.
             </p>
           </div>
-          <span class="text-[13.5px] font-semibold text-tf-brand" dir="ltr">guides.tfunions.com →</span>
+          <span data-tf-copy="home_ar.dest_1_cta" class="text-[13.5px] font-semibold text-tf-brand" dir="ltr">guides.tfunions.com →</span>
         </a>
 
         <a href="https://connect.tfunions.com/" class="fellows-card">
@@ -82,31 +80,31 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               فصول طلابية وحلقات مذاكرة مجانية في جميع محافظات مصر الـ 27.
             </p>
           </div>
-          <span class="text-[13.5px] font-semibold text-tf-brand" dir="ltr">connect.tfunions.com →</span>
+          <span data-tf-copy="home_ar.dest_2_cta" class="text-[13.5px] font-semibold text-tf-brand" dir="ltr">connect.tfunions.com →</span>
         </a>
 
         <a href="https://guides.tfunions.com/ask" class="fellows-card">
           <div>
-            <h3 class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
+            <h3 data-tf-copy="home_ar.dest_3_title" class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
               زين AI
             </h3>
-            <p class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
+            <p data-tf-copy="home_ar.dest_3_desc" class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
               المساعد الدراسي الذكي ثنائي اللغة لإجابات فورية عن الامتحانات والمنح والمسابقات.
             </p>
           </div>
-          <span class="text-[13.5px] font-semibold text-tf-brand" dir="ltr">guides.tfunions.com/ask →</span>
+          <span data-tf-copy="home_ar.dest_3_cta" class="text-[13.5px] font-semibold text-tf-brand" dir="ltr">guides.tfunions.com/ask →</span>
         </a>
 
         <a href="/transparency" class="fellows-card">
           <div>
-            <h3 class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
+            <h3 data-tf-copy="home_ar.dest_4_title" class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
               السجل المالي
             </h3>
-            <p class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
+            <p data-tf-copy="home_ar.dest_4_desc" class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
               سجلنا المالي العلني غير الربحي حيث يُنشر كل إيصال ومصروف بشفافية كاملة.
             </p>
           </div>
-          <span class="text-[13.5px] font-semibold text-tf-brand">تصفّح السجل المفتوح ←</span>
+          <span data-tf-copy="home_ar.dest_4_cta" class="text-[13.5px] font-semibold text-tf-brand">تصفّح السجل المفتوح ←</span>
         </a>
 
         <a
@@ -116,31 +114,31 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           class="fellows-card"
         >
           <div>
-            <h3 class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
+            <h3 data-tf-copy="home_ar.dest_5_title" class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
               مجتمع الطلاب
             </h3>
-            <p class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
+            <p data-tf-copy="home_ar.dest_5_desc" class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
               انضم لمجتمعنا الرسمي على واتساب لمتابعة المنح اليومية وحلقات المذاكرة وتبادل الخبرات.
             </p>
           </div>
-          <span class="text-[13.5px] font-semibold text-tf-brand">انضم لمجتمع واتساب ←</span>
+          <span data-tf-copy="home_ar.dest_5_cta" class="text-[13.5px] font-semibold text-tf-brand">انضم لمجتمع واتساب ←</span>
         </a>
       </div>
     </section>
 
     <!-- 3. FAQ: Exclusive Click Accordion (Beest Pattern) -->
     <section class="mt-14" aria-label="الأسئلة الشائعة">
-      <h2 class="fellows-serif fellows-section-title">الأسئلة الشائعة</h2>
+      <h2 data-tf-copy="home_ar.faq_heading" class="fellows-serif fellows-section-title">الأسئلة الشائعة</h2>
 
       <div class="fellows-faq-list">
         <div class="fellows-faq" data-faq-item data-open="false">
           <button type="button" class="fellows-faq-trigger" aria-expanded="false">
-            <span>ما هو اتحاد طلاب مصر (TF Unions)؟</span>
+            <span data-tf-copy="home_ar.faq_0_q">ما هو اتحاد طلاب مصر (TF Unions)؟</span>
             <span class="fellows-faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="fellows-faq-collapse">
             <div class="fellows-faq-inner">
-              <div class="fellows-faq-body">
+              <div data-tf-copy="home_ar.faq_0_a" class="fellows-faq-body">
                 كيان طلابي مستقل غير ربحي يجمع المنح الموثقة ومسارات البحث العلمي والأولمبياد في أدلة مكتوبة بأيدي طلاب مصريين مجاناً بالكامل وبدون إعلانات.
               </div>
             </div>
@@ -149,12 +147,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <div class="fellows-faq" data-faq-item data-open="false">
           <button type="button" class="fellows-faq-trigger" aria-expanded="false">
-            <span>هل الاتحاد متاح لثانوية عامة وSTEM والأزهر وIGCSE والدبلومة الأمريكية؟</span>
+            <span data-tf-copy="home_ar.faq_1_q">هل الاتحاد متاح لثانوية عامة وSTEM والأزهر وIGCSE والدبلومة الأمريكية؟</span>
             <span class="fellows-faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="fellows-faq-collapse">
             <div class="fellows-faq-inner">
-              <div class="fellows-faq-body">
+              <div data-tf-copy="home_ar.faq_1_a" class="fellows-faq-body">
                 نعم. كل الأدلة والمسابقات وحلقات المذاكرة مفتوحة لجميع المسارات الدراسية المصرية: الثانوية العامة، مدارس المتفوقين STEM، IGCSE، الدبلومة الأمريكية، الأزهر الشريف، مدارس النيل، والمرحلة الإعدادية والجامعية.
               </div>
             </div>
@@ -163,15 +161,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <div class="fellows-faq" data-faq-item data-open="false">
           <button type="button" class="fellows-faq-trigger" aria-expanded="false">
-            <span>كيف أصل إلى الـ 158 دليلاً والـ 283 نشاطاً سنوياً؟</span>
+            <span data-tf-copy="home_ar.faq_2_q">كيف أصل إلى الـ 158 دليلاً والـ 283 نشاطاً سنوياً؟</span>
             <span class="fellows-faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="fellows-faq-collapse">
             <div class="fellows-faq-inner">
               <div class="fellows-faq-body">
-                تصفّح الأدلة العملية مباشرة عبر{' '}
+                <span data-tf-copy="home_ar.faq_2_a_prefix">تصفّح الأدلة العملية مباشرة عبر</span>{' '}
                 <a href="https://guides.tfunions.com/" class="underline text-tf-brand font-semibold" dir="ltr">guides.tfunions.com</a>
-                {' '}أو تابع مواعيد المنح والمسابقات في{' '}
+                {' '}<span data-tf-copy="home_ar.faq_2_a_mid">أو تابع مواعيد المنح والمسابقات في</span>{' '}
                 <a href="https://news.tfunions.com/ar/" class="underline text-tf-brand font-semibold" dir="ltr">news.tfunions.com/ar</a>.
               </div>
             </div>
@@ -180,14 +178,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <div class="fellows-faq" data-faq-item data-open="false">
           <button type="button" class="fellows-faq-trigger" aria-expanded="false">
-            <span>هل المنصات مجانية بالكامل وميزانيتها مفتوحة؟</span>
+            <span data-tf-copy="home_ar.faq_3_q">هل المنصات مجانية بالكامل وميزانيتها مفتوحة؟</span>
             <span class="fellows-faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="fellows-faq-collapse">
             <div class="fellows-faq-inner">
               <div class="fellows-faq-body">
-                نعم، 100% مجاني بدون اشتراكات أو روابط مقفولة، وكل إيصال أو مصروف يُنشر علناً في{' '}
-                <a href="/transparency" class="underline text-tf-brand font-semibold">السجل المالي المفتوح</a>.
+                <span data-tf-copy="home_ar.faq_3_a_prefix">نعم، 100% مجاني بدون اشتراكات أو روابط مقفولة، وكل إيصال أو مصروف يُنشر علناً في</span>{' '}
+                <a href="/transparency" data-tf-copy="home_ar.faq_3_a_link" class="underline text-tf-brand font-semibold">السجل المالي المفتوح</a>.
               </div>
             </div>
           </div>
@@ -195,13 +193,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <div class="fellows-faq" data-faq-item data-open="false" id="faq-ar-ask-zain">
           <button type="button" class="fellows-faq-trigger" aria-expanded="false">
-            <span>كيف أسأل زين المستشار الذكي مباشرة؟</span>
+            <span data-tf-copy="home_ar.faq_4_q">كيف أسأل زين المستشار الذكي مباشرة؟</span>
             <span class="fellows-faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="fellows-faq-collapse">
             <div class="fellows-faq-inner">
               <div class="fellows-faq-body">
-                <p class="mt-0 mb-3">
+                <p data-tf-copy="home_ar.faq_4_a" class="mt-0 mb-3">
                   يبحث زين في أكثر من 118 ألف مقطع مفحوص داخل أدلة الاتحاد. اكتب سؤالك هنا للانتقال مباشرةً للإجابة:
                 </p>
                 <form
@@ -215,11 +213,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                     type="text"
                     name="q"
                     required
+                    data-tf-copy="home_ar.zain_placeholder"
                     placeholder="اسأل زين — حجز أيلتس 2026، آيسف ISEF، ديجيتال SAT..."
                     class="flex-1 min-w-0 h-11 px-3 bg-tf-canvas border border-tf-border-strong rounded-[2px] text-[14.5px] text-tf-ink placeholder:text-tf-muted"
                   />
                   <button type="submit" class="fellows-cta shrink-0">
-                    <span>اسأل زين ←</span>
+                    <span data-tf-copy="home_ar.zain_btn">اسأل زين ←</span>
                   </button>
                 </form>
               </div>

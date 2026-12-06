@@ -34,8 +34,8 @@ const structuredData = {
         <!-- Centered Hero Header -->
         <div class="text-center mb-8 sm:mb-10">
           <h1 class="fellows-h1">
-            <span data-i18n-en="Verify a " data-i18n-ar="التحقق من ">Verify a </span>
-            <em data-i18n-en="Certificate." data-i18n-ar="شهادة رسمية.">Certificate.</em>
+            <span data-tf-copy="verify.headline_prefix" data-i18n-en="Verify a " data-i18n-ar="التحقق من ">Verify a </span>
+            <em data-tf-copy="verify.headline_em" data-i18n-en="Certificate." data-i18n-ar="شهادة رسمية.">Certificate.</em>
           </h1>
           <p
             data-tf-copy="verify.subtitle"
@@ -53,6 +53,7 @@ const structuredData = {
           <form id="verify-form">
             <label
               for="serial-input"
+              data-tf-copy="verify.input_label"
               data-i18n-en="Certificate Serial Code"
               data-i18n-ar="الرقم التسلسلي للشهادة"
               class="block text-[13px] font-bold text-tf-ink mb-2"
@@ -67,6 +68,7 @@ const structuredData = {
                   type="text"
                   required
                   dir="ltr"
+                  data-tf-copy="verify.input_placeholder"
                   placeholder="TFU-YYYY-XXXXXX"
                   aria-label="Certificate serial code"
                   class="w-full h-12 rounded-[4px] font-mono text-[15px] uppercase text-tf-ink border border-tf-border-strong focus:outline-none"
@@ -92,12 +94,13 @@ const structuredData = {
             </div>
 
             <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-tf-muted">
-              <span data-i18n-en="Format: TFU-YYYY-XXXXXX · Press / to search" data-i18n-ar="الصيغة: TFU-YYYY-XXXXXX · اضغط / للبحث">
+              <span data-tf-copy="verify.format_hint" data-i18n-en="Format: TFU-YYYY-XXXXXX · Press / to search" data-i18n-ar="الصيغة: TFU-YYYY-XXXXXX · اضغط / للبحث">
                 Format: TFU-YYYY-XXXXXX · Press / to search
               </span>
               <a
                 href="https://www.tfunions.com/volunteer"
                 class="font-semibold text-tf-brand hover:underline"
+                data-tf-copy="verify.volunteer_link"
                 data-i18n-en="Volunteer program ↗"
                 data-i18n-ar="برنامج التطوّع ↗"
               >

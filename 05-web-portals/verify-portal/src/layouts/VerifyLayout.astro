@@ -85,7 +85,7 @@ const faviconSvg = encodeURIComponent(
   <body class="min-h-screen antialiased flex flex-col">
     <a href="#main-content" class="sr-only focus:not-sr-only">Skip to content</a>
 
-    <header class="masthead-bar">
+    <div class="masthead-bar" role="banner">
       <div class="bar-inner">
         <a href="https://www.tfunions.com/" data-href-en="https://www.tfunions.com/" data-href-ar="https://www.tfunions.com/ar/" class="brand shrink-0">
           <span class="brand-mark-box" aria-hidden="true">TF</span>
@@ -211,7 +211,7 @@ const faviconSvg = encodeURIComponent(
           })}
         </div>
       </div>
-    </header>
+    </div>
 
     <main id="main-content" tabindex="-1" class="flex-1 w-full">
       <slot />
@@ -260,7 +260,7 @@ const faviconSvg = encodeURIComponent(
       </a>
     </nav>
 
-    <script src="/js/tf-chrome.js?v=20261206v9" defer></script>
+    <script src="/js/tf-chrome.js?v=20261207v10" defer></script>
 
     <script is:inline>
       (function () {
