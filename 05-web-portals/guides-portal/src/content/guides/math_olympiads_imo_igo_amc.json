@@ -114,7 +114,16 @@
         "• - Combinatorics: حل مسائل من AoPS Official Community & Wiki، وتمرن على Counting Basics.",
         "• - Geometry: إقرأ Evan Chen – Olympiad Geometry & Handouts، وحل تمارين من Purple Comet."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Purple Comet Books",
+          "url": "https://awesomemath.org/shop/books/purple-comet-math-meet-2003-2012"
+        },
+        {
+          "title": "Purple Comet Portal",
+          "url": "https://purplecomet.org"
+        }
+      ]
     },
     "fz_3": {
       "id": "fz_3",
@@ -126,7 +135,16 @@
         "بص، التقديم والحجز في مسابقات الرياضيات الدولية زي EMO، IMO، AMC، IYMC، وPurple Comet بيختلف حسب المسابقة نفسها ونظامها سواء أونلاين أو حضورياً في مصر.",
         "بالنسبة للجهات والمواقع الرسمية المعتمدة، مسابقات زي IYMC أو Purple Comet بتتيح التسجيل أونلاين بالكامل من البيت عبر بواباتها الرسمية المعتمدة زي موقع IYMC Official Portal أو purplecomet.org، ومسابقات تانية زي AMC 10/12 أو الأولمبياد المصري للرياضيات (EMO) بتتعمل أحياناً من خلال المدارس أو مراكز وجهات معتمدة داخل مصر زي الجامعات (زي الجامعة المصرية اليابانية مثلاً) أو منصات زي إديوميتر مصر | المنصة الرسمية للمسابقات الدولية (edumeteregypt.com)."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "IMO Official Portal",
+          "url": "https://www.imo-official.org"
+        },
+        {
+          "title": "AoPS Community and Wiki",
+          "url": "https://artofproblemsolving.com"
+        }
+      ]
     },
     "ft_1": {
       "id": "ft_1",
@@ -138,7 +156,16 @@
         "2. خطة مذاكرة واقعية (مش عشوائية)",
         "بص، لو انت طالب جديد أو عندك خلفية بسيطة، هنعمللك خطة من 8 أسابيع. لو عندك خبرة كويسة وتحب تزود السكور في وقت مركز، هنعمللك خطة من 6 أسابيع. كل خطة هتبدأ بالتأسيس، بعدها تدريب كل فرع، وفي النهاية اختبارات تجريبية بالتايمر."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Mathematics Books Drive",
+          "url": "https://drive.google.com/drive/folders/1P0s2sKXgWZQfMICi4lg0KitkR-WyVl5F"
+        },
+        {
+          "title": "IMO Archive Drive",
+          "url": "https://drive.google.com/drive/folders/1CSucFRAHr2hqic6uQ6VJgtjxFbXKDE24"
+        }
+      ]
     },
     "ft_2": {
       "id": "ft_2",
@@ -170,7 +197,16 @@
         "بص يا سيدي، عشان تدخل مجال مسابقات وأولمبياد الرياضيات زي IMO، EMO، IGO، AMC/AIME، IYMC، وPurple Comet وتطلع بأقصى استفادة من غير ما تضيع وقتك، لازم تاخد بالك من شوية أخطاء قاتلة بيقع فيها كتير من الطلاب. أول وأكبر غلطة هي التأخير في التحضير والتقديم لحد ما ديدلاين الجامعات أو المنح أو المسابقات يقرب، وده بيخليك تحت ضغط عصبي رهيب وبيمنعك من التأسيس الصح. كمان من الأخطاء المنتشرة جداً المذاكرة العشوائية بدون تايمر أو إهمال حل الامتحانات التجريبية الرسمية السابقة، وده بيخليك تتفاجئ بصعوبة الوقت وطبيعة الأسئلة يوم الامتحان الحقيقي.",
         "خليك عارف إن اختيار المسار الغلط من الأول بيشتت الجهد؛ يعني لو مستواك لسه في البداية، لازم تبدأ بالتأسيس التدريجي من مصادر قوية زي كتب Art of Problem Solving (AoPS) وجمعية الرياضيات أو منصات زي IYMC وPurple Comet، وبعدين تطلع تدريجياً لمستوى IMO Shortlist وAMC 10/12 المؤهلة لـ AIME ومسابقات البرهان المتقدمة. من الأخطاء القاتلة برضه إن الطالب يحاول يذاكر الفروع الأربعة لوحده من غير تقسيم المهام لو في تيم، أو إنه يعتمد على الحفظ والنظر من غير حل بايده؛ لأن فروع البرهان زي Combinatorics، Geometry، Number Theory، وAlgebra/Inequalities محتاجة ورقة وقلم وحل مكثف. بالنسبة للهندسة مثلاً، كتاب زي Euclidean Geometry in Mathematical Olympiads لـ Evan Chen أو تلت الشباتر الأولى كافية جداً للتأسيس، وبالنسبة للتركيبات (Combinatorics) كتاب Principles and Techniques in Combinatorics يعتبر أساسي، ودايماً تقدر تراجع الأرشيف على IMO Official Portal وAoPS Community لتصحيح أخطائك أول بأول. ركز كويس، ظبط وقتك، وادخل الامتحان وأنت فاهم كل فكرة بجد مش حافظها."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "IMO Official Portal",
+          "url": "https://www.imo-official.org"
+        },
+        {
+          "title": "AoPS Community and Wiki",
+          "url": "https://artofproblemsolving.com"
+        }
+      ]
     },
     "sec_3_node": {
       "id": "sec_3_node",
@@ -181,7 +217,16 @@
       "prose": [
         "راجع التفاصيل الكاملة في الدليل."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "IMO Official Portal",
+          "url": "https://www.imo-official.org"
+        },
+        {
+          "title": "AoPS Community and Wiki",
+          "url": "https://artofproblemsolving.com"
+        }
+      ]
     },
     "sec_4_node": {
       "id": "sec_4_node",
@@ -218,7 +263,16 @@
         "بص يا سيدي، عشان تدخل مجال مسابقات وأولمبياد الرياضيات زي IMO، EMO، IGO، AMC/AIME، IYMC، وPurple Comet وتطلع بأقصى استفادة من غير ما تضيع وقتك، لازم تاخد بالك من شوية أخطاء قاتلة بيقع فيها كتير من الطلاب. أول وأكبر غلطة هي التأخير في التحضير والتقديم لحد ما ديدلاين الجامعات أو المنح أو المسابقات يقرب، وده بيخليك تحت ضغط عصبي رهيب وبيمنعك من التأسيس الصح. كمان من الأخطاء المنتشرة جداً المذاكرة العشوائية بدون تايمر أو إهمال حل الامتحانات التجريبية الرسمية السابقة، وده بيخليك تتفاجئ بصعوبة الوقت وطبيعة الأسئلة يوم الامتحان الحقيقي.",
         "خليك عارف إن اختيار المسار الغلط من الأول بيشتت الجهد؛ يعني لو مستواك لسه في البداية، لازم تبدأ بالتأسيس التدريجي من مصادر قوية زي كتب Art of Problem Solving (AoPS) وجمعية الرياضيات أو منصات زي IYMC وPurple Comet، وبعدين تطلع تدريجياً لمستوى IMO Shortlist وAMC 10/12 المؤهلة لـ AIME ومسابقات البرهان المتقدمة. من الأخطاء القاتلة برضه إن الطالب يحاول يذاكر الفروع الأربعة لوحده من غير تقسيم المهام لو في تيم، أو إنه يعتمد على الحفظ والنظر من غير حل بايده؛ لأن فروع البرهان زي Combinatorics، Geometry، Number Theory، وAlgebra/Inequalities محتاجة ورقة وقلم وحل مكثف. بالنسبة للهندسة مثلاً، كتاب زي Euclidean Geometry in Mathematical Olympiads لـ Evan Chen أو تلت الشباتر الأولى كافية جداً للتأسيس، وبالنسبة للتركيبات (Combinatorics) كتاب Principles and Techniques in Combinatorics يعتبر أساسي، ودايماً تقدر تراجع الأرشيف على IMO Official Portal وAoPS Community لتصحيح أخطائك أول بأول. ركز كويس، ظبط وقتك، وادخل الامتحان وأنت فاهم كل فكرة بجد مش حافظها."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "IMO Official Portal",
+          "url": "https://www.imo-official.org"
+        },
+        {
+          "title": "AoPS Community and Wiki",
+          "url": "https://artofproblemsolving.com"
+        }
+      ]
     }
   },
   "resources": {

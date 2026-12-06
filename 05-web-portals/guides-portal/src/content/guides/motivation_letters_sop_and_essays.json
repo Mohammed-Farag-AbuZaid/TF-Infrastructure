@@ -75,7 +75,16 @@
         "بص يا سيدي، ملفات **Motivation Letters, Statement of Purpose (SOP) & Common App College Essays** دي هي الكارت الرابح اللي بيبين أنت مين وراء الأرقام والدرجات، وبتجيلك في مرحلة التقديم على المنح، الجامعات بره مصر، أو حتى البرامج القيادية والتطوعية. الملف ده بيربط بين خلفيتك وتجارب وأنشطة (Extracurricular Activities) وبين ليه التخصص ده ومين أنت بجد، بطريقة (Show, Don't Tell) بعيد عن الكلام الإنشائي المكرر.",
         "لو مستواك في الأساسيات جاهز وعندك CV مظبوط وشهاداتك مترجمة، يبقى لازم تبدأ في كتابة الخطاب ده دلوقتي عشان بياخد كذا مسودة وتعديل. أما لو لسه بتظبط الـ GPA والامتحانات الأساسية زي الـ IELTS، ركز فيها الأول وبعدين ادخل على خطوة المقالات والخطابات عشان تطلع بأفضل شكل ممكن."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Purdue OWL — Writing the Personal Statement",
+          "url": "https://owl.purdue.edu/owl/job_search_writing/preparing_an_application/writing_the_personal_statement/index.html"
+        },
+        {
+          "title": "Common App Official Essay Prompts",
+          "url": "https://www.commonapp.org/apply/essay-prompts"
+        }
+      ]
     },
     "fz_1": {
       "id": "fz_1",
@@ -105,7 +114,16 @@
       "prose": [
         "أما بقى لو عندك خلفية كويسة وملف جاهز نسبياً، يعني مثلاً عندك CV مترجم ودارس أساسياتك وعندك مشاركات واضحة زي تدريب صيفي في الخارج (Summer Research Experience Program in Molecular Science (SRPMS) at NYU Shanghai) أو شاركت في برامج قوية زي Google Summer of Code أو جايزة زايد للاستدامه، هنا خطتك هتبقى مضغوطة ومن 4 إلى 6 أسابيع كفاية جداً. في أول أسبوعين، هتركز على تخصيص الخطاب أو الـ Personal Statement للبرنامج أو الفرصة اللي هتقدم عليها، وتتأكد إنك بتربط شغل الكومبيوتر ساينس أو الجرافيك ديزاين أو أي مجال تاني بالهدف الأساسي للتقديم. في الأسبوع الثالث والرابع، هتعمل تعديلات عميقة على المسودة الأولى، وتتأكد من استخدام أرقام وأمثلة حقيقية بدل الكلام الإنشائي المكرر. وفي آخر أسبوعين، هتبص على Session 7 - Academic Writing (inside US Admission Boot Camp) أو تراجع نماذج personal statement samples عشان تظبط الفنش الأخير وتسلم ملفك في الميعاد المحدد من غير أي تأخير في التوثيق."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Motivation Letter Samples ZIP",
+          "url": "https://s3-eu-west-1.amazonaws.com/staticfor9a/Motivation+Letter+Samples+PDF.zip"
+        },
+        {
+          "title": "مقال شرح رسالة الدافع ونصائح كتابتها على موقع فرصة",
+          "url": "https://for9a.com/learn/نماذج-رسالة-الدافع-و-نصائح-لكتابة-رسالة-حافز-مميزة"
+        }
+      ]
     },
     "fz_3": {
       "id": "fz_3",
@@ -117,7 +135,16 @@
         "بص يا سيدي، عشان تقدم على فرص السفر والمنح بره مصر أو البرامج المميزة لجوا مصر وأنت قاعد في مكأنك، لازم تكون عارف المواعيد والخطوات كويس عشان متتفاجأش بالوقت. المواعيد بتختلف حسب نوع الفرصة، وعشان تعمل حسابك صح، لازم تبدأ تجهز قبل موعد التقديم بكتير.",
         "المنح بره مصر الحكومية والممولة بالكامل بتفتح أبوابها قبل بدء الدراسة بحوالي من 6 لـ 9 شهور، زي المنحة التركية اللي بتفتح كل سنة من يناير لفبراير، ومنحة الحكومة المجرية اللي بتفتح من نوفمبر لـ يناير، ومنحة الحكومة الكورية للبكالوريوس في سبتمبر وأكتوبر، ومنحة الحكومة الصينية من ديسمبر لـ مارس. أما المنح والجوايز اللي جوا مصر للجامعات الأهلية والخاصة زي منح مؤسسة ساويرس للتفوق، أو الجامعة الأمريكية (AUC)، وزويل، فدي بتفتح علطول بعد نتيجة الثانوية العامة في يوليو وأغسطس."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Purdue OWL — Writing the Personal Statement",
+          "url": "https://owl.purdue.edu/owl/job_search_writing/preparing_an_application/writing_the_personal_statement/index.html"
+        },
+        {
+          "title": "Common App Official Essay Prompts",
+          "url": "https://www.commonapp.org/apply/essay-prompts"
+        }
+      ]
     },
     "ft_1": {
       "id": "ft_1",
@@ -129,7 +156,16 @@
         "بص يا سيدي، عشان تطلع بـ Motivation Letter أو SOP أو Common App Personal Essay مظبوط وميحصلش معاك أي زنقة في الوقت، لازم تمشي على خطة زمنية واضحة ومقسمة صح. الجدول الزمني بيعتمد أساساً على نقطة بدايتك وهل ملفاتك جاهزة نسبياً ولا لسه هتبدأ من الصفر.",
         "لو أنت لسه بتبدأ من الصفر ومحتاج تجمع أفكارك وتفهم شكل الملفات دي، خطتك هتاخد من 8 إلى 12 أسبوع. في أول أسبوعين، هتبدأ تفتح مصادر موثوقة وتبص على نماذج حقيقية عشان تفهم البنية العامة، زي الاطلاع على ملفات SOP (inside HOTSPOT INTERNATIONAL SCHOLARS FORUM (HISF)) أو مقالات \"نماذج رسالة الدافع ونصائح لكتابة رسالة حافز مميزة\" على موقع فرصة، وكمان ممكن تسمع فيديوهات إرشادية زي ازاي تكتب خطاب الحافز للقبول في المنح والسفر أو كيف تكتب خطاب الدوافع باحترافيه. من الأسبوع الثالث للخامس، هتبدأ تجمع تجاربك وأنشطتك الحقيقية وتكتب المسودة الأولى من غير ما تقلق من التعديل، زي ما بتكتب عن مشاركتك في مسابقات زي IAAC للفيزياء الفلكية أو Purple Comet للرياضيات، أو حتى كورسات البرمجة والويب ديفلوبمينت وتطبيقات الموبايل لو دي خلفيتك، مع ربط ده بمبدأ (Show, Don't Tell). من الأسبوع السادس للثامن، هتبدأ تقرأ ملفات تانية وتشوف أدلة إرشادية قوية زي DAAD – Guidelines for Writing a Motivation Letter أو استشارات القبول من Max Admit College Admissions Consulting عشان تضبط الصياغة واللغة. وفي الأسابيع الأخيرة لحد الأسبوع الـ 12، هتعمل المراجعات النهائية، وتصلح الأخطاء الإملائية، وتاخد آراء ناس ثقة عشان تضمن إن مقالك بيعبر عن شخصيتك بجد."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "SOP Samples Folder (HISF)",
+          "url": "https://drive.google.com/drive/folders/1m6LVdiscdP7c4_OqD9HeFE6rrXpmnfeE"
+        },
+        {
+          "title": "Academic Writing Session (US Admission Boot Camp)",
+          "url": "https://drive.google.com/drive/folders/1bgdYZqDnbfVs4aEfKJm91cefMMnvL99G"
+        }
+      ]
     },
     "ft_2": {
       "id": "ft_2",
@@ -161,7 +197,16 @@
         "بص يا سيدي، عشان ما تضيعش تعبك وتعب شهاداتك وأنشطتك على الأرض، في أخطاء قاتلة بتكرر كتير وسط الطلاب المصريين في ملفات Motivation Letters, Statement of Purpose (SOP) & Common App College Essays، وبتخلي لجان التحكيم تقفل الباب في وش الأبليكيشن من أول دقيقة.",
         "أول وأكبر غلطة هي الاعتماد الكلي على الـ AI أو نسخ كلام جاهز من الإنترنت؛ لجنة القبول بتعرف فوراً الخطاب المكتوب بذكاء اصطناعي لأنه بيكون مجرد كلام إنشائي عام ملوش روح ولا يعبر عن شخصيتك الحقيقية."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Purdue OWL — Writing the Personal Statement",
+          "url": "https://owl.purdue.edu/owl/job_search_writing/preparing_an_application/writing_the_personal_statement/index.html"
+        },
+        {
+          "title": "Common App Official Essay Prompts",
+          "url": "https://www.commonapp.org/apply/essay-prompts"
+        }
+      ]
     },
     "sec_3_node": {
       "id": "sec_3_node",
@@ -173,7 +218,16 @@
         "بص يا سيدي، عشان تطلع بملف قوي ومقبول سواء لـ Motivation Letter أو Statement of Purpose أو Common App Personal Essay، لازم تمشي على خطوات محددة وتعرف التكات اللي بتفرق مع لجان الاختيار وتجنبك الرفض.",
         "أولاً: هيكلة البناء والصياغة (Show, Don't Tell)\nلجنة القبول أو المنحة مبتبقاش عايزة كلام إنشائي مكرر ولا جمل زي \"أنا بحب العلم منذ طفولتي\". الهيكلة الصح بتبدأ بربط خلفيتك وتجاربك العملية والأنشطة (Extracurricular Activities) بالسبب الحقيقي لاختيار التخصص ده دلوقتي في الوقت الحالي. لازم تستخدم مبدأ (Show, Don't Tell) بمعني أنك بدل ما تقول \"أنا شخص قيادي ومجتهد\"، احكي موقف حقيقي أو مشروع برمجة أو مسابقة علمية زي ISEF أو تدريب صيفي دخلته وأثبت المهارة دي بالأرقام والنتائج الواضحة."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Purdue OWL — Writing the Personal Statement",
+          "url": "https://owl.purdue.edu/owl/job_search_writing/preparing_an_application/writing_the_personal_statement/index.html"
+        },
+        {
+          "title": "Common App Official Essay Prompts",
+          "url": "https://www.commonapp.org/apply/essay-prompts"
+        }
+      ]
     },
     "sec_4_node": {
       "id": "sec_4_node",
@@ -185,7 +239,16 @@
         "بص يا سيدي، عشان تقدم على فرص السفر والمنح بره مصر أو البرامج المميزة لجوا مصر وأنت قاعد في مكأنك، لازم تكون عارف المواعيد والخطوات كويس عشان متتفاجأش بالوقت. المواعيد بتختلف حسب نوع الفرصة، وعشان تعمل حسابك صح، لازم تبدأ تجهز قبل موعد التقديم بكتير.",
         "المنح بره مصر الحكومية والممولة بالكامل بتفتح أبوابها قبل بدء الدراسة بحوالي من 6 لـ 9 شهور، زي المنحة التركية اللي بتفتح كل سنة من يناير لفبراير، ومنحة الحكومة المجرية اللي بتفتح من نوفمبر لـ يناير، ومنحة الحكومة الكورية للبكالوريوس في سبتمبر وأكتوبر، ومنحة الحكومة الصينية من ديسمبر لـ مارس. أما المنح والجوايز اللي جوا مصر للجامعات الأهلية والخاصة زي منح مؤسسة ساويرس للتفوق، أو الجامعة الأمريكية (AUC)، وزويل، فدي بتفتح علطول بعد نتيجة الثانوية العامة في يوليو وأغسطس."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Purdue OWL — Writing the Personal Statement",
+          "url": "https://owl.purdue.edu/owl/job_search_writing/preparing_an_application/writing_the_personal_statement/index.html"
+        },
+        {
+          "title": "Common App Official Essay Prompts",
+          "url": "https://www.commonapp.org/apply/essay-prompts"
+        }
+      ]
     },
     "deadly_mistakes": {
       "id": "deadly_mistakes",
@@ -197,11 +260,39 @@
         "بص يا سيدي، عشان ما تضيعش تعبك وتعب شهاداتك وأنشطتك على الأرض، في أخطاء قاتلة بتكرر كتير وسط الطلاب المصريين في ملفات Motivation Letters, Statement of Purpose (SOP) & Common App College Essays، وبتخلي لجان التحكيم تقفل الباب في وش الأبليكيشن من أول دقيقة.",
         "أول وأكبر غلطة هي الاعتماد الكلي على الـ AI أو نسخ كلام جاهز من الإنترنت؛ لجنة القبول بتعرف فوراً الخطاب المكتوب بذكاء اصطناعي لأنه بيكون مجرد كلام إنشائي عام ملوش روح ولا يعبر عن شخصيتك الحقيقية."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Purdue OWL — Writing the Personal Statement",
+          "url": "https://owl.purdue.edu/owl/job_search_writing/preparing_an_application/writing_the_personal_statement/index.html"
+        },
+        {
+          "title": "Common App Official Essay Prompts",
+          "url": "https://www.commonapp.org/apply/essay-prompts"
+        }
+      ]
     }
   },
   "resources": {
-    "tier1": [],
+    "tier1": [
+      {
+        "title": "Purdue OWL — Writing the Personal Statement",
+        "url": "https://owl.purdue.edu/owl/job_search_writing/preparing_an_application/writing_the_personal_statement/index.html",
+        "badge": "مرجع",
+        "desc": "مرجع Purdue OWL الأكاديمي لصياغة خطابات النية (SOP) والمقالات الجامعية."
+      },
+      {
+        "title": "Common App Official Essay Prompts",
+        "url": "https://www.commonapp.org/apply/essay-prompts",
+        "badge": "رسمي",
+        "desc": "الأسئلة والموجهات الرسمية لمقالات التقديم الجامعي عبر منصة Common App."
+      },
+      {
+        "title": "MIT Admissions — Applying Sideways",
+        "url": "https://mitadmissions.org/blogs/entry/applying_sideways/",
+        "badge": "مرجع",
+        "desc": "المقال المرجعي من مكتب قبول MIT حول الأصالة وبناء الملف دون تصنّع."
+      }
+    ],
     "tier2": [
       {
         "title": "SOP Samples Folder (HISF)",

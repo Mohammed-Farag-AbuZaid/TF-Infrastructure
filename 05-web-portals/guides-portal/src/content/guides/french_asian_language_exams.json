@@ -114,7 +114,16 @@
         "• - الصينية: جرّب “ChineseTest Official Portal (HSK)” للتمارين الأساسية في القراءة والكتابة، واستخدم تطبيق Pleco للـ HSK 1‑2.",
         "• - اليابانية: استعمل “The First 103 Kanji” و “JLPT N5 Kanji Cheat Sheet” لتعلم الكانجي الأساسي، وتمرن على Listening مع فيديوهات من JLPT Official Worldwide Portal."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "أول 103 كانجي لمستوى JLPT N5",
+          "url": "https://uni-passau.de/fileadmin/dokumente/hsg/nippon/Skripte/kanjibookjlptn5.pdf"
+        },
+        {
+          "title": "ورقة مرجعية كانجي JLPT N5 (Lingographics)",
+          "url": "https://lingographics.com/japanese/jlpt-n5-kanji"
+        }
+      ]
     },
     "fz_3": {
       "id": "fz_3",
@@ -126,7 +135,16 @@
         "تسجيل اختبارات DELF/DALF/TCF في مصر بيتم عبر الموقع الرسمي للمعهد الفرنسي (Institut Français d'Égypte) وكمان في مراكز المعهد في المنيرة، والزمالك، ومصر الجديدة، والإسكندرية. لازم تدخل على المنصة، تختار المستوى (A1–B2 للDELF، C1–C2 للDALF، أو أي مستوى TCF/TEF)، وتحدد تاريخ الامتحان من بين الفتحات المتاحة، وتدفع الرسوم بالعملة المحلية أو بالدولار حسب ما يقدمه الموقع. بعد ما تدفع، هتستلم تأكيد على الإيميل مع رقم الحجز.",
         "الرسوم التقريبية للاختبارات الفرنسية: DELF A1 حوالي 500 EGP، A2 600 EGP، B1 700 EGP، B2 800 EGP، DALF C1 1000 EGP، C2 1100 EGP، وTCF/TEF حوالي 500 EGP. الأسعار ممكن تتغير حسب السنة، فمهم تتأكد من السعر النهائي قبل الدفع. سياسة الإلغاء عادةً بتسمح بإرجاع المبلغ مع خصم صغير، لكن لو اتأخر على آخر يوم قبل الامتحان غالباً ما يكون غير قابل للإلغاء."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "فرانس إديوكيشن إنترناشيونال (DELF/DALF الرسمي)",
+          "url": "https://www.france-education-international.fr/en/diplome/delf-tout-public"
+        },
+        {
+          "title": "المعهد الفرنسي بمصر (DELF/DALF/TCF)",
+          "url": "https://www.ifegypte.com"
+        }
+      ]
     },
     "ft_1": {
       "id": "ft_1",
@@ -138,7 +156,16 @@
         "لو انت طالب عايز تتجه للامتحانات دي، لازم تبقى عندك خطة واضحة مش عشوائية، عشان تضمن إنك تغطي كل أجزاء الامتحان وتتمرن على الوقت.",
         "**مستوى البداية (A1/B1 للفرنسية، HSK 1‑3، JLPT N5‑N3، TOPIK I)**  \n- **الأسبوع 1‑2**:  \n  - *الفرنسية*: استعمل كتاب “France Éducation International (DELF / DALF Official)” لتأسيس القواعد والمفردات، وتمرن على Compréhension de l’oral مع فيديوهات من Institut Français d’Égypte.  \n  - *الصينية*: جرّب “ChineseTest Official Portal (HSK)” للتمارين الأساسية في القراءة والكتابة، واستخدم تطبيق Pleco للـ HSK 1‑2.  \n  - *اليابانية*: استعمل “The First 103 Kanji” و “JLPT N5 Kanji Cheat Sheet” لتعلم الكانجي الأساسي، وتمرن على Listening مع فيديوهات من JLPT Official Worldwide Portal.  \n  - *الكورية*: ابدأ بـ “TOPIK Official Portal” للتمارين القاعدية في القراءة والكتابة.  \n  - *التمرين بالتايمر*: كل يوم 30 دقيقة على كل مادة، مع مراجعة أخطاءك في نهاية اليوم."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "أول 103 كانجي لمستوى JLPT N5",
+          "url": "https://uni-passau.de/fileadmin/dokumente/hsg/nippon/Skripte/kanjibookjlptn5.pdf"
+        },
+        {
+          "title": "ورقة مرجعية كانجي JLPT N5 (Lingographics)",
+          "url": "https://lingographics.com/japanese/jlpt-n5-kanji"
+        }
+      ]
     },
     "ft_2": {
       "id": "ft_2",
@@ -170,7 +197,16 @@
         "أخطاء قاتلة ونصايح من تجارب حقيقية",
         "أول حاجة، ما تسيبش نفسك تتأخر من موعد التسجيل. في كثير من الطلاب المصريين بيحاولوا يثبتوا أرقامهم في آخر لحظة، وبعدين يلاقوا إن باب التسجيل إغلاق قبل ما يخلصوا. خليك عارف إن كل امتحان عنده ديدلاين ثابت، ومفيش استثناء. لو حبيت تدرس في جامعة صينية، لازم تكون عندك HSK قبل ما تتقدم، وإلا هتضيع الفرصة. نصيحة: حط موعد نهائي للتسجيل في تقويمك، وابدأ بالتحضير قبل ما يخلص الشهر."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "فرانس إديوكيشن إنترناشيونال (DELF/DALF الرسمي)",
+          "url": "https://www.france-education-international.fr/en/diplome/delf-tout-public"
+        },
+        {
+          "title": "المعهد الفرنسي بمصر (DELF/DALF/TCF)",
+          "url": "https://www.ifegypte.com"
+        }
+      ]
     },
     "sec_3_node": {
       "id": "sec_3_node",
@@ -182,7 +218,16 @@
         "DELF/DALF  \n- **Compréhension orale** (30 min) – 20 multiple‑choice questions.  \n- **Compréhension écrite** (45 min) – 25 questions on texts and tables.  \n- **Production écrite** (45 min) – 2 tasks: a letter and a short essay.  \n- **Production orale** (15 min) – 2 parts: an interview and a presentation.",
         "**تكات**  \n1. إدارة الوقت: خليك 2 دقائق لكل سؤال في الجزء الأول، وبعدين عاود بسرعة للجزء الثاني لو لقيت نفسك عالق.  \n2. الأسئلة الخادعة: لو السؤال بيطلب “أكثر خيار صحيح”، اتأكد إنك تقرأ كل الجمل قبل ما تختار.  \n3. الحل الذكي: لو مش متأكد من الجواب، اكتب كلمة “مؤقت” عشان تقدر ترجعها بعد ما تخلص باقي الأسئلة.  \n4. في الجزء الكتابي: ابدأ بالخطوط العامة، ثم أضف التفاصيل، وتأكد إنك تراجع القواعد النحوية قبل تسليم.  \n5. في الجزء الشفوي: حاول تحافظ على نبرة هادئة، واستخدم عبارات “أعتقد أن…” أو “من وجهة نظري” لتظهر ثقة."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "فرانس إديوكيشن إنترناشيونال (DELF/DALF الرسمي)",
+          "url": "https://www.france-education-international.fr/en/diplome/delf-tout-public"
+        },
+        {
+          "title": "المعهد الفرنسي بمصر (DELF/DALF/TCF)",
+          "url": "https://www.ifegypte.com"
+        }
+      ]
     },
     "sec_4_node": {
       "id": "sec_4_node",
@@ -219,7 +264,16 @@
         "أخطاء قاتلة ونصايح من تجارب حقيقية",
         "أول حاجة، ما تسيبش نفسك تتأخر من موعد التسجيل. في كثير من الطلاب المصريين بيحاولوا يثبتوا أرقامهم في آخر لحظة، وبعدين يلاقوا إن باب التسجيل إغلاق قبل ما يخلصوا. خليك عارف إن كل امتحان عنده ديدلاين ثابت، ومفيش استثناء. لو حبيت تدرس في جامعة صينية، لازم تكون عندك HSK قبل ما تتقدم، وإلا هتضيع الفرصة. نصيحة: حط موعد نهائي للتسجيل في تقويمك، وابدأ بالتحضير قبل ما يخلص الشهر."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "فرانس إديوكيشن إنترناشيونال (DELF/DALF الرسمي)",
+          "url": "https://www.france-education-international.fr/en/diplome/delf-tout-public"
+        },
+        {
+          "title": "المعهد الفرنسي بمصر (DELF/DALF/TCF)",
+          "url": "https://www.ifegypte.com"
+        }
+      ]
     }
   },
   "resources": {

@@ -114,7 +114,16 @@
         "الأسبوع 3-6: ابدأ تطبيق عملي. في GSoC ابدأ contribute في مشروع Open Source واحد وتواصل مع المطورين. في هواوي حل تمارين عملية واستعد للتصفيات المحلية. في مسابقات المشاريع، شكل فريق من 2 إلى 4 أفراد، ابدأ فكرة المشروع، وضع خطة أولية وابدأ تطوير نسخة أولية بسيطة (MVP).",
         "الأسبوع 7-10: جهز التقديم. في GSoC اكتب proposal واضحة مع جدول زمني وراجعها مع الموجهين في المجتمع قبل الإرسال. في هواوي سجل في المسابقة وحل الاختبارات التأهيلية. في Imagine Cup إلخ، أكمل المشروع، سجل فيديو تقديم (pitch)، جهز العروض وقدم عبر البوابة الرسمية."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Google Solution Challenge Overview",
+          "url": "https://docs.google.com/presentation/d/1_7EZVvSFq_FFB9avzyr46T5qiv1eOrRVylytbAo6TcI/edit#slide=id.g298ce63157f_0_263"
+        },
+        {
+          "title": "Google Solution Challenge 2024 Registration Guide",
+          "url": "https://www.youtube.com/watch?v=2DUKqhRvGO8"
+        }
+      ]
     },
     "fz_3": {
       "id": "fz_3",
@@ -126,7 +135,16 @@
         "بص، التقديم في دي الفرص من مصر بيحصل أونلاين بالكامل عبر البوابات الرسمية لكل شركة، ومفيش رسوم تقديم لأي منها، وده بيخلي الفرصة متاحة لأي طالب جامعي أو خريج جديد ينطبق عليه الشروط.",
         "Google Summer of Code (GSoC): بتقدم من خلال البوابة الرسمية لجوجل سمر أوف كود، والأهلية بتشمل طلبة الجامعات من الفرقة الأولى فما فوق والخريجين الجدد الراغبين في المساهمة في مشاريع مفتوحة المصدر. البرنامج له دورة سنوية ومواعيد التقديم تُعلن على البوابة الرسمية، ومفضل تتابعها عشان لا تفوتك الموعد النهائي. التقديم مجاني تمامًا، والمساهمين المقبولين بيحصلوا على مكافأة مالية مقابل مساهمتهم في الكود المفتوح."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Google Summer of Code (GSoC) Official Portal",
+          "url": "https://summerofcode.withgoogle.com"
+        },
+        {
+          "title": "Huawei ICT Academy & Competition",
+          "url": "https://e.huawei.com/en/talent/ict-academy"
+        }
+      ]
     },
     "ft_1": {
       "id": "ft_1",
@@ -138,7 +156,16 @@
         "بص، دي مسابقات وفرص عالمية، مش امتحانات دراسية ولا مذاكرة عادية. كل برنامج له طبيعته، والوقت اللي بين إيديك قبل الديدلاين بيحدد كيف تخطط. لو عندك 4 أسابيع أو 12 أسبوع، القسم ده بيشرحلك ازاي تقسم وقتك وتجهز ملفك أو مشروعك حسب نقطة بدايتك.",
         "**النقطة الأولى: لو مستواك صفر وبيبدأ من البداية**\nالأسبوع 1-2: اختر المسابقة المناسبة لوضعك. لو عايز GSoC، سجل على GitHub وتعلم أساسيات Open Source وإرسال Pull Requests وحل Issues بسيطة. لو هواوي، سجل في Huawei ICT Academy واختر Track من الشبكات أو السحابة أو الذكاء الاصطناعي وابدأ الكورسات المجانية الأساسية. لو Imagine Cup أو Solution Challenge أو IoT AI Challenge، اختر هدف من أهداف التنمية المستدامة وتعلم أساسيات السحابة والذكاء الاصطناعي عبر Microsoft Learn أو مصادر جوجل أو هواوي.\nالأسبوع 3-6: ابدأ تطبيق عملي. في GSoC ابدأ contribute في مشروع Open Source واحد وتواصل مع المطورين. في هواوي حل تمارين عملية واستعد للتصفيات المحلية. في مسابقات المشاريع، شكل فريق من 2 إلى 4 أفراد، ابدأ فكرة المشروع، وضع خطة أولية وابدأ تطوير نسخة أولية بسيطة (MVP).\nالأسبوع 7-10: جهز التقديم. في GSoC اكتب proposal واضحة مع جدول زمني وراجعها مع الموجهين في المجتمع قبل الإرسال. في هواوي سجل في المسابقة وحل الاختبارات التأهيلية. في Imagine Cup إلخ، أكمل المشروع، سجل فيديو تقديم (pitch)، جهز العروض وقدم عبر البوابة الرسمية.\nالأسبوع 11-12: مراجعة نهائية وإرسال قبل الديدلاين بوقت كافي."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Google Solution Challenge Overview",
+          "url": "https://docs.google.com/presentation/d/1_7EZVvSFq_FFB9avzyr46T5qiv1eOrRVylytbAo6TcI/edit#slide=id.g298ce63157f_0_263"
+        },
+        {
+          "title": "Google Solution Challenge 2024 Registration Guide",
+          "url": "https://www.youtube.com/watch?v=2DUKqhRvGO8"
+        }
+      ]
     },
     "ft_2": {
       "id": "ft_2",
@@ -170,7 +197,16 @@
         "بص، عشان تدخل مسابقات تقيلة زي Google Summer of Code أو Huawei ICT Competition أو Microsoft Imagine Cup وGoogle Solution Challenge وتطلع بنتيجة، فيه أخطاء شائعة بتضيع تعب ناس كتير وتقدر تتفاداها لو ركزت كويس:",
         "أول خطأ وأكترهم انتشاراً هو الاستهانة بمرحلة التقديم وبداية الشغل في وقت متأخر. في GSoC مثلاً، لو دخلت تتواصل مع المؤسسات أو تبص على مشاريع الـ Open Source قبل الديدلاين بيومين، مش هتلحق تفهم الـ Codebase ولا تكتب Proposal محترم. نفس الكلام في مسابقات المشاريع زي Solution Challenge وImagine Cup، الأفكار اللي بتتعمل في آخر أسبوع بتبان جداً ومبتحققش أهداف التنمية المستدامة بشكل حقيقي."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Google Summer of Code (GSoC) Official Portal",
+          "url": "https://summerofcode.withgoogle.com"
+        },
+        {
+          "title": "Huawei ICT Academy & Competition",
+          "url": "https://e.huawei.com/en/talent/ict-academy"
+        }
+      ]
     },
     "sec_3_node": {
       "id": "sec_3_node",
@@ -182,7 +218,16 @@
         "بص يا سيدي، المسابقات والبرامج دي مش مجرد تقديم وخلاص، كل فرصة ولها طريقتها ومراحلها اللي لازم تفهمها كويس عشان تعدي من التصفيات.",
         "أولاً بالنسبة لبرنامج Google Summer of Code (GSoC):\nالمرحلة الأولى بتبدأ من البحث عن المنظمات (Open Source Organizations) اللي مشاركة في البرنامج وتشوف المشاريع بتاعتهم. بعد كده بتبدأ تتواصل مع المينتورز (Mentors) بتوع المنظمة وتفهم تفاصيل المشروع وتكتب مقترح المشروع (Proposal) بتاعك بعناية شديدة. التكة هنا للمصريين إنك ما تستناش لما التسجيل يفتح وتبدأ تدور؛ ابدأ من بدري في يناير وفبراير اتعلم Git و GitHub وساهم بـ Pull Requests بسيطة في المشروع اللي تختاره عشان المينتور يعرفك ويحط اسمك في الاعتبار وقت القبول."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Google Summer of Code (GSoC) Official Portal",
+          "url": "https://summerofcode.withgoogle.com"
+        },
+        {
+          "title": "Huawei ICT Academy & Competition",
+          "url": "https://e.huawei.com/en/talent/ict-academy"
+        }
+      ]
     },
     "sec_4_node": {
       "id": "sec_4_node",
@@ -219,7 +264,16 @@
         "بص، عشان تدخل مسابقات تقيلة زي Google Summer of Code أو Huawei ICT Competition أو Microsoft Imagine Cup وGoogle Solution Challenge وتطلع بنتيجة، فيه أخطاء شائعة بتضيع تعب ناس كتير وتقدر تتفاداها لو ركزت كويس:",
         "أول خطأ وأكترهم انتشاراً هو الاستهانة بمرحلة التقديم وبداية الشغل في وقت متأخر. في GSoC مثلاً، لو دخلت تتواصل مع المؤسسات أو تبص على مشاريع الـ Open Source قبل الديدلاين بيومين، مش هتلحق تفهم الـ Codebase ولا تكتب Proposal محترم. نفس الكلام في مسابقات المشاريع زي Solution Challenge وImagine Cup، الأفكار اللي بتتعمل في آخر أسبوع بتبان جداً ومبتحققش أهداف التنمية المستدامة بشكل حقيقي."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Google Summer of Code (GSoC) Official Portal",
+          "url": "https://summerofcode.withgoogle.com"
+        },
+        {
+          "title": "Huawei ICT Academy & Competition",
+          "url": "https://e.huawei.com/en/talent/ict-academy"
+        }
+      ]
     }
   },
   "resources": {
