@@ -1,0 +1,24 @@
+---
+interface Props {
+  lang?: 'ar' | 'en';
+}
+
+const { lang = 'ar' } = Astro.props;
+const isEn = lang === 'en';
+---
+
+<div class="nameplate" aria-label={isEn ? 'Publication masthead' : 'ترويسة الإصدار'}>
+  <div class="nameplate-top">
+    <span>{isEn ? 'The student edition' : 'طبعة الطالب المصري'}</span>
+    <span class="mono">{isEn ? 'Issue 01 · December 2026' : 'العدد 01 · ديسمبر 2026'}</span>
+  </div>
+  <div class="nameplate-word">
+    <span class="nameplate-latin">TF UNIONS</span>
+    <span class="nameplate-ar">{isEn ? 'Guides' : 'أدلة'}</span>
+  </div>
+  <div class="nameplate-bottom">
+    <span>{isEn ? '139 documented playbooks' : '139 دليلاً موثقاً'}</span>
+    <span>{isEn ? 'Eight pillars' : 'ثمانية مجالات'}</span>
+    <span>{isEn ? 'Independent student editorial' : 'تحرير طلابي مستقل'}</span>
+  </div>
+</div>

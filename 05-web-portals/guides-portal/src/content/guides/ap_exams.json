@@ -59,7 +59,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، مع إخفاء روابط Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -230,7 +230,32 @@
         "badge": "رسمي"
       }
     ],
-    "tier2Notice": "تم إخفاء 4 رابط/فولدر Google Drive أو Dropbox مؤقتاً لاحتوائها على مواد قد تكون محمية بحقوق النشر لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "امتحانات قديمة بالانجليزي (داخل Math Olympics)",
+        "url": "https://drive.google.com/drive/folders/1OC8MQ4MLQjeFXuVblp9DD7ZY_QF2azwL",
+        "badge": "Google Drive",
+        "desc": "استخدمه للوصول إلى 60 امتحاناً إنجليزياً إضافياً داخل مجلد Math Olympics."
+      },
+      {
+        "title": "امتحانات AAPT (داخل physik)",
+        "url": "https://drive.google.com/drive/folders/1zo90AxA19t-9dr2USEoBYiBC5O7q_r6K",
+        "badge": "Google Drive",
+        "desc": "استخدمه لحل 59 امتحان فيزياء فريد من نوعه داخل مجلد physik."
+      },
+      {
+        "title": "تحضير AMC",
+        "url": "https://drive.google.com/drive/folders/1crNPj0ZKY6FdmZtxP8KmGLOwaRuDBbV3",
+        "badge": "Google Drive",
+        "desc": "استخدمه للمراجعة على 33 ملف تحضير لامتحان AMC داخل المجلد المخصص."
+      },
+      {
+        "title": "امتحانات قديمة بالعربي (داخل Math Olympics)",
+        "url": "https://drive.google.com/drive/folders/1H9--wtm_fHYbzou4xBxh0nvvjXZ_zV0R",
+        "badge": "Google Drive",
+        "desc": "استخدمه للوصول إلى 14 امتحاناً عربياً قديماً فريداً داخل مجلد Math Olympics."
+      }
+    ],
     "tier3": [
       {
         "title": "سيرفر AP Students على ديسكورد",
@@ -240,7 +265,7 @@
       }
     ],
     "tier4": [],
-    "tier5Notice": "تم إخفاء الفولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر."
+    "tier5": []
   },
   "faqs": [
     {

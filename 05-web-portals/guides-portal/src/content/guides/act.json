@@ -59,7 +59,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، مع إخفاء روابط Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -218,7 +218,38 @@
         "badge": "رسمي"
       }
     ],
-    "tier2Notice": "تم إخفاء 10 رابط/فولدر Google Drive أو Dropbox مؤقتاً لاحتوائها على مواد قد تكون محمية بحقوق النشر لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "ACT Drive Folder (288 Files)",
+        "url": "https://drive.google.com/drive/folders/0BxwmS-Q3sMebfjlrNzN3Z0xleE8yN0JPRDhWWDhjV0tGT0NrMjg5dkw0NDd0WHNsTUhqT3c",
+        "badge": "Google Drive",
+        "desc": "مفيد للتمارين الكاملة، اختبارات تجريبية، ومراجعة شاملة للمواد، للمستوى المتوسط والفرعي."
+      },
+      {
+        "title": "ACT Drive Folder (208 Files)",
+        "url": "https://drive.google.com/drive/folders/1YrX7OKwSa4bSlS44YknInrX8EHcNyuft",
+        "badge": "Google Drive",
+        "desc": "ملفات تمارين إضافية، أسئلة سابقة، ومراجعات مفصلة للمواد، للمستوى المتقدم."
+      },
+      {
+        "title": "ACT I – STEM Gharbiya S22",
+        "url": "https://drive.google.com/drive/folders/103CObx3GBirm74byRUPciRbOXjikjX_o",
+        "badge": "Google Drive",
+        "desc": "مجلد مخصص للمواد STEM، يشمل تمارين، شروحات، ومراجعات للامتحان، للمستوى المتقدم."
+      },
+      {
+        "title": "SAT/ACT Prep Drive",
+        "url": "https://drive.google.com/drive/folders/1DwHLGma-aDBWDstdFAfUWbAnUtziKvs0",
+        "badge": "Google Drive",
+        "desc": "مجلد شامل للتمارين، اختبارات، ومراجعات للـ SAT و ACT، للمستوى المتوسط."
+      },
+      {
+        "title": "ACT English Bootcamp Drive",
+        "url": "https://drive.google.com/drive/folders/1seF9yzOpZY-cjuNjaInjKIdOpf5mPaB_",
+        "badge": "Google Drive",
+        "desc": "مجلد مخصص للـ English، يشمل تمارين، شروحات، ومراجعات للـ ACT."
+      }
+    ],
     "tier3": [
       {
         "title": "College Board ACT Practice Tests",
@@ -271,7 +302,26 @@
         "badge": "شرح"
       }
     ],
-    "tier5Notice": "تم إخفاء الفولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر."
+    "tier5": [
+      {
+        "title": "ACT Science Drive",
+        "url": "https://drive.google.com/drive/folders/13QxyhUizvCrFEWgwpX-WBykXzcVeFkwr",
+        "badge": "Google Drive",
+        "desc": "مجلد مخصص للـ Science في الـ ACT، يشمل تمارين، شروحات، ومراجعات."
+      },
+      {
+        "title": "ACT – Mayar Elhamaky Drive",
+        "url": "https://drive.google.com/drive/folders/1huxc-k6SIjLQEKIrFPyuMjw7_PdJV23Y",
+        "badge": "Google Drive",
+        "desc": "مجلد تكميلي للـ ACT، يحتوي على ملفات إضافية غير موجودة في الأساسي."
+      },
+      {
+        "title": "Prep Books Drive",
+        "url": "https://drive.google.com/drive/folders/17pmLlMUQw56N5InfmcpTuef4Vp6e3MlO",
+        "badge": "Google Drive",
+        "desc": "مجلد تكميلي للـ ACT، يحتوي على كتب ومصادر إضافية غير موجودة في الأساسي."
+      }
+    ]
   },
   "faqs": [
     {

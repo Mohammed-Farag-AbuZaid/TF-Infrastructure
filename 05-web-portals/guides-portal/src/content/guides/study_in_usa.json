@@ -59,7 +59,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، مع إخفاء روابط Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -216,10 +216,114 @@
         "badge": "رسمي"
       }
     ],
-    "tier2Notice": "تم إخفاء 17 رابط/فولدر Google Drive أو Dropbox مؤقتاً لاحتوائها على مواد قد تكون محمية بحقوق النشر لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "Academic Writing Session",
+        "url": "https://drive.google.com/drive/folders/1bgdYZqDnbfVs4aEfKJm91cefMMnvL99G",
+        "badge": "Google Drive",
+        "desc": "ادخل الفولدر ده عشان تتعلم إزاي تكتب مقالات القبول الجامعي باحترافية وتأثر في لجان القبول."
+      },
+      {
+        "title": "US Admission Guides Package",
+        "url": "https://drive.google.com/drive/folders/1_26QopC_yN3oRbkBc0WnzACGRtv2odmu",
+        "badge": "Google Drive",
+        "desc": "استخدم الفولدر ده عشان تلاقي أدلة شاملة ومنظمة تسهل عليك خطوات التقديم للجامعات الأمريكية."
+      },
+      {
+        "title": "Admission Basics Session",
+        "url": "https://drive.google.com/drive/folders/1F5zrwNKhbS8HDINKblQTCJdq_K13NyGs",
+        "badge": "Google Drive",
+        "desc": "ابدأ بالفولدر ده لو لسه في الأول عشان تفهم أساسيات ومتطلبات التقديم للجامعات الأمريكية كويس."
+      },
+      {
+        "title": "Extracurriculars and Community Service Session",
+        "url": "https://drive.google.com/drive/folders/1u_ipu1Icc2yUxHjwP7JcC9kCHbLcGdD_",
+        "badge": "Google Drive",
+        "desc": "استخدم الفولدر ده عشان تعرف إزاي تظبط الأنشطة الطلابية وخدمة المجتمع بتاعتك لشكل قوي."
+      },
+      {
+        "title": "ACT Preparation Session",
+        "url": "https://drive.google.com/drive/folders/1x7nM1NPbnmn25J3iQm7AgrGVmVmZKKG5",
+        "badge": "Google Drive",
+        "desc": "ادخل الفولدر ده عشان تلاقي مصادر وشرح مفيد لتحضير امتحان الـ ACT وتجيب سكور عالي."
+      }
+    ],
     "tier3": [],
     "tier4": [],
-    "tier5Notice": "تم إخفاء الفولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر."
+    "tier5": [
+      {
+        "title": "College Search Session",
+        "url": "https://drive.google.com/drive/folders/1qeFQYAcbReW_0YsueY14TOFsfgymolM3",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لمساعدتك في اختيار الجامعات المناسبة."
+      },
+      {
+        "title": "Portfolios Session",
+        "url": "https://drive.google.com/drive/folders/10Z-4DeXG6gY0_rPTRHIj8Xs2Q8Q2YvE1",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لتصميم بورتفوليو قوي لملفك."
+      },
+      {
+        "title": "ACT Package",
+        "url": "https://drive.google.com/drive/folders/1ME7pNiSar6Cu4rxyuExLZSDkOm1s7zsL",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي للتدرب على امتحان الـ ACT."
+      },
+      {
+        "title": "English Proficiency Tests",
+        "url": "https://drive.google.com/drive/folders/1Ntlwx1iQrGyqQkW7prmjMU9bB4z8FzW6",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لاختبارات اللغة زي ايلتس وتوافل."
+      },
+      {
+        "title": "Minerva Session and Presentation",
+        "url": "https://drive.google.com/drive/folders/1YxebN3sUvKQVb00SYuNK_tYYV2hVhe8w",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عن التقديم لجامعة مينيرفا."
+      },
+      {
+        "title": "Admission Session 10",
+        "url": "https://drive.google.com/drive/folders/1PbPBwjr7r8lsouqYZIYP90UanIBlfR8R",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لتغطية تفاصيل تانية في التقديم."
+      },
+      {
+        "title": "Financial Aid Session",
+        "url": "https://drive.google.com/drive/folders/1yhhX-pBK_gdyCvRRrRBSjMjBV-A-Ojgu",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لشرح الدعم المالي والمنح."
+      },
+      {
+        "title": "Minerva Admission Resources",
+        "url": "https://drive.google.com/drive/folders/1PhsoXpSysZFg7dojuRoI0hNH0mrqE1aO",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي تخص التقديم لجامعة مينيرفا."
+      },
+      {
+        "title": "Mentors Guidance",
+        "url": "https://drive.google.com/drive/folders/1J-v_9zjJhiSRt_x63N1UHsVe38R3ufPM",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي من نصائح المينتورز."
+      },
+      {
+        "title": "Admission Session 11",
+        "url": "https://drive.google.com/drive/folders/1csFDFKByZYbHnzbDRyd05xQesUYPTGlH",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لاست مهارات التقديم."
+      },
+      {
+        "title": "CSS Profile Session",
+        "url": "https://drive.google.com/drive/folders/10Z4vfn3EVhU6wWat75fW_xQbmLPgYIqg",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لشرح ملء استمارة الـ CSS Profile."
+      },
+      {
+        "title": "Advanced College Search Session",
+        "url": "https://drive.google.com/drive/folders/1w73NJ-JOQlkDtfyfEIiyn_v5xe5HfXQm",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي للبحث المتقدم عن الجامعات."
+      }
+    ]
   },
   "faqs": [
     {

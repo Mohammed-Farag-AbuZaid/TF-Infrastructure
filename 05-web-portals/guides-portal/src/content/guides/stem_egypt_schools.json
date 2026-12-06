@@ -59,7 +59,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، مع إخفاء روابط Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -217,7 +217,38 @@
         "badge": "رسمي"
       }
     ],
-    "tier2Notice": "تم إخفاء 5 رابط/فولدر Google Drive أو Dropbox مؤقتاً لاحتوائها على مواد قد تكون محمية بحقوق النشر لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "Google Drive 2nd Semester Materials",
+        "url": "https://drive.google.com/drive/folders/1Y-9m0GktG4nI2OfSij52wc2b0E92Dn9s",
+        "badge": "Google Drive",
+        "desc": "فولدر درايف بيحتوي على ملفات وملازم الترم التاني اللي جمعوها الطلاب عشان تحضر للمنهج كويس."
+      },
+      {
+        "title": "Google Drive Copy of 2nd Semester Materials",
+        "url": "https://drive.google.com/drive/folders/1AZDZw687NXpUzRPcyjUFByKACiEiNsfY",
+        "badge": "Google Drive",
+        "desc": "نسخة إضافية من فولدر درايف للترم التاني عشان تلاقي فيها مصادر وشرح تاني يساعدك في المذاكرة."
+      },
+      {
+        "title": "Google Drive Grade 10 Resources",
+        "url": "https://drive.google.com/drive/folders/15kjupe9EiUwczFRrZecNVfPMciZuO94m",
+        "badge": "Google Drive",
+        "desc": "فولدر درايف خاص بمصادر ومناهج الصف الأول الثانوي لمدارس ستيم عشان تذاكر منه بانتظام."
+      },
+      {
+        "title": "Google Drive Grade 10 and 11 Resources",
+        "url": "https://drive.google.com/drive/folders/16RruhJV_jvUHtVCXEyNjBU8PqCUXfWMp",
+        "badge": "Google Drive",
+        "desc": "فولدر درايف بيجمع مواد وشغل أولى وتانية ثانوي عشان تلاقي كل اللي تحتاجه في مكان واحد."
+      },
+      {
+        "title": "Google Drive Learning Outcomes",
+        "url": "https://drive.google.com/drive/folders/1wbLf2HuuchsQfn2SmuCoEDcRZ2YwhwT3",
+        "badge": "Google Drive",
+        "desc": "فولدر درايف بيوضح نواتج التعلم والهدف من كل درس عشان تفهم المنهج ماشي إزاي."
+      }
+    ],
     "tier3": [
       {
         "title": "EMIS STEM Admission Portal",
@@ -264,7 +295,7 @@
         "badge": "شرح"
       }
     ],
-    "tier5Notice": "تم إخفاء الفولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر."
+    "tier5": []
   },
   "faqs": [
     {

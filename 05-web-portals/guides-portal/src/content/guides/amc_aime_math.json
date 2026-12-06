@@ -1,0 +1,332 @@
+{
+  "slug": "amc_aime_math",
+  "pillarId": "p2",
+  "pillarSlug": "02_research_isef_and_olympiads",
+  "pillarTitle": "البحث العلمي وآيسف والأولمبياد",
+  "title": "الدليل الشامل: مسابقات الرياضيات الأمريكية (AMC 10/12 & AIME)",
+  "titleEn": "American Mathematics Competitions (AMC 10/12 & AIME)",
+  "subtitle": "البحث العلمي وآيسف والأولمبياد · دليل طلابي مصري مستقل (تحديث 2026)",
+  "updatedLabel": "تحديث 2026",
+  "fromZeroLabel": "مسار من الصفر",
+  "fastTrackLabel": "مسار التطوير السريع",
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "1. الخلاصة في 60 ثانية",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<p>بص يا سيدي، لو أنت مهتم بالرياضيات وعاوز تحط رجلك على أول طريق أولمبياد الرياضيات الدولي، أو هدفك تدخل جامعة عالمية كبيرة زي MIT أو Caltech أو أي جامعة من الجامعات الكبرى في أمريكا، لازم تفهم إيه هي مسابقات AMC (American Mathematics Competitions) وإزاي ممكن تدخلها من مصر. الموضوع مش مجرد مسابقة عادية، ده البوابة الحقيقية لأي طالب عربي حابب يثبت نفسه في الكومبيتيشين ماث (Competitive Math).</p><p>في الدليل ده, هشرحلك بالتفصيل الممل إزاي نظام AMC 10 و AMC 12 شغالين، وإيه هو امتحان AIME اللي بيعتبر الخطوة اللي بعده، وإزاي تقدر تسجل وتدخل الامتحان من مصر رسمياً عن طريق مراكز معتمدة زي Edumeter Egypt أو المدارس والدولية اللي بتنظم الامتحان.</p>"
+    },
+    {
+      "id": "sec-2",
+      "title": "2. خطة التحضير والتنفيذ",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<p>مسابقات الـ AMC مقسمة لمستويين رئيسيين حسب سنك ودراستك، وكل امتحان له نظامه الدقيق:</p><ul><li><strong>AMC 10:</strong> مخصص للطلاب في الصف العاشر (أولى ثانوي) أو أقل، وبيعرض 25 سؤال اختيار من متعدد (MCQ) لازم تحلهم في 75 دقيقة. الدرجة النهائية من 150.</li><li><strong>AMC 12:</strong> مخصص للطلاب في الصف الثاني والثالث الثانوي (تحت 19.5 سنة)، وبرضه 25 سؤال اختيار من متعدد في 75 دقيقة ومن 150 درجة، بس الأسئلة بتكون أعمق وبتغطي مناهج أوسع (زي التريجونومتري واللوغاريتمات المتقدمة).</li><li><strong>نظام الدرجات والجزاءات:</strong> الصح بياخدك 6 درجات، السؤال الفاضي (مسبوش إجابة) بياخد 1.5 درجة، أما الإجابة الغلط فبتاخد صفر. يعني التخمين العشوائي بيضرك ومش بينفعك!</li><li><strong>التأهل لـ AIME:</strong> عشان تطلع للمرحلة اللي بعدها (AIME)، لازم تجيب سكور عالي في AMC 10 أو 12 (الـ Cutoff بيختلف كل سنة بس غالباً بيطلبوا فوق الـ 100 لـ AMC 10 وفوق الـ 90-95 لـ AMC 12 تقريباً حسب صعوبة الامتحان).</li></ul>"
+    },
+    {
+      "id": "sec-3",
+      "title": "3. التكات العملية ونظام المسابقة",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<h3>ما بعد التأهل: امتحان AIME وطريقة حسابه</h3><p>لو ربنا كرمك وعديت الـ Cutoff بتاع الAMC، هتدخل على التوحش الحلو: <strong>AIME (American Invitational Mathematics Examination)</strong>. ده امتحان مختلف تماماً؛ عبارة عن 15 سؤال، الإجابة بتاعتهم عبارة عن أعداد صحيحة من 000 لـ 999، والوقت 3 ساعات كاملة. كل سؤال بدرجة واحدة (من 15). الامتحان ده صعب جداً وصمموه عشان يفرز العباقرة اللي هيمثلوا أمريكا في الأولمبياد الدولي للرياضيات (IMO)، ولما تقدم على الجامعات، السكور بتاعك في الـ AIME مع الـ AMC بيكون ليه وزن سحري في الـ Common App.</p>"
+    },
+    {
+      "id": "sec-4",
+      "title": "4. التقديم من مصر، المواعيد، والتكاليف",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<p>لو أنت قاعد في مصر وبتسأل هقدم فين؟ الإجابة هي إنك بتقدم من خلال مراكز معتمدة رسمياً من MAA (Mathematical Association of America) زي <strong>Edumeter Egypt</strong> أو بعض المدارس الدولية والجامعات اللي بتوفر قاعات امتحان معتمدة. بالنسبة للرسوم، مينفعش ندي رقم ثابت عشان بيختلف حسب سعر التبادل ورسوم التسجيل الرسمية للجهة المنظمة وقت فتح باب السكاشن، وعشان كده الأفضل تتابع البوابة الرسمية للمركز وقت التسجيل عشان تعرف الرسوم الدقيقة.</p>"
+    },
+    {
+      "id": "sec-5",
+      "title": "5. أخطاء قاتلة ونصايح من تجارب حقيقية",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<p>تأثير الـ AMC و AIME على قبول الجامعات الأمريكية زي MIT، Caltech، و Ivy League قوي جداً. لجان القبول هناك عارفين كويس صعوبة الامتحانات دي. لو معاك سكور قوي في AIME أو دخلت الـ USAJMO، ده بيعتبر دليل قاطع على تفوقك العقري وقدرتك على حل المشكلات المعقدة تحت ضغط، وده بيخلي ملفك يضرب في السما وسط ملايين المتقدمين من كل أنحاء العالم.</p>"
+    },
+    {
+      "id": "sec-6",
+      "title": "6. أشهر أسئلة الطلاب (س و ج)",
+      "badge": "اختياري",
+      "badgeKind": "optional",
+      "html": "<p>جمعنا 4 أسئلة عملية وإجاباتها من تجارب الطلاب المصريين.</p>",
+      "jumpTab": "faqs",
+      "jumpLabel": "فتح تبويب س و ج (4 أسئلة) ←"
+    },
+    {
+      "id": "sec-7",
+      "title": "7. خريطة المصادر والأدوات (5 مستويات)",
+      "badge": "اختياري",
+      "badgeKind": "optional",
+      "html": "<p>كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
+      "jumpTab": "resources",
+      "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
+    }
+  ],
+  "nodes": {
+    "start_overview": {
+      "id": "start_overview",
+      "title": "1. الخلاصة ونظام المسابقة",
+      "kind": "required",
+      "path": "shared",
+      "group": "البداية",
+      "prose": [
+        "مسابقات الرياضيات الأمريكية AMC هي بوابتك الحقيقية لتثبت نفسك في عالم الرياضيات المتقدمة من مصر.",
+        "الفهم الصحيح لقواعد الامتحانات ونظام الدرجات هو أول خطوة لتحقيق سكور يؤهلك للـ AIME والجامعات العالمية."
+      ],
+      "links": [
+        {
+          "title": "MAA AMC Official Portal",
+          "url": "https://maa.org/math-competitions",
+          "desc": "الموقع الرسمي لمسابقات AMC 10/12 و AIME وقواعد التأهيل.",
+          "badge": "رسمي"
+        },
+        {
+          "title": "Edumeter Egypt",
+          "url": "https://edumeteregypt.com",
+          "desc": "منصة تسجيل واختبارات المسابقات الدولية المعتمدة في مصر.",
+          "badge": "منصة"
+        }
+      ]
+    },
+    "fz_1": {
+      "id": "fz_1",
+      "title": "التأسيس المنهجي في الفروع الأساسية",
+      "kind": "required",
+      "path": "from_zero",
+      "group": "مسار من الصفر",
+      "prose": [
+        "عشان تبدأ صح، لازم تبعد عن مناهج المدرسة العادية وتدخل في عالم الـ Contest Math أو الرياضيات التنافسية.",
+        "ابدأ بحل امتحانات السنين اللي فاتت على موقع Art of Problem Solving وافهم أفكار المسائل المتكررة في الجبر والهندسة ونظرية الأعداد."
+      ],
+      "links": []
+    },
+    "fz_2": {
+      "id": "fz_2",
+      "title": "حل امتحانات سابقة بالتايمر",
+      "kind": "required",
+      "path": "from_zero",
+      "group": "مسار من الصفر",
+      "prose": [
+        "درب نفسك على حل 25 سؤال في 75 دقيقة باستخدام التوقيت الحقيقي عشان تتعلم إزاي تدير وقتك وماتقفش قدام مسألة صعبة تعطل الامتحان كله."
+      ],
+      "links": []
+    },
+    "ft_1": {
+      "id": "ft_1",
+      "title": "التطوير السريع وحل Shortlist / AIME",
+      "kind": "required",
+      "path": "fast_track",
+      "group": "مسار التطوير السريع",
+      "prose": [
+        "تابع صفحات المراكز المعتمدة في مصر زي Edumeter Egypt بدري عشان تعرف مواعيد التسجيل ومكان الامتحانات قبل ما الأماكن تقفل."
+      ],
+      "links": []
+    }
+  },
+  "resources": {
+    "tier1": [
+      {
+        "title": "MAA AMC Official Portal",
+        "url": "https://maa.org/math-competitions",
+        "desc": "الموقع الرسمي لمسابقات AMC 10/12 و AIME وقواعد التأهيل.",
+        "badge": "رسمي"
+      },
+      {
+        "title": "Edumeter Egypt",
+        "url": "https://edumeteregypt.com",
+        "desc": "منصة تسجيل واختبارات المسابقات الدولية المعتمدة في مصر.",
+        "badge": "منصة"
+      },
+      {
+        "title": "IMO Official Portal",
+        "url": "https://www.imo-official.org",
+        "desc": "استخدم الموقع ده عشان تتابع امتحانات أولمبياد الرياضيات الدولي الرسمية والمسائل السابقة من سنة 1959.",
+        "badge": "رسمي"
+      },
+      {
+        "title": "AoPS Community and Wiki",
+        "url": "https://artofproblemsolving.com",
+        "desc": "استخدم المنصة دي عشان تحل مسائل وتتدرب على بنك الأسئلة وتناقش افكار المسابقات العالمية مع الطلاب.",
+        "badge": "رسمي"
+      }
+    ],
+    "tier2": [
+      {
+        "title": "Mathematics Books Drive",
+        "url": "https://drive.google.com/drive/folders/1P0s2sKXgWZQfMICi4lg0KitkR-WyVl5F",
+        "badge": "Google Drive",
+        "desc": "استخدم الفولدر ده عشان تحمل مجموعة ضخمة ومنوعة من كتب ومراجع أولمبياد الرياضيات الهامة."
+      },
+      {
+        "title": "IMO Archive Drive",
+        "url": "https://drive.google.com/drive/folders/1CSucFRAHr2hqic6uQ6VJgtjxFbXKDE24",
+        "badge": "Google Drive",
+        "desc": "استخدم الفولدر ده عشان تلاقي أرشيف كبير وشامل لملفات وامتحانات أولمبياد الرياضيات الدولي."
+      },
+      {
+        "title": "MS Olympiad Drive",
+        "url": "https://drive.google.com/drive/folders/1Q3ln81RvmK4zgynoO4FMr3HC0DGkCjtC",
+        "badge": "Google Drive",
+        "desc": "استخدم الفولدر ده عشان توصل لملفات تدريبية وإضافية متخصصة في مسابقات ومسائل الأولمبياد."
+      },
+      {
+        "title": "Math Olympics Drive",
+        "url": "https://drive.google.com/drive/folders/15WY10ksgOclYfpLXWYm1Z9F4KqX0WLF4",
+        "badge": "Google Drive",
+        "desc": "استخدم الفولدر ده عشان تلاقي كتب ومستندات متنوعة تساعدك في التحضير لمسابقات الأولمبياد."
+      },
+      {
+        "title": "MATH Olympiad Drive",
+        "url": "https://drive.google.com/drive/folders/1MSfxoysIn0LEK0TGhWtFtTaf15vuzxhC",
+        "badge": "Google Drive",
+        "desc": "استخدم الفولدر ده لتحميل ملفات ومناهج إضافية تدعم دراستك لمسابقات الرياضيات المختلفة."
+      }
+    ],
+    "tier3": [
+      {
+        "title": "Purple Comet Portal",
+        "url": "https://purplecomet.org",
+        "desc": "استخدم الموقع ده عشان تتعرف على قواعد التسجيل وتشارك في مسابقة كوميت الرياضية الدولية.",
+        "badge": "منصة"
+      },
+      {
+        "title": "Edumeter Egypt Platform",
+        "url": "https://home.edumeteregypt.com/ar/order-summary/kangaroo",
+        "desc": "استخدم المنصة دي عشان تسجل وتتابع تفاصيل المسابقات الدولية المعتمدة زي الكانجارو في مصر.",
+        "badge": "منصة"
+      },
+      {
+        "title": "Coursera Combinatorics",
+        "url": "https://coursera.org/learn/combinatorics",
+        "desc": "استخدم الكورس ده عشان تفهم أساسيات التوافيق والرياضيات المتقطعة المطلوبة لمسائل الأولمبياد.",
+        "badge": "منصة"
+      },
+      {
+        "title": "OCT Physics Club Competition",
+        "url": "https://octphysicsclub.org/competition",
+        "desc": "استخدم الموقع ده عشان تطلع على مسابقات ومادة علمية إضافية تدعم تفكيرك الرياضي والفيزيائي.",
+        "badge": "منصة"
+      },
+      {
+        "title": "IMechE Design Challenge",
+        "url": "https://imechedesignchallenge.org",
+        "desc": "استخدم الرابط ده لو مهتم بمسابقات التصميم الهندسي وتطبيق الماث في مشاريع عملية.",
+        "badge": "منصة"
+      },
+      {
+        "title": "Brilliant RMO Prep",
+        "url": "https://brilliant.org/wiki/rmo-math-contest-preparation",
+        "desc": "استخدم الصفحة دي عشان تراجع المفاهيم الأساسية وتتدرب بأسئلة تفاعلية لمسابقات الرياضيات.",
+        "badge": "منصة"
+      }
+    ],
+    "tier4": [
+      {
+        "title": "Purple Comet Books",
+        "url": "https://awesomemath.org/shop/books/purple-comet-math-meet-2003-2012",
+        "desc": "استخدم الكتب دي عشان تحل أرشيف مسابقات كوميت للرياضيات للفترة من سنة 2003 إلى 2012.",
+        "badge": "شرح"
+      }
+    ],
+    "tier5": [
+      {
+        "title": "Math Olympics Supplementary Drive",
+        "url": "https://drive.google.com/drive/folders/1yVzatSoK8eQwg_zT7qr6pi3hfvESbrN-",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تزود حصيلتك التدريبية."
+      },
+      {
+        "title": "AIEEE IIT JEE Study Material",
+        "url": "https://drive.google.com/drive/folders/1txEVnQOmo-ZYUVDe700fq21qtJ14F9lT",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لمساعدة الطلاب في المسائل الصعبة."
+      },
+      {
+        "title": "Training Competitions Drive",
+        "url": "https://drive.google.com/drive/folders/1Jwn1FgBFdtZDwimjScmoHR4Ld6RvoWp_",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لاختبار مستواك بمسابقات تدريبية."
+      },
+      {
+        "title": "Indian Olympiad Drive",
+        "url": "https://drive.google.com/drive/folders/1CKOziJ-Gzxd5CHZE1xxhk6-u0IAzz22a",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي تضم امتحانات أولمبياد الهند."
+      },
+      {
+        "title": "Mathematics Supplementary Drive",
+        "url": "https://drive.google.com/drive/folders/19e1YD2f0Iw-xgdMhyMnUoZXsSPD3napX",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لتعزيز فهمك للمناهج الرياضية."
+      },
+      {
+        "title": "IMO Mayar Elhamaky Drive",
+        "url": "https://drive.google.com/drive/folders/122KyBPi8_RtzLNeddatb09L3LlR0WB9m",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي تشرح مسائل الأولمبياد بخبرات محلية."
+      },
+      {
+        "title": "Olympiad Textbooks Drive",
+        "url": "https://drive.google.com/drive/folders/1_gquts5i-0eDFy5AmxBOvZqv88T-pfSC",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي تضم كتب ومراجع أولمبياد هامة."
+      },
+      {
+        "title": "Olympiad Books Drive",
+        "url": "https://drive.google.com/drive/folders/1URm7ZyvPdODk1sXfOJQiNA2w1iiOcPdg",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لتوفير مصادر قراءة متنوعة."
+      },
+      {
+        "title": "AoMP Lessons Drive",
+        "url": "https://drive.google.com/drive/folders/1Bszo6-qvHufJJXdsp-EHqouTSGPo-GIb",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي تحتوي على دروس وشروحات منظمة."
+      },
+      {
+        "title": "Useful Material Drive",
+        "url": "https://drive.google.com/drive/folders/1rvobXMg85uyZpJAfzZTRWvGVzNEzzVd2",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي تضم أدوات ومذكرات مساعدة."
+      },
+      {
+        "title": "Level 3 AoMP Drive",
+        "url": "https://drive.google.com/drive/folders/1D15P931K5MTNDVhM-7ycdzrs4EwCpzKw",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي للمستوى الثالث المتقدم."
+      },
+      {
+        "title": "Level 4 Problem Solving Drive",
+        "url": "https://drive.google.com/drive/folders/1LnyU4snpfVUExOG_hbR2iZSmxDH96_Fz",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لمستوى الاحتراف وحل المسائل."
+      },
+      {
+        "title": "Level 4 AoMP Drive",
+        "url": "https://drive.google.com/drive/folders/1_Rty7cbxVqi19_k40UMkCejhULA_txFL",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي تخص المستوى الرابع من التدريب."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "هل لازم أكون في مدرسة أمريكي عشان أشارك في AMC من مصر؟",
+      "aHtml": "<p>لا خالص! أي طالب مصري في أي نظام تعليمي (حكومي، تجريبي، لغات، بريطاني، أمريكي) يقدر يسجل ويشارك طالما في سن مناسب (تحت 10 أو 12 حسب الامتحان) ومن خلال مركز معتمد زي Edumeter Egypt.</p>"
+    },
+    {
+      "q": "إزاي أحسب درجتي في AMC 10/12 لو سابت أسئلة فاضية؟",
+      "aHtml": "<p>لكل إجابة صحيحة بتاخد 6 درجات، ولكل سؤال تركته فاضي (بدون إجابة) بتاخد 1.5 درجة، والإجابة الخطأ بتاخد عليها 0. عشان كده لو مش متأكد تماماً من الإجابة، الأفضل تسيب السؤال فاضي بدل ما تخمن غلط وتخسر الـ 1.5 درجة المضمونة.</p>"
+    },
+    {
+      "q": "فين ألاقي امتحانات السنين اللي فاتت عشان أتدرب؟",
+      "aHtml": "<p>موقع AoPS (Art of Problem Solving) بيوفر أرشيف كامل مجاني لكل امتحانات AMC و AIME القديمة مع الحلول النموذجية والشرح، وده المصدر الأول لأي بطل عاوز يقفل الامتحان.</p>"
+    },
+    {
+      "q": "هل نتيجة الـ AMC بتفرق فعلاً في التقديم لجامعات برة؟",
+      "aHtml": "<p>أكيد! الجامعات الكبرى زي MIT بتطلب منك صراحة تكتب درجاتك في الـ AMC و AIME لو دخلتهم، وبتعتبرهم مقياس حقيقي لمستوى تفكيرك الرياضي الحقيقي مقارنة بالـ SAT اللي غالباً بيبقى سهل نسبياً للنابغين.</p>"
+    }
+  ]
+}

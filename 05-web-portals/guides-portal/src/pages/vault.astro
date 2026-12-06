@@ -1,5 +1,5 @@
 ---
-import GuidesLayout from '../layouts/GuidesLayout.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
 import vaultRaw from '../data/generated/verified-vault.json';
 
 const vault = vaultRaw as { stats: { audited: number; alive: number; dead: number; blocked_or_bot: number }; items: any[] };
@@ -14,7 +14,7 @@ const catNames: Record<string, string> = {
 const cats = Array.from(new Set(vault.items.map((x) => x.category)));
 const vaultJson = JSON.stringify(vault.items);
 ---
-<GuidesLayout title="0%-Dead-Link Verified Resource Vault — TF Guides" backHref="/" backLabel="All workbooks">
+<EditorialLayout title="0%-Dead-Link Verified Resource Vault — TF Guides" description="Dead-Link Verified Resource Vault" lang="en" currentPath="/vault">
   <main class="max-w-[1160px] mx-auto px-4 sm:px-6 mt-7 mb-16">
     <div class="pb-6 border-b border-tf-border flex flex-wrap items-end justify-between gap-4">
       <div class="max-w-[66ch]">
@@ -124,4 +124,4 @@ const vaultJson = JSON.stringify(vault.items);
 
     render();
   </script>
-</GuidesLayout>
+</EditorialLayout>

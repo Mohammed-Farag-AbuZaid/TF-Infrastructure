@@ -1,5 +1,5 @@
 ---
-import GuidesLayout from '../../layouts/GuidesLayout.astro';
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
 import { ALL_GUIDES, type GuideWorkbook } from '../../data/guides';
 
 export function getStaticPaths() {
@@ -31,9 +31,9 @@ const courseJsonLd = JSON.stringify({
   educationalLevel: 'High School / Pre-University STEM',
 });
 ---
-<GuidesLayout title={`${guide.title} — TF Guides`} description={guide.summary} backHref="/" backLabel="All roadmaps">
+<EditorialLayout title={`${guide.title} — TF Guides`} description={guide.summary} lang="en" currentPath={`/guides/${guide.id}`}>
   <main id="guide-article-root" class="max-w-[920px] mx-auto px-4 sm:px-6 mt-7 mb-16">
-    <article class="panel-grad overflow-hidden">
+    <article class="overflow-hidden">
       <!-- High-Contrast Deep Navy Dark Flagship Banner -->
       <div class="bg-[#0B1220] text-white p-6 sm:p-8 border-b border-white/10">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -425,4 +425,4 @@ const courseJsonLd = JSON.stringify({
 
     refresh();
   </script>
-</GuidesLayout>
+</EditorialLayout>

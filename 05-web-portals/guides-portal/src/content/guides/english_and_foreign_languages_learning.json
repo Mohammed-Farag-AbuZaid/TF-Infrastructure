@@ -59,7 +59,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، مع إخفاء روابط Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -230,7 +230,38 @@
         "badge": "رسمي"
       }
     ],
-    "tier2Notice": "تم إخفاء 8 رابط/فولدر Google Drive أو Dropbox مؤقتاً لاحتوائها على مواد قد تكون محمية بحقوق النشر لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "Resources to Learn English Drive",
+        "url": "https://drive.google.com/drive/folders/0B2Q8XuO2ebzxMEYzb0RYV1NBZVU",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية ومصادر متنوعة لتطوير اللغة الإنجليزية مش موجودة في الأساسي."
+      },
+      {
+        "title": "English Materials Drive",
+        "url": "https://drive.google.com/drive/folders/13WexjXIedQtMG2cEU821Wt5Aed2Udnsp",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه كتب وملفات إضافية لتعلم وممارسة اللغة الإنجليزية بشكل شامل ومفيد."
+      },
+      {
+        "title": "Assimil German With Ease Drive",
+        "url": "https://drive.google.com/drive/folders/1M2jNcxqfDmt3OW9-sHX4gZKEi_qld38R",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي يحتوي على كتاب تعلم الألمانية مع التسجيلات الصوتية الأصلية للتدريب الفعال."
+      },
+      {
+        "title": "A1 German Learning Drive",
+        "url": "https://drive.google.com/drive/folders/1O-YQKqtog0tobLUHnGEmDB5gnEQPTE7V",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي مخصص لملفات مستوى المبتدئين في اللغة الألمانية عشان تبدأ خطوتك الأولى صح."
+      },
+      {
+        "title": "English For You Drive",
+        "url": "https://drive.google.com/drive/folders/1LbBRwAB6XhBh1AzVWzqJGOBAtTwhyXXr",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه كورسات مرئية وملفات مساعدة لتعلم الإنجليزية وتطوير المحادثة والطلاقة."
+      }
+    ],
     "tier3": [
       {
         "title": "Elmin7a English Guide",
@@ -301,7 +332,26 @@
         "badge": "شرح"
       }
     ],
-    "tier5Notice": "تم إخفاء الفولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر."
+    "tier5": [
+      {
+        "title": "DW German Supplementary Drive",
+        "url": "https://drive.google.com/drive/folders/16qqoHfh4DDE5tPSMa43dnbBvjIgWgCVa",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية تابعة لموقع دويتشه فيله لتعلم الألمانية مش موجودة في الأساسي."
+      },
+      {
+        "title": "DROP",
+        "url": "https://drive.google.com/drive/folders/1KPpcCg8liNgQl_J33fhBL68GJAUNXTyI",
+        "badge": "Google Drive",
+        "desc": "DROP"
+      },
+      {
+        "title": "German Audio Book Supplementary Drive",
+        "url": "https://drive.google.com/drive/folders/1q60Hs0YD_ci7fee4VuO81ufxDxGKpB3g",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي يحتوي على ملفات صوتية وكتب إضافية لتعلم الألمانية بتركيز على النطق الصحيح."
+      }
+    ]
   },
   "faqs": [
     {

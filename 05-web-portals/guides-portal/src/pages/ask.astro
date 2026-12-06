@@ -1,5 +1,5 @@
 ---
-import GuidesLayout from '../layouts/GuidesLayout.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
 import { ALL_GUIDES } from '../data/guides';
 import mythsRaw from '../data/generated/myth-busters.json';
 import blindSpotsRaw from '../data/generated/blind-spots.json';
@@ -22,7 +22,7 @@ const samples = [
   'How do Egyptian high schoolers qualify for Regeneron ISEF?',
 ];
 ---
-<GuidesLayout title="Ask TF Bilingual Advisor — Hybrid RAG" backHref="/" backLabel="All workbooks">
+<EditorialLayout title="Ask TF Bilingual Advisor — Hybrid RAG" description="TF Bilingual Advisor" lang="en" currentPath="/ask">
   <main class="max-w-[1160px] mx-auto px-4 sm:px-6 mt-7 mb-16">
     <div class="pb-6 border-b border-tf-border max-w-[74ch]">
       <div class="tf-ledger-line !mt-0 !mb-3">
@@ -203,4 +203,4 @@ const samples = [
       btn.textContent = 'Ask Advisor →';
     });
   </script>
-</GuidesLayout>
+</EditorialLayout>

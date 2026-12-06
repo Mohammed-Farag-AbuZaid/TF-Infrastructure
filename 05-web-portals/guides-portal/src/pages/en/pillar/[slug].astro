@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import V3Layout from '../../../layouts/V3Layout.astro';
+import EditorialLayout from '../../../layouts/EditorialLayout.astro';
 import { PILLARS } from '../../../data/pillars';
 
 export async function getStaticPaths() {
@@ -18,46 +18,82 @@ export async function getStaticPaths() {
 }
 
 const { pillar, guides } = Astro.props;
+const pillarNumber = String(PILLARS.findIndex((p) => p.slug === pillar.slug) + 1).padStart(2, '0');
 ---
-<V3Layout title={`${pillar.titleEn} — TF Guides v3`} lang="en" currentPath={`/en/pillar/${pillar.slug}`}>
-  <main class="container">
-    <section class="guide-header">
-      <div class="guide-breadcrumb">
-        <a href="/en/" class="back-btn">← Back to Home</a>
-        <span>{pillar.countTextEn}</span>
-      </div>
+
+<EditorialLayout
+  title={`${pillar.titleEn} — TF Guides`}
+  description={`${pillar.countTextEn} · ${pillar.title}`}
+  lang="en"
+  currentPath={`/en/pillar/${pillar.slug}`}
+>
+  <main class="wrap guide-page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/en/">Guides</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page" title={pillar.titleEn}>{pillar.titleEn}</span>
+    </nav>
+
+    <header class="guide-head">
+      <div class="guide-kicker">Pillar {pillarNumber}</div>
       <h1 class="guide-title">{pillar.titleEn}</h1>
-      <div style="margin-top:10px;">
-        <input id="pillar-search" type="search" class="search-input" placeholder="Search inside this pillar..." autocomplete="off" />
+      <p class="guide-deck">{pillar.countTextEn} · {pillar.stagesEn.join(' · ')}</p>
+
+      <div class="guide-meta">
+        <span class="mono">{guides.length} guides</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="mono">01 — {String(guides.length).padStart(2, '0')}</span>
+      </div>
+    </header>
+
+    <section class="index" id="pillar-guides" aria-labelledby="pillar-guides-title">
+      <div class="index-head">
+        <h2 class="index-title" id="pillar-guides-title">Guides in this pillar</h2>
+        <span class="index-range mono" dir="ltr">01 – {String(guides.length).padStart(2, '0')}</span>
+      </div>
+      <input id="pillar-guides-search" class="text-input" type="search" placeholder="Search inside this pillar..." autocomplete="off" />
+      <ol class="index-list" id="pillar-guides-list">
+        {guides.map((g, i) => (
+          <li>
+            <a
+              class="index-row"
+              href={`/en/guide/${g.slug}`}
+              data-search={`${g.titleEn || ''} ${g.title} ${g.slug}`.toLowerCase()}
+            >
+              <span class="index-num mono">{String(i + 1).padStart(2, '0')}</span>
+              <span class="index-main">
+                <span class="index-title-txt">{g.titleEn || g.title}</span>
+                <span class="index-sub">{g.title}</span>
+              </span>
+              <span class="index-count">{g.faqs.length} FAQs</span>
+              <span class="index-arrow" aria-hidden="true">←</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div class="index-empty hidden" id="pillar-guides-empty" role="status">
+        No guides match this stage. Pick “All” or browse another pillar.
       </div>
     </section>
-
-    <div class="guide-list-grid" id="pillar-guides-grid">
-      {guides.map((g) => (
-        <a
-          href={`/en/guide/${g.slug}`}
-          class="guide-card-link"
-          data-search={`${g.titleEn || ''} ${g.title} ${g.slug}`.toLowerCase()}
-        >
-          <span class="guide-card-title">{g.titleEn || g.title}</span>
-          <span class="guide-card-sub">{g.faqs.length} FAQs · Egyptian Arabic student-voice</span>
-        </a>
-      ))}
-    </div>
   </main>
 
   <script is:inline>
     (function () {
-      var input = document.getElementById('pillar-search');
-      var cards = document.querySelectorAll('#pillar-guides-grid .guide-card-link');
-      if (!input) return;
+      var input = document.getElementById('pillar-guides-search');
+      var list = document.getElementById('pillar-guides-list');
+      var empty = document.getElementById('pillar-guides-empty');
+      if (!input || !list) return;
       input.addEventListener('input', function (e) {
         var q = (e.target.value || '').trim().toLowerCase();
-        cards.forEach(function (c) {
+        var visible = 0;
+        list.querySelectorAll('.index-row').forEach(function (c) {
           var t = c.getAttribute('data-search') || '';
-          c.classList.toggle('hidden', Boolean(q && t.indexOf(q) === -1));
+          var show = !q || t.indexOf(q) !== -1;
+          c.classList.toggle('hidden', !show);
+          if (show) visible++;
         });
+        if (empty) empty.classList.toggle('hidden', visible > 0);
       });
     })();
   </script>
-</V3Layout>
+</EditorialLayout>

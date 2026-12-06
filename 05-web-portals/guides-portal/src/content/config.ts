@@ -45,11 +45,11 @@ const guidesCollection = defineCollection({
     nodes: z.record(z.string(), nodeSchema),
     resources: z.object({
       tier1: z.array(linkSchema),
-      tier2Notice: z.string(),
+      tier2: z.array(linkSchema).default([]),
       tier3: z.array(linkSchema),
       tier4: z.array(linkSchema),
       tier4Notice: z.string().optional(),
-      tier5Notice: z.string(),
+      tier5: z.array(linkSchema).default([]),
     }),
     faqs: z.array(
       z.object({

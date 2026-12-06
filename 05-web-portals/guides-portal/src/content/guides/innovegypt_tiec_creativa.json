@@ -59,7 +59,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، مع إخفاء روابط Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -237,7 +237,38 @@
         "badge": "رسمي"
       }
     ],
-    "tier2Notice": "تم إخفاء 5 رابط/فولدر Google Drive أو Dropbox مؤقتاً لاحتوائها على مواد قد تكون محمية بحقوق النشر لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "Idea to Startup",
+        "url": "https://drive.google.com/drive/folders/1N6h7DBR8Hq_oho3osu-avgGfmoOmAM8P",
+        "badge": "Google Drive",
+        "desc": "فولدر Google Drive مشارك من الطلاب للتحضير للموضوع"
+      },
+      {
+        "title": "Startup in USA",
+        "url": "https://drive.google.com/drive/folders/1X8zemaLmQq710z9-oJgNmv-5hDGpZcEa",
+        "badge": "Google Drive",
+        "desc": "فولدر Google Drive مشارك من الطلاب للتحضير للموضوع"
+      },
+      {
+        "title": "Startup Reports",
+        "url": "https://drive.google.com/drive/folders/1Lqym6U8DDyLG3OeiVFAjqREmp3cSH9FQ",
+        "badge": "Google Drive",
+        "desc": "فولدر Google Drive مشارك من الطلاب للتحضير للموضوع"
+      },
+      {
+        "title": "Startup School",
+        "url": "https://drive.google.com/drive/folders/1dplShaF5I2vAscN9qSNeV73evxUY1Cfy",
+        "badge": "Google Drive",
+        "desc": "فولدر Google Drive مشارك من الطلاب للتحضير للموضوع"
+      },
+      {
+        "title": "Startup Terms",
+        "url": "https://drive.google.com/drive/folders/1Aeg0IELbFy5VwTr3taJ1GJ9mHXRi1aVq",
+        "badge": "Google Drive",
+        "desc": "فولدر Google Drive مشارك من الطلاب للتحضير للموضوع"
+      }
+    ],
     "tier3": [
       {
         "title": "فرصة التقديم في مبادرة وثبات مقدمة من معهد تكنولوجيا المعلومات ITI وشركة Pluralsight 2022 - المنحة E",
@@ -314,7 +345,7 @@
         "badge": "شرح"
       }
     ],
-    "tier5Notice": "تم إخفاء الفولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر."
+    "tier5": []
   },
   "faqs": [
     {

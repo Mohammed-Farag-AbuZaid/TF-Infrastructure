@@ -3,7 +3,7 @@
   "pillarId": "p1",
   "pillarTitle": "الاختبارات القياسية والقبول",
   "title": "الدليل الشامل لاختبار الأيلتس (IELTS Academic & General)",
-  "subtitle": "الاختبارات القياسية والقبول · النسخة التجريبية v3 (تحديث أواخر 2026)",
+  "subtitle": "الاختبارات القياسية والقبول · دليل الطالب المصري (تحديث أواخر 2026)",
   "updatedLabel": "تحديث أواخر 2026",
   "fromZeroLabel": "مسار من الصفر (B1)",
   "fastTrackLabel": "مسار التطوير السريع (B2 / C1)",
@@ -57,7 +57,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية المعتمدة للحجز في مصر، منصات التدريب المجانية المفتوحة، مع إخفاء ملفات Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية المعتمدة للحجز في مصر، منصات التدريب المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -352,7 +352,38 @@
         "desc": "القناة الرسمية للمركز الثقافي البريطاني لشرح نصائح وتجارب الامتحان."
       }
     ],
-    "tier2Notice": "تم إخفاء روابط فولدرات Google Drive مؤقتاً (5 فولدرات أساسية + 8 فولدرات تكميلية) لاحتوائها على كتب ومواد قد تكون محمية بحقوق النشر (مثل سلسلة Cambridge IELTS وكتب Collins/Oxford/Longman) لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "Cambridge IELTS series (1-16)",
+        "url": "https://drive.google.com/drive/folders/1l1hvspyXPbZreELHzo_oWVX5tLJw6xxi",
+        "badge": "Google Drive",
+        "desc": "الأساس الأول: سلسلة كتب Cambridge IELTS الرسمية (1–16) مع الصوتيات للتدريب على النماذج الحقيقية."
+      },
+      {
+        "title": "IELTS",
+        "url": "https://drive.google.com/drive/folders/1DAY7pzO08Nj-kELSy1_J1qeb101jjXHo",
+        "badge": "Google Drive",
+        "desc": "الأحدث والأشمل: يضم كتب Cambridge 13–18 مع ملفات Grammar و Speaking مستقلة."
+      },
+      {
+        "title": "English Skills (inside English Materials)",
+        "url": "https://drive.google.com/drive/folders/1oPk1xp9-rmAQelvc_ejO5oJlSB_rGMoq",
+        "badge": "Google Drive",
+        "desc": "مكتبة المهارات الأساسية: ممتاز لو مستواك B1 أو أضعف وعايز تقوي الـ Grammar والكلمات والاستماع قبل النماذج."
+      },
+      {
+        "title": "IELTS",
+        "url": "https://drive.google.com/drive/folders/1DngYS-jNNJ4aWjv7k1x7VQNkLGaYVpwf",
+        "badge": "Google Drive",
+        "desc": "تجميعة تدريبات مركزة لـ Listening و Reading مع عروض شرح منظمة."
+      },
+      {
+        "title": "English IELTS Material",
+        "url": "https://drive.google.com/drive/folders/1lGhzAfFppEnOBQFGUX7iDN4v_0wezLku",
+        "badge": "Google Drive",
+        "desc": "الأعلى تقييماً بين الطلاب: يضم أوراق الإجابة الرسمية (Answer Sheets) وكتب Collins للـ 4 مهارات ونظام الدرجات."
+      }
+    ],
     "tier3": [
       {
         "title": "IELTS Liz",
@@ -397,10 +428,70 @@
         "url": "https://www.youtube.com/playlist?list=PLp22-4PivYmL2wmHCHXvbbZWcQaTXIBTV",
         "badge": "بلايليست عربي",
         "desc": "شرح عربي مبسط ومجاني مناسب للطلاب اللي بيفضلوا التأسيس بالعربي."
+      },
+      {
+        "title": "IELTS Target Band 7 Complete Guide (Dropbox PDF)",
+        "url": "https://dropbox.com/s/u35i0q728udz5al/IELTS%20Target_band_7.pdf?dl=0",
+        "badge": "Dropbox",
+        "desc": "كتاب PDF مركز بيلم أهم تكات رفع السكور من Band 6 إلى Band 7+."
+      },
+      {
+        "title": "IELTS Writing & Speaking Band 8+ Examples (Dropbox PDF)",
+        "url": "https://dropbox.com/s/6n02gdaoo3rhn5g/IELTS-Writing%20and%20Speaking%20Examples.pdf?dl=0",
+        "badge": "Dropbox",
+        "desc": "ملف أمثلة محلولة جاهزة للمقارنة والتعلم لـ Writing Task 1 & 2 وSpeaking."
       }
     ],
-    "tier4Notice": "تم إخفاء ملفي Dropbox PDF (IELTS Target Band 7.pdf و IELTS Writing & Speaking Examples.pdf) مؤقتاً لاحتمال خضوعهما لحقوق النشر لحين المراجعة اليدوية.",
-    "tier5Notice": "تم إخفاء الـ 8 فولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر والموافقة على كل رابط يدوياً."
+    "tier5": [
+      {
+        "title": "ILETS",
+        "url": "https://drive.google.com/drive/folders/1X95qddgiu44fN0fX6sl_w-mbmnBD2GnM",
+        "badge": "Google Drive",
+        "desc": "يحتوي على ملفات استراتيجيات الحل وكتاب (دليلك للأيلتس) بالعربي."
+      },
+      {
+        "title": "IELTS (inside HOTSPOT INTERNATIONAL SCHOLARS FORUM (HISF))",
+        "url": "https://drive.google.com/drive/folders/1-QFiAlfogBDVLUqO0MfnJVxXVBm5t0-F",
+        "badge": "Google Drive",
+        "desc": "فولدر IELTS مستخرج من مكتبة HISF فيه كتب وملخصات تحضير إضافية."
+      },
+      {
+        "title": "English Proficiency Tests (inside US Admission Package - شباب بتساعد شباب)",
+        "url": "https://drive.google.com/drive/folders/1Ntlwx1iQrGyqQkW7prmjMU9bB4z8FzW6",
+        "badge": "Google Drive",
+        "desc": "ملخصات مكثفة لاختبارات اللغة الإنجليزية من حزمة التقديم الأمريكية."
+      },
+      {
+        "title": "TOEFL/IELTS",
+        "url": "https://drive.google.com/drive/folders/1rrTWqTeeoV-UbOd6agPt6JJMx0qSvR0g",
+        "badge": "Google Drive",
+        "desc": "ملفات مقارنة وتدريب مشتركة بين IELTS و TOEFL."
+      },
+      {
+        "title": "IELTS",
+        "url": "https://drive.google.com/drive/folders/1_0f6snG97uIm5NQD38dU62MD0szlMzJQ",
+        "badge": "Google Drive",
+        "desc": "فولدر مختصر يحتوي على ملف تدريبي إضافي غير مكرر."
+      },
+      {
+        "title": "IELTS (inside English Materials)",
+        "url": "https://drive.google.com/drive/folders/1kFPv0WXEU7PngbDh3ig7Swql_gO7QlLr",
+        "badge": "Google Drive",
+        "desc": "ملف إضافي مخصص لـ IELTS مستخرج من مكتبة English Materials."
+      },
+      {
+        "title": "English in use",
+        "url": "https://drive.google.com/drive/folders/1_q38VgGOklgS004vsdFbbpWo56srOWTX",
+        "badge": "Google Drive",
+        "desc": "كتب English in Use لتقوية القواعد والمفردات الأكاديمية."
+      },
+      {
+        "title": "IELTS (inside Mayar Elhamaky)",
+        "url": "https://drive.google.com/drive/folders/1FPXm5nAAIeC3e8cUYnoJfwgjMP8mvOrt",
+        "badge": "Google Drive",
+        "desc": "ملف IELTS إضافي مستخرج من أرشيف Mayar Elhamaky."
+      }
+    ]
   },
   "faqs": [
     {

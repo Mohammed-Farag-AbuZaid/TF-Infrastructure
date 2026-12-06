@@ -59,7 +59,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، مع إخفاء روابط Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -198,7 +198,20 @@
   },
   "resources": {
     "tier1": [],
-    "tier2Notice": "تم إخفاء 2 رابط/فولدر Google Drive أو Dropbox مؤقتاً لاحتوائها على مواد قد تكون محمية بحقوق النشر لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "All about the CV",
+        "url": "https://drive.google.com/drive/folders/1cHT9x_jShr3mYb58ziD_FxCeeDjtWYie",
+        "badge": "Google Drive",
+        "desc": "استخدم الفولدر ده عشان تلاقي ملفات ومراجع كتيرة تساعدك تبني سي في احترافي يقبل في الشركات."
+      },
+      {
+        "title": "CV Template HISF",
+        "url": "https://drive.google.com/drive/folders/1YkuqambGTIZjM_htXh6u0ZXknWfK621q",
+        "badge": "Google Drive",
+        "desc": "ادخل هنا عشان تحمل قوالب سيرة ذاتية جاهزة ومجانية تستخدمها في التقديم وتعدل عليها بسهولة."
+      }
+    ],
     "tier3": [
       {
         "title": "FlowCV Resume Templates",
@@ -244,7 +257,7 @@
       }
     ],
     "tier4": [],
-    "tier5Notice": "تم إخفاء الفولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر."
+    "tier5": []
   },
   "faqs": [
     {

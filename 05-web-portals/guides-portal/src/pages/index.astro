@@ -1,104 +1,189 @@
 ---
-import V3Layout from '../layouts/V3Layout.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import Nameplate from '../components/Nameplate.astro';
 import { STAGES, PILLARS } from '../data/pillars';
 ---
-<V3Layout title="TF Guides v3 — أدلة TF للطلاب المصريين" lang="ar" currentPath="/">
-  <main class="container">
-    <section class="hub-header">
-      <h1>أدلة TF للطلاب المصريين</h1>
-      <p>136 دليل عملي بصوت طلابي مصري — ابدأ بمرحلتك أو اختار المجال</p>
+
+<EditorialLayout
+  title="أدلة TF — 139 دليلاً للطالب المصري"
+  description="أدلة عملية مكتوبة بأصوات طلاب مصريين: الاختبارات، المنح، التقديم، الدراسة بالخارج، وسوق العمل."
+  lang="ar"
+  currentPath="/"
+>
+  <div class="wrap">
+    <Nameplate lang="ar" />
+  </div>
+
+  <main class="wrap">
+    <section class="front" aria-labelledby="lead-title">
+      <div class="front-kicker">ملف العدد · أدلة الطالب المصري</div>
+
+      <div class="front-grid">
+        <div class="lead">
+          <h1 class="lead-title" id="lead-title">
+            كل حاجة لازم تعرفها قبل ما تختار <em>طريقك</em>.
+          </h1>
+
+          <p class="lead-deck">
+            مش قوائم روابط. 139 دليلاً مكتوباً بأصوات طلاب مصريين: الاختبارات، المنح، التقديم،
+            والغلطات اللي بتتكرر كل سنة — خطوة خطوة، بالأسعار والمواعيد الحقيقية.
+          </p>
+
+          <div class="lead-meta">
+            <span>تحرير طلابي</span>
+            <span>مراجعة مقابل المصدر الرسمي</span>
+            <span>آخر تحديث: ديسمبر 2026</span>
+          </div>
+
+          <div class="lead-actions">
+            <a class="btn-primary" href="/guide/ielts">
+              ابدأ بدليل الأيلتس
+              <span aria-hidden="true">←</span>
+            </a>
+            <a class="btn-ghost" href="#index">اتفرج على المجالات الثمانية</a>
+          </div>
+        </div>
+
+        <aside class="ledger" aria-labelledby="ledger-title">
+          <h2 class="ledger-title" id="ledger-title">
+            في هذا العدد
+            <span class="mono">12 / 2026</span>
+          </h2>
+
+          <div class="ledger-list">
+            <div class="ledger-row">
+              <span class="ledger-k">دليل موثّق</span>
+              <span class="ledger-dots" aria-hidden="true"></span>
+              <span class="ledger-v">139</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-k">مجالاً دراسياً</span>
+              <span class="ledger-dots" aria-hidden="true"></span>
+              <span class="ledger-v">08</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-k">مساراً لكل دليل</span>
+              <span class="ledger-dots" aria-hidden="true"></span>
+              <span class="ledger-v">02</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-k">مراحل دراسية</span>
+              <span class="ledger-dots" aria-hidden="true"></span>
+              <span class="ledger-v">06</span>
+            </div>
+          </div>
+
+          <p class="margin-note">
+            <strong>ملاحظة هامش:</strong> كل رقم في الدليل ليه تاريخ تحديث، وكل تحذير جاي من تجربة
+            طالب سبقك — مش من بروشور.
+          </p>
+        </aside>
+      </div>
     </section>
 
-    <section class="hub-controls" aria-label="البحث وفلترة المراحل">
-      <div>
-        <label for="hub-search-input" class="sr-only">ابحث عن اختبار أو مجال</label>
-        <input
-          id="hub-search-input"
-          type="search"
-          class="search-input"
-          placeholder="ابحث عن اختبار أو مجال (مثلاً: IELTS، منح، ألمانيا، برمجة)..."
-          autocomplete="off"
-        />
+    <section class="filter" aria-labelledby="filter-title">
+      <div class="filter-head">
+        <h2 class="filter-title" id="filter-title">اختر مرحلتك الدراسية</h2>
+        <span class="filter-count">
+          <b id="visible-count">8</b> / 8 مجالاً ظاهراً
+        </span>
       </div>
 
-      <div class="stage-bar" id="stage-bar" role="group" aria-label="فلترة حسب المرحلة الدراسية">
-        {STAGES.map((st, i) => (
-          <button type="button" class="stage-btn" data-stage={st.ar} aria-pressed={i === 0 ? 'true' : 'false'}>
-            {st.ar}
+      <div class="stage-strip" id="stage-strip" role="group" aria-label="فلترة المجالات حسب المرحلة الدراسية">
+        {STAGES.map((stage, i) => (
+          <button
+            type="button"
+            class="stage-btn"
+            data-stage={stage.ar}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            <span class="stage-num mono" aria-hidden="true">{String(i).padStart(2, '0')}</span>
+            {stage.ar}
           </button>
         ))}
       </div>
     </section>
 
-    <div class="section-divider">
-      <span>المجالات الثمانية (136 دليل)</span>
-      <span id="visible-pillars-count">8 من 8 مجالات ظاهرة</span>
-    </div>
+    <section class="index" id="index" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 class="index-title" id="index-title">فهرس المجالات</h2>
+        <span class="index-range mono" dir="ltr">01 – 08</span>
+      </div>
 
-    <div class="pillars-grid" id="pillars-grid">
-      {PILLARS.map((p) => (
-        <a
-          id={p.id}
-          href={`/pillar/${p.slug}`}
-          class={`pillar-card ${p.slug === '01_standardized_tests' ? 'is-live' : ''}`}
-          data-stages={p.stages.join('|')}
-          data-search={`${p.title} ${p.titleEn} ${p.keywords} ${p.stages.join(' ')}`.toLowerCase()}
-          style="text-decoration:none;color:inherit;"
-        >
-          <div class="pillar-trigger">
-            <div class="pillar-top">
-              <span class="pillar-title">{p.title}</span>
-              <span class="count-badge">{p.countText}</span>
-            </div>
-            <div class="pillar-stages">
-              {p.stages.map((s) => <span class="mini-tag">{s}</span>)}
-            </div>
-          </div>
-        </a>
-      ))}
-    </div>
+      <ol class="index-list" id="index-list">
+        {PILLARS.map((p, i) => (
+          <li>
+            <a
+              class="index-row"
+              href={`/pillar/${p.slug}`}
+              data-stages={p.stages.join('|')}
+              data-title={p.title}
+            >
+              <span class="index-num mono">{String(i + 1).padStart(2, '0')}</span>
+              <span class="index-main">
+                <span class="index-title-txt">{p.title}</span>
+                <span class="index-sub">{p.stages.join(' · ')}</span>
+              </span>
+              <span class="index-count">{p.countText}</span>
+              <span class="index-arrow" aria-hidden="true">←</span>
+            </a>
+          </li>
+        ))}
+      </ol>
 
-    <div id="hub-empty" class="empty-state hidden">
-      لا توجد مجالات مطابقة للبحث أو المرحلة المختارة. جرّب مسح البحث أو اختيار «الكل».
-    </div>
+      <div class="index-empty hidden" id="index-empty" role="status">
+        مفيش مجال مطابق للمرحلة دي. اختار «الكل» أو جرّب مرحلة تانية.
+      </div>
+    </section>
+
+    <section class="notes" aria-label="ملاحظات التحرير">
+      <div class="note-col">
+        <h2 class="note-title">كيف بنكتب الدليل</h2>
+        <p class="note-body">
+          بصوت طالب، مش بصوت بروشور. كل خطوة ليها سبب، وكل رقم ليه مصدر، وكل تحذير مكتوب بعد ما
+          حد جرّبه فعلاً. لو المعلومة مش متأكدين منها، بنقول إنها <strong>محتاجة تأكيد</strong> —
+          مش بنخترعها.
+        </p>
+      </div>
+      <div class="note-col">
+        <h2 class="note-title">المصادر ظاهرة</h2>
+        <p class="note-body">
+          كل دليل بيجمع طبقات مصادره: الموقع الرسمي، فولدرات الدرايف الأساسية، والفولدرات التكميلية —
+          وكلها ظاهرة ومتاحة مباشرة.
+        </p>
+      </div>
+    </section>
   </main>
 
   <script is:inline>
     (function () {
-      var selectedStage = 'الكل';
-      var hubQuery = '';
-      var stageBtns = document.querySelectorAll('#stage-bar .stage-btn');
-      var cards = document.querySelectorAll('#pillars-grid .pillar-card');
-      var countEl = document.getElementById('visible-pillars-count');
-      var emptyEl = document.getElementById('hub-empty');
-      var searchInput = document.getElementById('hub-search-input');
+      var selected = 'الكل';
+      var buttons = document.querySelectorAll('#stage-strip .stage-btn');
+      var rows = document.querySelectorAll('#index-list .index-row');
+      var countEl = document.getElementById('visible-count');
+      var emptyEl = document.getElementById('index-empty');
 
-      function applyFilters() {
-        var q = hubQuery.trim().toLowerCase();
+      function apply() {
         var visible = 0;
-        cards.forEach(function (card) {
-          var stages = (card.getAttribute('data-stages') || '').split('|');
-          var text = card.getAttribute('data-search') || '';
-          var matchStage = selectedStage === 'الكل' || stages.indexOf(selectedStage) !== -1;
-          var matchQuery = !q || text.indexOf(q) !== -1;
-          var show = matchStage && matchQuery;
-          card.classList.toggle('hidden', !show);
+        rows.forEach(function (row) {
+          var stages = (row.getAttribute('data-stages') || '').split('|');
+          var show = selected === 'الكل' || stages.indexOf(selected) !== -1;
+          row.parentElement.classList.toggle('hidden', !show);
           if (show) visible++;
         });
-        if (countEl) countEl.textContent = visible + ' من 8 مجالات ظاهرة';
+        if (countEl) countEl.textContent = String(visible);
         if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
       }
 
-      stageBtns.forEach(function (btn) {
+      buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          selectedStage = btn.getAttribute('data-stage') || 'الكل';
-          stageBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-          applyFilters();
+          selected = btn.getAttribute('data-stage') || 'الكل';
+          buttons.forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          apply();
         });
       });
-      if (searchInput) {
-        searchInput.addEventListener('input', function (e) { hubQuery = e.target.value || ''; applyFilters(); });
-      }
     })();
   </script>
-</V3Layout>
+</EditorialLayout>

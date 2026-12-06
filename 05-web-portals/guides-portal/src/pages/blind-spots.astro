@@ -1,5 +1,5 @@
 ---
-import GuidesLayout from '../layouts/GuidesLayout.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
 import blindSpotsRaw from '../data/generated/blind-spots.json';
 import mythsRaw from '../data/generated/myth-busters.json';
 import calendarRaw from '../data/generated/opportunity-calendar.json';
@@ -9,7 +9,7 @@ const bsJson = JSON.stringify(blindSpotsRaw);
 const mythsJson = JSON.stringify(mythsRaw);
 const calJson = JSON.stringify(calendarRaw);
 ---
-<GuidesLayout title="5-Tap Unknown Unknowns Radar — TF Guides" backHref="/" backLabel="All workbooks">
+<EditorialLayout title="5-Tap Unknown Unknowns Radar — TF Guides" description="Unknown Unknowns Radar" lang="en" currentPath="/blind-spots">
   <main id="bs-root" class="max-w-[1160px] mx-auto px-4 sm:px-6 mt-7 mb-16">
     <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-tf-border">
       <div class="max-w-[66ch]">
@@ -245,4 +245,4 @@ const calJson = JSON.stringify(calendarRaw);
 
     computeMatches();
   </script>
-</GuidesLayout>
+</EditorialLayout>

@@ -1,12 +1,12 @@
 ---
-import GuidesLayout from '../layouts/GuidesLayout.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
 import mythsRaw from '../data/generated/myth-busters.json';
 
 const myths = Array.isArray(mythsRaw) ? mythsRaw : [];
 const topics = Array.from(new Set(myths.map((m: any) => String(m.topic || 'General'))));
 const mythsJson = JSON.stringify(myths);
 ---
-<GuidesLayout title="Myth vs. Reality Wiki — TF Guides" backHref="/" backLabel="All workbooks">
+<EditorialLayout title="Myth vs. Reality Wiki — TF Guides" description="Myth vs. Reality" lang="en" currentPath="/myths">
   <main id="myths-root" class="max-w-[1160px] mx-auto px-4 sm:px-6 mt-7 mb-16">
     <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-tf-border">
       <div class="max-w-[66ch]">
@@ -139,4 +139,4 @@ const mythsJson = JSON.stringify(myths);
 
     render();
   </script>
-</GuidesLayout>
+</EditorialLayout>

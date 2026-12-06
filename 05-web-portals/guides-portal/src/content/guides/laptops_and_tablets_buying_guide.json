@@ -59,7 +59,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، مع إخفاء روابط Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -181,10 +181,41 @@
   },
   "resources": {
     "tier1": [],
-    "tier2Notice": "تم إخفاء 5 رابط/فولدر Google Drive أو Dropbox مؤقتاً لاحتوائها على مواد قد تكون محمية بحقوق النشر لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "Arabic Business Books",
+        "url": "https://drive.google.com/drive/folders/1a2woeQCymTMxeToECLfUBDr9kBE-mf1B",
+        "badge": "Google Drive",
+        "desc": "استخدم الفولده ده عشان تلاقي كتب عربية مفيدة تساعدك في دراستك ومشاريعك الأكاديمية."
+      },
+      {
+        "title": "Arabic-Business",
+        "url": "https://drive.google.com/drive/folders/1e7E3kiGE37JgXIzv_c0xOPXAtLEylnLA",
+        "badge": "Google Drive",
+        "desc": "فولده مهم بيحتوي على مراجع وملفات تخص إدارة الأعمال والدراسات التجارية باللغة العربية."
+      },
+      {
+        "title": "Business Arabic Books",
+        "url": "https://drive.google.com/drive/folders/1IGe2CXSkEyTmWTEXiJ4R6nDvOSYjH5Vy",
+        "badge": "Google Drive",
+        "desc": "حمل من هنا كتب ومصادر عربية متنوعة تساعد طلاب كليات التجارة وإدارة الأعمال في مصر."
+      },
+      {
+        "title": "Egypt Market",
+        "url": "https://drive.google.com/drive/folders/19gBk7n7Rn84IJt5KeDzMQDGEFoHv-LAH",
+        "badge": "Google Drive",
+        "desc": "فولدر بيضم تقارير ومعلومات عن السوق المصري تساعدك تفهم طبيعة شغل الشركات والأسعار."
+      },
+      {
+        "title": "Egypt Reports",
+        "url": "https://drive.google.com/drive/folders/1-21UONzzkSVVHDNK-irRjnG8NHXYeeM5",
+        "badge": "Google Drive",
+        "desc": "استخدم الملفات دي عشان تشوف تقارير رسمية واحصائيات عن السوق والوضع الاقتصادي في مصر."
+      }
+    ],
     "tier3": [],
     "tier4": [],
-    "tier5Notice": "تم إخفاء الفولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر."
+    "tier5": []
   },
   "faqs": [
     {

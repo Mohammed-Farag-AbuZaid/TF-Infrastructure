@@ -59,7 +59,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، مع إخفاء روابط Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -236,7 +236,38 @@
         "badge": "رسمي"
       }
     ],
-    "tier2Notice": "تم إخفاء 5 رابط/فولدر Google Drive أو Dropbox مؤقتاً لاحتوائها على مواد قد تكون محمية بحقوق النشر لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "Industrial Revolution Course Drive",
+        "url": "https://drive.google.com/drive/folders/1EnvQB8npQFkceiu_feRwspXvcVq6UqA3",
+        "badge": "Google Drive",
+        "desc": "فولدر جوجل درايف تكميلي فيه ملفات ومصادر إضافية عن الثورة الصناعية لكورسات إدكس."
+      },
+      {
+        "title": "eCommerce Course Drive",
+        "url": "https://drive.google.com/drive/folders/1jWhvdT-us4JXiPIDAeKtOh553_79xB59",
+        "badge": "Google Drive",
+        "desc": "فولدر جوجل درايف تكميلي فيه ملفات ومصادر إضافية لمجال التجارة الإلكترونية."
+      },
+      {
+        "title": "Fintech ePayment Drive",
+        "url": "https://drive.google.com/drive/folders/1KkkTtOIIN4vUorD0QETzTFESKB7ju3lg",
+        "badge": "Google Drive",
+        "desc": "فولدر جوجل درايف تكميلي فيه ملفات وشروحات إضافية لمجال التقنية المالية والدفع الإلكتروني."
+      },
+      {
+        "title": "Database Course Summary Drive",
+        "url": "https://drive.google.com/drive/folders/1PvaQay1-cddCIegXObp5X5DW8cXpCo85",
+        "badge": "Google Drive",
+        "desc": "فولدر جوجل درايف تكميلي فيه تلخيصات لكورسات قواعد البيانات عشان تراجع منها بسهولة."
+      },
+      {
+        "title": "Practice Tasks Drive",
+        "url": "https://drive.google.com/drive/folders/1pt_I5AoF85jDwd9j8MZwrO-sNp_JP1n1",
+        "badge": "Google Drive",
+        "desc": "فولدر جوجل درايف تكميلي فيه مهام وتدريبات عملية عشان تمشي إيدك وتطبق بنفسك."
+      }
+    ],
     "tier3": [
       {
         "title": "edX Platform",
@@ -283,7 +314,7 @@
         "badge": "شرح"
       }
     ],
-    "tier5Notice": "تم إخفاء الفولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر."
+    "tier5": []
   },
   "faqs": [
     {

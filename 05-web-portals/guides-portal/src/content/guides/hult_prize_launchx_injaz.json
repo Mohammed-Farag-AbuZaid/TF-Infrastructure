@@ -59,7 +59,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، مع إخفاء روابط Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -223,10 +223,41 @@
         "badge": "رسمي"
       }
     ],
-    "tier2Notice": "تم إخفاء 5 رابط/فولدر Google Drive أو Dropbox مؤقتاً لاحتوائها على مواد قد تكون محمية بحقوق النشر لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "Characteristics of Entrepreneurs",
+        "url": "https://drive.google.com/drive/folders/1UPOxSyskgy93WGgBdfX29H4pG6YDVHYu",
+        "badge": "Google Drive",
+        "desc": "اعتمده عشان تدرس صفات رائد الأعمال الناجح وتطبقها على فكرة مشروعك."
+      },
+      {
+        "title": "Entrepreneurship Diploma",
+        "url": "https://drive.google.com/drive/folders/1SVewXss2jmPcmNMm8c3sI5PE3dnEyQ2r",
+        "badge": "Google Drive",
+        "desc": "استخدمه عشان تحصل على محتوى دبلوم ريادة الأعمال اللي يدعم تحضيرك للمسابقات."
+      },
+      {
+        "title": "Entrepreneurship Arabic Hany Sewilam",
+        "url": "https://drive.google.com/drive/folders/1q-vQRth91Lu4seSzFUim4NQaL0BvxUrv",
+        "badge": "Google Drive",
+        "desc": "راجعه عشان تستفيد من دروس هاني سيوالم بالعربية في ريادة الأعمال."
+      },
+      {
+        "title": "Entrepreneurship Hany Sewilam",
+        "url": "https://drive.google.com/drive/folders/1jjXcVx72tR1Zi1iF0FnACvdopfvv7Vhe",
+        "badge": "Google Drive",
+        "desc": "استخدمه لملخصات ومفاهيم ريادة الأعمال من محتوى هاني سيوالم للمشروعات الطلابية."
+      },
+      {
+        "title": "Startup Business",
+        "url": "https://drive.google.com/drive/folders/19f3fjfyat4bpqwWdu_zt3SCfga9lQFX5",
+        "badge": "Google Drive",
+        "desc": "افتحه عشان تدرس أساسيات البيزنس ستارت أب وتطبقها على مشروع المسابقة."
+      }
+    ],
     "tier3": [],
     "tier4": [],
-    "tier5Notice": "تم إخفاء الفولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر."
+    "tier5": []
   },
   "faqs": [
     {

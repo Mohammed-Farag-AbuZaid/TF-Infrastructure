@@ -1,0 +1,384 @@
+---
+import '../styles/editorial-press.css';
+import { PILLARS } from '../data/pillars';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang?: 'ar' | 'en';
+  currentPath?: string;
+}
+
+const {
+  title,
+  description = 'أدلة TF للطلاب المصريين — 139 دليلاً عملياً للمنح والاختبارات والمسارات الدراسية وسوق العمل.',
+  lang = 'ar',
+  currentPath = '/',
+} = Astro.props;
+
+const isEn = lang === 'en';
+const dir = isEn ? 'ltr' : 'rtl';
+const pfx = isEn ? '/en' : '';
+
+const switchHref = isEn
+  ? currentPath.replace(/^\/en/, '') || '/'
+  : currentPath === '/'
+    ? '/en/'
+    : `/en${currentPath}`;
+
+const navItems = isEn
+  ? [
+      { label: 'Home', href: 'https://tfunions.com' },
+      { label: 'Opportunities', href: 'https://news.tfunions.com' },
+      { label: 'Guides', href: '/en/', active: true },
+      { label: 'Chapters', href: 'https://connect.tfunions.com' },
+      { label: 'Team', href: 'https://tfunions.com/#team' },
+      { label: 'Log', href: 'https://docs.tfunions.com' },
+    ]
+  : [
+      { label: 'الرئيسية', href: 'https://tfunions.com' },
+      { label: 'الفرص', href: 'https://news.tfunions.com' },
+      { label: 'الأدلة', href: '/', active: true },
+      { label: 'الفروع', href: 'https://connect.tfunions.com' },
+      { label: 'الفريق', href: 'https://tfunions.com/#team' },
+      { label: 'السجل', href: 'https://docs.tfunions.com' },
+    ];
+
+const searchItems = [
+  {
+    label: isEn ? 'IELTS — complete playbook' : 'الدليل الشامل لاختبار الأيلتس',
+    meta: isEn ? 'Guide' : 'دليل',
+    href: `${pfx}/guide/ielts`,
+    keywords: 'ielts academic general ielts أيلتس ايلتس',
+  },
+  ...PILLARS.map((p) => ({
+    label: isEn ? p.titleEn : p.title,
+    meta: isEn ? `${p.count} guides` : `${p.count} دليل`,
+    href: `${pfx}/pillar/${p.slug}`,
+    keywords: p.keywords,
+  })),
+  {
+    label: isEn ? 'Myths & blind spots' : 'الشائعات والنقاط العمياء',
+    meta: isEn ? 'Archive' : 'أرشيف',
+    href: `${pfx}/myths`,
+    keywords: 'myths شائعات',
+  },
+  {
+    label: isEn ? 'Verified vault' : 'الخزنة الموثقة',
+    meta: isEn ? 'Archive' : 'أرشيف',
+    href: `${pfx}/vault`,
+    keywords: 'vault خزنة مصادر',
+  },
+];
+
+const searchJson = JSON.stringify(searchItems).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#F4F1EA" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('tf_guides_theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{isEn ? 'Skip to content' : 'تخطَّ إلى المحتوى'}</a>
+
+    <header class="masthead">
+      <div class="masthead-bar">
+        <div class="bar-inner">
+          <a class="brand" href={isEn ? '/en/' : '/'} aria-label={isEn ? 'TF Unions Guides — home' : 'أدلة TF يونيونز — الرئيسية'}>
+            <span class="brand-mark">TF</span>
+            <span class="brand-sep" aria-hidden="true"></span>
+            <span class="brand-sub">{isEn ? 'Guides' : 'أدلة'}</span>
+          </a>
+
+          <nav class="main-nav" aria-label={isEn ? 'TF Unions main navigation' : 'التنقل الرئيسي في TF Unions'}>
+            {navItems.map((item) => (
+              <a class="nav-link" href={item.href} aria-current={item.active ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div class="bar-actions">
+            <div class="lang-toggle" role="group" aria-label={isEn ? 'Language' : 'اللغة'}>
+              <a href={isEn ? switchHref : currentPath} aria-current={isEn ? undefined : 'true'} lang="ar">AR</a>
+              <a href={isEn ? currentPath : switchHref} aria-current={isEn ? 'true' : undefined} lang="en">EN</a>
+            </div>
+
+            <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label={isEn ? 'Switch to dark mode' : 'التبديل إلى الوضع الداكن'}>
+              <span id="theme-glyph" aria-hidden="true">◐</span>
+              <span class="label" id="theme-label">{isEn ? 'Dark' : 'داكن'}</span>
+            </button>
+
+            <button type="button" class="icon-btn" id="open-search" aria-label={isEn ? 'Search guides' : 'البحث في الأدلة'}>
+              <span class="label">{isEn ? 'Search' : 'بحث'}</span>
+              <span class="kbd" aria-hidden="true">/</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="main-content" tabindex="-1">
+      <slot />
+    </div>
+
+    <footer class="colophon">
+      <div class="wrap">
+        <div class="colophon-inner">
+          <div>
+            <div class="colophon-word">TF Unions · {isEn ? 'Student Guides' : 'أدلة الطالب'}</div>
+            <p class="colophon-note">
+              {isEn
+                ? '139 field-tested playbooks written by Egyptian students, for Egyptian students. No invented prices, no borrowed promises.'
+                : '139 دليلاً مكتوباً بأصوات طلاب مصريين، لطلاب مصريين. بدون أسعار مُختلقة وبدون وعود مستعارة.'}
+            </p>
+          </div>
+          <div class="colophon-links">
+            <a href="https://tfunions.com">tfunions.com</a>
+            <a href="https://news.tfunions.com">news.tfunions.com</a>
+            <a href="https://connect.tfunions.com">connect.tfunions.com</a>
+            <a href="https://docs.tfunions.com">docs.tfunions.com</a>
+            <a href="https://verify.tfunions.com">verify.tfunions.com</a>
+          </div>
+          <div class="colophon-meta">
+            <span>{isEn ? 'Independent student editorial · Egypt' : 'تحرير طلابي مستقل · مصر'}</span>
+            <span>{isEn ? 'Every guide keeps its source links visible.' : 'كل روابط المصادر ظاهرة في مكانها.'}</span>
+            <span class="mono">12 / 2026</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div id="search-sheet" class="search-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="search-heading">
+      <div class="search-panel" id="search-panel">
+        <h2 id="search-heading" class="sr-only">{isEn ? 'Search guides' : 'البحث في الأدلة'}</h2>
+        <div class="search-panel-head">
+          <input
+            id="search-input"
+            type="search"
+            placeholder={isEn ? 'Search a test, a country, a track…' : 'ابحث عن اختبار، دولة، أو مسار…'}
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <span class="esc" aria-hidden="true">ESC</span>
+          <button type="button" class="icon-btn" id="close-search" aria-label={isEn ? 'Close search' : 'إغلاق البحث'}>✕</button>
+        </div>
+        <div id="search-results" class="search-results"></div>
+        <div class="search-hint">{isEn ? '↑ ↓ to move · Enter to open' : '↑ ↓ للتنقل · Enter للفتح'}</div>
+      </div>
+    </div>
+
+    <script id="search-index" type="application/json" set:html={searchJson} />
+
+    <script is:inline define:vars={{ isEn }}>
+      (function () {
+        var root = document.documentElement;
+        var themeBtn = document.getElementById('theme-toggle');
+        var themeLabel = document.getElementById('theme-label');
+        var themeGlyph = document.getElementById('theme-glyph');
+
+        function syncTheme() {
+          var dark = root.getAttribute('data-theme') === 'dark';
+          if (themeBtn) themeBtn.setAttribute('aria-pressed', String(dark));
+          if (themeBtn) {
+            themeBtn.setAttribute(
+              'aria-label',
+              isEn ? (dark ? 'Switch to light mode' : 'Switch to dark mode') : dark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن'
+            );
+          }
+          if (themeLabel) themeLabel.textContent = isEn ? (dark ? 'Light' : 'Dark') : dark ? 'فاتح' : 'داكن';
+          if (themeGlyph) themeGlyph.textContent = dark ? '☀' : '◐';
+        }
+        syncTheme();
+
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try {
+              localStorage.setItem('tf_guides_theme', next);
+            } catch (e) {}
+            syncTheme();
+          });
+        }
+
+        var sheet = document.getElementById('search-sheet');
+        var panel = document.getElementById('search-panel');
+        var input = document.getElementById('search-input');
+        var results = document.getElementById('search-results');
+        var openBtn = document.getElementById('open-search');
+        var closeBtn = document.getElementById('close-search');
+        var lastFocus = null;
+        var items = [];
+        var fullIndexLoaded = false;
+        try {
+          items = JSON.parse(document.getElementById('search-index').textContent || '[]');
+        } catch (e) {
+          items = [];
+        }
+
+        function ensureFullIndex() {
+          if (fullIndexLoaded || typeof fetch !== 'function') return;
+          fullIndexLoaded = true;
+          fetch('/search-index.json')
+            .then(function (r) {
+              return r.ok ? r.json() : null;
+            })
+            .then(function (data) {
+              if (!data) return;
+              var list = isEn ? data.en : data.ar;
+              if (Array.isArray(list) && list.length) {
+                items = list;
+                if (sheet && !sheet.classList.contains('hidden') && input) {
+                  render(input.value);
+                }
+              }
+            })
+            .catch(function () {});
+        }
+
+        function getFocusable(container) {
+          return Array.prototype.slice
+            .call(
+              container.querySelectorAll(
+                'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+              )
+            )
+            .filter(function (el) {
+              return el.offsetParent !== null;
+            });
+        }
+
+        function render(query) {
+          var q = (query || '').trim().toLowerCase();
+          var list = items.filter(function (item) {
+            if (!q) return true;
+            return (item.label + ' ' + item.meta + ' ' + (item.keywords || '')).toLowerCase().indexOf(q) !== -1;
+          });
+          results.textContent = '';
+          if (!list.length) {
+            var empty = document.createElement('div');
+            empty.className = 'search-empty';
+            empty.textContent = isEn ? 'Nothing matches that yet.' : 'لا توجد نتيجة مطابقة لسه.';
+            results.appendChild(empty);
+            return;
+          }
+          list.forEach(function (item) {
+            var a = document.createElement('a');
+            a.className = 'search-result';
+            a.href = item.href;
+            var label = document.createElement('span');
+            label.textContent = item.label;
+            var meta = document.createElement('span');
+            meta.className = 'meta';
+            meta.textContent = item.meta;
+            a.appendChild(label);
+            a.appendChild(meta);
+            results.appendChild(a);
+          });
+        }
+
+        function openSearch() {
+          if (!sheet) return;
+          ensureFullIndex();
+          lastFocus = document.activeElement;
+          sheet.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          if (input) {
+            input.value = '';
+            render('');
+            input.focus();
+          }
+        }
+
+        function closeSearch() {
+          if (!sheet || sheet.classList.contains('hidden')) return;
+          sheet.classList.add('hidden');
+          document.body.style.overflow = '';
+          if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+          lastFocus = null;
+        }
+
+        if (openBtn) openBtn.addEventListener('click', openSearch);
+        if (closeBtn) closeBtn.addEventListener('click', closeSearch);
+        if (sheet) {
+          sheet.addEventListener('click', function (e) {
+            if (e.target === sheet) closeSearch();
+          });
+        }
+        if (input) {
+          input.addEventListener('input', function (e) {
+            render(e.target.value);
+          });
+          input.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+              e.preventDefault();
+              var links = getFocusable(results);
+              if (!links.length) return;
+              var idx = links.indexOf(document.activeElement);
+              var next = e.key === 'ArrowDown' ? idx + 1 : idx - 1;
+              if (next < 0) next = links.length - 1;
+              if (next >= links.length) next = 0;
+              links[next].focus();
+            }
+          });
+        }
+
+        document.addEventListener('keydown', function (e) {
+          if (!sheet || sheet.classList.contains('hidden')) {
+            var tag = (document.activeElement || {}).tagName;
+            if (e.key === '/' && ['INPUT', 'TEXTAREA', 'SELECT'].indexOf(tag) === -1) {
+              e.preventDefault();
+              openSearch();
+            }
+            return;
+          }
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeSearch();
+            return;
+          }
+          if (e.key === 'Tab') {
+            var f = getFocusable(panel);
+            if (!f.length) return;
+            var first = f[0];
+            var last = f[f.length - 1];
+            if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -59,7 +59,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، مع إخفاء روابط Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -237,7 +237,38 @@
         "badge": "رسمي"
       }
     ],
-    "tier2Notice": "تم إخفاء 16 رابط/فولدر Google Drive أو Dropbox مؤقتاً لاحتوائها على مواد قد تكون محمية بحقوق النشر لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "All German Learning Books A1 to C2",
+        "url": "https://drive.google.com/drive/folders/1w69gWrjaWgp115jSm0SskZCZLTUDvxqS",
+        "badge": "Google Drive",
+        "desc": "فولدر أساسي ضخم فيه كتب ومصادر تعلم اللغة الألمانية لكل المستويات من الصفر لحد الاحتراف."
+      },
+      {
+        "title": "Germany Learning Resources",
+        "url": "https://drive.google.com/drive/folders/1WQMyq1C7p_IWle4lSGvUwV2LV9GgoJWp",
+        "badge": "Google Drive",
+        "desc": "فولدر أساسي بيضم مجموعة متنوعة من ملفات ومستندات تعلم اللغة الألمانية وتجهيزك للدراسة."
+      },
+      {
+        "title": "Deutsch German Folder",
+        "url": "https://drive.google.com/drive/folders/1cSfFhHT_pxd_vvq9zDPtaAsLAEGnFV2W",
+        "badge": "Google Drive",
+        "desc": "فولدر أساسي بيحتوي على كتب وملازم مميزة لمساعدتك في إتقان قواعد ومهارات اللغة الألمانية."
+      },
+      {
+        "title": "Aspekte Neu B2",
+        "url": "https://drive.google.com/drive/folders/1-RF54PtBBKuvzzlyUDXyAhArj2c6UrvD",
+        "badge": "Google Drive",
+        "desc": "فولدر أساسي مخصص لكتب ومستندات منهج أسبيكتس الشهير للمستوى المتقدم بي تو."
+      },
+      {
+        "title": "Menschen A2 Folder",
+        "url": "https://drive.google.com/drive/folders/1ObNjc491vhFA9l-A9OxkeAUNDBKfGDXt",
+        "badge": "Google Drive",
+        "desc": "فولدر أساسي بيضم كتب وملفات منهج مينشن المشهور لمستوى المبتدئين أيه تو."
+      }
+    ],
     "tier3": [
       {
         "title": "Goethe Institut Platform",
@@ -308,7 +339,74 @@
         "badge": "شرح"
       }
     ],
-    "tier5Notice": "تم إخفاء الفولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر."
+    "tier5": [
+      {
+        "title": "Alle Pruefungstrainingsbuecher B1",
+        "url": "https://drive.google.com/drive/folders/1X4hWygOqzZnialgSYRqyhIKKw4LepDVr",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لتدريبات امتحانات مستوى بي ون."
+      },
+      {
+        "title": "Menschen A1 Supplementary",
+        "url": "https://drive.google.com/drive/folders/1TzdGyaQ2t-7wty13MbuLlDEh_HBpLY3y",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي خاصة بمنهج مينشن أيه ون."
+      },
+      {
+        "title": "Menschen B1 Supplementary",
+        "url": "https://drive.google.com/drive/folders/1qBdw4Lhb0m4QzSyR6YktfvBgDl_JDWud",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي خاصة بمنهج مينشن بي ون."
+      },
+      {
+        "title": "Menschen B1 Inside Supplementary",
+        "url": "https://drive.google.com/drive/folders/19K9rIwGX4tsWdbgLj8kRZCQGvkXp2R-M",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لمستويات وتفاصيل بي ون."
+      },
+      {
+        "title": "Wortschatz und Redemittel",
+        "url": "https://drive.google.com/drive/folders/16jqOsTcJq3ukrgdi4w_AeL7oNhMBFJqa",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لتعلم الكلمات والمصطلحات."
+      },
+      {
+        "title": "A1 Supplementary Folder",
+        "url": "https://drive.google.com/drive/folders/1kngmpyGjyjr1BXo-nK4BNTaQ1EKvF3xi",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لمستوى أيه ون."
+      },
+      {
+        "title": "Grammatik Supplementary",
+        "url": "https://drive.google.com/drive/folders/1kiw4sFbszLXpR9ZEwwCsdNHKCsdwld0v",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لشرح قواعد الألمانية."
+      },
+      {
+        "title": "Akademie Deutsch B1 Supplementary",
+        "url": "https://drive.google.com/drive/folders/1LA1t0E76pk9vDl6gHLsZwERk2jWj5GGx",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لمنهج أكاديمية دويتشه."
+      },
+      {
+        "title": "Redemittel und Wortschatz Extra",
+        "url": "https://drive.google.com/drive/folders/1WqO3Cp3zkprDbCX6_LO03nkqyFaCIynk",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي للجمل والمفردات الجاهزة."
+      },
+      {
+        "title": "Deutsch Ueben B1 Supplementary",
+        "url": "https://drive.google.com/drive/folders/1XpMrVII1KAf7UgpJeo4Ea7eqSoMzBlCp",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لتمارين مستوى بي ون."
+      },
+      {
+        "title": "Clinical Medicine Public Health Program",
+        "url": "https://drive.google.com/drive/folders/1_mOlrcKBA4dg1JRWiEcmBpuXPzrZQrFw",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي تخص برامج الطب والصحة العامة."
+      }
+    ]
   },
   "faqs": [
     {

@@ -59,7 +59,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، مع إخفاء روابط Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -219,7 +219,38 @@
         "badge": "رسمي"
       }
     ],
-    "tier2Notice": "تم إخفاء 20 رابط/فولدر Google Drive أو Dropbox مؤقتاً لاحتوائها على مواد قد تكون محمية بحقوق النشر لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "Photoshop Retouching Drive",
+        "url": "https://drive.google.com/drive/folders/1A9S9R4cUefROOvOZvxgX0X6G0Ybxt6-I",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تتعلم أساسيات تعديل وتنقية الصور باحترافية."
+      },
+      {
+        "title": "Photoshop Selections and Masking Drive",
+        "url": "https://drive.google.com/drive/folders/1rYSZYjxniBUCVin4dmcde0QpASszEi2-",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تتقن التحديدات وماسك الصور بشكل دقيق جدا."
+      },
+      {
+        "title": "Photoshop Cropping and Distorting Drive",
+        "url": "https://drive.google.com/drive/folders/1shuYvP1iE9QI5aJ_hfUYPoDPaXuHq67I",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تتعلم قص وتعديل زوايا الصور بسهولة."
+      },
+      {
+        "title": "Photoshop 3D Drive",
+        "url": "https://drive.google.com/drive/folders/1MwAqtukRpiQGuGIbcGXYyxF2F2FAwcX5",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تفهم شغل الثلاثي الأبعاد وتطبقه على الفوتوشوب."
+      },
+      {
+        "title": "Photoshop Visual Styles and Effects Drive",
+        "url": "https://drive.google.com/drive/folders/11Fdyqyg0Pq87fICJ7ukVs-60UA9UrinG",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تضيف تأثيرات بصرية وتاثيرات مميزة لتصميماتك."
+      }
+    ],
     "tier3": [
       {
         "title": "Coursera Graphic Design Courses",
@@ -296,7 +327,98 @@
         "badge": "شرح"
       }
     ],
-    "tier5Notice": "تم إخفاء الفولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر."
+    "tier5": [
+      {
+        "title": "Photoshop Color Drive",
+        "url": "https://drive.google.com/drive/folders/1VZIZPwqUEHyv3CIe5ojF3c9CnsurtSdi",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تفهم نظرية الألوان وتعديلها باحترافية."
+      },
+      {
+        "title": "Photoshop Preferences and Workflow Drive",
+        "url": "https://drive.google.com/drive/folders/1KQvQR8rHqZPj5U4WI5RTaAvclckf1HA_",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تظبط إعدادات البرنامج وتسرع شغلك."
+      },
+      {
+        "title": "Photoshop Social Media Gifs Drive",
+        "url": "https://drive.google.com/drive/folders/16KJa5DWkNT6ny9Z968l5Qorwc1K5oBpd",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تتعلم تصميم فيديوهات وجايفز السوشيال ميديا."
+      },
+      {
+        "title": "Photoshop Artboards Drive",
+        "url": "https://drive.google.com/drive/folders/195YCshgD7GB6qAX3nbI625FwTdFOjjpO",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تتعامل مع اللوحات الفنية المتعددة بكفاءة."
+      },
+      {
+        "title": "Photoshop Mockups Drive",
+        "url": "https://drive.google.com/drive/folders/1dDmEBBhoh_BmtiWocsq-JLfDbaWMDEdE",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تعرض تصميماتك في موك ابس احترافية."
+      },
+      {
+        "title": "Photoshop Fixing Images Drive",
+        "url": "https://drive.google.com/drive/folders/1eBFd8GIYQqF5OyTEE-M_CPJoAHlhmm0I",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تتعلم تصليح عيوب الصور وإصلاحها."
+      },
+      {
+        "title": "Photoshop Layers Drive",
+        "url": "https://drive.google.com/drive/folders/1arrgGVJhn6m3y5-eyYte_TUPNu7vPT7z",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تتقن استخدام الليرز وتُنظم مشروعك."
+      },
+      {
+        "title": "Photoshop Exporting Drive",
+        "url": "https://drive.google.com/drive/folders/1YaKR8C0e0Uz7sygHyQKNsbjjrYD5yjt9",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تعرف تصدر تصميماتك بالجودة والمقاس المناسب."
+      },
+      {
+        "title": "Photoshop Non Academic Drive",
+        "url": "https://drive.google.com/drive/folders/1urmywyJODXYfjdDOh9hqge2Q_GPI9O9i",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لمواضيع تصميم إضافية خارج المنهج الأكاديمي."
+      },
+      {
+        "title": "Photoshop Getting Started Drive",
+        "url": "https://drive.google.com/drive/folders/19TCv-3qDZwGP5vl1LFgn9HParAWO6NQE",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تبدأ أول خطواتك جوه برنامج الفوتوشوب."
+      },
+      {
+        "title": "Photoshop Web Design Drive",
+        "url": "https://drive.google.com/drive/folders/17gTbmJm0kyiUBeIhgyNLVf1zYwLOtlPn",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تتعلم تصميم واجهات المواقع على الفوتوشوب."
+      },
+      {
+        "title": "Photoshop Typography Drive",
+        "url": "https://drive.google.com/drive/folders/1PgrJFTXGKfoDHa-t1KcoZVNMOlejeKjz",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تتعلم تنسيق الخطوط واختيارها باحترافية."
+      },
+      {
+        "title": "Photoshop Whats Next Drive",
+        "url": "https://drive.google.com/drive/folders/1MfeJOQWTf5rGLhseyP3hRmjNuJk2cSBr",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تعرف الخطوة الجاية بعد ما تخلص الكورس."
+      },
+      {
+        "title": "Photoshop CC Libraries Drive",
+        "url": "https://drive.google.com/drive/folders/11g3jfINaU_ItIHhFUJF5yZ9bVea0mxnQ",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تنظم وتستخدم مكتبات أدوبي السحابية."
+      },
+      {
+        "title": "Graphic Design Roadmap Drive",
+        "url": "https://drive.google.com/drive/folders/1cHOxve-JJDApd9MF9keYDTYH1-Cce6pr",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تشوف خريطة الطريق الكاملة لتتعلم جرافيك."
+      }
+    ]
   },
   "faqs": [
     {

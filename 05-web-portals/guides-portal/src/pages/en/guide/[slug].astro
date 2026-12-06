@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import V3Layout from '../../../layouts/V3Layout.astro';
+import EditorialLayout from '../../../layouts/EditorialLayout.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -11,71 +11,743 @@ export async function getStaticPaths() {
 }
 
 const { guide } = Astro.props;
+
+const guidePayload = JSON.stringify({
+  slug: guide.slug,
+  fromZeroLabel: guide.fromZeroLabel,
+  fastTrackLabel: guide.fastTrackLabel,
+  nodes: guide.nodes,
+});
+
 const backHref = guide.pillarSlug ? `/en/pillar/${guide.pillarSlug}` : '/en/';
-const enTitle = guide.titleEn || guide.title;
+const nodeCount = Object.keys(guide.nodes).length;
+const crumbLabel = guide.slug === 'ielts' ? 'IELTS' : guide.titleEn || guide.title;
+
+function cleanTitle(title: string) {
+  return title.replace(/^\s*\d+[.)\-–]\s*/, '');
+}
+
+function sectionClass(title: string) {
+  if (/errors|warning|trap/i.test(title)) return 'guide-section is-traps';
+  if (/fees|booking|official|application|submission/i.test(title)) return 'guide-section is-official';
+  return 'guide-section';
+}
+
+const tierDefs = [
+  {
+    key: 'official',
+    title: 'Officially approved sources',
+    note: 'Official booking & reference links — the numbers and dates the guide anchors to.',
+    links: guide.resources.tier1,
+    badgeClass: '',
+  },
+  {
+    key: 'drives',
+    title: 'Primary Google Drive library',
+    note: 'Core master folders — open directly; each folder holds its full file set.',
+    links: guide.resources.tier2,
+    badgeClass: '',
+  },
+  {
+    key: 'open',
+    title: 'Free platforms & channels',
+    note: 'Free & open — not a replacement for the official source, but better for daily practice.',
+    links: guide.resources.tier3,
+    badgeClass: 'is-open',
+  },
+  {
+    key: 'deep',
+    title: 'Videos & deeper dives',
+    note: '',
+    links: guide.resources.tier4,
+    badgeClass: 'is-open',
+  },
+  {
+    key: 'delta',
+    title: 'Supplementary Google Drive folders',
+    note: 'Extra files that complement the primary library.',
+    links: guide.resources.tier5,
+    badgeClass: '',
+  },
+];
+const resourceTiers = tierDefs.filter((tier) => tier.links.length > 0);
+const tierNum: Record<string, string> = {
+  official: '01',
+  drives: '02',
+  open: '03',
+  deep: '04',
+  delta: '05',
+};
 ---
-<V3Layout title={`${enTitle} — TF Guides v3`} description={`${enTitle} — Egyptian student playbook`} lang="en" currentPath={`/en/guide/${guide.slug}`}>
-  <main class="container">
-    <section class="guide-header">
-      <div class="guide-breadcrumb">
-        <a href={backHref} class="back-btn">← Back to Pillar</a>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span>{guide.updatedLabel}</span>
-          {guide.newsUrl && (
-            <a href={guide.newsUrl} target="_blank" rel="noopener noreferrer" class="back-btn">
-              Deadlines on TF News →
-            </a>
-          )}
-          <button type="button" class="icon-btn print-hide" onclick="window.print()" style="height:28px;font-size:12px;">
-            Print / Save PDF
+
+<EditorialLayout
+  title={`${guide.titleEn || guide.title} — TF Guides`}
+  description={`${guide.titleEn || guide.title} — an Egyptian student playbook, kept in its original Arabic.`}
+  lang="en"
+  currentPath={`/en/guide/${guide.slug}`}
+>
+  <div class="wrap guide-page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/en/">Guides</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href={backHref}>{guide.pillarTitle}</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page" title={guide.titleEn || guide.title}>{crumbLabel}</span>
+    </nav>
+
+    <header class="guide-head">
+      <div class="guide-kicker">TF Guide · Pillar {String(guide.pillarSlug || '').split('_')[0] || '00'}</div>
+      <h1 class="guide-title">{guide.titleEn || guide.title}</h1>
+      <p class="guide-deck">Egyptian student playbook · Arabic prose</p>
+
+      <div class="guide-meta">
+        <span>Egyptian student voice</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="mono">{guide.sections.length} sections</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>~20 min read</span>
+      </div>
+
+      <div class="guide-tools">
+        {guide.newsUrl && (
+          <a class="link-arrow" href={guide.newsUrl} target="_blank" rel="noopener noreferrer">
+            Deadlines on TF News <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        <button type="button" class="link-arrow print-hide" onclick="window.print()">
+          Print / Save PDF
+        </button>
+      </div>
+    </header>
+
+    <section class="tracker" aria-label="Path and progress">
+      <div>
+        <span class="path-label">Choose your path to track progress</span>
+        <div class="path-group" role="group" aria-label="Choose your study path">
+          <button
+            type="button"
+            class="path-btn"
+            id="path-btn-from-zero"
+            data-path="from_zero"
+            aria-pressed="true"
+          >
+            {guide.fromZeroLabel}
+          </button>
+          <button
+            type="button"
+            class="path-btn"
+            id="path-btn-fast-track"
+            data-path="fast_track"
+            aria-pressed="false"
+          >
+            {guide.fastTrackLabel}
           </button>
         </div>
       </div>
 
-      <h1 class="guide-title">{enTitle}</h1>
-
-      <div class="info-box">
-        <strong>Authentic Egyptian Arabic Student Voice:</strong> The playbook prose below is kept in its original Egyptian Arabic so no student nuance or local phrasing is lost in machine translation.
+      <div class="progress-block">
+        <span class="progress-pct" id="progress-pct" aria-hidden="true">0%</span>
+        <div
+          class="progress-track"
+          role="progressbar"
+          id="progress-bar-aria"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-label="Percentage of required steps completed"
+        >
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-row">
+          <span class="progress-count" id="progress-count" aria-live="polite">0 / 10 required steps completed</span>
+          <button type="button" class="reset-btn" id="reset-progress-btn">Reset progress</button>
+        </div>
       </div>
     </section>
 
-    <article class="guide-article" dir="rtl" lang="ar">
-      {guide.sections.map((sec) => (
-        <section class="guide-section" id={sec.id}>
-          <h2>
-            <span>{sec.title}</span>
-            <span class={`req-badge ${sec.badgeKind === 'required' ? 'is-required' : 'is-optional'}`}>
-              {sec.badge}
-            </span>
-          </h2>
-          <Fragment set:html={sec.html} />
-        </section>
-      ))}
-    </article>
+    <div class="section-tabs" role="tablist" aria-label="Guide sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-reader" aria-selected="true" aria-controls="panel-reader" data-tab="reader">
+        Full guide
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-map" aria-selected="false" aria-controls="panel-map" data-tab="map" tabindex="-1">
+        Full map
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-resources" aria-selected="false" aria-controls="panel-resources" data-tab="resources" tabindex="-1">
+        Resources · 5 tiers
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-faqs" aria-selected="false" aria-controls="panel-faqs" data-tab="faqs" tabindex="-1">
+        Student questions
+      </button>
+    </div>
 
-    <section class="tier-card" style="margin-top:16px;">
-      <h3>Official &amp; Open Resources</h3>
-      <div class="res-list">
-        {guide.resources.tier1.map((r) => (
-          <div class="res-item">
-            <div class="res-item-head">
-              <a class="res-title" href={r.url} target="_blank" rel="noopener noreferrer">{r.title} ↗</a>
-              <span class="req-badge is-required">Official</span>
+    <section id="panel-reader" role="tabpanel" aria-labelledby="tab-reader">
+      <details class="spine-mobile print-hide" id="mobile-spine-details">
+        <summary>
+          <span>Roadmap steps and progress tracking</span>
+          <span class="mono" id="mobile-spine-summary-pct">0%</span>
+        </summary>
+        <div class="spine-mobile-body" id="mobile-spine-container"></div>
+      </details>
+
+      <div class="reader-layout">
+        <aside class="spine-desktop print-hide" aria-label="Guide roadmap">
+          <div class="spine-sticky">
+            <div class="spine-head">
+              <span>Roadmap</span>
+              <b class="mono" id="spine-pct">0%</b>
             </div>
-            {r.desc && <p class="res-desc">{r.desc}</p>}
+            <div id="desktop-spine-container"></div>
           </div>
-        ))}
-        {guide.resources.tier3.map((r) => (
-          <div class="res-item">
-            <div class="res-item-head">
-              <a class="res-title" href={r.url} target="_blank" rel="noopener noreferrer">{r.title} ↗</a>
-              <span class="req-badge is-optional">Platform</span>
+        </aside>
+
+        <article class="guide-article" dir="rtl" lang="ar">
+          {guide.sections.map((sec, i) => {
+            const html = sec.html
+              .replace(/<table/gi, '<div class="table-scroll"><table')
+              .replace(/<\/table>/gi, '</table></div>');
+            return (
+              <section class={sectionClass(sec.title)} id={sec.id}>
+                <h2 class="sec-head">
+                  <span class="sec-num mono">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="sec-title">{cleanTitle(sec.title)}</span>
+                  <span class={`req-badge ${sec.badgeKind === 'required' ? 'is-required' : 'is-optional'}`}>
+                    {sec.badge}
+                  </span>
+                </h2>
+                <Fragment set:html={html} />
+                {sec.jumpTab && (
+                  <button type="button" class="inline-link-btn" data-jump-tab={sec.jumpTab}>
+                    {sec.jumpLabel}
+                    <span aria-hidden="true">↓</span>
+                  </button>
+                )}
+              </section>
+            );
+          })}
+        </article>
+      </div>
+    </section>
+
+    <section id="panel-map" role="tabpanel" aria-labelledby="tab-map" class="hidden">
+      <div class="map-canvas">
+        <div class="map-legend">
+          <div>
+            <strong>Tap any step</strong> to open its breakdown and update its status (not started / in progress / done / skipped).
+          </div>
+          <div>
+            Active path: <strong id="map-active-path-label">{guide.fromZeroLabel}</strong>
+          </div>
+        </div>
+        <div class="flow-wrap" id="full-map-container"></div>
+      </div>
+    </section>
+
+    <section id="panel-resources" role="tabpanel" aria-labelledby="tab-resources" class="hidden">
+      <div class="res-ledger">
+        {resourceTiers.map((tier) => (
+          <div class="tier">
+            <div class="tier-num mono">{tierNum[tier.key]}</div>
+            <div>
+              <h2 class="tier-title">{tier.title}</h2>
+              {tier.note && <p class="tier-note">{tier.note}</p>}
+              <div class="res-list">
+                {tier.links.map((r) => (
+                  <div class="res-item">
+                    <div class="res-head">
+                      <a class="res-title" href={r.url} target="_blank" rel="noopener noreferrer">
+                        {r.title} <span aria-hidden="true">↗</span>
+                      </a>
+                      {r.badge && <span class="res-badge is-open">{r.badge}</span>}
+                    </div>
+                    {r.desc && <p class="res-desc">{r.desc}</p>}
+                  </div>
+                ))}
+              </div>
             </div>
-            {r.desc && <p class="res-desc">{r.desc}</p>}
           </div>
         ))}
       </div>
-      <div class="warn-box" style="margin-top:10px;">{guide.resources.tier2Notice}</div>
     </section>
-  </main>
-</V3Layout>
+
+    <section id="panel-faqs" role="tabpanel" aria-labelledby="tab-faqs" class="hidden">
+      <div class="faq-list" style="margin-top:24px;">
+        {guide.faqs.map((f, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{f.q}</summary>
+            <div class="faq-body" set:html={f.aHtml} />
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <div id="drawer-overlay" class="overlay hidden"></div>
+  <aside
+    id="node-drawer"
+    class="drawer hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    dir="rtl"
+  >
+    <div class="drawer-head">
+      <div class="drawer-head-left">
+        <span id="drawer-req-badge" class="req-badge is-required">Required</span>
+        <span id="drawer-progress-note" class="drawer-note"></span>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Close">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-kicker">Step from the roadmap</div>
+      <h2 id="drawer-title" class="drawer-title"></h2>
+
+      <div class="drawer-label">Step status</div>
+      <div class="status-grid" id="drawer-status-group" role="group" aria-label="Update step status">
+        <button type="button" class="status-choice" data-status-val="not_started">Not started</button>
+        <button type="button" class="status-choice" data-status-val="in_progress">In progress</button>
+        <button type="button" class="status-choice" data-status-val="done">Done</button>
+        <button type="button" class="status-choice" data-status-val="skip">Skipped</button>
+      </div>
+
+      <div id="drawer-prose" class="drawer-prose"></div>
+
+      <div id="drawer-links-wrap" class="hidden">
+        <div class="drawer-label">Verified links for this step</div>
+        <div id="drawer-links" class="res-list"></div>
+      </div>
+    </div>
+
+    <div class="advisor">
+      <div class="advisor-label">
+        <span>TF smart advisor</span>
+        <b>TF RAG · live</b>
+      </div>
+      <form id="advisor-form" class="advisor-row">
+        <input
+          id="advisor-input"
+          type="text"
+          placeholder="Ask about this step…"
+          aria-label="Ask the TF smart advisor"
+          required
+        />
+        <button id="advisor-send-btn" type="submit">Send</button>
+      </form>
+      <div id="advisor-reply" class="advisor-reply hidden" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <script id="guide-data-json" type="application/json" set:html={guidePayload} />
+
+  <script is:inline>
+    (function () {
+      var data = JSON.parse(document.getElementById('guide-data-json').textContent || '{}');
+      var NODES = data.nodes || {};
+      var STORAGE_KEY = 'tf_guide_v4:' + data.slug;
+      var STATUS_LABELS = { not_started: 'Not started', in_progress: 'In progress', done: 'Done', skip: 'Skipped' };
+      var KIND_LABELS = { required: 'Required', optional: 'Optional', alternative: 'Alternative' };
+
+      var state = { path: 'from_zero', statuses: {} };
+      var activeDrawerNodeId = null;
+      var lastTriggerEl = null;
+
+      function loadProgress() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (parsed.path === 'from_zero' || parsed.path === 'fast_track') state.path = parsed.path;
+              if (parsed.statuses && typeof parsed.statuses === 'object') state.statuses = parsed.statuses;
+            }
+          }
+        } catch (e) {
+          state.statuses = {};
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({ version: 4, path: state.path, statuses: state.statuses })
+          );
+        } catch (e) {}
+      }
+
+      function getNodeStatus(id) {
+        return state.statuses[id] || 'not_started';
+      }
+
+      function isCountedInProgress(node) {
+        if (!node || node.kind !== 'required') return false;
+        return node.path === 'shared' || node.path === state.path;
+      }
+
+      function computeProgress() {
+        var eligible = Object.values(NODES).filter(isCountedInProgress);
+        var activeReq = eligible.filter(function (n) {
+          return getNodeStatus(n.id) !== 'skip';
+        });
+        var doneCount = activeReq.filter(function (n) {
+          return getNodeStatus(n.id) === 'done';
+        }).length;
+        var total = activeReq.length;
+        var pct = total === 0 ? 100 : Math.round((doneCount / total) * 100);
+        return { done: doneCount, total: total, pct: pct };
+      }
+
+      function statusClass(status) {
+        return 'step is-' + status;
+      }
+
+      function renderStep(nodeId) {
+        var node = NODES[nodeId];
+        if (!node) return '';
+        var status = getNodeStatus(nodeId);
+        var isDone = status === 'done';
+        var kindCls = node.kind === 'required' ? 'is-required' : 'is-optional';
+        var pathCls = node.path !== 'shared' ? (node.path === state.path ? ' is-active-path' : '') : '';
+        return (
+          '<li class="' + statusClass(status) + pathCls + '">' +
+          '<button type="button" class="step-check" role="checkbox" aria-checked="' + isDone + '" ' +
+          'data-check-id="' + node.id + '" aria-label="Mark done: ' + node.title + '"></button>' +
+          '<button type="button" class="step-open" data-node-id="' + node.id + '">' +
+          '<span class="step-title">' + node.title + '</span>' +
+          '<span class="step-meta">' + KIND_LABELS[node.kind] + ' · ' + STATUS_LABELS[status] + '</span>' +
+          '</button>' +
+          '</li>'
+        );
+      }
+
+      function renderSpineHTML() {
+        var fzIds = Object.values(NODES).filter(function (n) { return n.path === 'from_zero'; }).map(function (n) { return n.id; });
+        var ftIds = Object.values(NODES).filter(function (n) { return n.path === 'fast_track'; }).map(function (n) { return n.id; });
+        var chosen = state.path === 'from_zero' ? fzIds : ftIds;
+        var chosenTitle = state.path === 'from_zero' ? data.fromZeroLabel : data.fastTrackLabel;
+        var sharedMid = Object.values(NODES).filter(function (n) {
+          return n.path === 'shared' && n.kind === 'required' && n.id !== 'start_overview' && n.id !== 'deadly_mistakes';
+        }).map(function (n) { return n.id; });
+        var optIds = Object.values(NODES).filter(function (n) { return n.kind !== 'required'; }).map(function (n) { return n.id; });
+
+        var groups = [
+          { title: '01 — Start', ids: NODES.start_overview ? ['start_overview'] : [] },
+          { title: '02 — ' + chosenTitle, ids: chosen },
+          { title: '03 — Core steps', ids: sharedMid },
+          { title: '04 — Deadly mistakes', ids: NODES.deadly_mistakes ? ['deadly_mistakes'] : [] },
+        ];
+        if (optIds.length) {
+          groups.push({ title: 'Optional alternatives · not counted', ids: optIds });
+        }
+
+        return groups
+          .filter(function (g) { return g.ids.length; })
+          .map(function (g) {
+            return (
+              '<div class="spine-group">' +
+              '<div class="spine-group-title">' + g.title + '</div>' +
+              '<ul class="spine-list">' + g.ids.map(renderStep).join('') + '</ul>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      function renderNodeBtn(nodeId) {
+        var node = NODES[nodeId];
+        if (!node) return '';
+        var status = getNodeStatus(nodeId);
+        var kindCls = node.kind === 'required' ? 'is-required' : (node.kind === 'optional' ? 'is-optional' : 'is-alternative');
+        var pathCls = node.path !== 'shared' ? (node.path === state.path ? ' is-active-path' : ' is-inactive-path') : '';
+        var statusPill =
+          status !== 'not_started'
+            ? '<span class="status-pill ' + status + '">' + STATUS_LABELS[status] + '</span>'
+            : '';
+        return (
+          '<button type="button" class="node-btn' + pathCls + '" data-node-id="' + node.id + '">' +
+          '<span class="node-row-top"><span class="node-title">' + node.title + '</span>' + statusPill + '</span>' +
+          '<span class="node-badges"><span class="req-badge ' + kindCls + '">' + KIND_LABELS[node.kind] + '</span></span>' +
+          '</button>'
+        );
+      }
+
+      function renderFullMapHTML() {
+        var isFZ = state.path === 'from_zero';
+        var fzIds = Object.values(NODES).filter(function (n) { return n.path === 'from_zero'; }).map(function (n) { return n.id; });
+        var ftIds = Object.values(NODES).filter(function (n) { return n.path === 'fast_track'; }).map(function (n) { return n.id; });
+        var sharedMid = Object.values(NODES).filter(function (n) {
+          return n.path === 'shared' && n.kind === 'required' && n.id !== 'start_overview' && n.id !== 'deadly_mistakes';
+        }).map(function (n) { return n.id; });
+        var optIds = Object.values(NODES).filter(function (n) { return n.kind !== 'required'; }).map(function (n) { return n.id; });
+
+        return (
+          '<div class="flow-row-single">' + (NODES.start_overview ? renderNodeBtn('start_overview') : '') + '</div>' +
+          '<div class="flow-connector" aria-hidden="true"></div>' +
+          '<div class="flow-paths-box">' +
+          '<div class="flow-path-col ' + (isFZ ? 'active-col' : '') + '">' +
+          '<div class="flow-col-head"><span>' + data.fromZeroLabel + '</span>' +
+          '<span class="req-badge ' + (isFZ ? 'is-required' : 'is-optional') + '">' + (isFZ ? 'Active path' : 'Inactive') + '</span></div>' +
+          fzIds.map(renderNodeBtn).join('') +
+          '</div>' +
+          '<div class="flow-path-col ' + (!isFZ ? 'active-col' : '') + '">' +
+          '<div class="flow-col-head"><span>' + data.fastTrackLabel + '</span>' +
+          '<span class="req-badge ' + (!isFZ ? 'is-required' : 'is-optional') + '">' + (!isFZ ? 'Active path' : 'Inactive') + '</span></div>' +
+          ftIds.map(renderNodeBtn).join('') +
+          '</div>' +
+          '</div>' +
+          '<div class="flow-connector" aria-hidden="true"></div>' +
+          '<div class="flow-skills-grid">' +
+          '<div class="flow-col-head"><span>Core steps</span><span class="req-badge is-required">Required</span></div>' +
+          '<div class="flow-skills-inner">' + sharedMid.map(renderNodeBtn).join('') + '</div>' +
+          '</div>' +
+          (optIds.length
+            ? '<div class="flow-connector" aria-hidden="true"></div><div class="flow-skills-grid">' +
+              '<div class="flow-col-head"><span>Optional alternatives</span><span class="req-badge is-optional">Optional</span></div>' +
+              '<div class="flow-skills-inner">' + optIds.map(renderNodeBtn).join('') + '</div></div>'
+            : '') +
+          '<div class="flow-connector" aria-hidden="true"></div>' +
+          '<div class="flow-row-single">' + (NODES.deadly_mistakes ? renderNodeBtn('deadly_mistakes') : '') + '</div>'
+        );
+      }
+
+      function bindOpen(root) {
+        root.querySelectorAll('[data-node-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openDrawer(btn.getAttribute('data-node-id'), btn);
+          });
+        });
+      }
+
+      function bindChecks(root) {
+        root.querySelectorAll('[data-check-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-check-id');
+            var next = getNodeStatus(id) === 'done' ? 'not_started' : 'done';
+            state.statuses[id] = next;
+            saveProgress();
+            renderUI();
+            var fresh = document.querySelector('.spine-desktop [data-check-id="' + id + '"]');
+            if (fresh) fresh.focus();
+            if (activeDrawerNodeId === id) refreshDrawerStatusUI();
+          });
+        });
+      }
+
+      function renderUI() {
+        document.getElementById('path-btn-from-zero').setAttribute('aria-pressed', String(state.path === 'from_zero'));
+        document.getElementById('path-btn-fast-track').setAttribute('aria-pressed', String(state.path === 'fast_track'));
+
+        var p = computeProgress();
+        document.getElementById('progress-pct').textContent = p.pct + '%';
+        document.getElementById('progress-fill').style.width = p.pct + '%';
+        document.getElementById('progress-count').textContent = p.done + ' / ' + p.total + ' required steps completed';
+        document.getElementById('progress-bar-aria').setAttribute('aria-valuenow', String(p.pct));
+        document.getElementById('spine-pct').textContent = p.pct + '%';
+        document.getElementById('mobile-spine-summary-pct').textContent = p.pct + '%';
+
+        var spineHTML = renderSpineHTML();
+        var dSpine = document.getElementById('desktop-spine-container');
+        var mSpine = document.getElementById('mobile-spine-container');
+        var fMap = document.getElementById('full-map-container');
+        dSpine.innerHTML = spineHTML;
+        mSpine.innerHTML = spineHTML;
+        fMap.innerHTML = renderFullMapHTML();
+        bindOpen(dSpine);
+        bindOpen(mSpine);
+        bindOpen(fMap);
+        bindChecks(dSpine);
+        bindChecks(mSpine);
+      }
+
+      function switchTab(name) {
+        ['reader', 'map', 'resources', 'faqs'].forEach(function (t) {
+          document.getElementById('panel-' + t).classList.toggle('hidden', t !== name);
+          var tab = document.getElementById('tab-' + t);
+          tab.setAttribute('aria-selected', String(t === name));
+          tab.setAttribute('tabindex', t === name ? '0' : '-1');
+        });
+      }
+
+      document.querySelectorAll('[data-tab]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          switchTab(b.getAttribute('data-tab'));
+        });
+        b.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          e.preventDefault();
+          var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+          var i = tabs.indexOf(b);
+          var next = e.key === 'ArrowRight' ? i + 1 : i - 1;
+          if (next < 0) next = tabs.length - 1;
+          if (next >= tabs.length) next = 0;
+          tabs[next].focus();
+          switchTab(tabs[next].getAttribute('data-tab'));
+        });
+      });
+
+      document.querySelectorAll('[data-jump-tab]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          switchTab(b.getAttribute('data-jump-tab'));
+          window.scrollTo({ top: 0 });
+        });
+      });
+
+      document.querySelectorAll('.path-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.path = b.getAttribute('data-path');
+          saveProgress();
+          renderUI();
+        });
+      });
+
+      document.getElementById('reset-progress-btn').addEventListener('click', function () {
+        state.statuses = {};
+        saveProgress();
+        renderUI();
+        if (activeDrawerNodeId) refreshDrawerStatusUI();
+      });
+
+      var drawerEl = document.getElementById('node-drawer');
+      var overlayEl = document.getElementById('drawer-overlay');
+
+      function getFocusable(c) {
+        return Array.prototype.slice.call(
+          c.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+      }
+
+      function refreshDrawerStatusUI() {
+        var cur = getNodeStatus(activeDrawerNodeId);
+        document.querySelectorAll('#drawer-status-group .status-choice').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-status-val') === cur));
+        });
+      }
+
+      function openDrawer(nodeId, trigger) {
+        var node = NODES[nodeId];
+        if (!node) return;
+        activeDrawerNodeId = nodeId;
+        lastTriggerEl = trigger || document.activeElement;
+
+        var badge = document.getElementById('drawer-req-badge');
+        badge.textContent = KIND_LABELS[node.kind];
+        badge.className = 'req-badge ' + (node.kind === 'required' ? 'is-required' : 'is-optional');
+        document.getElementById('drawer-progress-note').textContent = isCountedInProgress(node)
+          ? 'Counts toward path progress'
+          : 'Does not count toward progress';
+        document.getElementById('drawer-title').textContent = node.title;
+        document.getElementById('drawer-prose').innerHTML = node.prose
+          .map(function (p) { return '<p>' + p + '</p>'; })
+          .join('');
+
+        var linksWrap = document.getElementById('drawer-links-wrap');
+        var linksEl = document.getElementById('drawer-links');
+        if (node.links && node.links.length) {
+          linksWrap.classList.remove('hidden');
+          linksEl.innerHTML = node.links
+            .map(function (l) {
+              return (
+                '<div class="res-item"><a class="res-title" href="' + l.url + '" target="_blank" rel="noopener noreferrer">' +
+                l.title + ' <span aria-hidden="true">↗</span></a></div>'
+              );
+            })
+            .join('');
+        } else {
+          linksWrap.classList.add('hidden');
+        }
+
+        document.getElementById('advisor-reply').classList.add('hidden');
+        refreshDrawerStatusUI();
+        overlayEl.classList.remove('hidden');
+        drawerEl.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('drawer-close-btn').focus();
+      }
+
+      function closeDrawer() {
+        if (!activeDrawerNodeId) return;
+        activeDrawerNodeId = null;
+        overlayEl.classList.add('hidden');
+        drawerEl.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') lastTriggerEl.focus();
+        lastTriggerEl = null;
+      }
+
+      document.getElementById('drawer-close-btn').addEventListener('click', closeDrawer);
+      overlayEl.addEventListener('click', closeDrawer);
+
+      document.querySelectorAll('#drawer-status-group .status-choice').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (!activeDrawerNodeId) return;
+          state.statuses[activeDrawerNodeId] = b.getAttribute('data-status-val');
+          saveProgress();
+          refreshDrawerStatusUI();
+          renderUI();
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!activeDrawerNodeId) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeDrawer();
+          return;
+        }
+        if (e.key === 'Tab') {
+          var f = getFocusable(drawerEl);
+          if (!f.length) return;
+          var first = f[0];
+          var last = f[f.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !drawerEl.contains(document.activeElement))) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (document.activeElement === last || !drawerEl.contains(document.activeElement))) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      var advisorForm = document.getElementById('advisor-form');
+      var advisorInput = document.getElementById('advisor-input');
+      var advisorBtn = document.getElementById('advisor-send-btn');
+      var advisorReply = document.getElementById('advisor-reply');
+
+      advisorForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var q = (advisorInput.value || '').trim();
+        if (!q) return;
+        var nodeTitle = activeDrawerNodeId && NODES[activeDrawerNodeId] ? NODES[activeDrawerNodeId].title : '';
+        advisorBtn.disabled = true;
+        advisorReply.classList.remove('hidden');
+        advisorReply.textContent = 'Searching the TF database…';
+        try {
+          var res = await fetch('https://n8n.tfunions.com/tf-rag/api/rag/ask', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query: q, guide_slug: data.slug, step_title: nodeTitle }),
+          });
+          var json = await res.json();
+          advisorReply.textContent = json.answer || json.response || json.text || 'No answer received.';
+        } catch (err) {
+          advisorReply.textContent = 'Could not reach the TF advisor right now — please try again.';
+        } finally {
+          advisorBtn.disabled = false;
+        }
+      });
+
+      loadProgress();
+      renderUI();
+
+      try {
+        var initialTab = new URLSearchParams(window.location.search).get('tab');
+        if (initialTab && ['reader', 'map', 'resources', 'faqs'].indexOf(initialTab) !== -1) {
+          switchTab(initialTab);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</EditorialLayout>

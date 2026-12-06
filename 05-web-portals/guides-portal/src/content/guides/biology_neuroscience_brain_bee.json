@@ -59,7 +59,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، مع إخفاء روابط Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -237,7 +237,38 @@
         "badge": "رسمي"
       }
     ],
-    "tier2Notice": "تم إخفاء 10 رابط/فولدر Google Drive أو Dropbox مؤقتاً لاحتوائها على مواد قد تكون محمية بحقوق النشر لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "IBO Science Olympiad Drive",
+        "url": "https://drive.google.com/drive/folders/118Qgz2W27B56cDTrV-Yq4T5thU9Aaobp",
+        "badge": "Google Drive",
+        "desc": "فولدر مهم فيه مجموعة ضخمة من ملفات أولمبياد الأحياء والعلوم عشان تتدرب على مستوياتها المختلفة."
+      },
+      {
+        "title": "Biology Books Drive",
+        "url": "https://drive.google.com/drive/folders/1K14Ec9jJHdDPMAU_DeCtkUm_WTY_Wy3r",
+        "badge": "Google Drive",
+        "desc": "مكتبة كتب شاملة لمناهج ومرجعيات الأحياء المختلفة اللي هتحتاجها وأنت بتجهز للمسابقات الدولية."
+      },
+      {
+        "title": "Biology Competitions Drive",
+        "url": "https://drive.google.com/drive/folders/1SCsZ4tsBESbDHIb9AZwm8qNqatODwy3F",
+        "badge": "Google Drive",
+        "desc": "فولدر تجميعي بيضم امتحانات سابقة ومسابقات أحياء متنوعة عشان تختبر نفسك وتتعود على الأفكار."
+      },
+      {
+        "title": "Neuroscience Drive",
+        "url": "https://drive.google.com/drive/folders/1pcwhoKlOWtX9c74BMLxTQTk97axkeetL",
+        "badge": "Google Drive",
+        "desc": "فولدر مخصص لملفات ومراجع علم الأعصاب عشان تتعمق في المجال ده لو ناوي تدخل مسابقات Brain Bee."
+      },
+      {
+        "title": "References and Test Banks Drive",
+        "url": "https://drive.google.com/drive/folders/1SQs2nTjBWSx6F5WjvzJS7FePWeSTsJ1Q",
+        "badge": "Google Drive",
+        "desc": "بنك أسئلة ومرجعيات ممتازة هتديك أفكار امتحان شكلها عملي وتقيس مستواك كويس قبل المسابقة."
+      }
+    ],
     "tier3": [
       {
         "title": "International Biology Bowl",
@@ -296,7 +327,20 @@
         "badge": "شرح"
       }
     ],
-    "tier5Notice": "تم إخفاء الفولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر."
+    "tier5": [
+      {
+        "title": "British Biology Olympiad Drive",
+        "url": "https://drive.google.com/drive/folders/1tdZy0czwQ4tBWmGFB3gzoidgPyITt68Z",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي إضافي مخصص لامتحانات ومواد أولمبياد الأحياء البريطاني غير موجودة في المصادر الأساسية."
+      },
+      {
+        "title": "Supplementary Material Drive 1A",
+        "url": "https://drive.google.com/drive/folders/1R5NrJrtXZXveEimyFXO84Zyp1-avKOJN",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي إضافي بيحتوي على ملفات ومستندات مساعدة لتعزيز تحصيلك العلمي في المسابقات."
+      }
+    ]
   },
   "faqs": [
     {

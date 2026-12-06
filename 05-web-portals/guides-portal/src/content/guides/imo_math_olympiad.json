@@ -1,0 +1,332 @@
+{
+  "slug": "imo_math_olympiad",
+  "pillarId": "p2",
+  "pillarSlug": "02_research_isef_and_olympiads",
+  "pillarTitle": "البحث العلمي وآيسف والأولمبياد",
+  "title": "الدليل الشامل: أولمبياد الرياضيات الدولي والمصري (IMO & EMO)",
+  "titleEn": "International & Egyptian Mathematical Olympiad (IMO & EMO)",
+  "subtitle": "البحث العلمي وآيسف والأولمبياد · دليل طلابي مصري مستقل (تحديث 2026)",
+  "updatedLabel": "تحديث 2026",
+  "fromZeroLabel": "مسار من الصفر",
+  "fastTrackLabel": "مسار التطوير السريع",
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "1. الخلاصة في 60 ثانية",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<p>بص يا سيدي، لو انت في ثانوي ومغرم بالرياضيات اللي بجد—مش مجرد حفظ قوانين وتعويض, بس مسائل بتعصر دماغك أيام لحد ما تطلع البرهان—فأنت مكانك في أولمبياد الرياضيات. الحكاية بتدأ هنا في مصر من بوابة وزارة التربية والتعليم والجمعية المصرية للرياضيات، وتدرج تصفيات لحد ما نوصل لحلم كل بطل رياضيات: الـ IMO (International Mathematical Olympiad) أو أولمبياد الرياضيات الدولي.</p><p>الموضوع مش سهل وبيحتاج مجهود جبار، بس العائد ممتع جداً بيغير طريقة تفكيرك للأبد وبيفتح لك أبواب منح في أقوى جامعات العالم.</p>"
+    },
+    {
+      "id": "sec-2",
+      "title": "2. خطة التحضير والتنفيذ",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<p>امتحان الـ IMO مش مجرد مسابقة عادية، ده نظام صارم ومحدد:</p><ul><li>الامتحان على يومين ورا بعض.</li><li>كل يوم فيه 3 مسائل بس، والوقت 4 ساعات ونص لكل يوم.</li><li>إجمالي المسائل 6 مسائل، وكل مسألة عليها 7 درجات، يعني الدرجة النهائية من 42.</li><li>المسائل مش اختيار من متعدد، دي مسائل برهان كامل (Full Proof) لازم تكتب كل خطوة منطقية تثبت بيها صحة كلامك.</li></ul>"
+    },
+    {
+      "id": "sec-3",
+      "title": "3. التكات العملية ونظام المسابقة",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<h3>فروع البرهان الأربعة في الأولمبياد</h3><p>عشان تحل في الـ IMO أو الـ EMO، لازم تتقن 4 فروع أساسية ملهاش تالت، وكل فرع له تفكيره الخاص:</p><ul><li><strong>التركيبات (Combinatorics):</strong> علم العد، والمكسب في الألعاب، ونظرية الرسوم البيانية (Graph Theory)، ومسائل الاستراتيجيات.</li><li><strong>الهندسة (Geometry):</strong> مش هندسة المدرسة العادية، دي هندسة مستوية متقدمة (Euclidean Geometry) فيها دوائر ومثلثات ونقاط متطابقة ومبرهنات ثقيلة زي مينلاوس وسيفا.</li><li><strong>نظرية الأعداد (Number Theory):</strong> دراسة خصائص الأعداد الصحيحة، المعادلات الديوفانتية، وباقي القسمة (Modular Arithmetic).</li><li><strong>الجبر (Algebra):</strong> المتباينات المتقدمة، المتعددات الحدود (Polynomials)، والمعادلات الوظيفية (Functional Equations).</li></ul>"
+    },
+    {
+      "id": "sec-4",
+      "title": "4. التقديم من مصر، المواعيد، والتكاليف",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<p>الطريق بيبدأ محلياً من تصفيات وزارة التربية والتعليم والجمعية المصرية للرياضيات، واللي بتختار منتخب مصر للمشاركة الدولية. عشان توصل للمستوى ده، لازم تعتمد على مصادر عالمية ومجتمعات قوية:</p><p>من أهم المنصات موقع <strong>AoPS (Art of Problem Solving)</strong> كمجتمع وكتب، وكتاب <strong>Arthur Engel</strong> الشهير (Problem-Solving Strategies)، بالإضافة لكتب <strong>Evan Chen</strong> خصوصاً في الهندسة (EGMO)، ودراسة أرشيف المسابقات القديمة والـ <strong>IMO Shortlist</strong>.</p>"
+    },
+    {
+      "id": "sec-5",
+      "title": "5. أخطاء قاتلة ونصايح من تجارب حقيقية",
+      "badge": "أساسي",
+      "badgeKind": "required",
+      "html": "<p>بالنسبة للمصاريف ورسوم التسجيل في التصفيات المحلية أو الدولية، دي بتختلف حسب الجهات المنظمة والبرعايات، وعلشان تكون في السليم، دايماً راجع البوابة الرسمية لوزارة التربية والتعليم أو الجمعية المصرية للرياضيات وقت فتح باب التقديم عشان تعرف أي تفاصيل مالية جديدة.</p>"
+    },
+    {
+      "id": "sec-6",
+      "title": "6. أشهر أسئلة الطلاب (س و ج)",
+      "badge": "اختياري",
+      "badgeKind": "optional",
+      "html": "<p>جمعنا 4 أسئلة عملية وإجاباتها من تجارب الطلاب المصريين.</p>",
+      "jumpTab": "faqs",
+      "jumpLabel": "فتح تبويب س و ج (4 أسئلة) ←"
+    },
+    {
+      "id": "sec-7",
+      "title": "7. خريطة المصادر والأدوات (5 مستويات)",
+      "badge": "اختياري",
+      "badgeKind": "optional",
+      "html": "<p>كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
+      "jumpTab": "resources",
+      "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
+    }
+  ],
+  "nodes": {
+    "start_overview": {
+      "id": "start_overview",
+      "title": "1. الخلاصة ونظام المسابقة",
+      "kind": "required",
+      "path": "shared",
+      "group": "البداية",
+      "prose": [
+        "أولمبياد الرياضيات مش مجرد امتحان، ده عالم تاني خالص من التفكير الرياضي الخالص والابتكار.",
+        "مصر ليها تاريخ وتواجد في الـ IMO، والوصول للمنتخب بيحتاج إرادة وعمل شاق من أول يوم."
+      ],
+      "links": [
+        {
+          "title": "IMO Official Portal",
+          "url": "https://www.imo-official.org",
+          "desc": "الأرشيف الرسمي لمسائل وحلول أولمبياد الرياضيات الدولي من 1959.",
+          "badge": "رسمي"
+        },
+        {
+          "title": "AoPS Official Community & Wiki",
+          "url": "https://artofproblemsolving.com",
+          "desc": "أكبر مجتمع وموسوعة مسائل أولمبياد رياضيات في العالم.",
+          "badge": "منصة"
+        }
+      ]
+    },
+    "fz_1": {
+      "id": "fz_1",
+      "title": "التأسيس المنهجي في الفروع الأساسية",
+      "kind": "required",
+      "path": "from_zero",
+      "group": "مسار من الصفر",
+      "prose": [
+        "ابدأ بفهم أساسيات البرهان الرياضي وكتابة الخطوات بمنطق سليم بعيداً عن الحفظ.",
+        "اقرأ في فرع واحد بتركيز لحد ما تتقنه، وبعدين ادخل في الفرع اللي بعده."
+      ],
+      "links": []
+    },
+    "fz_2": {
+      "id": "fz_2",
+      "title": "حل امتحانات سابقة بالتايمر",
+      "kind": "required",
+      "path": "from_zero",
+      "group": "مسار من الصفر",
+      "prose": [
+        "حل مسائل الامتحانات القديمة للـ EMO والـ IMO وشوف حلول النماذج الرسمية (Solutions) عشان تتعلم أساليب التفكير."
+      ],
+      "links": []
+    },
+    "ft_1": {
+      "id": "ft_1",
+      "title": "التطوير السريع وحل Shortlist / AIME",
+      "kind": "required",
+      "path": "fast_track",
+      "group": "مسار التطوير السريع",
+      "prose": [
+        "انضم لمجتمعات زي AoPS وشارك في نقاش المسائل مع طلاب زيك من كل دول العالم لتطوير سرعة بديهتك."
+      ],
+      "links": []
+    }
+  },
+  "resources": {
+    "tier1": [
+      {
+        "title": "IMO Official Portal",
+        "url": "https://www.imo-official.org",
+        "desc": "الأرشيف الرسمي لمسائل وحلول أولمبياد الرياضيات الدولي من 1959.",
+        "badge": "رسمي"
+      },
+      {
+        "title": "AoPS Official Community & Wiki",
+        "url": "https://artofproblemsolving.com",
+        "desc": "أكبر مجتمع وموسوعة مسائل أولمبياد رياضيات في العالم.",
+        "badge": "منصة"
+      },
+      {
+        "title": "IMO Official Portal",
+        "url": "https://www.imo-official.org",
+        "desc": "استخدم الموقع ده عشان تتابع امتحانات أولمبياد الرياضيات الدولي الرسمية والمسائل السابقة من سنة 1959.",
+        "badge": "رسمي"
+      },
+      {
+        "title": "AoPS Community and Wiki",
+        "url": "https://artofproblemsolving.com",
+        "desc": "استخدم المنصة دي عشان تحل مسائل وتتدرب على بنك الأسئلة وتناقش افكار المسابقات العالمية مع الطلاب.",
+        "badge": "رسمي"
+      }
+    ],
+    "tier2": [
+      {
+        "title": "Mathematics Books Drive",
+        "url": "https://drive.google.com/drive/folders/1P0s2sKXgWZQfMICi4lg0KitkR-WyVl5F",
+        "badge": "Google Drive",
+        "desc": "استخدم الفولدر ده عشان تحمل مجموعة ضخمة ومنوعة من كتب ومراجع أولمبياد الرياضيات الهامة."
+      },
+      {
+        "title": "IMO Archive Drive",
+        "url": "https://drive.google.com/drive/folders/1CSucFRAHr2hqic6uQ6VJgtjxFbXKDE24",
+        "badge": "Google Drive",
+        "desc": "استخدم الفولدر ده عشان تلاقي أرشيف كبير وشامل لملفات وامتحانات أولمبياد الرياضيات الدولي."
+      },
+      {
+        "title": "MS Olympiad Drive",
+        "url": "https://drive.google.com/drive/folders/1Q3ln81RvmK4zgynoO4FMr3HC0DGkCjtC",
+        "badge": "Google Drive",
+        "desc": "استخدم الفولدر ده عشان توصل لملفات تدريبية وإضافية متخصصة في مسابقات ومسائل الأولمبياد."
+      },
+      {
+        "title": "Math Olympics Drive",
+        "url": "https://drive.google.com/drive/folders/15WY10ksgOclYfpLXWYm1Z9F4KqX0WLF4",
+        "badge": "Google Drive",
+        "desc": "استخدم الفولدر ده عشان تلاقي كتب ومستندات متنوعة تساعدك في التحضير لمسابقات الأولمبياد."
+      },
+      {
+        "title": "MATH Olympiad Drive",
+        "url": "https://drive.google.com/drive/folders/1MSfxoysIn0LEK0TGhWtFtTaf15vuzxhC",
+        "badge": "Google Drive",
+        "desc": "استخدم الفولدر ده لتحميل ملفات ومناهج إضافية تدعم دراستك لمسابقات الرياضيات المختلفة."
+      }
+    ],
+    "tier3": [
+      {
+        "title": "Purple Comet Portal",
+        "url": "https://purplecomet.org",
+        "desc": "استخدم الموقع ده عشان تتعرف على قواعد التسجيل وتشارك في مسابقة كوميت الرياضية الدولية.",
+        "badge": "منصة"
+      },
+      {
+        "title": "Edumeter Egypt Platform",
+        "url": "https://home.edumeteregypt.com/ar/order-summary/kangaroo",
+        "desc": "استخدم المنصة دي عشان تسجل وتتابع تفاصيل المسابقات الدولية المعتمدة زي الكانجارو في مصر.",
+        "badge": "منصة"
+      },
+      {
+        "title": "Coursera Combinatorics",
+        "url": "https://coursera.org/learn/combinatorics",
+        "desc": "استخدم الكورس ده عشان تفهم أساسيات التوافيق والرياضيات المتقطعة المطلوبة لمسائل الأولمبياد.",
+        "badge": "منصة"
+      },
+      {
+        "title": "OCT Physics Club Competition",
+        "url": "https://octphysicsclub.org/competition",
+        "desc": "استخدم الموقع ده عشان تطلع على مسابقات ومادة علمية إضافية تدعم تفكيرك الرياضي والفيزيائي.",
+        "badge": "منصة"
+      },
+      {
+        "title": "IMechE Design Challenge",
+        "url": "https://imechedesignchallenge.org",
+        "desc": "استخدم الرابط ده لو مهتم بمسابقات التصميم الهندسي وتطبيق الماث في مشاريع عملية.",
+        "badge": "منصة"
+      },
+      {
+        "title": "Brilliant RMO Prep",
+        "url": "https://brilliant.org/wiki/rmo-math-contest-preparation",
+        "desc": "استخدم الصفحة دي عشان تراجع المفاهيم الأساسية وتتدرب بأسئلة تفاعلية لمسابقات الرياضيات.",
+        "badge": "منصة"
+      }
+    ],
+    "tier4": [
+      {
+        "title": "Purple Comet Books",
+        "url": "https://awesomemath.org/shop/books/purple-comet-math-meet-2003-2012",
+        "desc": "استخدم الكتب دي عشان تحل أرشيف مسابقات كوميت للرياضيات للفترة من سنة 2003 إلى 2012.",
+        "badge": "شرح"
+      }
+    ],
+    "tier5": [
+      {
+        "title": "Math Olympics Supplementary Drive",
+        "url": "https://drive.google.com/drive/folders/1yVzatSoK8eQwg_zT7qr6pi3hfvESbrN-",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي عشان تزود حصيلتك التدريبية."
+      },
+      {
+        "title": "AIEEE IIT JEE Study Material",
+        "url": "https://drive.google.com/drive/folders/1txEVnQOmo-ZYUVDe700fq21qtJ14F9lT",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لمساعدة الطلاب في المسائل الصعبة."
+      },
+      {
+        "title": "Training Competitions Drive",
+        "url": "https://drive.google.com/drive/folders/1Jwn1FgBFdtZDwimjScmoHR4Ld6RvoWp_",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لاختبار مستواك بمسابقات تدريبية."
+      },
+      {
+        "title": "Indian Olympiad Drive",
+        "url": "https://drive.google.com/drive/folders/1CKOziJ-Gzxd5CHZE1xxhk6-u0IAzz22a",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي تضم امتحانات أولمبياد الهند."
+      },
+      {
+        "title": "Mathematics Supplementary Drive",
+        "url": "https://drive.google.com/drive/folders/19e1YD2f0Iw-xgdMhyMnUoZXsSPD3napX",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لتعزيز فهمك للمناهج الرياضية."
+      },
+      {
+        "title": "IMO Mayar Elhamaky Drive",
+        "url": "https://drive.google.com/drive/folders/122KyBPi8_RtzLNeddatb09L3LlR0WB9m",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي تشرح مسائل الأولمبياد بخبرات محلية."
+      },
+      {
+        "title": "Olympiad Textbooks Drive",
+        "url": "https://drive.google.com/drive/folders/1_gquts5i-0eDFy5AmxBOvZqv88T-pfSC",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي تضم كتب ومراجع أولمبياد هامة."
+      },
+      {
+        "title": "Olympiad Books Drive",
+        "url": "https://drive.google.com/drive/folders/1URm7ZyvPdODk1sXfOJQiNA2w1iiOcPdg",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لتوفير مصادر قراءة متنوعة."
+      },
+      {
+        "title": "AoMP Lessons Drive",
+        "url": "https://drive.google.com/drive/folders/1Bszo6-qvHufJJXdsp-EHqouTSGPo-GIb",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي تحتوي على دروس وشروحات منظمة."
+      },
+      {
+        "title": "Useful Material Drive",
+        "url": "https://drive.google.com/drive/folders/1rvobXMg85uyZpJAfzZTRWvGVzNEzzVd2",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي تضم أدوات ومذكرات مساعدة."
+      },
+      {
+        "title": "Level 3 AoMP Drive",
+        "url": "https://drive.google.com/drive/folders/1D15P931K5MTNDVhM-7ycdzrs4EwCpzKw",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي للمستوى الثالث المتقدم."
+      },
+      {
+        "title": "Level 4 Problem Solving Drive",
+        "url": "https://drive.google.com/drive/folders/1LnyU4snpfVUExOG_hbR2iZSmxDH96_Fz",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي لمستوى الاحتراف وحل المسائل."
+      },
+      {
+        "title": "Level 4 AoMP Drive",
+        "url": "https://drive.google.com/drive/folders/1_Rty7cbxVqi19_k40UMkCejhULA_txFL",
+        "badge": "Google Drive",
+        "desc": "ده فولدر تكميلي فيه ملفات إضافية غير موجودة في الأساسي تخص المستوى الرابع من التدريب."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "إزاي أبدأ أمثل مصر في الـ IMO؟",
+      "aHtml": "<p>البداية بتكون من خلال مسابقات المدرسة اللي بتطلع لتصفيات الإدارة والمديرية، أو عن طريق التقديم المباشر في تصفيات الجمعية المصرية للرياضيات ووزارة التربية والتعليم للمتطوعين والموهوبين.</p>"
+    },
+    {
+      "q": "هل مناهج المدرسة الثانوية لوحدها تكفي للأولمبياد؟",
+      "aHtml": "<p>للأسف لأ تماماً. مناهج المدرسة بتديك الأساسيات البسيطة، لكن الأولمبياد بيحتاج دراسة عميقة ومستقلة لفروع البرهان الأربعة: الجبر المتقدم، الهندسة، نظرية الأعداد، والتركيبات.</p>"
+    },
+    {
+      "q": "إيه هي أفضل الكتب للتدريب؟",
+      "aHtml": "<p>من أشهر الكتب كتاب Arthur Engel لاستراتيجيات حل المسائل، وسلسلة AoPS، ومذكرات التدريب الخاصة بـ Evan Chen ومسائل الـ IMO Shortlist السابقة.</p>"
+    },
+    {
+      "q": "هل فيه رسوم ثابتة للاشتراك في الأولمبياد؟",
+      "aHtml": "<p>الرسوم متغيرة ومش ثابتة، ويُفضل دائماً مراجعة القنوات البوابة الرسمية للوزارة أو الجهة المنظمة وقت فتح باب التقديم للتأكد من أي مصروفات.</p>"
+    }
+  ]
+}

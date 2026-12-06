@@ -1,12 +1,23 @@
 ---
-import V3Layout from '../layouts/V3Layout.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
 ---
-<V3Layout title="404 — الصفحة غير موجودة | TF Guides" lang="ar" currentPath="/404">
-  <main class="container">
-    <section class="guide-header" style="text-align:center;padding:36px 16px;">
-      <h1 class="guide-title">404 — الصفحة غير موجودة</h1>
-      <p style="color:var(--text-muted);margin:0 0 16px;">الرابط غير متاح أو تم نقله في النسخة الجديدة v3.</p>
-      <a href="/" class="inline-link-btn">الرجوع للرئيسية ←</a>
+
+<EditorialLayout
+  title="404 — TF Guides"
+  description="الخطأ المستعصى — صفحة TF Guides"
+  lang="ar"
+  currentPath="/404"
+>
+  <main class="wrap guide-page">
+    <section class="guide-head">
+      <div class="guide-kicker">خطأ 404</div>
+      <h1 class="guide-title">الخطأ المستعصى</h1>
+      <p class="guide-deck">الصفحة اللي بتدور عليها مش ضمن أدلة الطالب.</p>
+      <div class="guide-tools">
+        <a class="link-arrow" href="/">
+          روجع للرئيسية <span aria-hidden="true">←</span>
+        </a>
+      </div>
     </section>
   </main>
-</V3Layout>
+</EditorialLayout>

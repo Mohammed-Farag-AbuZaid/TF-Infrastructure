@@ -59,7 +59,7 @@
       "title": "7. خريطة المصادر والأدوات (5 مستويات)",
       "badge": "اختياري",
       "badgeKind": "optional",
-      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، مع إخفاء روابط Drive و Dropbox التي قد تكون محمية بحقوق النشر لحين مراجعتها.</p>",
+      "html": "<p>المصادر الرسمية والمنصات المجانية المفتوحة، كل المصادر الرسمية وروابط Google Drive و Dropbox المجمعة متاحة ومفحوصة مباشرة في تبويب المصادر.</p>",
       "jumpTab": "resources",
       "jumpLabel": "فتح تبويب المصادر (5 مستويات) ←"
     }
@@ -249,7 +249,38 @@
         "badge": "رسمي"
       }
     ],
-    "tier2Notice": "تم إخفاء 10 رابط/فولدر Google Drive أو Dropbox مؤقتاً لاحتوائها على مواد قد تكون محمية بحقوق النشر لحين مراجعتها والموافقة عليها يدوياً.",
+    "tier2": [
+      {
+        "title": "صور توضيحية لتعليمات ايسف اسيوط",
+        "url": "https://drive.google.com/drive/folders/1-wCoojAHNCLOyO_0O4SIpPoPXm5zBrjP",
+        "badge": "Google Drive",
+        "desc": "فولدر فيه صور توضيحية مفيدة جداً تفهمك تفاصيل وشروط مسابقة ايسف خطوة بخطوة."
+      },
+      {
+        "title": "شروحات ايسف اسيوط",
+        "url": "https://drive.google.com/drive/folders/1Mbz9ozw2e2G3FUPyvKQp8DB8_4eMPYgt",
+        "badge": "Google Drive",
+        "desc": "استخدم الشروحات دي عشان تعرف إزاي تجهز مشروعك وتعرضه بالطريقة الصح قدام لجان التحكيم."
+      },
+      {
+        "title": "فيديوهات ايسف اسيوط",
+        "url": "https://drive.google.com/drive/folders/1HjuFGIAWK_0fz0XXZBBuHVMtTkyN59Ib",
+        "badge": "Google Drive",
+        "desc": "اتفرج على الفيديوهات دي عشان تتعلم بpratice إزاي تشتغل على مشروع بحثي ينافس بقوة."
+      },
+      {
+        "title": "ملفات متنوعة لبرنامج HISF",
+        "url": "https://drive.google.com/drive/folders/1XMSCT-AnC6s3MqYUlUUk66XHuIb-hxIm",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية ومفيدة جداً لطلبة المنح والأبحاث مش موجودة في الأساسي."
+      },
+      {
+        "title": "نموذج مقترح بحثي لبرنامج HISF",
+        "url": "https://drive.google.com/drive/folders/1W7P01hBZi5j7vldB3RARgFxdP3qIHJWq",
+        "badge": "Google Drive",
+        "desc": "استخدم النماذج دي عشان تتعلم إزاي تكتب مقترح بحثي احترافي ومنظم صح من الأول."
+      }
+    ],
     "tier3": [
       {
         "title": "كورس أساسيات البحث العلمي",
@@ -314,7 +345,38 @@
         "badge": "شرح"
       }
     ],
-    "tier5Notice": "تم إخفاء الفولدرات التكميلية مؤقتاً مع المستوى 2 لحين مراجعة حقوق النشر."
+    "tier5": [
+      {
+        "title": "فولدر تصريحات باللغة الإنجليزية",
+        "url": "https://drive.google.com/drive/folders/1-bSW8pAQGMtCOmipXUpVdxvpu2rHjRr7",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية ونماذج تصريحات إنجليزية مهمة لخطوات السفر أو المشاركة."
+      },
+      {
+        "title": "فولدر البرامج التكميلي",
+        "url": "https://drive.google.com/drive/folders/11hFCINynTzjlOKEJ2U6Tk1gBsql9efyq",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية ومستندات تخص البرامج والمنح مش موجودة في الأساسي."
+      },
+      {
+        "title": "برنامج الأحياء والتكنولوجيا الحيوية",
+        "url": "https://drive.google.com/drive/folders/1di9PPelM21bff0XnJ4QTKn1BVBaTtVxL",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية خاصة بأبحاث وبرامج الأحياء والتكنولوجيا مش موجودة في الأساسي."
+      },
+      {
+        "title": "برنامج الكيمياء وعلوم المواد",
+        "url": "https://drive.google.com/drive/folders/1hM4j7tOU0R_tQF3QNYu7qKaTSEeNbhWx",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية تخص أبحاث الكيمياء وعلوم المواد مش موجودة في الأساسي."
+      },
+      {
+        "title": "برنامج العلوم الفيزيائية والتكنولوجيا",
+        "url": "https://drive.google.com/drive/folders/1VIg3bupUEIJjcyciVPHEe4PaWW4BIp4x",
+        "badge": "Google Drive",
+        "desc": "فولدر تكميلي فيه ملفات إضافية تخص أبحاث الفيزياء والتكنولوجيا مش موجودة في الأساسي."
+      }
+    ]
   },
   "faqs": [
     {
