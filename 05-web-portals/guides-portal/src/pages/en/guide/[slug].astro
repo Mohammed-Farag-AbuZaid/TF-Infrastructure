@@ -95,7 +95,7 @@ const tierNum: Record<string, string> = {
       <span aria-current="page" title={guide.titleEn || guide.title}>{crumbLabel}</span>
     </nav>
 
-    <header class="guide-head">
+    <div class="guide-head">
       <div class="guide-kicker">TF Guide · Pillar {String(guide.pillarSlug || '').split('_')[0] || '00'}</div>
       <h1 class="guide-title">{guide.titleEn || guide.title}</h1>
       <p class="guide-deck">Egyptian student playbook · Arabic prose</p>
@@ -118,7 +118,7 @@ const tierNum: Record<string, string> = {
           Print / Save PDF
         </button>
       </div>
-    </header>
+    </div>
 
     <section class="tracker" aria-label="Path and progress">
       <div>

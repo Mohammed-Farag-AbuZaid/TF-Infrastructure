@@ -1,7 +1,19 @@
 ---
 import EditorialLayout from '../../layouts/EditorialLayout.astro';
-import Nameplate from '../../components/Nameplate.astro';
 import { STAGES, PILLARS } from '../../data/pillars';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'TF Guides — 158 Playbooks for Egyptian Students',
+  url: 'https://guides.tfunions.com/en/',
+  inLanguage: 'en',
+  publisher: {
+    '@type': 'Organization',
+    name: 'TF Unions',
+    url: 'https://www.tfunions.com',
+  },
+};
 ---
 
 <EditorialLayout
@@ -10,150 +22,240 @@ import { STAGES, PILLARS } from '../../data/pillars';
   lang="en"
   currentPath="/en/"
 >
-  <div class="wrap">
-    <Nameplate lang="en" />
-  </div>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-  <main class="wrap">
-    <section class="front" aria-labelledby="lead-title">
-      <div class="front-kicker">The issue · Egyptian student guides</div>
+  <main>
+  <!-- Band 1: Hero & Overview -->
+  <section class="py-12 sm:py-16" aria-labelledby="lead-title">
+    <div class="fellows-wrap">
+      <div class="fellows-hero-grid">
+        <div>
+          <span
+            data-tf-copy="guides.kicker"
+            class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand"
+          >
+            Egyptian Student Playbooks · 158 Guides
+          </span>
 
-      <div class="front-grid">
-        <div class="lead">
-          <h1 class="lead-title" id="lead-title">
-            Everything you need to know before you pick your <em>road</em>.
+          <h1 class="fellows-serif fellows-h1 mt-2.5" id="lead-title">
+            <span data-tf-copy="guides.headline_prefix">Everything you need to know before you pick your </span>
+            <em data-tf-copy="guides.headline_em">road.</em>
           </h1>
 
-          <p class="lead-deck">
-            Not link dumps. 158 playbooks in the voice of Egyptian students: tests, scholarships,
-            applications, and the mistakes that repeat every year — step by step, with real prices
-            and real deadlines.
+          <p
+            data-tf-copy="guides.subtitle"
+            class="text-[16px] leading-[1.72] text-tf-muted mt-4 max-w-[58ch] mb-0"
+          >
+            Not link dumps. 158 playbooks in the voice of Egyptian students: tests, scholarships, applications, and the mistakes that repeat every year — step by step, with real prices and real deadlines.
           </p>
 
-          <div class="lead-meta">
-            <span>Student editorial</span>
-            <span>Checked against official sources</span>
-            <span>Updated December 2026</span>
-          </div>
-
-          <div class="lead-actions">
-            <a class="btn-primary" href="/en/guide/ielts">
-              Start with the IELTS playbook
-              <span aria-hidden="true">→</span>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 sm:mt-8">
+            <a class="fellows-cta" href="/en/guide/ielts">
+              <span data-tf-copy="guides.cta_primary">Start with the IELTS playbook →</span>
             </a>
-            <a class="btn-ghost" href="#index">Browse all eight pillars</a>
+            <a class="fellows-link" href="#index">
+              <span data-tf-copy="guides.cta_secondary">Browse all eight pillars ↓</span>
+            </a>
           </div>
         </div>
 
-        <aside class="ledger" aria-labelledby="ledger-title">
-          <h2 class="ledger-title" id="ledger-title">
-            In this issue
-            <span class="mono">12 / 2026</span>
-          </h2>
+        <aside class="fellows-hero-aside" aria-labelledby="ledger-title">
+          <div class="rounded-[8px] bg-tf-surface border border-tf-border-strong p-5 sm:p-6">
+            <div class="flex items-baseline justify-between gap-3 pb-3 border-b border-tf-border mb-1">
+              <h2 data-tf-copy="guides.aside_title" class="fellows-serif text-[18px] font-extrabold text-tf-ink m-0" id="ledger-title">
+                In this issue
+              </h2>
+              <span class="font-mono text-[11.5px] text-tf-muted">12 / 2026</span>
+            </div>
 
-          <div class="ledger-list">
-            <div class="ledger-row">
-              <span class="ledger-k">Documented playbooks</span>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-v">158</span>
-            </div>
-            <div class="ledger-row">
-              <span class="ledger-k">Pillars</span>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-v">08</span>
-            </div>
-            <div class="ledger-row">
-              <span class="ledger-k">Study paths per guide</span>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-v">02</span>
-            </div>
-            <div class="ledger-row">
-              <span class="ledger-k">Student stages</span>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-v">06</span>
-            </div>
+            <dl class="divide-y divide-tf-border m-0">
+              <div class="py-3 flex items-baseline justify-between gap-4">
+                <dt data-tf-copy="guides.stat_0_label" class="text-[13.5px] font-medium text-tf-muted shrink-0">Documented playbooks</dt>
+                <dd data-tf-copy="guides.stat_0_val" class="font-mono text-[15px] font-bold text-tf-ink text-end m-0">158</dd>
+              </div>
+              <div class="py-3 flex items-baseline justify-between gap-4">
+                <dt data-tf-copy="guides.stat_1_label" class="text-[13.5px] font-medium text-tf-muted shrink-0">Pillars</dt>
+                <dd data-tf-copy="guides.stat_1_val" class="font-mono text-[15px] font-bold text-tf-ink text-end m-0">08</dd>
+              </div>
+              <div class="py-3 flex items-baseline justify-between gap-4">
+                <dt data-tf-copy="guides.stat_2_label" class="text-[13.5px] font-medium text-tf-muted shrink-0">Study paths per guide</dt>
+                <dd data-tf-copy="guides.stat_2_val" class="font-mono text-[15px] font-bold text-tf-ink text-end m-0">02</dd>
+              </div>
+              <div class="py-3 last:pb-0 flex items-baseline justify-between gap-4">
+                <dt data-tf-copy="guides.stat_3_label" class="text-[13.5px] font-medium text-tf-muted shrink-0">Student stages</dt>
+                <dd data-tf-copy="guides.stat_3_val" class="font-mono text-[15px] font-bold text-tf-ink text-end m-0">06</dd>
+              </div>
+            </dl>
+
+            <p data-tf-copy="guides.margin_note" class="text-[13px] leading-[1.65] text-tf-muted border-s-2 border-tf-brand ps-3 mt-4 mb-0">
+              Every number carries an update date, and every warning comes from a student who already paid for the lesson — not from a brochure.
+            </p>
           </div>
-
-          <p class="margin-note">
-            <strong>Margin note:</strong> every number carries an update date, and every warning
-            comes from a student who already paid for the lesson — not from a brochure.
-          </p>
         </aside>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="filter" aria-labelledby="filter-title">
-      <div class="filter-head">
-        <h2 class="filter-title" id="filter-title">Filter by your stage</h2>
-        <span class="filter-count">
-          <b id="visible-count">8</b> / 8 pillars visible
+  <!-- Band 2: Stage Filter & 8 Pillars Index -->
+  <section id="index" class="guides-band-tinted py-14 sm:py-16 scroll-mt-20" aria-labelledby="index-title">
+    <div class="fellows-wrap">
+      <div class="text-center max-w-[64ch] mx-auto mb-9">
+        <span data-tf-copy="guides.pillars_eyebrow" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+          Eight Core Pillars · 01 — 08
         </span>
+        <h2 data-tf-copy="guides.pillars_heading" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0" id="index-title">
+          Pillar Index
+        </h2>
+        <div class="guides-accent-rule" aria-hidden="true"></div>
+        <p data-tf-copy="guides.pillars_sub" class="text-[15px] leading-[1.7] text-tf-muted mt-4 mb-0">
+          Filter pillars by your current academic stage, or open any pillar to browse all playbooks inside.
+        </p>
       </div>
 
-      <div class="stage-strip" id="stage-strip" role="group" aria-label="Filter pillars by student stage">
-        {STAGES.map((stage, i) => (
-          <button
-            type="button"
-            class="stage-btn"
-            data-stage={stage.en}
-            aria-pressed={i === 0 ? 'true' : 'false'}
-          >
-            <span class="stage-num mono" aria-hidden="true">{String(i).padStart(2, '0')}</span>
-            {stage.en}
-          </button>
-        ))}
-      </div>
-    </section>
+      <!-- Stage Filter Bar -->
+      <div class="rounded-[8px] bg-tf-surface border border-tf-border-strong overflow-hidden mb-6">
+        <div class="px-4 py-2.5 border-b border-tf-border flex items-center justify-between gap-4">
+          <span data-tf-copy="guides.filter_label" class="font-mono text-[11px] uppercase tracking-wider text-tf-muted">
+            Filter by your stage
+          </span>
+          <span class="font-mono text-[11.5px] text-tf-muted">
+            <b id="visible-count" class="text-tf-ink">8</b> / 8 pillars visible
+          </span>
+        </div>
 
-    <section class="index" id="index" aria-labelledby="index-title">
-      <div class="index-head">
-        <h2 class="index-title" id="index-title">Pillar index</h2>
-        <span class="index-range mono">01 — 08</span>
-      </div>
-
-      <ol class="index-list" id="index-list">
-        {PILLARS.map((p, i) => (
-          <li>
-            <a
-              class="index-row"
-              href={`/en/pillar/${p.slug}`}
-              data-stages={p.stagesEn.join('|')}
-              data-title={p.titleEn}
+        <div class="stage-strip" id="stage-strip" role="group" aria-label="Filter pillars by student stage">
+          {STAGES.map((stage, i) => (
+            <button
+              type="button"
+              class="stage-btn"
+              data-stage={stage.en}
+              aria-pressed={i === 0 ? 'true' : 'false'}
             >
-              <span class="index-num mono">{String(i + 1).padStart(2, '0')}</span>
-              <span class="index-main">
-                <span class="index-title-txt">{p.titleEn}</span>
-                <span class="index-sub">{p.stagesEn.join(' · ')}</span>
-              </span>
-              <span class="index-count">{p.countTextEn}</span>
-              <span class="index-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))}
-      </ol>
+              <span class="stage-num mono" aria-hidden="true">{String(i).padStart(2, '0')}</span>
+              {stage.en}
+            </button>
+          ))}
+        </div>
+      </div>
 
-      <div class="index-empty hidden" id="index-empty" role="status">
-        No pillar matches that stage. Pick “All”, or try another stage.
-      </div>
-    </section>
+      <!-- Pillars List Surface -->
+      <div class="rounded-[8px] bg-tf-surface border border-tf-border-strong overflow-hidden px-4 sm:px-6">
+        <ol class="index-list" id="index-list">
+          {PILLARS.map((p, i) => (
+            <li>
+              <a
+                class="index-row"
+                href={`/en/pillar/${p.slug}`}
+                data-stages={p.stagesEn.join('|')}
+                data-title={p.titleEn}
+              >
+                <span class="index-num mono">{String(i + 1).padStart(2, '0')}</span>
+                <span class="index-main">
+                  <span class="index-title-txt">{p.titleEn}</span>
+                  <span class="index-sub">{p.stagesEn.join(' · ')}</span>
+                </span>
+                <span class="index-count">{p.countTextEn}</span>
+                <span class="index-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
 
-    <section class="notes" aria-label="Editorial notes">
-      <div class="note-col">
-        <h2 class="note-title">How we write</h2>
-        <p class="note-body">
-          In a student's voice, not a brochure's. Every step has a reason, every number has a
-          source, and every warning was written after someone actually tried it. When we are not
-          sure, we say it <strong>needs confirmation</strong> — we do not invent it.
-        </p>
+        <div class="index-empty hidden" id="index-empty" role="status">
+          No pillar matches that stage. Pick “All”, or try another stage.
+        </div>
       </div>
-      <div class="note-col">
-        <h2 class="note-title">Sources stay visible</h2>
-        <p class="note-body">
-          Every guide keeps its source layers together: the official portal, the primary Drive
-          folders, and the supplementary folders — all visible and one click away.
-        </p>
+    </div>
+  </section>
+
+  <!-- Band 3: Companion Tools & Archives -->
+  <section class="py-14 sm:py-16" aria-label="Companion Tools and Archives">
+    <div class="fellows-wrap">
+      <div class="text-center max-w-[60ch] mx-auto mb-10">
+        <span data-tf-copy="guides.tools_eyebrow" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+          Companion Utilities
+        </span>
+        <h2 data-tf-copy="guides.tools_heading" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+          Search &amp; Verification Tools
+        </h2>
+        <div class="guides-accent-rule" aria-hidden="true"></div>
       </div>
-    </section>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="/ask" class="fellows-card">
+          <div>
+            <h3 data-tf-copy="guides.tool_0_title" class="fellows-serif text-[20px] font-extrabold text-tf-ink m-0">
+              Zain AI Advisor
+            </h3>
+            <p data-tf-copy="guides.tool_0_desc" class="text-[14.5px] leading-[1.68] text-tf-muted mt-2.5 mb-0">
+              Ask in Arabic or English for grounded citations across our playbooks and verified rules.
+            </p>
+          </div>
+          <span data-tf-copy="guides.tool_0_cta" class="text-[13.5px] font-semibold text-tf-brand">Ask Zain AI →</span>
+        </a>
+
+        <a href="/blind-spots" class="fellows-card">
+          <div>
+            <h3 data-tf-copy="guides.tool_1_title" class="fellows-serif text-[20px] font-extrabold text-tf-ink m-0">
+              Blind Spots Radar
+            </h3>
+            <p data-tf-copy="guides.tool_1_desc" class="text-[14.5px] leading-[1.68] text-tf-muted mt-2.5 mb-0">
+              5-tap diagnostic revealing hidden paperwork traps, waivers, and early prep triggers.
+            </p>
+          </div>
+          <span data-tf-copy="guides.tool_1_cta" class="text-[13.5px] font-semibold text-tf-brand">Open Radar →</span>
+        </a>
+
+        <a href="/myths" class="fellows-card">
+          <div>
+            <h3 data-tf-copy="guides.tool_2_title" class="fellows-serif text-[20px] font-extrabold text-tf-ink m-0">
+              Myth vs. Reality Wiki
+            </h3>
+            <p data-tf-copy="guides.tool_2_desc" class="text-[14.5px] leading-[1.68] text-tf-muted mt-2.5 mb-0">
+              Fact-checked student misconceptions on scholarships, IELTS, and Egyptian admissions.
+            </p>
+          </div>
+          <span data-tf-copy="guides.tool_2_cta" class="text-[13.5px] font-semibold text-tf-brand">Browse Wiki →</span>
+        </a>
+
+        <a href="/vault" class="fellows-card">
+          <div>
+            <h3 data-tf-copy="guides.tool_3_title" class="fellows-serif text-[20px] font-extrabold text-tf-ink m-0">
+              Verified Resource Vault
+            </h3>
+            <p data-tf-copy="guides.tool_3_desc" class="text-[14.5px] leading-[1.68] text-tf-muted mt-2.5 mb-0">
+              HTTP live-checked portals, free MOOCs, and vetted Google Drive libraries with zero dead links.
+            </p>
+          </div>
+          <span data-tf-copy="guides.tool_3_cta" class="text-[13.5px] font-semibold text-tf-brand">Open Vault →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 4: Editorial Standards -->
+  <section class="guides-band-tinted py-12 sm:py-14" aria-label="Editorial notes">
+    <div class="fellows-wrap">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="rounded-[8px] bg-tf-surface border border-tf-border p-6">
+          <h2 data-tf-copy="guides.note_0_title" class="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-tf-brand mb-2.5">
+            How we write
+          </h2>
+          <p data-tf-copy="guides.note_0_body" class="text-[14.5px] leading-[1.8] text-tf-muted m-0">
+            In a student's voice, not a brochure's. Every step has a reason, every number has a source, and every warning was written after someone actually tried it. When we are not sure, we say it needs confirmation — we do not invent it.
+          </p>
+        </article>
+        <article class="rounded-[8px] bg-tf-surface border border-tf-border p-6">
+          <h2 data-tf-copy="guides.note_1_title" class="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-tf-brand mb-2.5">
+            Sources stay visible
+          </h2>
+          <p data-tf-copy="guides.note_1_body" class="text-[14.5px] leading-[1.8] text-tf-muted m-0">
+            Every guide keeps its source layers together: the official portal, the primary Drive folders, and the supplementary folders — all visible and one click away.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
   </main>
 
   <script is:inline>

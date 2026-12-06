@@ -3302,6 +3302,520 @@
     ]
   },
   {
+    "portal": "guides",
+    "portalLabel": "TF Guides",
+    "pageKey": "guides_footer_ar",
+    "label": "404 (AR)",
+    "url": "https://guides.tfunions.com/404.html",
+    "rtl": true,
+    "fields": [
+      {
+        "key": "tagline",
+        "label": "Tagline",
+        "kind": "p",
+        "def": "أدلة اتحاد طلاب مصر — 158 دليلاً عملياً بأيدي طلاب مصريين."
+      }
+    ]
+  },
+  {
+    "portal": "guides",
+    "portalLabel": "TF Guides",
+    "pageKey": "guides_footer",
+    "label": "Ask TF Bilingual Advisor — Hybrid RAG",
+    "url": "https://guides.tfunions.com/ask",
+    "rtl": false,
+    "fields": [
+      {
+        "key": "tagline",
+        "label": "Tagline",
+        "kind": "p",
+        "def": "TF Unions Field Guides — 158 playbooks written by Egyptian students."
+      }
+    ]
+  },
+  {
+    "portal": "guides",
+    "portalLabel": "TF Guides",
+    "pageKey": "guides",
+    "label": "TF Guides — 158 playbooks for Egyptian students",
+    "url": "https://guides.tfunions.com/en",
+    "rtl": false,
+    "fields": [
+      {
+        "key": "kicker",
+        "label": "Kicker",
+        "kind": "p",
+        "def": "Egyptian Student Playbooks · 158 Guides"
+      },
+      {
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "Everything you need to know before you pick your"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "road."
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "kind": "p",
+        "def": "Not link dumps. 158 playbooks in the voice of Egyptian students: tests, scholarships, applications, and the mistakes that repeat every year — step by step, with real prices and real deadlines."
+      },
+      {
+        "key": "cta_primary",
+        "label": "Cta Primary",
+        "kind": "p",
+        "def": "Start with the IELTS playbook →"
+      },
+      {
+        "key": "cta_secondary",
+        "label": "Cta Secondary",
+        "kind": "p",
+        "def": "Browse all eight pillars ↓"
+      },
+      {
+        "key": "aside_title",
+        "label": "Aside Title",
+        "kind": "h2",
+        "def": "In this issue"
+      },
+      {
+        "key": "stat_0_label",
+        "label": "Stat 0 Label",
+        "kind": "p",
+        "def": "Documented playbooks"
+      },
+      {
+        "key": "stat_0_val",
+        "label": "Stat 0 Val",
+        "kind": "p",
+        "def": "158"
+      },
+      {
+        "key": "stat_1_label",
+        "label": "Stat 1 Label",
+        "kind": "p",
+        "def": "Pillars"
+      },
+      {
+        "key": "stat_1_val",
+        "label": "Stat 1 Val",
+        "kind": "p",
+        "def": "08"
+      },
+      {
+        "key": "stat_2_label",
+        "label": "Stat 2 Label",
+        "kind": "p",
+        "def": "Study paths per guide"
+      },
+      {
+        "key": "stat_2_val",
+        "label": "Stat 2 Val",
+        "kind": "p",
+        "def": "02"
+      },
+      {
+        "key": "stat_3_label",
+        "label": "Stat 3 Label",
+        "kind": "p",
+        "def": "Student stages"
+      },
+      {
+        "key": "stat_3_val",
+        "label": "Stat 3 Val",
+        "kind": "p",
+        "def": "06"
+      },
+      {
+        "key": "margin_note",
+        "label": "Margin Note",
+        "kind": "p",
+        "def": "Every number carries an update date, and every warning comes from a student who already paid for the lesson — not from a brochure."
+      },
+      {
+        "key": "pillars_eyebrow",
+        "label": "Pillars Eyebrow",
+        "kind": "p",
+        "def": "Eight Core Pillars · 01 — 08"
+      },
+      {
+        "key": "pillars_heading",
+        "label": "Pillars Heading",
+        "kind": "h2",
+        "def": "Pillar Index"
+      },
+      {
+        "key": "pillars_sub",
+        "label": "Pillars Sub",
+        "kind": "p",
+        "def": "Filter pillars by your current academic stage, or open any pillar to browse all playbooks inside."
+      },
+      {
+        "key": "filter_label",
+        "label": "Filter Label",
+        "kind": "p",
+        "def": "Filter by your stage"
+      },
+      {
+        "key": "tools_eyebrow",
+        "label": "Tools Eyebrow",
+        "kind": "p",
+        "def": "Companion Utilities"
+      },
+      {
+        "key": "tools_heading",
+        "label": "Tools Heading",
+        "kind": "h2",
+        "def": "Search & Verification Tools"
+      },
+      {
+        "key": "tool_0_title",
+        "label": "Tool 0 Title",
+        "kind": "h2",
+        "def": "Zain AI Advisor"
+      },
+      {
+        "key": "tool_0_desc",
+        "label": "Tool 0 Desc",
+        "kind": "p",
+        "def": "Ask in Arabic or English for grounded citations across our playbooks and verified rules."
+      },
+      {
+        "key": "tool_0_cta",
+        "label": "Tool 0 Cta",
+        "kind": "p",
+        "def": "Ask Zain AI →"
+      },
+      {
+        "key": "tool_1_title",
+        "label": "Tool 1 Title",
+        "kind": "h2",
+        "def": "Blind Spots Radar"
+      },
+      {
+        "key": "tool_1_desc",
+        "label": "Tool 1 Desc",
+        "kind": "p",
+        "def": "5-tap diagnostic revealing hidden paperwork traps, waivers, and early prep triggers."
+      },
+      {
+        "key": "tool_1_cta",
+        "label": "Tool 1 Cta",
+        "kind": "p",
+        "def": "Open Radar →"
+      },
+      {
+        "key": "tool_2_title",
+        "label": "Tool 2 Title",
+        "kind": "h2",
+        "def": "Myth vs. Reality Wiki"
+      },
+      {
+        "key": "tool_2_desc",
+        "label": "Tool 2 Desc",
+        "kind": "p",
+        "def": "Fact-checked student misconceptions on scholarships, IELTS, and Egyptian admissions."
+      },
+      {
+        "key": "tool_2_cta",
+        "label": "Tool 2 Cta",
+        "kind": "p",
+        "def": "Browse Wiki →"
+      },
+      {
+        "key": "tool_3_title",
+        "label": "Tool 3 Title",
+        "kind": "h2",
+        "def": "Verified Resource Vault"
+      },
+      {
+        "key": "tool_3_desc",
+        "label": "Tool 3 Desc",
+        "kind": "p",
+        "def": "HTTP live-checked portals, free MOOCs, and vetted Google Drive libraries with zero dead links."
+      },
+      {
+        "key": "tool_3_cta",
+        "label": "Tool 3 Cta",
+        "kind": "p",
+        "def": "Open Vault →"
+      },
+      {
+        "key": "note_0_title",
+        "label": "Note 0 Title",
+        "kind": "h2",
+        "def": "How we write"
+      },
+      {
+        "key": "note_0_body",
+        "label": "Note 0 Body",
+        "kind": "p",
+        "def": "In a student's voice, not a brochure's. Every step has a reason, every number has a source, and every warning was written after someone actually tried it. When we are not sure, we say it needs confirmation — we do not invent it."
+      },
+      {
+        "key": "note_1_title",
+        "label": "Note 1 Title",
+        "kind": "h2",
+        "def": "Sources stay visible"
+      },
+      {
+        "key": "note_1_body",
+        "label": "Note 1 Body",
+        "kind": "p",
+        "def": "Every guide keeps its source layers together: the official portal, the primary Drive folders, and the supplementary folders — all visible and one click away."
+      },
+      {
+        "key": "empty_state",
+        "label": "Empty State Message",
+        "kind": "p",
+        "def": "No study guides published yet. Add guides from TF Dashboard."
+      }
+    ]
+  },
+  {
+    "portal": "guides",
+    "portalLabel": "TF Guides",
+    "pageKey": "guides_ar",
+    "label": "أدلة TF — 158 دليلاً للطالب المصري (AR)",
+    "url": "https://guides.tfunions.com/",
+    "rtl": true,
+    "fields": [
+      {
+        "key": "kicker",
+        "label": "Kicker",
+        "kind": "p",
+        "def": "أدلة الطالب المصري · ١٥٨ دليلاً موثقاً"
+      },
+      {
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "كل حاجة لازم تعرفها قبل ما تختار"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "طريقك."
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "kind": "p",
+        "def": "مش قوائم روابط. 158 دليلاً مكتوباً بأصوات طلاب مصريين: الاختبارات، المنح، التقديم، والغلطات اللي بتتكرر كل سنة — خطوة خطوة، بالأسعار والمواعيد الحقيقية."
+      },
+      {
+        "key": "cta_primary",
+        "label": "Cta Primary",
+        "kind": "p",
+        "def": "ابدأ بدليل الأيلتس ←"
+      },
+      {
+        "key": "cta_secondary",
+        "label": "Cta Secondary",
+        "kind": "p",
+        "def": "اتفرج على المجالات الثمانية ↓"
+      },
+      {
+        "key": "aside_title",
+        "label": "Aside Title",
+        "kind": "h2",
+        "def": "في هذا الإصدار"
+      },
+      {
+        "key": "stat_0_label",
+        "label": "Stat 0 Label",
+        "kind": "p",
+        "def": "دليل موثّق"
+      },
+      {
+        "key": "stat_0_val",
+        "label": "Stat 0 Val",
+        "kind": "p",
+        "def": "158"
+      },
+      {
+        "key": "stat_1_label",
+        "label": "Stat 1 Label",
+        "kind": "p",
+        "def": "مجالاً دراسياً"
+      },
+      {
+        "key": "stat_1_val",
+        "label": "Stat 1 Val",
+        "kind": "p",
+        "def": "08"
+      },
+      {
+        "key": "stat_2_label",
+        "label": "Stat 2 Label",
+        "kind": "p",
+        "def": "مساراً لكل دليل"
+      },
+      {
+        "key": "stat_2_val",
+        "label": "Stat 2 Val",
+        "kind": "p",
+        "def": "02"
+      },
+      {
+        "key": "stat_3_label",
+        "label": "Stat 3 Label",
+        "kind": "p",
+        "def": "مراحل دراسية"
+      },
+      {
+        "key": "stat_3_val",
+        "label": "Stat 3 Val",
+        "kind": "p",
+        "def": "06"
+      },
+      {
+        "key": "margin_note",
+        "label": "Margin Note",
+        "kind": "p",
+        "def": "كل رقم في الدليل ليه تاريخ تحديث، وكل تحذير جاي من تجربة طالب سبقك — مش من بروشور."
+      },
+      {
+        "key": "pillars_eyebrow",
+        "label": "Pillars Eyebrow",
+        "kind": "p",
+        "def": "الأقسام الثمانية · 01 – 08"
+      },
+      {
+        "key": "pillars_heading",
+        "label": "Pillars Heading",
+        "kind": "h2",
+        "def": "فهرس المجالات"
+      },
+      {
+        "key": "pillars_sub",
+        "label": "Pillars Sub",
+        "kind": "p",
+        "def": "فلتر المجالات حسب مرحلتك الدراسية أو افتح أي قسم للوصول لجميع الأدلة المكتوبة فيه."
+      },
+      {
+        "key": "filter_label",
+        "label": "Filter Label",
+        "kind": "p",
+        "def": "اختر مرحلتك الدراسية"
+      },
+      {
+        "key": "tools_eyebrow",
+        "label": "Tools Eyebrow",
+        "kind": "p",
+        "def": "أدوات مساعدة مع الأدلة"
+      },
+      {
+        "key": "tools_heading",
+        "label": "Tools Heading",
+        "kind": "h2",
+        "def": "أدوات البحث والتحقق"
+      },
+      {
+        "key": "tool_0_title",
+        "label": "Tool 0 Title",
+        "kind": "h2",
+        "def": "المستشار زين AI"
+      },
+      {
+        "key": "tool_0_desc",
+        "label": "Tool 0 Desc",
+        "kind": "p",
+        "def": "اسأل بالعامية المصرية أو الإنجليزية مع استشهادات مباشرة من الأدلة والمصادر الرسمية."
+      },
+      {
+        "key": "tool_0_cta",
+        "label": "Tool 0 Cta",
+        "kind": "p",
+        "def": "اسأل زين ←"
+      },
+      {
+        "key": "tool_1_title",
+        "label": "Tool 1 Title",
+        "kind": "h2",
+        "def": "رادار النقاط العمياء"
+      },
+      {
+        "key": "tool_1_desc",
+        "label": "Tool 1 Desc",
+        "kind": "p",
+        "def": "حدد مسارك ومرحلتك في ٥ خطوات لاكتشاف الإجراءات المخفية ومواعيد التحضير المبكرة."
+      },
+      {
+        "key": "tool_1_cta",
+        "label": "Tool 1 Cta",
+        "kind": "p",
+        "def": "افتح الرادار ←"
+      },
+      {
+        "key": "tool_2_title",
+        "label": "Tool 2 Title",
+        "kind": "h2",
+        "def": "موسوعة الشائعات والحقائق"
+      },
+      {
+        "key": "tool_2_desc",
+        "label": "Tool 2 Desc",
+        "kind": "p",
+        "def": "تفنيد الشائعات المتكررة حول المنح وIELTS والقبول الجامعي بناءً على التجربة الحقيقية."
+      },
+      {
+        "key": "tool_2_cta",
+        "label": "Tool 2 Cta",
+        "kind": "p",
+        "def": "تصفّح الموسوعة ←"
+      },
+      {
+        "key": "tool_3_title",
+        "label": "Tool 3 Title",
+        "kind": "h2",
+        "def": "الخزنة الموثقة للروابط"
+      },
+      {
+        "key": "tool_3_desc",
+        "label": "Tool 3 Desc",
+        "kind": "p",
+        "def": "روابط ومنصات وفولدرات Drive مفحوصة دورياً لضمان عملها بنسبة ١٠٠٪ بدون روابط معطّلة."
+      },
+      {
+        "key": "tool_3_cta",
+        "label": "Tool 3 Cta",
+        "kind": "p",
+        "def": "ادخل الخزنة ←"
+      },
+      {
+        "key": "note_0_title",
+        "label": "Note 0 Title",
+        "kind": "h2",
+        "def": "كيف بنكتب الدليل"
+      },
+      {
+        "key": "note_0_body",
+        "label": "Note 0 Body",
+        "kind": "p",
+        "def": "بصوت طالب، مش بصوت بروشور. كل خطوة ليها سبب، وكل رقم ليه مصدر، وكل تحذير مكتوب بعد ما حد جرّبه فعلاً. لو المعلومة مش متأكدين منها، بنقول إنها محتاجة تأكيد — مش بنخترعها."
+      },
+      {
+        "key": "note_1_title",
+        "label": "Note 1 Title",
+        "kind": "h2",
+        "def": "المصادر ظاهرة"
+      },
+      {
+        "key": "note_1_body",
+        "label": "Note 1 Body",
+        "kind": "p",
+        "def": "كل دليل بيجمع طبقات مصادره: الموقع الرسمي، فولدرات الدرايف الأساسية، والفولدرات التكميلية — وكلها ظاهرة ومتاحة مباشرة."
+      }
+    ]
+  },
+  {
     "portal": "connect",
     "portalLabel": "TF Connect",
     "pageKey": "connect",

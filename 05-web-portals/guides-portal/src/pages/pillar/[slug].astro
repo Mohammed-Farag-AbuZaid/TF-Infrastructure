@@ -34,7 +34,7 @@ const pillarNumber = String(PILLARS.findIndex((p) => p.slug === pillar.slug) + 1
       <span aria-current="page" title={pillar.title}>{pillar.title}</span>
     </nav>
 
-    <header class="guide-head">
+    <div class="guide-head">
       <div class="guide-kicker">المجال {pillarNumber}</div>
       <h1 class="guide-title">{pillar.title}</h1>
       <p class="guide-deck">{pillar.countText} · {pillar.stages.join(' · ')}</p>
@@ -44,7 +44,7 @@ const pillarNumber = String(PILLARS.findIndex((p) => p.slug === pillar.slug) + 1
         <span class="dot" aria-hidden="true"></span>
         <span class="mono">01 — {String(guides.length).padStart(2, '0')}</span>
       </div>
-    </header>
+    </div>
 
     <section class="index" id="pillar-guides" aria-labelledby="pillar-guides-title">
       <div class="index-head">
