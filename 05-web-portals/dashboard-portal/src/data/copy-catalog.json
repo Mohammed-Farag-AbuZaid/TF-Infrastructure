@@ -1316,6 +1316,218 @@
   {
     "portal": "foundation",
     "portalLabel": "TF Unions",
+    "pageKey": "ledger",
+    "label": "Open Ledger (EN)",
+    "url": "https://www.tfunions.com/ledger",
+    "rtl": false,
+    "fields": [
+      {
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "Open Financial"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "Ledger."
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "kind": "p",
+        "def": "100% volunteer-run with $0/mo commercial SaaS overhead. Every contribution receipt and infrastructure expense publishes publicly in Egyptian Pounds."
+      },
+      {
+        "key": "hcb_cta",
+        "label": "Hcb Cta",
+        "kind": "p",
+        "def": "View on HCB ↗"
+      },
+      {
+        "key": "metric_reserve_label",
+        "label": "Metric Reserve Label",
+        "kind": "p",
+        "def": "Current balance"
+      },
+      {
+        "key": "metric_inflows_label",
+        "label": "Metric Inflows Label",
+        "kind": "p",
+        "def": "Total raised"
+      },
+      {
+        "key": "metric_outflows_label",
+        "label": "Metric Outflows Label",
+        "kind": "p",
+        "def": "Total spent"
+      },
+      {
+        "key": "metric_saas_label",
+        "label": "Metric Saas Label",
+        "kind": "p",
+        "def": "Commercial SaaS spend"
+      },
+      {
+        "key": "metric_saas_val",
+        "label": "Metric Saas Val",
+        "kind": "p",
+        "def": "$0 / mo"
+      },
+      {
+        "key": "chart_heading",
+        "label": "Chart Heading",
+        "kind": "h2",
+        "def": "Treasury Ratio"
+      },
+      {
+        "key": "chart_caption",
+        "label": "Chart Caption",
+        "kind": "p",
+        "def": "Direct comparison of verified inflows, infrastructure expenses, and net reserve."
+      },
+      {
+        "key": "chart_badge",
+        "label": "Chart Badge",
+        "kind": "p",
+        "def": "Live Public Ledger"
+      },
+      {
+        "key": "tab_all",
+        "label": "Tab All",
+        "kind": "btn",
+        "def": "All transactions"
+      },
+      {
+        "key": "tab_inflow",
+        "label": "Tab Inflow",
+        "kind": "btn",
+        "def": "Raised (+)"
+      },
+      {
+        "key": "tab_outflow",
+        "label": "Tab Outflow",
+        "kind": "btn",
+        "def": "Spent (-)"
+      },
+      {
+        "key": "search_placeholder",
+        "label": "Search Placeholder",
+        "kind": "input",
+        "def": "Search memo, contributor, vendor, channel..."
+      },
+      {
+        "key": "empty_state",
+        "label": "Empty State Message",
+        "kind": "p",
+        "def": "No verified financial entries recorded yet."
+      }
+    ]
+  },
+  {
+    "portal": "foundation",
+    "portalLabel": "TF Unions",
+    "pageKey": "ledger_ar",
+    "label": "Open Ledger (AR)",
+    "url": "https://www.tfunions.com/ledger",
+    "rtl": true,
+    "fields": [
+      {
+        "key": "headline_prefix",
+        "label": "Headline Prefix",
+        "kind": "p",
+        "def": "السجل المالي"
+      },
+      {
+        "key": "headline_em",
+        "label": "Headline Em",
+        "kind": "p",
+        "def": "المفتوح."
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "kind": "p",
+        "def": "تشغيل تطوّعي ١٠٠٪ بتكلفة اشتراكات تجارية $0 شهرياً. كل إيصال تبرّع وكل مصروف بنية تحتية يُنشر علناً بالجنيه المصري."
+      },
+      {
+        "key": "hcb_cta",
+        "label": "Hcb Cta",
+        "kind": "p",
+        "def": "عرض على HCB ↗"
+      },
+      {
+        "key": "metric_reserve_label",
+        "label": "Metric Reserve Label",
+        "kind": "p",
+        "def": "الرصيد الحالي"
+      },
+      {
+        "key": "metric_inflows_label",
+        "label": "Metric Inflows Label",
+        "kind": "p",
+        "def": "إجمالي الوارد"
+      },
+      {
+        "key": "metric_outflows_label",
+        "label": "Metric Outflows Label",
+        "kind": "p",
+        "def": "إجمالي المنصرف"
+      },
+      {
+        "key": "metric_saas_label",
+        "label": "Metric Saas Label",
+        "kind": "p",
+        "def": "الإنفاق التجاري"
+      },
+      {
+        "key": "chart_heading",
+        "label": "Chart Heading",
+        "kind": "h2",
+        "def": "نسب الخزانة"
+      },
+      {
+        "key": "chart_caption",
+        "label": "Chart Caption",
+        "kind": "p",
+        "def": "مقارنة مباشرة للواردات الموثقة ومصروفات البنية التحتية والرصيد الصافي."
+      },
+      {
+        "key": "chart_badge",
+        "label": "Chart Badge",
+        "kind": "p",
+        "def": "سجل علني مباشر"
+      },
+      {
+        "key": "tab_all",
+        "label": "Tab All",
+        "kind": "btn",
+        "def": "جميع المعاملات"
+      },
+      {
+        "key": "tab_inflow",
+        "label": "Tab Inflow",
+        "kind": "btn",
+        "def": "الوارد (+)"
+      },
+      {
+        "key": "tab_outflow",
+        "label": "Tab Outflow",
+        "kind": "btn",
+        "def": "المنصرف (-)"
+      },
+      {
+        "key": "search_placeholder",
+        "label": "Search Placeholder",
+        "kind": "input",
+        "def": "ابحث في الوصف أو المتبرع أو القناة..."
+      }
+    ]
+  },
+  {
+    "portal": "foundation",
+    "portalLabel": "TF Unions",
     "pageKey": "team",
     "label": "Team (EN)",
     "url": "https://www.tfunions.com/team",
@@ -1546,218 +1758,6 @@
         "label": "Search Placeholder",
         "kind": "input",
         "def": "ابحث بالاسم، المدرسة، القسم..."
-      }
-    ]
-  },
-  {
-    "portal": "foundation",
-    "portalLabel": "TF Unions",
-    "pageKey": "ledger",
-    "label": "Open Ledger (EN)",
-    "url": "https://www.tfunions.com/transparency",
-    "rtl": false,
-    "fields": [
-      {
-        "key": "headline_prefix",
-        "label": "Headline Prefix",
-        "kind": "p",
-        "def": "Open Financial"
-      },
-      {
-        "key": "headline_em",
-        "label": "Headline Em",
-        "kind": "p",
-        "def": "Ledger."
-      },
-      {
-        "key": "subtitle",
-        "label": "Subtitle",
-        "kind": "p",
-        "def": "100% volunteer-run with $0/mo commercial SaaS overhead. Every contribution receipt and infrastructure expense publishes publicly in Egyptian Pounds."
-      },
-      {
-        "key": "hcb_cta",
-        "label": "Hcb Cta",
-        "kind": "p",
-        "def": "View on HCB ↗"
-      },
-      {
-        "key": "metric_reserve_label",
-        "label": "Metric Reserve Label",
-        "kind": "p",
-        "def": "Current balance"
-      },
-      {
-        "key": "metric_inflows_label",
-        "label": "Metric Inflows Label",
-        "kind": "p",
-        "def": "Total raised"
-      },
-      {
-        "key": "metric_outflows_label",
-        "label": "Metric Outflows Label",
-        "kind": "p",
-        "def": "Total spent"
-      },
-      {
-        "key": "metric_saas_label",
-        "label": "Metric Saas Label",
-        "kind": "p",
-        "def": "Commercial SaaS spend"
-      },
-      {
-        "key": "metric_saas_val",
-        "label": "Metric Saas Val",
-        "kind": "p",
-        "def": "$0 / mo"
-      },
-      {
-        "key": "chart_heading",
-        "label": "Chart Heading",
-        "kind": "h2",
-        "def": "Treasury Ratio"
-      },
-      {
-        "key": "chart_caption",
-        "label": "Chart Caption",
-        "kind": "p",
-        "def": "Direct comparison of verified inflows, infrastructure expenses, and net reserve."
-      },
-      {
-        "key": "chart_badge",
-        "label": "Chart Badge",
-        "kind": "p",
-        "def": "Live Public Ledger"
-      },
-      {
-        "key": "tab_all",
-        "label": "Tab All",
-        "kind": "btn",
-        "def": "All transactions"
-      },
-      {
-        "key": "tab_inflow",
-        "label": "Tab Inflow",
-        "kind": "btn",
-        "def": "Raised (+)"
-      },
-      {
-        "key": "tab_outflow",
-        "label": "Tab Outflow",
-        "kind": "btn",
-        "def": "Spent (-)"
-      },
-      {
-        "key": "search_placeholder",
-        "label": "Search Placeholder",
-        "kind": "input",
-        "def": "Search memo, contributor, vendor, channel..."
-      },
-      {
-        "key": "empty_state",
-        "label": "Empty State Message",
-        "kind": "p",
-        "def": "No verified financial entries recorded yet."
-      }
-    ]
-  },
-  {
-    "portal": "foundation",
-    "portalLabel": "TF Unions",
-    "pageKey": "ledger_ar",
-    "label": "Open Ledger (AR)",
-    "url": "https://www.tfunions.com/transparency",
-    "rtl": true,
-    "fields": [
-      {
-        "key": "headline_prefix",
-        "label": "Headline Prefix",
-        "kind": "p",
-        "def": "السجل المالي"
-      },
-      {
-        "key": "headline_em",
-        "label": "Headline Em",
-        "kind": "p",
-        "def": "المفتوح."
-      },
-      {
-        "key": "subtitle",
-        "label": "Subtitle",
-        "kind": "p",
-        "def": "تشغيل تطوّعي ١٠٠٪ بتكلفة اشتراكات تجارية $0 شهرياً. كل إيصال تبرّع وكل مصروف بنية تحتية يُنشر علناً بالجنيه المصري."
-      },
-      {
-        "key": "hcb_cta",
-        "label": "Hcb Cta",
-        "kind": "p",
-        "def": "عرض على HCB ↗"
-      },
-      {
-        "key": "metric_reserve_label",
-        "label": "Metric Reserve Label",
-        "kind": "p",
-        "def": "الرصيد الحالي"
-      },
-      {
-        "key": "metric_inflows_label",
-        "label": "Metric Inflows Label",
-        "kind": "p",
-        "def": "إجمالي الوارد"
-      },
-      {
-        "key": "metric_outflows_label",
-        "label": "Metric Outflows Label",
-        "kind": "p",
-        "def": "إجمالي المنصرف"
-      },
-      {
-        "key": "metric_saas_label",
-        "label": "Metric Saas Label",
-        "kind": "p",
-        "def": "الإنفاق التجاري"
-      },
-      {
-        "key": "chart_heading",
-        "label": "Chart Heading",
-        "kind": "h2",
-        "def": "نسب الخزانة"
-      },
-      {
-        "key": "chart_caption",
-        "label": "Chart Caption",
-        "kind": "p",
-        "def": "مقارنة مباشرة للواردات الموثقة ومصروفات البنية التحتية والرصيد الصافي."
-      },
-      {
-        "key": "chart_badge",
-        "label": "Chart Badge",
-        "kind": "p",
-        "def": "سجل علني مباشر"
-      },
-      {
-        "key": "tab_all",
-        "label": "Tab All",
-        "kind": "btn",
-        "def": "جميع المعاملات"
-      },
-      {
-        "key": "tab_inflow",
-        "label": "Tab Inflow",
-        "kind": "btn",
-        "def": "الوارد (+)"
-      },
-      {
-        "key": "tab_outflow",
-        "label": "Tab Outflow",
-        "kind": "btn",
-        "def": "المنصرف (-)"
-      },
-      {
-        "key": "search_placeholder",
-        "label": "Search Placeholder",
-        "kind": "input",
-        "def": "ابحث في الوصف أو المتبرع أو القناة..."
       }
     ]
   },

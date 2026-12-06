@@ -1843,7 +1843,7 @@ const faviconSvg = encodeURIComponent(
               }
               await updateDoc(doc(db, 'donations', d.id), { status: 'verified', reviewedAt: new Date().toISOString() });
               await writeAudit('submissions', 'approve_donation', d.id, `Verified +${d.amountEgp} EGP -> Open Ledger`);
-              showToast(`Verified +${d.amountEgp} EGP & posted live to /transparency`);
+              showToast(`Verified +${d.amountEgp} EGP & posted live to /ledger`);
               loadSubmissions();
             });
             row.querySelector('.don-reject')?.addEventListener('click', async () => {
@@ -2038,7 +2038,7 @@ const faviconSvg = encodeURIComponent(
         const list = document.getElementById('ld-list');
         list.replaceChildren();
         if (!rows.length) {
-          list.innerHTML = '<div class="p-6 text-center text-[13px] text-[#767D8C]">No ledger entries recorded. Public /transparency currently displays 0 EGP.</div>';
+          list.innerHTML = '<div class="p-6 text-center text-[13px] text-[#767D8C]">No ledger entries recorded. Public /ledger currently displays 0 EGP.</div>';
           return;
         }
         rows.forEach((e) => {

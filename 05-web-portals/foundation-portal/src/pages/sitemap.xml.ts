@@ -6,7 +6,7 @@ const PATHS = [
   '/ar/',
   '/about',
   '/team',
-  '/transparency',
+  '/ledger',
   '/volunteer',
 ];
 
