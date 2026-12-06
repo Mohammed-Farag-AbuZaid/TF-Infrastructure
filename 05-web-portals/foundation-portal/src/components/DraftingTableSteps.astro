@@ -1,0 +1,235 @@
+---
+export interface Props {
+  lang?: 'en' | 'ar';
+  matId?: string;
+}
+
+const { lang = 'en', matId = 'drafting-mat-section' } = Astro.props;
+const isAr = lang === 'ar';
+
+const stickers = [
+  { id: 'isef', label: 'ISEF LAB', color: '#C2412D' },
+  { id: 'eoi', label: 'EOI · IOI C++', color: '#134E4A' },
+  { id: 'govs', label: '27 GOVS', color: '#C2412D' },
+  { id: 'sat', label: 'SAT 1500+', color: '#134E4A' },
+  { id: 'zain', label: 'ZAIN AI', color: '#B45309' },
+];
+
+const steps = isAr
+  ? [
+      {
+        num: '01',
+        tilt: 'tilted-card--left',
+        tag: 'نقطة البداية',
+        title: 'اختر مسارك وسنتك',
+        desc: 'ثانوية عامة، STEM، IGCSE، دبلومة أمريكية، أزهر، أو جامعة — بدون شروط مسبقة.',
+      },
+      {
+        num: '02',
+        tilt: 'tilted-card--right',
+        tag: '158 دليلاً',
+        title: 'افتح دليل الميدان الكامل',
+        desc: 'خطة من الصفر أو مسار سريع، أخطاء قاتلة من تجارب المصريين، وروابط Drive وDropbox مباشرة.',
+      },
+      {
+        num: '03',
+        tilt: 'tilted-card--left',
+        tag: '27 محافظة + زين',
+        title: 'اسأل وتدرب مع دفعتك',
+        desc: 'شارك في فصول محافظتك وعلى TF chat مع طلاب مجربين، ومراجعة الأقران من أوائل المسابقات.',
+      },
+      {
+        num: '04',
+        tilt: 'tilted-card--right',
+        tag: 'ملف جاهز',
+        title: 'قدّم بثقة وشهادة موثقة',
+        desc: 'التحق بأهم المنح والأولمبياد أو راجع شهاداتك ومصادرك على verify.tfunions.com.',
+      },
+    ]
+  : [
+      {
+        num: '01',
+        tilt: 'tilted-card--left',
+        tag: 'START HERE',
+        title: 'Pick Your School Track',
+        desc: 'Thanaweya Amma, STEM, IGCSE, American Diploma, Al-Azhar, or University — zero gatekeeping.',
+      },
+      {
+        num: '02',
+        tilt: 'tilted-card--right',
+        tag: '158 GUIDES',
+        title: 'Open a Field Manual',
+        desc: 'Switch between From-Zero and Fast-Track roadmaps with verified official portals and Drive archives.',
+      },
+      {
+        num: '03',
+        tilt: 'tilted-card--left',
+        tag: '27 GOVS + ZAIN',
+        title: 'Build With Egyptian Peers',
+        desc: 'Join study circles in your governorate or test edits through our 2-student Peer-Review loop.',
+      },
+      {
+        num: '04',
+        tilt: 'tilted-card--right',
+        tag: 'SHIP & VERIFY',
+        title: 'Apply Early, Zero Spam',
+        desc: 'Hit verified deadlines from the 283-activity atlas and verify contributor credentials anytime.',
+      },
+    ];
+---
+<section class="ed-wrap pb-12" aria-label={isAr ? 'كيف يعمل اتحاد طلاب مصر' : 'How TF Unions works'}>
+  <div id={matId} class="drafting-mat" data-is-ar={String(isAr)}>
+    <!-- Numbered Cutting-Mat Ruler Axis -->
+    <div class="drafting-ruler-x" dir="ltr" aria-hidden="true">
+      <span>00</span><span>05</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span><span>35</span><span>40 CM</span>
+    </div>
+
+    <div class="p-6 sm:p-9">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="mono text-[10.5px] uppercase tracking-[0.14em] text-[#5EEAD4]">
+            {isAr ? 'لوحة الرسم الهندسي · كيف تعمل المنظومة؟' : 'CUTTING MAT WORKFLOW · HOW SEASON 2 RUNS'}
+          </span>
+          <h2 class="font-display text-[24px] sm:text-[30px] font-bold text-[#FCFBF8] mt-1 mb-0">
+            {isAr
+              ? 'من الصفر إلى أول منحة أو أولمبياد في 4 خطوات عملية.'
+              : 'From curious student to global applicant in 4 hands-on steps.'}
+          </h2>
+        </div>
+
+        <!-- Interactive Die-Cut Sticker Tray -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0" role="group" aria-label={isAr ? 'ملصقات تفاعلية' : 'Interactive track stickers'}>
+          {stickers.map((st) => (
+            <button
+              type="button"
+              class="diecut-sticker-btn"
+              data-sticker-pick={st.label}
+              data-sticker-color={st.color}
+              aria-pressed="false"
+            >
+              <span class="w-2.5 h-2.5 rounded-[1px] shrink-0" style={`background:${st.color};`} aria-hidden="true"></span>
+              <span>{st.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4 Physical Pinned Paper Index Cards + Hand-Drawn Arrow Connectors -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch relative">
+        {steps.map((s, idx) => (
+          <div class="relative flex flex-col">
+            <article class={`tilted-card tilted-card--paper ${s.tilt} flex-1 flex flex-col justify-between gap-3`}>
+              <div>
+                <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#DED8CC] pe-4">
+                  <span class="mono text-[12px] font-bold text-[#C2412D]">{s.num}</span>
+                  <span class="mono text-[10px] uppercase tracking-[0.06em] text-[#134E4A] font-semibold">{s.tag}</span>
+                </div>
+                <h3 class="font-display text-[17px] font-bold text-[#161513] mt-3 mb-1.5">{s.title}</h3>
+                <p class="text-[13.5px] text-[#57534E] m-0 leading-relaxed">{s.desc}</p>
+              </div>
+            </article>
+
+            {idx < steps.length - 1 && (
+              <svg
+                class="hidden lg:block absolute -end-4 top-1/2 -translate-y-1/2 z-10 pointer-events-none"
+                width="26"
+                height="24"
+                viewBox="0 0 26 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d={isAr ? 'M23 12C17 7 11 7 4 12M4 12L9 8M4 12L9 16' : 'M3 12C9 7 15 7 22 12M22 12L17 8M22 12L17 16'}
+                  stroke="#FCFBF8"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <!-- Stamped Die-Cut Sticker Shelf -->
+      <div class="sticker-shelf">
+        <div class="flex flex-wrap items-center gap-2 min-h-[28px]" data-sticker-tray>
+          <span class="mono text-[11px] text-[#E3EEEA]/80" data-sticker-hint>
+            {isAr ? 'اضغط على أي ملصق فوق لختم مساراتك على لوحة العمل.' : 'Tap any sticker above to stamp your Season 2 tracks on the mat.'}
+          </span>
+        </div>
+        <button type="button" class="flap-ctrl hidden" data-sticker-reset>
+          {isAr ? 'مسح الملصقات' : 'Reset mat'}
+        </button>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-[13px] text-[#E3EEEA]">
+        <span>
+          {isAr
+            ? 'أدلة التوب 50 تُراجع كل أسبوع عبر طلاب مصريين حققوا مراكز ودرجات حقيقية.'
+            : 'Our Top 50 Flagship guides go through a 2-student expert peer review across Months 1–5.'}
+        </span>
+        <a href="https://guides.tfunions.com/" class="ed-btn-primary !min-h-[36px] !px-4 !text-[13px]">
+          {isAr ? 'ابدأ من أقرب دليل الآن ←' : 'Start your first guide →'}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ matId }}>
+  (function () {
+    var root = document.getElementById(matId);
+    if (!root) return;
+    var isAr = root.getAttribute('data-is-ar') === 'true';
+    var tray = root.querySelector('[data-sticker-tray]');
+    var resetBtn = root.querySelector('[data-sticker-reset]');
+    var picked = [];
+
+    function renderTray() {
+      if (!tray) return;
+      tray.innerHTML = '';
+      if (picked.length === 0) {
+        var hint = document.createElement('span');
+        hint.className = 'mono text-[11px] text-[#E3EEEA]/80';
+        hint.textContent = isAr
+          ? 'اضغط على أي ملصق فوق لختم مساراتك على لوحة العمل.'
+          : 'Tap any sticker above to stamp your Season 2 tracks on the mat.';
+        tray.appendChild(hint);
+        if (resetBtn) resetBtn.classList.add('hidden');
+        return;
+      }
+      picked.forEach(function (st) {
+        var chip = document.createElement('span');
+        chip.className = 'mat-sticker-placed stamp-thud';
+        chip.innerHTML = '<span style="width:7px;height:7px;display:inline-block;background:' + st.color + ';"></span>' + st.label;
+        tray.appendChild(chip);
+      });
+      if (resetBtn) resetBtn.classList.remove('hidden');
+    }
+
+    root.querySelectorAll('[data-sticker-pick]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var label = btn.getAttribute('data-sticker-pick') || '';
+        var color = btn.getAttribute('data-sticker-color') || '#C2412D';
+        var exists = picked.findIndex(function (x) { return x.label === label; });
+        if (exists === -1) {
+          picked.push({ label: label, color: color });
+          btn.setAttribute('aria-pressed', 'true');
+        } else {
+          picked.splice(exists, 1);
+          btn.setAttribute('aria-pressed', 'false');
+        }
+        renderTray();
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        picked = [];
+        root.querySelectorAll('[data-sticker-pick]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        renderTray();
+      });
+    }
+  })();
+</script>

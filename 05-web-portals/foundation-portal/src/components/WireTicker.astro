@@ -1,0 +1,36 @@
+---
+export interface Props {
+  lang?: 'en' | 'ar';
+}
+
+const { lang = 'en' } = Astro.props;
+const isAr = lang === 'ar';
+
+const items = isAr
+  ? [
+      '158 دليلاً عملياً مفحوصاً',
+      '283 نشاطاً وأولمبياد سنوياً',
+      '27 محافظة مصرية',
+      'مراجعة الأقران لأهم 50 دليلاً',
+      'تكلفة $0 اشتراكات تجارية',
+      'مجاني 100% وبدون إعلانات',
+    ]
+  : [
+      '158 FIELD-TESTED GUIDES',
+      '283 VERIFIED ACTIVITIES',
+      'ALL 27 GOVERNORATES',
+      'TOP-50 PEER REVIEW LOOP',
+      '$0 COMMERCIAL SAAS OVERHEAD',
+      '100% FREE & AD-FREE',
+    ];
+---
+<div class="wire-ticker mb-8" aria-label={isAr ? 'شريط أخبار الاتحاد' : 'TF Unions status wire'}>
+  <div class="wire-track">
+    {[...items, ...items].map((label) => (
+      <span class="wire-item">
+        <span class="wire-dot" aria-hidden="true"></span>
+        <span>{label}</span>
+      </span>
+    ))}
+  </div>
+</div>

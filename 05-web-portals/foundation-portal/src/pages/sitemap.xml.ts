@@ -5,21 +5,9 @@ const PATHS = [
   '/',
   '/ar/',
   '/about',
-  '/charter',
-  '/commitments',
-  '/desk',
-  '/divisions',
-  '/ideas',
-  '/ideas-submit',
-  '/photos-submit',
-  '/privacy',
-  '/roster',
-  '/support',
-  '/support-receipt',
   '/team',
   '/transparency',
   '/volunteer',
-  '/volunteer-apply',
 ];
 
 export const GET: APIRoute = () => {

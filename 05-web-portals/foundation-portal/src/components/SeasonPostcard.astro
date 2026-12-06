@@ -1,0 +1,112 @@
+---
+export interface Props {
+  lang?: 'en' | 'ar';
+  cardId?: string;
+}
+
+const { lang = 'en', cardId = 'season2-postcard' } = Astro.props;
+const isAr = lang === 'ar';
+---
+<div class="postcard-scene" id={cardId}>
+  <div class="postcard-card" data-postcard-inner role="region" aria-label={isAr ? 'بطاقة بريدية من الموسم الثاني' : 'Interactive Season 2 postcard'}>
+    <!-- Front Face -->
+    <div class="postcard-face postcard-face--front flex flex-col justify-between gap-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="mono text-[10px] uppercase tracking-[0.14em] text-tf-muted">
+            {isAr ? 'بريد جوي · القاهرة — كل المحافظات' : 'AIR MAIL · CAIRO → ALL 27 GOVS'}
+          </div>
+          <p class="font-display text-[17px] font-bold text-tf-ink mt-2 mb-0 leading-snug max-w-[34ch]">
+            {isAr
+              ? '«عملنا TF Unions عشان ولا طالب في مصر تضيع منه منحة أو مسابقة بسبب إن المعلومة مش واضحة.»'
+              : '“We built TF Unions so no student in Egypt misses a life-changing scholarship because the path wasn’t documented.”'}
+          </p>
+        </div>
+
+        <!-- Custom Die-Cut Postage Stamp -->
+        <div class="postage-stamp" dir="ltr" aria-hidden="true">
+          <span class="mono text-[8.5px] font-bold text-tf-brand tracking-[0.12em]">EGYPT</span>
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" stroke="#134E4A" stroke-width="1.5" fill="#E3EEEA" />
+            <path d="M18 7L27 25H9L18 7Z" stroke="#C2412D" stroke-width="1.8" fill="none" />
+            <circle cx="18" cy="19" r="3" fill="#134E4A" />
+          </svg>
+          <span class="mono text-[9px] font-bold text-tf-ink">27 GOVS</span>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-tf-border flex items-center justify-between gap-3">
+        <span class="mono text-[11px] text-tf-muted">
+          {isAr ? '— فريق الطلاب + زين AI' : '— Egyptian students + Zain AI'}
+        </span>
+        <button type="button" class="postcard-flip-cue" data-postcard-flip aria-expanded="false">
+          <span>{isAr ? 'اقلب الكارت ↻' : 'Click to flip ↻'}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Back Face -->
+    <div class="postcard-face postcard-face--back">
+      <div>
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-tf-border-strong">
+          <span class="mono text-[10.5px] uppercase tracking-[0.1em] text-tf-accent font-semibold">
+            {isAr ? 'ختم العبور · مجتمع الموسم الثاني' : 'STAMPED · JOIN SEASON 2'}
+          </span>
+          <span class="mono text-[10px] text-tf-muted">DEC 2026</span>
+        </div>
+
+        <p class="text-[13.5px] text-tf-ink mt-3 mb-3 leading-relaxed">
+          {isAr
+            ? 'ادخل جروب مجتمع TF Unions على واتساب لمتابعة المنح اليومية وسؤال زين والمرشدين في أي وقت:'
+            : 'Jump directly into the active TF Unions WhatsApp community for daily verified opportunities, guide reviews, and Q&A:'}
+        </p>
+
+        <div class="flex flex-wrap gap-2">
+          <a
+            href="https://chat.whatsapp.com/DSiidKAP0TP84vXA9Pand7"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ed-btn-primary !min-h-[34px] !px-3 !text-[12.5px]"
+          >
+            {isAr ? 'انضم لجروب واتساب ←' : 'Join WhatsApp Community →'}
+          </a>
+          <a href="https://guides.tfunions.com/" class="ed-btn-secondary !min-h-[34px] !px-3 !text-[12.5px]">
+            {isAr ? '158 دليل عملي' : '158 Guides'}
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-tf-border flex items-center justify-between">
+        <span class="mono text-[10.5px] text-tf-muted">
+          {isAr ? 'مجاني 100% · بدون إعلانات' : 'Free · Ad-Free · Student-Run'}
+        </span>
+        <button type="button" class="postcard-flip-cue" data-postcard-unflip>
+          <span>{isAr ? 'رجوع للأمام ↻' : 'Flip back ↻'}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ cardId }}>
+  (function () {
+    var wrap = document.getElementById(cardId);
+    if (!wrap) return;
+    var card = wrap.querySelector('[data-postcard-inner]');
+    var flipBtn = wrap.querySelector('[data-postcard-flip]');
+    var unflipBtn = wrap.querySelector('[data-postcard-unflip]');
+    if (!card) return;
+
+    function setFlipped(next) {
+      card.classList.toggle('is-flipped', next);
+      if (flipBtn) flipBtn.setAttribute('aria-expanded', String(next));
+    }
+
+    if (flipBtn) flipBtn.addEventListener('click', function (e) { e.stopPropagation(); setFlipped(true); });
+    if (unflipBtn) unflipBtn.addEventListener('click', function (e) { e.stopPropagation(); setFlipped(false); });
+    card.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('a, button')) return;
+      setFlipped(!card.classList.contains('is-flipped'));
+    });
+  })();
+</script>

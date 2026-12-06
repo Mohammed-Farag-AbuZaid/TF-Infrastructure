@@ -17,7 +17,6 @@ const ALLOWED_ORIGINS = [
   'https://tfunions.com',
   'https://www.tfunions.com',
   'https://auth.tfunions.com',
-  'https://docs.tfunions.com',
   'https://verify.tfunions.com',
   'https://news.tfunions.com',
   'https://connect.tfunions.com',

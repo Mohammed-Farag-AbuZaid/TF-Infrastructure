@@ -1,605 +1,264 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import EgyptMapSvg from '../../components/EgyptMapSvg.astro';
-import rawOpps from '../../../../news-portal/src/data/generated/opportunities.json';
-
-interface RawOpp {
-  id: string;
-  title?: string;
-  category?: string;
-  topic?: string;
-  deadline?: string | null;
-}
-
-const cleanOpps = (rawOpps as RawOpp[])
-  .filter((o) => o && o.title && !/\?\?/.test(o.title))
-  .sort((a, b) => {
-    const da = a.deadline ? Date.parse(a.deadline) : Number.MAX_SAFE_INTEGER;
-    const db = b.deadline ? Date.parse(b.deadline) : Number.MAX_SAFE_INTEGER;
-    return da - db;
-  });
-
-const nowMs = Date.now();
-const futureOpps = cleanOpps.filter((o) => !o.deadline || Date.parse(o.deadline) >= nowMs);
-const pool = futureOpps.length >= 3 ? futureOpps : cleanOpps;
-const heroOpp = pool[0] || {
-  id: 'non-trivial',
-  title: 'Non-Trivial Research Fellowship',
-  category: 'بحث علمي',
-  deadline: null,
-};
-const previewOpps = pool.slice(0, 3);
-const heroDeadlineMs = heroOpp.deadline && !Number.isNaN(Date.parse(heroOpp.deadline))
-  ? Date.parse(heroOpp.deadline)
-  : 0;
-
-function formatDeadlineAr(deadline?: string | null): { text: string; soon: boolean } {
-  if (!deadline) return { text: 'تقديم مفتوح', soon: false };
-  const ms = Date.parse(deadline);
-  if (Number.isNaN(ms)) return { text: 'متاح الآن', soon: false };
-  const days = Math.ceil((ms - nowMs) / 86400000);
-  if (days >= 0 && days <= 14) return { text: `باقي ${days} يوم`, soon: true };
-  return { text: deadline.slice(0, 10), soon: false };
-}
-
-const kpisAr = [
-  { target: 27, suffix: '', label: 'محافظة مصرية' },
-  { target: 1500, suffix: '+', label: 'فرصة ومنحة موثّقة' },
-  { target: 118432, suffix: '', label: 'وحدة معرفة موثّقة' },
-  { target: 100, suffix: '%', label: 'سجل مالي مفتوح' },
-];
-
-const roadmapStepsAr = [
-  { label: 'فكرة البحث العلمي وISEF', meta: 'فحص ١٥+ ورقة بحثية' },
-  { label: 'مراجعة الأدبيات واستمارات SRC', meta: 'صياغة الفرضيات الدقيقة' },
-  { label: 'التجارب المنضبطة وتحليل البيانات', meta: 'اختبارات إحصائية موثّقة' },
-  { label: 'كتابة الورقة ومناقشة التحكيم', meta: 'هيكل الملصق والعرض' },
-];
 ---
 <BaseLayout title="الرئيسية" lang="ar" altPath="/" fullBleed={true}>
-  <!-- HERO + STARTUP COUNT-UP METRICS + 2 STARTUP POP-UP WIDGETS -->
-  <section class="tf-band-white pt-10 pb-14 sm:pt-14 sm:pb-16">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center">
-      <div class="hero-anim inline-flex items-center gap-2.5 text-xs sm:text-sm text-secondary mb-5">
-        <span class="status-dot pulse" aria-hidden="true"></span>
-        <span>الموسم الثاني مباشر · ٢٧ محافظة · مجاني بدون إعلانات</span>
-      </div>
-
-      <h1
-        data-tf-copy="home_ar.headline"
-        class="hero-anim delay-1 font-display font-bold text-primary leading-[1.18] max-w-4xl mx-auto"
-        style="font-size: clamp(32px, 4.2vw, 48px);"
-      >
-        اتحاد طلاب مصر للبحث العلمي، الأولمبياد، والقبول الجامعي العالمي.
-      </h1>
-
-      <p data-tf-copy="home_ar.subtitle" class="hero-anim delay-2 mt-5 text-base sm:text-lg text-secondary max-w-2xl mx-auto leading-relaxed">
-        بإدارة طلابية ومجاني ١٠٠٪ — تصفّح المنح الموثّقة، خرائط المسارات التفاعلية، فصول المحافظات، وسجلّاً مالياً مفتوحاً لجميع المسارات الدراسية.
-      </p>
-
-      <div class="hero-anim delay-3 mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-        <a
-          data-tf-copy="home_ar.cta_primary"
-          href="https://news.tfunions.com/ar/"
-          class="btn-primary w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2"
-        >
-          <span>تصفّح المنح والفرص</span>
-          <span class="tf-arrow" aria-hidden="true">→</span>
-        </a>
-        <a
-          data-tf-copy="home_ar.cta_secondary"
-          href="https://guides.tfunions.com/"
-          class="btn-secondary w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2"
-        >
-          <span>استكشف الأدلة والمسارات</span>
-        </a>
-      </div>
-
-      <p data-tf-copy="home_ar.inclusivity_line" class="hero-anim delay-3 mt-6 text-xs sm:text-sm text-muted">
-        مفتوح لطلاب الثانوية العامة · مدارس STEM · IGCSE · الدبلومة الأمريكية · الأزهر · الإعدادية · الجامعات
-      </p>
-
-      <!-- Above-the-Fold Startup Count-Up Metrics Panel -->
-      <div id="metrics-panel-ar" class="widget-pop delay-4 mt-10 max-w-4xl mx-auto panel-grad px-6 py-6 grid grid-cols-2 sm:grid-cols-4 gap-y-5 gap-x-4 text-center">
-        {kpisAr.map((k) => (
-          <div>
-            <div
-              dir="ltr"
-              class="count-up font-mono text-2xl sm:text-3xl font-bold tracking-tight text-primary tabular-nums"
-              data-target={k.target}
-              data-suffix={k.suffix}
-            >
-              0{k.suffix}
-            </div>
-            <div class="mt-1 text-xs sm:text-sm text-muted">{k.label}</div>
-          </div>
-        ))}
-      </div>
-
-      <!-- 2 Startup Pop-Up Widgets -->
-      <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-start max-w-4xl mx-auto">
-        <div class="widget-pop delay-4 panel-grad p-5 flex items-center justify-between gap-4">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 text-[11px] text-muted font-mono">
-              <span class="status-dot pulse" aria-hidden="true"></span>
-              <span>أقرب موعد نهائي</span>
-            </div>
-            <a href={`https://news.tfunions.com/opportunity/${heroOpp.id}`} class="mt-1 block text-sm font-semibold text-primary hover:underline truncate">
-              {heroOpp.title}
-            </a>
-            <div dir="ltr" id="live-countdown-ar" class="mt-1 font-mono text-xs text-secondary tabular-nums text-end">--d --h --m --s</div>
-          </div>
-          <button
-            id="remind-btn-ar"
-            type="button"
-            data-opp-id={heroOpp.id}
-            class="tab-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium"
-            style="border: 1px solid var(--border-strong-hairline);"
-          >
-            حفظ الموعد
-          </button>
-        </div>
-
-        <div class="widget-pop delay-5 panel-grad p-5 flex items-center justify-between gap-4">
-          <div class="min-w-0">
-            <div class="text-[11px] text-muted font-mono">
-              جاهزية الموسم الثاني والتحقق
-            </div>
-            <div id="hero-readiness-text-ar" class="mt-1 text-sm font-semibold text-primary truncate">
-              مسار ISEF · 0 / 4 خطوات
-            </div>
-            <div class="mt-2 h-1.5 w-44 max-w-full rounded-full overflow-hidden surface-subtle">
-              <div id="hero-readiness-bar-ar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--status-dot);"></div>
-            </div>
-          </div>
-          <a
-            href="https://verify.tfunions.com/"
-            class="tab-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium"
-            style="border: 1px solid var(--border-strong-hairline);"
-          >
-            تحقق من الشهادة
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 CORE 1-LEVEL PLATFORM PANELS -->
-  <section class="tf-band-tinted py-8 sm:py-12" aria-label="منصات الاتحاد الرئيسية">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-        <!-- Panel 1: TF News -->
-        <article class="panel-grad p-7 sm:p-9 flex flex-col justify-between gap-6">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-4 text-xs font-mono text-muted">
-              <span>TF News · المنح والقبول</span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>مباشر</span>
-              </span>
-            </div>
-            <h2 data-tf-copy="home_ar.dest_0_title" class="font-display text-xl font-bold tracking-tight text-primary">
-              رادار المنح الدراسية والقبول الجامعي
-            </h2>
-            <p data-tf-copy="home_ar.dest_0_desc" class="mt-2 text-sm text-secondary leading-relaxed">
-              تصفّح المنح والمسابقات الموثّقة ومسارات الجامعات بمواعيد إغلاق دقيقة وبدون أي روابط منتهية.
-            </p>
-            <div class="mt-6 border-t border-b border-hairline divide-y divide-[var(--border-hairline)]">
-              {previewOpps.map((o) => {
-                const dl = formatDeadlineAr(o.deadline);
-                return (
-                  <a href={`https://news.tfunions.com/opportunity/${o.id}`} class="py-3.5 flex items-center justify-between gap-4 hover:text-brand transition min-w-0 group">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                      <span class="w-1.5 h-1.5 rounded-full shrink-0" style={`background-color: ${dl.soon ? '#B45309' : 'var(--status-dot)'};`} aria-hidden="true"></span>
-                      <span class="text-sm font-medium text-primary group-hover:text-brand truncate">{o.title}</span>
-                    </div>
-                    <span class={`font-mono text-xs shrink-0 ${dl.soon ? 'font-semibold' : 'text-muted'}`} style={dl.soon ? 'color: #B45309;' : ''}>{dl.text}</span>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between gap-4 pt-1">
-            <a href="https://news.tfunions.com/ar/" class="link-action text-sm">
-              <span>تصفّح كل الفرص</span>
-              <span class="dir-arrow" aria-hidden="true">→</span>
-            </a>
-            <span id="saved-count-label-ar" class="text-xs text-muted font-mono"></span>
-          </div>
-        </article>
-
-        <!-- Panel 2: TF Guides -->
-        <article class="panel-grad p-7 sm:p-9 flex flex-col justify-between gap-6">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-4 text-xs font-mono text-muted">
-              <span>TF Guides · الأدلة التفاعلية</span>
-              <span id="bento-roadmap-pct-ar">0 / 4 مكتمل</span>
-            </div>
-            <h2 data-tf-copy="home_ar.dest_1_title" class="font-display text-xl font-bold tracking-tight text-primary">
-              خرائط البحث العلمي والأولمبياد خطوة بخطوة
-            </h2>
-            <p data-tf-copy="home_ar.dest_1_desc" class="mt-2 text-sm text-secondary leading-relaxed">
-              مسارات إرشادية واضحة تفصل بين المراحل الأساسية والخطوات الموصى بها مع حفظ تقدّمك محلياً.
-            </p>
-            <div class="mt-5 h-1.5 w-full rounded-full overflow-hidden surface-subtle">
-              <div id="roadmap-card-bar-ar" class="h-full rounded-full transition-all duration-300 ease-out" style="width: 0%; background-color: var(--status-dot);"></div>
-            </div>
-            <div class="mt-5 border-t border-b border-hairline divide-y divide-[var(--border-hairline)]" id="bento-roadmap-nodes-ar">
-              {roadmapStepsAr.map((step, idx) => (
-                <button
-                  type="button"
-                  data-rm-idx={idx}
-                  aria-pressed="false"
-                  class="bento-rm-node step-row w-full py-3 px-1.5 rounded-md flex items-center justify-between gap-3 text-start"
-                >
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span class="rm-check w-5 h-5 rounded-full border border-hairline text-muted flex items-center justify-center shrink-0 text-[11px] font-mono transition">
-                      {idx + 1}
-                    </span>
-                    <span class="text-sm font-medium text-primary truncate">{step.label}</span>
-                  </div>
-                  <span class="text-xs text-muted hidden sm:inline shrink-0">{step.meta}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <a href="https://guides.tfunions.com/" class="link-action text-sm">
-              <span>افتح الأدلة التفاعلية</span>
-              <span class="dir-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Panel 3: TF Connect -->
-        <article class="panel-grad p-7 sm:p-9 flex flex-col justify-between gap-6">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-4 text-xs font-mono text-muted">
-              <span>TF Connect · ٢٧ محافظة</span>
-              <span id="home-chapter-badge-ar">٢٧ محافظة مفتوحة</span>
-            </div>
-            <h2 data-tf-copy="home_ar.dest_2_title" class="font-display text-xl font-bold tracking-tight text-primary">
-              فصول المحافظات وحلقات الدراسة
-            </h2>
-            <p data-tf-copy="home_ar.dest_2_desc" class="mt-2 text-sm text-secondary leading-relaxed">
-              استكشف حلقات الدراسة النشطة عبر خريطة مصر كاملة أو أسّس الفرع الطلابي الأول في محافظتك.
-            </p>
-            <div class="mt-4">
-              <EgyptMapSvg lang="ar" mapId="home-bento-map-ar" compact={true} />
-            </div>
-          </div>
-
-          <div>
-            <a href="https://connect.tfunions.com/" class="link-action text-sm">
-              <span>خريطة المحافظات الـ ٢٧</span>
-              <span class="dir-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Panel 4: Open Ledger & Trust -->
-        <article class="panel-grad p-7 sm:p-9 flex flex-col justify-between gap-6">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-4 text-xs font-mono text-muted">
-              <span>السجل المالي المفتوح</span>
-              <span class="inline-flex items-center gap-1.5" id="home-ledger-summary-ar">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span dir="ltr">$0 / mo SaaS</span>
-              </span>
-            </div>
-            <h2 data-tf-copy="home_ar.dest_5_title" class="font-display text-xl font-bold tracking-tight text-primary">
-              السجل المالي المفتوح وتوثيق الشهادات
-            </h2>
-            <p data-tf-copy="home_ar.dest_5_desc" class="mt-2 text-sm text-secondary leading-relaxed">
-              مشروع تطوّعي بالكامل بتكلفة SaaS تجارية صفرية — كل إيصال ومصروف منشور علناً وكل شهادة قابلة للتحقق الفوري.
-            </p>
-            <div id="home-ledger-rows-ar" class="mt-6 border-t border-b border-hairline divide-y divide-[var(--border-hairline)]">
-              <div class="py-3.5 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="status-dot" aria-hidden="true"></span>
-                  <span class="text-sm font-medium text-primary truncate">مراجعة مالية مفتوحة ١٠٠٪</span>
-                </div>
-                <span class="font-mono text-xs text-muted shrink-0">مباشر</span>
-              </div>
-              <div class="py-3.5 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="status-dot" aria-hidden="true"></span>
-                  <span class="text-sm font-medium text-primary truncate">بنية استضافة وتوثيق ذاتية التشغيل</span>
-                </div>
-                <span dir="ltr" class="font-mono text-xs text-primary font-semibold shrink-0">$0 / mo</span>
-              </div>
-              <div class="py-3.5 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="status-dot" aria-hidden="true"></span>
-                  <span class="text-sm font-medium text-primary truncate">التحقق العلني من الشهادات</span>
-                </div>
-                <span dir="ltr" class="font-mono text-xs text-muted shrink-0">verify.tfunions.com</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between gap-4 pt-1">
-            <a href="/transparency" class="link-action text-sm">
-              <span>مراجعة السجل المالي</span>
-              <span class="dir-arrow" aria-hidden="true">→</span>
-            </a>
-            <a href="https://verify.tfunions.com/" class="text-xs font-medium text-muted hover:text-primary transition">
-              تحقق من شهادة →
-            </a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- TIGHT DARK TRANSPARENCY & UNION OPERATIONS STRIP -->
-  <section class="tf-band-dark mt-6 py-14 sm:py-16" aria-label="عمليات الاتحاد والشفافية">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-7 border-b border-white/10">
+  <div class="fellows-wrap pt-10 sm:pt-14 pb-16">
+    <!-- 1. Bold Rounded Hero -->
+    <section class="mt-2 sm:mt-4" aria-label="مقدمة اتحاد طلاب مصر">
+      <div class="fellows-hero-grid">
         <div>
-          <p class="font-mono text-[11.5px] text-slate-400">عمليات الاتحاد والبحث الميداني</p>
-          <h2 class="font-display text-[26px] sm:text-[32px] font-bold text-white mt-1">
-            شفافية طلابية كاملة عبر الموسم الأول والموسم الثاني.
+          <h1 data-tf-copy="home_ar.headline" class="fellows-serif fellows-h1">
+            اتحاد طلاب مصر للبحث العلمي، الأولمبياد، والقبول <em>العالمي.</em>
+          </h1>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 sm:mt-8">
+            <a
+              data-tf-copy="home_ar.cta_secondary"
+              href="https://guides.tfunions.com/"
+              class="fellows-cta"
+            >
+              <span>استكشف 158 دليلاً عملياً</span>
+            </a>
+            <a
+              data-tf-copy="home_ar.cta_primary"
+              href="https://news.tfunions.com/ar/"
+              class="fellows-link"
+            >
+              <span>تصفّح المنح والفرص ←</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="fellows-hero-aside">
+          <h2 class="fellows-serif text-[19px] font-bold text-tf-ink m-0">
+            لماذا اتحاد طلاب مصر؟
           </h2>
-        </div>
-        <a href="/desk" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#8FB4E8] hover:text-white transition shrink-0">
-          <span>افتح مكتب الاتحاد المباشر</span>
-          <span class="dir-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
 
-      <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
-        <a href="/desk" class="panel-grad-dark p-7 flex flex-col justify-between gap-4 group">
-          <div>
-            <div class="flex items-center justify-between font-mono text-[11px] text-slate-400">
-              <span class="inline-flex items-center gap-1.5 text-slate-200">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#58B29C]" aria-hidden="true"></span>
-                بث مباشر
-              </span>
-              <span>№ 01</span>
-            </div>
-            <h3 data-tf-copy="home_ar.dest_4_title" class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#8FB4E8] transition">
-              مكتب الاتحاد وقائمة الأفكار
-            </h3>
-            <p data-tf-copy="home_ar.dest_4_desc" class="text-[13.5px] leading-[1.68] text-slate-300 mt-2">
-              متابعة فورية لأقرب المنح الدراسية، فصول المحافظات قيد التأسيس، ومقترحات الأدوات الطلابية.
-            </p>
-          </div>
-          <span class="text-[13px] font-semibold text-[#8FB4E8]">
-            متابعة التحديثات <span class="dir-arrow" aria-hidden="true">→</span>
-          </span>
-        </a>
-
-        <a href="/team" class="panel-grad-dark p-7 flex flex-col justify-between gap-4 group">
-          <div>
-            <div class="flex items-center justify-between font-mono text-[11px] text-slate-400">
-              <span>الموسم ١ ← الموسم ٢</span>
-              <span>الخريطة التفاعلية</span>
-            </div>
-            <h3 class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#8FB4E8] transition">
-              دليل الفريق والتسلسل الزمني
-            </h3>
-            <p class="text-[13.5px] leading-[1.68] text-slate-300 mt-2">
-              تتبّع مسيرة الاتحاد من التأسيس في يوليو ٢٠٢٥ إلى قادة الموسم الأول ونواة الموسم الثاني مع Zain AI.
-            </p>
-          </div>
-          <span class="text-[13px] font-semibold text-[#8FB4E8]">
-            استعرض شجرة الفريق <span class="dir-arrow" aria-hidden="true">→</span>
-          </span>
-        </a>
-
-        <a href="/report-2026" class="panel-grad-dark p-7 flex flex-col justify-between gap-4 group">
-          <div>
-            <div class="flex items-center justify-between font-mono text-[11px] text-slate-400">
-              <span>تقرير ميداني</span>
-              <span>2020–2026</span>
-            </div>
-            <h3 class="font-display text-[19px] font-bold text-white mt-3 group-hover:text-[#8FB4E8] transition">
-              مرصد الشباب المصري ٢٠٢٦
-            </h3>
-            <p class="text-[13.5px] leading-[1.68] text-slate-300 mt-2">
-              تحليل واقعي عبر ٥٣٣٬٧٨٩ رسالة مجتمعية، فحص الروابط المعطّلة، وأبرز العوائق أمام المتقدمين.
-            </p>
-          </div>
-          <span class="text-[13px] font-semibold text-[#8FB4E8]">
-            قراءة التقرير السنوي <span class="dir-arrow" aria-hidden="true">→</span>
-          </span>
-        </a>
-      </div>
-
-      <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-[13px] text-slate-300">
-        <span>هل تحتاج إرشاداً ثنائي اللغة أو تود التطوع في الموسم الثاني؟</span>
-        <div class="flex flex-wrap items-center gap-5 font-semibold">
-          <a href="https://guides.tfunions.com/ask" class="text-white hover:text-[#8FB4E8] transition">اسأل المستشار الذكي <span class="dir-arrow" aria-hidden="true">→</span></a>
-          <a href="/volunteer" class="text-slate-300 hover:text-white transition">تطوّع</a>
-          <a href="/ideas" class="text-slate-300 hover:text-white transition">الأفكار</a>
-          <a href="/charter" class="text-slate-300 hover:text-white transition">الميثاق</a>
+          <ul class="fellows-bullets">
+            <li>منح موثقة و283 مسابقة ونشاطاً سنوياً بشروط واضحة لطلاب مصر</li>
+            <li>158 دليلاً عملياً مكتوباً بأيدي طلاب مصريين في آيسف والأولمبياد وSAT وأيلتس</li>
+            <li>فصول مجانية وحلقات مذاكرة طلابية عبر جميع محافظات مصر الـ 27</li>
+            <li>مجاني 100% بدون إعلانات وبأيدي طلاب مصريين لجميع المسارات الدراسية</li>
+          </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <script is:inline define:vars={{ heroDeadlineMs }}>
+    <!-- 2. What's inside TF Unions: 6 Self-Explanatory Platform Cards -->
+    <section class="mt-14" aria-label="ماذا ستجد داخل الاتحاد؟">
+      <h2 class="fellows-serif fellows-section-title">ماذا ستجد داخل الاتحاد؟</h2>
+
+      <div class="fellows-grid">
+        <a href="https://news.tfunions.com/ar/" class="fellows-card">
+          <div>
+            <h3 data-tf-copy="home_ar.dest_0_title" class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
+              TF News
+            </h3>
+            <p data-tf-copy="home_ar.dest_0_desc" class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
+              منح دراسية موثقة، قبول جامعي، و283 مسابقة ونشاطاً بشروط واضحة لطلاب مصر.
+            </p>
+          </div>
+          <span class="text-[13.5px] font-semibold text-tf-brand" dir="ltr">news.tfunions.com →</span>
+        </a>
+
+        <a href="https://guides.tfunions.com/" class="fellows-card">
+          <div>
+            <h3 data-tf-copy="home_ar.dest_1_title" class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
+              TF Guides
+            </h3>
+            <p data-tf-copy="home_ar.dest_1_desc" class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
+              158 دليلاً مجانياً خطوة بخطوة في ISEF والأولمبياد وDigital SAT وأيلتس بأيدي طلاب مصريين.
+            </p>
+          </div>
+          <span class="text-[13.5px] font-semibold text-tf-brand" dir="ltr">guides.tfunions.com →</span>
+        </a>
+
+        <a href="https://connect.tfunions.com/" class="fellows-card">
+          <div>
+            <h3 data-tf-copy="home_ar.dest_2_title" class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
+              TF Connect
+            </h3>
+            <p data-tf-copy="home_ar.dest_2_desc" class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
+              فصول طلابية وحلقات مذاكرة مجانية في جميع محافظات مصر الـ 27.
+            </p>
+          </div>
+          <span class="text-[13.5px] font-semibold text-tf-brand" dir="ltr">connect.tfunions.com →</span>
+        </a>
+
+        <a href="https://guides.tfunions.com/ask" class="fellows-card">
+          <div>
+            <h3 class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
+              زين AI
+            </h3>
+            <p class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
+              المساعد الدراسي الذكي ثنائي اللغة لإجابات فورية عن الامتحانات والمنح والمسابقات.
+            </p>
+          </div>
+          <span class="text-[13.5px] font-semibold text-tf-brand" dir="ltr">guides.tfunions.com/ask →</span>
+        </a>
+
+        <a href="/transparency" class="fellows-card">
+          <div>
+            <h3 class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
+              السجل المالي
+            </h3>
+            <p class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
+              سجلنا المالي العلني غير الربحي حيث يُنشر كل إيصال ومصروف بشفافية كاملة.
+            </p>
+          </div>
+          <span class="text-[13.5px] font-semibold text-tf-brand">تصفّح السجل المفتوح ←</span>
+        </a>
+
+        <a
+          href="https://chat.whatsapp.com/DSiidKAP0TP84vXA9Pand7"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="fellows-card"
+        >
+          <div>
+            <h3 class="fellows-serif text-[22px] font-bold leading-snug text-tf-ink m-0">
+              مجتمع الطلاب
+            </h3>
+            <p class="text-[15px] leading-[1.65] text-tf-muted mt-2.5 mb-0">
+              انضم لمجتمعنا الرسمي على واتساب لمتابعة المنح اليومية وحلقات المذاكرة وتبادل الخبرات.
+            </p>
+          </div>
+          <span class="text-[13.5px] font-semibold text-tf-brand">انضم لمجتمع واتساب ←</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. FAQ: Exclusive Click Accordion (Beest Pattern) -->
+    <section class="mt-14" aria-label="الأسئلة الشائعة">
+      <h2 class="fellows-serif fellows-section-title">الأسئلة الشائعة</h2>
+
+      <div class="fellows-faq-list">
+        <div class="fellows-faq" data-faq-item data-open="false">
+          <button type="button" class="fellows-faq-trigger" aria-expanded="false">
+            <span>ما هو اتحاد طلاب مصر (TF Unions)؟</span>
+            <span class="fellows-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="fellows-faq-collapse">
+            <div class="fellows-faq-inner">
+              <div class="fellows-faq-body">
+                كيان طلابي مستقل غير ربحي يجمع المنح الموثقة ومسارات البحث العلمي والأولمبياد في أدلة مكتوبة بأيدي طلاب مصريين مجاناً بالكامل وبدون إعلانات.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fellows-faq" data-faq-item data-open="false">
+          <button type="button" class="fellows-faq-trigger" aria-expanded="false">
+            <span>هل الاتحاد متاح لثانوية عامة وSTEM والأزهر وIGCSE والدبلومة الأمريكية؟</span>
+            <span class="fellows-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="fellows-faq-collapse">
+            <div class="fellows-faq-inner">
+              <div class="fellows-faq-body">
+                نعم. كل الأدلة والمسابقات وحلقات المذاكرة مفتوحة لجميع المسارات الدراسية المصرية: الثانوية العامة، مدارس المتفوقين STEM، IGCSE، الدبلومة الأمريكية، الأزهر الشريف، مدارس النيل، والمرحلة الإعدادية والجامعية.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fellows-faq" data-faq-item data-open="false">
+          <button type="button" class="fellows-faq-trigger" aria-expanded="false">
+            <span>كيف أصل إلى الـ 158 دليلاً والـ 283 نشاطاً سنوياً؟</span>
+            <span class="fellows-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="fellows-faq-collapse">
+            <div class="fellows-faq-inner">
+              <div class="fellows-faq-body">
+                تصفّح الأدلة العملية مباشرة عبر{' '}
+                <a href="https://guides.tfunions.com/" class="underline text-tf-brand font-semibold" dir="ltr">guides.tfunions.com</a>
+                {' '}أو تابع مواعيد المنح والمسابقات في{' '}
+                <a href="https://news.tfunions.com/ar/" class="underline text-tf-brand font-semibold" dir="ltr">news.tfunions.com/ar</a>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fellows-faq" data-faq-item data-open="false">
+          <button type="button" class="fellows-faq-trigger" aria-expanded="false">
+            <span>هل المنصات مجانية بالكامل وميزانيتها مفتوحة؟</span>
+            <span class="fellows-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="fellows-faq-collapse">
+            <div class="fellows-faq-inner">
+              <div class="fellows-faq-body">
+                نعم، 100% مجاني بدون اشتراكات أو روابط مقفولة، وكل إيصال أو مصروف يُنشر علناً في{' '}
+                <a href="/transparency" class="underline text-tf-brand font-semibold">السجل المالي المفتوح</a>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fellows-faq" data-faq-item data-open="false" id="faq-ar-ask-zain">
+          <button type="button" class="fellows-faq-trigger" aria-expanded="false">
+            <span>كيف أسأل زين المستشار الذكي مباشرة؟</span>
+            <span class="fellows-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="fellows-faq-collapse">
+            <div class="fellows-faq-inner">
+              <div class="fellows-faq-body">
+                <p class="mt-0 mb-3">
+                  يبحث زين في أكثر من 118 ألف مقطع مفحوص داخل أدلة الاتحاد. اكتب سؤالك هنا للانتقال مباشرةً للإجابة:
+                </p>
+                <form
+                  action="https://guides.tfunions.com/ask"
+                  method="get"
+                  class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"
+                >
+                  <label class="sr-only" for="home-ar-ask-zain-input">اسأل زين</label>
+                  <input
+                    id="home-ar-ask-zain-input"
+                    type="text"
+                    name="q"
+                    required
+                    placeholder="اسأل زين — حجز أيلتس 2026، آيسف ISEF، ديجيتال SAT..."
+                    class="flex-1 min-w-0 h-11 px-3 bg-tf-canvas border border-tf-border-strong rounded-[2px] text-[14.5px] text-tf-ink placeholder:text-tf-muted"
+                  />
+                  <button type="submit" class="fellows-cta shrink-0">
+                    <span>اسأل زين ←</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Quiet Directory Footer Links -->
+    <nav class="mt-12 pt-6 border-t border-tf-border" aria-label="دليل صفحات الاتحاد">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] font-medium text-tf-muted">
+        <a href="/about" class="underline underline-offset-4 hover:text-tf-ink">عن الاتحاد</a>
+        <a href="/team" class="underline underline-offset-4 hover:text-tf-ink">الفريق</a>
+        <a href="/transparency" class="underline underline-offset-4 hover:text-tf-ink">الميزانية</a>
+        <a href="/volunteer" class="underline underline-offset-4 hover:text-tf-ink">التطوع</a>
+      </div>
+    </nav>
+  </div>
+
+  <script is:inline>
     (function () {
-      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const countEls = Array.from(document.querySelectorAll('.count-up'));
-      if (countEls.length) {
-        if (reducedMotion) {
-          countEls.forEach(function (el) {
-            const t = Number(el.getAttribute('data-target') || 0);
-            const s = el.getAttribute('data-suffix') || '';
-            el.textContent = t.toLocaleString('en-US') + s;
-          });
-        } else {
-          const counters = countEls.map(function (el, idx) {
-            const target = Number(el.getAttribute('data-target') || 0);
-            const suffix = el.getAttribute('data-suffix') || '';
-            el.textContent = '0' + suffix;
-            return { el: el, target: target, suffix: suffix, duration: 1800 + idx * 180 };
-          });
-          const startTime = Date.now() + 240;
-          const timer = setInterval(function () {
-            if (Date.now() < startTime) return;
-            const elapsed = Date.now() - startTime;
-            let allDone = true;
-            counters.forEach(function (item) {
-              const p = Math.min(1, elapsed / item.duration);
-              if (p < 1) allDone = false;
-              const eased = 1 - Math.pow(1 - p, 3);
-              const val = p >= 1 ? item.target : Math.round(item.target * eased);
-              item.el.textContent = val.toLocaleString('en-US') + item.suffix;
-            });
-            if (allDone || elapsed >= 2400) {
-              counters.forEach(function (item) {
-                item.el.textContent = item.target.toLocaleString('en-US') + item.suffix;
-              });
-              clearInterval(timer);
-            }
-          }, 25);
-        }
+      var faqItems = Array.prototype.slice.call(document.querySelectorAll('[data-faq-item]'));
+      function setFaqOpen(el, open) {
+        el.setAttribute('data-open', open ? 'true' : 'false');
+        var btn = el.querySelector('.fellows-faq-trigger');
+        if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       }
 
-      const targetTime = heroDeadlineMs > Date.now()
-        ? heroDeadlineMs
-        : Date.now() + (12 * 86400 + 8 * 3600 + 41 * 60 + 20) * 1000;
-      const cdEl = document.getElementById('live-countdown-ar');
-      function updateCountdownAr() {
-        if (!cdEl) return;
-        const diff = Math.max(0, targetTime - Date.now());
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor((diff % 86400000) / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        const s = Math.floor((diff % 60000) / 1000);
-        const pad = function (n) { return String(n).padStart(2, '0'); };
-        cdEl.textContent = d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's';
-      }
-      updateCountdownAr();
-      setInterval(updateCountdownAr, 1000);
-
-      const SAVE_KEY = 'tf_saved_deadlines_v1';
-      let savedIds = [];
-      try { savedIds = JSON.parse(localStorage.getItem(SAVE_KEY) || '[]'); } catch {}
-      if (!Array.isArray(savedIds)) savedIds = [];
-      const remindBtn = document.getElementById('remind-btn-ar');
-      const savedLbl = document.getElementById('saved-count-label-ar');
-      function syncSavedUi() {
-        const oppId = remindBtn?.getAttribute('data-opp-id') || '';
-        const isSaved = oppId && savedIds.indexOf(oppId) !== -1;
-        if (remindBtn) {
-          remindBtn.textContent = isSaved ? 'تم الحفظ ✓' : 'حفظ الموعد';
-          remindBtn.classList.toggle('active', Boolean(isSaved));
-        }
-        if (savedLbl) {
-          savedLbl.textContent = savedIds.length > 0 ? savedIds.length + ' محفوظة' : '';
-        }
-      }
-      remindBtn?.addEventListener('click', function () {
-        const oppId = remindBtn.getAttribute('data-opp-id') || '';
-        if (!oppId) return;
-        const idx = savedIds.indexOf(oppId);
-        if (idx === -1) savedIds.push(oppId);
-        else savedIds.splice(idx, 1);
-        try { localStorage.setItem(SAVE_KEY, JSON.stringify(savedIds)); } catch {}
-        syncSavedUi();
-      });
-      syncSavedUi();
-
-      const STORAGE_KEY = 'tf_guides_progress_v1';
-      const GUIDE_ID = 'isef-blueprint';
-      let progress = {};
-      try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
-
-      function renderRoadmapChecklistAr() {
-        const arr = Array.isArray(progress[GUIDE_ID]) ? progress[GUIDE_ID] : [];
-        let done = 0;
-        document.querySelectorAll('.bento-rm-node').forEach(function (btn) {
-          const i = Number(btn.getAttribute('data-rm-idx'));
-          const checked = Boolean(arr[i]);
-          if (checked) done++;
-          btn.setAttribute('aria-pressed', String(checked));
-          const badge = btn.querySelector('.rm-check');
-          if (badge) {
-            badge.textContent = checked ? '✓' : String(i + 1);
-            badge.style.backgroundColor = checked ? 'var(--status-dot)' : 'transparent';
-            badge.style.borderColor = checked ? 'var(--status-dot)' : 'var(--border-hairline)';
-            badge.style.color = checked ? '#FFFFFF' : 'var(--ink-muted)';
-          }
-        });
-        const pct = Math.round((done / 4) * 100);
-        const hTxt = document.getElementById('hero-readiness-text-ar');
-        const hBar = document.getElementById('hero-readiness-bar-ar');
-        const bLbl = document.getElementById('bento-roadmap-pct-ar');
-        const cBar = document.getElementById('roadmap-card-bar-ar');
-        if (hTxt) hTxt.textContent = 'مسار ISEF · ' + done + ' / 4 خطوات';
-        if (hBar) hBar.style.width = pct + '%';
-        if (bLbl) bLbl.textContent = done + ' / 4 مكتمل';
-        if (cBar) cBar.style.width = pct + '%';
-      }
-
-      document.querySelectorAll('.bento-rm-node').forEach(function (btn) {
+      faqItems.forEach(function (el) {
+        var btn = el.querySelector('.fellows-faq-trigger');
+        if (!btn) return;
         btn.addEventListener('click', function () {
-          const i = Number(btn.getAttribute('data-rm-idx'));
-          if (!Array.isArray(progress[GUIDE_ID])) progress[GUIDE_ID] = [];
-          progress[GUIDE_ID][i] = !progress[GUIDE_ID][i];
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch {}
-          renderRoadmapChecklistAr();
+          var willOpen = el.getAttribute('data-open') !== 'true';
+          faqItems.forEach(function (other) {
+            if (other !== el) setFaqOpen(other, false);
+          });
+          setFaqOpen(el, willOpen);
         });
-      });
-      renderRoadmapChecklistAr();
-
-      function esc(s) {
-        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-      function dec(v) {
-        if (!v || typeof v !== 'object') return undefined;
-        if ('stringValue' in v) return v.stringValue;
-        if ('integerValue' in v) return Number(v.integerValue);
-        if ('doubleValue' in v) return Number(v.doubleValue);
-        return undefined;
-      }
-
-      Promise.all([
-        fetch('https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/ledgerEntries?pageSize=20', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-        fetch('https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/chapters?pageSize=50', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      ]).then(function (results) {
-        const ledgerJson = results[0];
-        const chapJson = results[1];
-        const chDocs = (chapJson?.documents || []).filter(function (d) { return !dec(d.fields?.archived); });
-        const chBadge = document.getElementById('home-chapter-badge-ar');
-        if (chBadge) {
-          chBadge.textContent = chDocs.length > 0 ? chDocs.length + ' فرع نشط · ٢٧ محافظة' : '٢٧ محافظة مفتوحة';
-        }
-
-        const lDocs = (ledgerJson?.documents || []).map(function (doc) {
-          const o = { id: doc.name.split('/').pop() };
-          Object.keys(doc.fields || {}).forEach(function (k) { o[k] = dec(doc.fields[k]); });
-          return o;
-        }).sort(function (a, b) { return String(b.txDate || '').localeCompare(String(a.txDate || '')); });
-
-        const rowsEl = document.getElementById('home-ledger-rows-ar');
-        const sumEl = document.getElementById('home-ledger-summary-ar');
-        if (sumEl) {
-          sumEl.innerHTML = '<span class="status-dot" aria-hidden="true"></span><span dir="ltr">' + (lDocs.length ? lDocs.length + ' verified receipts · $0/mo' : '$0 / mo SaaS') + '</span>';
-        }
-        if (rowsEl && lDocs.length > 0) {
-          rowsEl.innerHTML = lDocs.slice(0, 3).map(function (e) {
-            const isOut = e.entryType === 'outflow';
-            const title = e.memo || e.donorOrVendor || 'معاملة مالية موثّقة';
-            const amt = (isOut ? '-' : '+') + Number(e.amountEgp || 0).toLocaleString('en-US') + ' EGP';
-            return (
-              '<div class="py-3.5 flex items-center justify-between gap-4">' +
-              '<div class="flex items-center gap-2.5 min-w-0">' +
-              '<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:' + (isOut ? 'var(--ink-muted)' : 'var(--status-dot)') + ';" aria-hidden="true"></span>' +
-              '<span class="text-sm font-medium text-primary truncate">' + esc(title) + '</span>' +
-              '</div>' +
-              '<span dir="ltr" class="font-mono text-xs font-semibold shrink-0" style="color:' + (isOut ? 'var(--ink-secondary)' : 'var(--status-dot)') + ';">' + esc(amt) + '</span>' +
-              '</div>'
-            );
-          }).join('');
-        }
       });
     })();
   </script>

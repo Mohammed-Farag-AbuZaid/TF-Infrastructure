@@ -1,0 +1,294 @@
+---
+export interface Props {
+  lang?: 'en' | 'ar';
+  bookletId?: string;
+}
+
+const { lang = 'en', bookletId = 'tf-passport-press' } = Astro.props;
+const isAr = lang === 'ar';
+
+const govs = [
+  'Cairo', 'Giza', 'Alexandria', 'Dakahlia', 'Sharqia', 'Monufia', 'Qalyubia', 'Gharbia',
+  'Beheira', 'Kafr El Sheikh', 'Damietta', 'Port Said', 'Ismailia', 'Suez', 'Fayoum',
+  'Beni Suef', 'Minya', 'Assiut', 'Sohag', 'Qena', 'Luxor', 'Aswan', 'Red Sea',
+  'New Valley', 'Matrouh', 'North Sinai', 'South Sinai',
+];
+
+const tracks = isAr
+  ? ['ثانوية عامة', 'مدارس STEM', 'IGCSE', 'الدبلومة الأمريكية', 'الأزهر الشريف', 'جامعي']
+  : ['Thanaweya Amma', 'STEM Schools', 'IGCSE', 'American Diploma', 'Al-Azhar', 'University'];
+---
+<section class="ed-wrap pb-12" aria-label={isAr ? 'جواز سفر طالب TF Unions' : 'Season 2 Student Passport booklet'}>
+  <div id={bookletId} class="passport-booklet" data-is-ar={String(isAr)}>
+    <!-- Left Stitched Passport Cover -->
+    <div class="passport-cover">
+      <div>
+        <div class="mono text-[10.5px] uppercase tracking-[0.14em] text-[#E06D53]">
+          {isAr ? 'مستند رسمي · الموسم الثاني 2026–2027' : 'STUDENT FIELD BOOKLET · SEASON 2'}
+        </div>
+        <h2 class="font-display text-[26px] sm:text-[30px] font-bold text-[#FCFBF8] mt-2 mb-2">
+          {isAr ? 'جواز طالب TF Unions' : 'TF Unions Student Passport'}
+        </h2>
+        <p class="text-[13.5px] text-[#D8D3C9] leading-relaxed m-0">
+          {isAr
+            ? 'سجّل اسمك ومحافظتك ومسارك، اختم جواز الموسم الثاني، وحمّله كصورة فورية تشاركها مع دفعتك.'
+            : 'Personalize your Egyptian student booklet, slam an official Season 2 visa stamp on it, and download a shareable PNG card.'}
+        </p>
+      </div>
+
+      <div class="border border-[#3D3731] p-4 rounded-[2px] flex items-center gap-4">
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+          <circle cx="26" cy="26" r="23" stroke="#E06D53" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <circle cx="26" cy="26" r="16" stroke="#4FA39B" stroke-width="1.5"/>
+          <path d="M26 14L34 32H18L26 14Z" stroke="#FCFBF8" stroke-width="1.6"/>
+        </svg>
+        <div class="mono text-[11px] text-[#D8D3C9]">
+          <div class="text-[#FCFBF8] font-bold" dir="ltr">EGYPT · 27 GOVS</div>
+          <div>{isAr ? 'سريال فوري بدون تسجيل' : 'INSTANT CLIENT SERIAL'}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Interactive Passport Page -->
+    <div class="passport-page flex flex-col justify-between gap-5">
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-tf-border-strong">
+          <span class="mono text-[11px] font-bold text-tf-ink" dir="ltr" data-pp-serial>
+            SERIAL: TFU-S2-CAI-2026
+          </span>
+          <span class="ed-stamp" data-pp-badge>
+            {isAr ? 'في انتظار الختم' : 'AWAITING STAMP'}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+          <div>
+            <label class="block mono text-[10.5px] text-tf-muted mb-1" for={`${bookletId}-name`}>
+              {isAr ? 'الاسم' : 'Student Name'}
+            </label>
+            <input
+              id={`${bookletId}-name`}
+              type="text"
+              maxlength="34"
+              value={isAr ? 'طالب مصري' : 'Egyptian Student'}
+              class="w-full h-9 px-2.5 bg-tf-canvas border border-tf-border-strong rounded-[2px] text-[13.5px] text-tf-ink"
+              data-pp-name
+            />
+          </div>
+
+          <div>
+            <label class="block mono text-[10.5px] text-tf-muted mb-1" for={`${bookletId}-gov`}>
+              {isAr ? 'المحافظة' : 'Governorate'}
+            </label>
+            <select
+              id={`${bookletId}-gov`}
+              class="w-full h-9 px-2 bg-tf-canvas border border-tf-border-strong rounded-[2px] text-[13.5px] text-tf-ink"
+              data-pp-gov
+            >
+              {govs.map((g) => <option value={g}>{g}</option>)}
+            </select>
+          </div>
+
+          <div>
+            <label class="block mono text-[10.5px] text-tf-muted mb-1" for={`${bookletId}-track`}>
+              {isAr ? 'المسار' : 'School Track'}
+            </label>
+            <select
+              id={`${bookletId}-track`}
+              class="w-full h-9 px-2 bg-tf-canvas border border-tf-border-strong rounded-[2px] text-[13.5px] text-tf-ink"
+              data-pp-track
+            >
+              {tracks.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <!-- Stamped Output Area -->
+        <div class="mt-4 p-4 border border-dashed border-tf-border-strong bg-tf-sunken/70 rounded-[2px] flex flex-wrap items-center justify-between gap-4 min-h-[104px]">
+          <div class="space-y-1 text-[13px]">
+            <div class="mono text-[10px] text-tf-muted">{isAr ? 'بيانات حامل الجواز' : 'PASSPORT HOLDER'}</div>
+            <div class="font-display text-[17px] font-bold text-tf-ink" data-pp-holder>
+              {isAr ? 'طالب مصري' : 'Egyptian Student'}
+            </div>
+            <div class="mono text-[11px] text-tf-accent font-semibold" data-pp-route>
+              Cairo · {tracks[0]}
+            </div>
+          </div>
+
+          <!-- Visual SVG Visa Ink Stamp (hidden until stamped) -->
+          <div class="hidden passport-visa-stamp" data-pp-ink-stamp dir="ltr">
+            <svg width="112" height="112" viewBox="0 0 112 112" fill="none">
+              <circle cx="56" cy="56" r="50" stroke="#C2412D" stroke-width="3"/>
+              <circle cx="56" cy="56" r="43" stroke="#C2412D" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="56" y="34" text-anchor="middle" fill="#C2412D" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">TF UNIONS · EGY</text>
+              <text x="56" y="54" text-anchor="middle" fill="#134E4A" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" data-pp-stamp-gov>CAIRO</text>
+              <text x="56" y="70" text-anchor="middle" fill="#C2412D" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">SEASON 2 · 2026</text>
+              <text x="56" y="84" text-anchor="middle" fill="#134E4A" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="700">VERIFIED</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-tf-border">
+        <button type="button" class="press-btn !bg-[var(--accent)] !text-white" data-pp-stamp-btn>
+          {isAr ? 'اختم جوازك ✦' : 'STAMP MY PASSPORT ✦'}
+        </button>
+        <button type="button" class="press-btn hidden" data-pp-download>
+          {isAr ? 'تحميل الجواز PNG ↓' : 'Download Passport PNG ↓'}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ bookletId }}>
+  (function () {
+    var root = document.getElementById(bookletId);
+    if (!root) return;
+    var isAr = root.getAttribute('data-is-ar') === 'true';
+    var nameIn = root.querySelector('[data-pp-name]');
+    var govIn = root.querySelector('[data-pp-gov]');
+    var trackIn = root.querySelector('[data-pp-track]');
+    var holderEl = root.querySelector('[data-pp-holder]');
+    var routeEl = root.querySelector('[data-pp-route]');
+    var serialEl = root.querySelector('[data-pp-serial]');
+    var badgeEl = root.querySelector('[data-pp-badge]');
+    var stampWrap = root.querySelector('[data-pp-ink-stamp]');
+    var stampGov = root.querySelector('[data-pp-stamp-gov]');
+    var stampBtn = root.querySelector('[data-pp-stamp-btn]');
+    var dlBtn = root.querySelector('[data-pp-download]');
+
+    function computeSerial(name, gov) {
+      var gCode = String(gov || 'EGY').replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 3) || 'EGY';
+      var hash = 2026;
+      var full = (name || '') + '|' + (gov || '');
+      for (var i = 0; i < full.length; i++) {
+        hash = ((hash * 31) + full.charCodeAt(i)) % 9000 + 1000;
+      }
+      return 'TFU-S2-' + gCode + '-' + hash;
+    }
+
+    function syncFields() {
+      var name = (nameIn && nameIn.value.trim()) || (isAr ? 'طالب مصري' : 'Egyptian Student');
+      var gov = (govIn && govIn.value) || 'Cairo';
+      var track = (trackIn && trackIn.value) || 'STEM';
+      if (holderEl) holderEl.textContent = name;
+      if (routeEl) routeEl.textContent = gov + ' · ' + track;
+      if (serialEl) serialEl.textContent = 'SERIAL: ' + computeSerial(name, gov);
+      if (stampGov) stampGov.textContent = gov.toUpperCase().slice(0, 11);
+    }
+
+    [nameIn, govIn, trackIn].forEach(function (el) {
+      if (el) el.addEventListener('input', syncFields);
+      if (el) el.addEventListener('change', syncFields);
+    });
+
+    if (stampBtn) {
+      stampBtn.addEventListener('click', function () {
+        syncFields();
+        if (stampWrap) {
+          stampWrap.classList.remove('hidden', 'stamp-thud');
+          void stampWrap.offsetWidth;
+          stampWrap.classList.add('stamp-thud');
+        }
+        if (badgeEl) {
+          badgeEl.textContent = isAr ? 'مختوم · الموسم الثاني ✓' : 'VISA STAMPED ✓';
+          badgeEl.classList.add('ed-stamp--accent');
+        }
+        if (dlBtn) dlBtn.classList.remove('hidden');
+      });
+    }
+
+    if (dlBtn) {
+      dlBtn.addEventListener('click', function () {
+        syncFields();
+        var name = (nameIn && nameIn.value.trim()) || 'Egyptian Student';
+        var gov = (govIn && govIn.value) || 'Cairo';
+        var track = (trackIn && trackIn.value) || 'STEM';
+        var serial = computeSerial(name, gov);
+
+        var canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 600;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        // Warm paper background
+        ctx.fillStyle = '#F4F1EA';
+        ctx.fillRect(0, 0, 1080, 600);
+        // Dark ink cover spine on left
+        ctx.fillStyle = '#161513';
+        ctx.fillRect(0, 0, 360, 600);
+        ctx.fillStyle = '#C2412D';
+        ctx.fillRect(352, 0, 12, 600);
+        // Left cover typography
+        ctx.fillStyle = '#E06D53';
+        ctx.font = 'bold 18px monospace';
+        ctx.fillText('TF UNIONS · EGYPT', 44, 78);
+        ctx.fillStyle = '#FCFBF8';
+        ctx.font = 'bold 40px sans-serif';
+        ctx.fillText('Season 2', 44, 150);
+        ctx.fillText('Student', 44, 200);
+        ctx.fillText('Passport', 44, 250);
+        ctx.fillStyle = '#4FA39B';
+        ctx.font = 'bold 18px monospace';
+        ctx.fillText('27 GOVERNORATES · FREE', 44, 520);
+
+        // Right page details
+        ctx.strokeStyle = '#161513';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(392, 32, 656, 536);
+
+        ctx.fillStyle = '#134E4A';
+        ctx.font = 'bold 18px monospace';
+        ctx.fillText('SERIAL: ' + serial, 424, 82);
+
+        ctx.fillStyle = '#57534E';
+        ctx.font = '16px monospace';
+        ctx.fillText('STUDENT HOLDER', 424, 154);
+        ctx.fillStyle = '#161513';
+        ctx.font = 'bold 36px sans-serif';
+        ctx.fillText(name, 424, 202);
+
+        ctx.fillStyle = '#57534E';
+        ctx.font = '16px monospace';
+        ctx.fillText('GOVERNORATE & TRACK', 424, 272);
+        ctx.fillStyle = '#C2412D';
+        ctx.font = 'bold 26px sans-serif';
+        ctx.fillText(gov + ' · ' + track, 424, 314);
+
+        ctx.fillStyle = '#161513';
+        ctx.font = '18px monospace';
+        ctx.fillText('tfunions.com  |  guides.tfunions.com  |  news.tfunions.com', 424, 528);
+
+        // Red/teal circular stamp on right
+        ctx.save();
+        ctx.translate(910, 390);
+        ctx.rotate(-0.14);
+        ctx.strokeStyle = '#C2412D';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 82, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#C2412D';
+        ctx.font = 'bold 14px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('TF UNIONS · EGY', 0, -28);
+        ctx.fillStyle = '#134E4A';
+        ctx.font = 'bold 19px monospace';
+        ctx.fillText(gov.toUpperCase().slice(0, 12), 0, 6);
+        ctx.fillStyle = '#C2412D';
+        ctx.font = 'bold 14px monospace';
+        ctx.fillText('SEASON 2 · 2026', 0, 36);
+        ctx.restore();
+
+        var link = document.createElement('a');
+        link.download = 'tf-unions-passport.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    }
+
+    syncFields();
+  })();
+</script>

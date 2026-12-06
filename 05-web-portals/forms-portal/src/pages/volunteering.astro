@@ -1,0 +1,946 @@
+---
+const faviconSvg = encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="2" fill="#161513"/><rect x="25" y="4" width="4" height="24" fill="#C2412D"/><path d="M6 9.5h11v2.7h-4v10.8h-3V12.2H6V9.5zm10.5 0H23v2.7h-3.8v2.9h3.4v2.6h-3.4V23h-2.7V9.5z" fill="#F4F1EA"/></svg>`
+);
+---
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Volunteering — Season 3 Early Consideration | TF Unions Forms</title>
+    <meta
+      name="description"
+      content="Apply for early priority consideration for TF Unions Season 3 — as a Field Tutor (Math, Physics, Chemistry, Biology, CS, Robotics, Research, Admissions) or Operational Team member."
+    />
+    <link rel="icon" type="image/svg+xml" href={`data:image/svg+xml,${faviconSvg}`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Readex+Pro:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('tf-theme') || localStorage.getItem('tf_guides_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute('data-theme', savedTheme || (prefersDark ? 'dark' : 'light'));
+          if (localStorage.getItem('tf-lang') === 'ar') {
+            document.documentElement.lang = 'ar';
+            document.documentElement.dir = 'rtl';
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <style is:inline>
+      :root {
+        --paper: #f4f1ea;
+        --paper-2: #ece7db;
+        --surface: #fcfbf8;
+        --ink: #161513;
+        --muted: #57534e;
+        --subtle: #78716c;
+        --rule: #ded8cc;
+        --rule-strong: #c4bcac;
+        --accent: #c2412d;
+        --accent-ink: #8f2b1b;
+        --accent-wash: #f6e7e1;
+        --stamp: #134e4a;
+        --stamp-wash: #e3eeea;
+        --stamp-border: #b7d3cd;
+        --danger: #b91c1c;
+        --danger-wash: #fef2f2;
+        --maxw: 1120px;
+        --gutter: clamp(16px, 3vw, 40px);
+      }
+
+      [data-theme='dark'] {
+        --paper: #12110f;
+        --paper-2: #191714;
+        --surface: #1c1a17;
+        --ink: #efece6;
+        --muted: #c4beb4;
+        --subtle: #9c958b;
+        --rule: #2c2825;
+        --rule-strong: #3d3731;
+        --accent: #e06d53;
+        --accent-ink: #f0a08d;
+        --accent-wash: #2a1b16;
+        --stamp: #4fa39b;
+        --stamp-wash: #162422;
+        --stamp-border: #284b47;
+        --danger: #f87171;
+        --danger-wash: #2b1414;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html {
+        background: var(--paper);
+        color: var(--ink);
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+        font-size: 15.5px;
+        line-height: 1.65;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      h1, h2, h3, .display-font {
+        font-family: 'Plus Jakarta Sans', 'Readex Pro', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      [dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3 {
+        font-family: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif;
+        letter-spacing: 0;
+      }
+
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; }
+
+      /* Top Masthead */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: var(--paper);
+        border-bottom: 1px solid var(--rule-strong);
+      }
+
+      .topbar-inner {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 0 var(--gutter);
+        min-height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--ink);
+        white-space: nowrap;
+        min-width: 0;
+        flex-shrink: 1;
+      }
+
+      .brand-box {
+        width: 26px;
+        height: 26px;
+        border-radius: 2px;
+        background: var(--ink);
+        color: var(--paper);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 13px;
+        border-inline-end: 3px solid var(--accent);
+        flex-shrink: 0;
+      }
+
+      .brand-name {
+        font-weight: 700;
+        font-size: 18px;
+        letter-spacing: -0.025em;
+      }
+
+      .brand-sep {
+        color: var(--rule-strong);
+        font-weight: 400;
+      }
+
+      .brand-sub {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .icon-btn {
+        height: 32px;
+        min-width: 32px;
+        padding: 0 8px;
+        border-radius: 4px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--rule-strong);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .lang-pill {
+        display: inline-flex;
+        border: 1px solid var(--rule-strong);
+        border-radius: 4px;
+        overflow: hidden;
+        height: 32px;
+      }
+
+      .lang-pill button {
+        background: var(--surface);
+        color: var(--muted);
+        border: 0;
+        padding: 0 10px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      .lang-pill button[aria-current='true'] {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .back-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        padding-inline-end: 4px;
+        white-space: nowrap;
+      }
+
+      .back-link:hover { text-decoration: underline; }
+
+      .mobile-back-wrap {
+        display: none;
+        margin-bottom: 14px;
+      }
+
+      @media (max-width: 639px) {
+        .back-link { display: none; }
+        .mobile-back-wrap { display: block; }
+        .brand-name { font-size: 16px; }
+        .brand-sub { font-size: 10.5px; }
+      }
+
+      .page-grid > *,
+      .track-tabs > *,
+      .row-2 > *,
+      .row-3 > * {
+        min-width: 0;
+      }
+
+      /* Main Form Layout */
+      .wrap {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: clamp(28px, 4vw, 48px) var(--gutter) 64px;
+      }
+
+      .status-banner {
+        background: var(--accent-wash);
+        border: 1px solid var(--rule-strong);
+        border-inline-start: 4px solid var(--accent);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 24px;
+      }
+
+      .status-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--accent);
+        margin: 0 0 4px;
+      }
+
+      .status-desc {
+        margin: 0;
+        font-size: 14px;
+        color: var(--ink);
+        line-height: 1.6;
+      }
+
+      .page-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: start;
+      }
+
+      @media (min-width: 960px) {
+        .page-grid {
+          grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+          gap: 36px;
+        }
+      }
+
+      .hero-h1 {
+        font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+        line-height: 1.18;
+        margin: 0 0 12px;
+      }
+
+      .hero-h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+
+      .info-box {
+        background: var(--paper-2);
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-top: 20px;
+      }
+
+      .info-box h2 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+
+      .info-box ul {
+        margin: 0;
+        padding-inline-start: 18px;
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .info-box li + li { margin-top: 4px; }
+
+      .form-card {
+        background: var(--surface);
+        border: 1px solid var(--rule-strong);
+        border-radius: 8px;
+        padding: clamp(20px, 3vw, 32px);
+      }
+
+      .track-tabs {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+
+      @media (min-width: 540px) {
+        .track-tabs {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .track-tab {
+        text-align: start;
+        background: var(--paper-2);
+        border: 1.5px solid var(--rule);
+        border-radius: 6px;
+        padding: 14px 16px;
+        cursor: pointer;
+        color: var(--ink);
+        font-family: inherit;
+        transition: border-color 0.14s ease, background-color 0.14s ease;
+      }
+
+      .track-tab:hover { border-color: var(--rule-strong); }
+
+      .track-tab[aria-pressed='true'] {
+        background: var(--accent-wash);
+        border-color: var(--accent);
+      }
+
+      .track-tab-title {
+        display: block;
+        font-weight: 800;
+        font-size: 14.5px;
+        margin-bottom: 3px;
+      }
+
+      .track-tab-sub {
+        display: block;
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .row-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .row-3 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      @media (min-width: 600px) {
+        .row-2 { grid-template-columns: 1fr 1fr; }
+        .row-3 { grid-template-columns: 1fr 1fr 1fr; }
+      }
+
+      .field-group { margin-bottom: 16px; }
+
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 6px;
+      }
+
+      .req { color: var(--accent); margin-inline-start: 2px; }
+
+      input, select, textarea {
+        width: 100%;
+        background: var(--paper-2);
+        color: var(--ink);
+        border: 1px solid var(--rule-strong);
+        border-radius: 4px;
+        font-size: 14.5px;
+        font-family: inherit;
+        transition: border-color 0.14s ease, background-color 0.14s ease;
+      }
+
+      input, select {
+        height: 44px;
+        padding: 0 12px;
+      }
+
+      textarea {
+        padding: 12px;
+        resize: vertical;
+        min-height: 110px;
+      }
+
+      input:focus, select:focus, textarea:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+        background: var(--surface);
+      }
+
+      input::placeholder, textarea::placeholder { color: var(--subtle); }
+
+      .help-note {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 5px;
+        line-height: 1.5;
+      }
+
+      .submit-btn {
+        width: 100%;
+        min-height: 46px;
+        padding: 12px 22px;
+        background: var(--accent);
+        color: #ffffff;
+        border: 1px solid var(--ink);
+        border-radius: 4px;
+        box-shadow: 0 2px 0 var(--ink);
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      .submit-btn:hover { background: var(--accent-ink); }
+      .submit-btn:disabled { opacity: 0.65; cursor: wait; }
+
+      .alert-box {
+        padding: 12px 16px;
+        border-radius: 6px;
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 18px;
+        border: 1px solid var(--rule-strong);
+        background: var(--paper-2);
+      }
+
+      .alert-box.is-success {
+        background: var(--stamp-wash);
+        border-color: var(--stamp-border);
+        color: var(--stamp);
+      }
+
+      .alert-box.is-error {
+        background: var(--danger-wash);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="https://www.tfunions.com/volunteer" class="brand">
+          <span class="brand-box" aria-hidden="true">TF</span>
+          <span class="brand-name">TF Unions</span>
+          <span class="brand-sep" aria-hidden="true">|</span>
+          <span class="brand-sub" data-i18n-en="FORMS" data-i18n-ar="النماذج">FORMS</span>
+        </a>
+
+        <div class="controls">
+          <a href="https://www.tfunions.com/volunteer" class="back-link" data-i18n-en="← Volunteer Info" data-i18n-ar="صفحة التطوّع →">← Volunteer Info</a>
+          <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle light or dark theme">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+          <div class="lang-pill" role="group" aria-label="Language switcher">
+            <button type="button" data-lang-btn="ar">AR</button>
+            <button type="button" data-lang-btn="en" aria-current="true">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="mobile-back-wrap">
+        <a href="https://www.tfunions.com/volunteer" style="color: var(--accent); text-decoration: none; font-size: 13.5px; font-weight: 600;" data-i18n-en="← Volunteer Info" data-i18n-ar="صفحة التطوّع →">← Volunteer Info</a>
+      </div>
+      <div class="status-banner" role="note">
+        <p class="status-title" data-i18n-en="Season 2 Closed · Applying for Season 3 Early Priority" data-i18n-ar="الموسم الثاني مغلق · التقديم لأولوية الموسم الثالث">
+          Season 2 Closed · Applying for Season 3 Early Priority
+        </p>
+        <p
+          class="status-desc"
+          data-i18n-en="Our volunteer program is currently closed for Season 2. Submitting this form enters your profile into the Season 3 early consideration queue for priority review."
+          data-i18n-ar="برنامج التطوّع غير متاح حالياً للموسم الثاني. إرسال هذا النموذج يضع طلبك في قائمة الأولوية المبكرة للموسم الثالث."
+        >
+          Our volunteer program is currently closed for Season 2. Submitting this form enters your profile into the Season 3 early consideration queue for priority review.
+        </p>
+      </div>
+
+      <div class="page-grid">
+        <!-- Left Context Column -->
+        <div>
+          <h1 class="hero-h1">
+            <span data-i18n-en="Season 3 Early " data-i18n-ar="أولوية الموسم الثالث ">Season 3 Early </span>
+            <em data-i18n-en="Application." data-i18n-ar="للتطوّع.">Application.</em>
+          </h1>
+          <p
+            style="margin:0; color: var(--muted);"
+            data-i18n-en="Choose whether you are applying as a Field Tutor for Guidance & Guides or joining one of our operational teams."
+            data-i18n-ar="اختر ما إذا كنت تتقدّم كمُحاضر مجال علمي لقسم الإرشاد والأدلة، أو للانضمام لأحد الفرق التنظيمية."
+          >
+            Choose whether you are applying as a Field Tutor for Guidance &amp; Guides or joining one of our operational teams.
+          </p>
+
+          <div class="info-box">
+            <h2 data-i18n-en="Field Tutor Role (Guidance & Guides)" data-i18n-ar="دور مُحاضر المجال (الإرشاد والأدلة)">Field Tutor Role (Guidance &amp; Guides)</h2>
+            <ul>
+              <li data-i18n-en="Fields: Math, Physics, Chemistry, Biology, CS, Robotics, Research, Admissions." data-i18n-ar="المجالات: الرياضيات، الفيزياء، الكيمياء، الأحياء، علوم الحاسب، الروبوتات، البحث العلمي، القبول والمنح.">
+                Fields: Math, Physics, Chemistry, Biology, CS, Robotics, Research, Admissions.
+              </li>
+              <li data-i18n-en="Create visual content covering field basics, how to study, where to start, field future, and vetted sources." data-i18n-ar="إنتاج محتوى مرئي يشرح أساسيات المجال، كيف تدرس، من أين تبدأ، مستقبل المجال، وأهم المصادر.">
+                Create visual content covering field basics, how to study, where to start, field future, and vetted sources.
+              </li>
+              <li data-i18n-en="Selection requires standout merit (published paper, international rank/medal, or equivalent proof)." data-i18n-ar="الاختيار يتطلب تميّزاً علمياً مُثبتاً (ورقة بحثية منشورة، ترتيب دولي متقدم، أو إنجاز مكافئ).">
+                Selection requires standout merit (published paper, international rank/medal, or equivalent proof).
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <h2 data-i18n-en="Operational & Creative Teams" data-i18n-ar="الفرق التنظيمية والإبداعية">Operational &amp; Creative Teams</h2>
+            <ul>
+              <li data-i18n-en="HR, PR, Marketing, Social Media, Content Production, and Tech & Systems." data-i18n-ar="الموارد البشرية (HR)، العلاقات العامة (PR)، التسويق، التواصل الاجتماعي، إنتاج المحتوى، والتقنية.">
+                HR, PR, Marketing, Social Media, Content Production, and Tech &amp; Systems.
+              </li>
+              <li data-i18n-en="Early Season 3 applicants are reviewed first when onboarding opens." data-i18n-ar="تُراجع طلبات التقديم المبكر للموسم الثالث أولاً عند فتح الانضمام.">
+                Early Season 3 applicants are reviewed first when onboarding opens.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Application Form Card -->
+        <div class="form-card">
+          <div id="form-alert" class="alert-box hidden" role="status"></div>
+
+          <form id="volunteering-form">
+            <!-- Track Switcher -->
+            <div class="field-group">
+              <label data-i18n-en="Select Application Track" data-i18n-ar="اختر مسار التقديم">Select Application Track <span class="req">*</span></label>
+              <div class="track-tabs" role="group" aria-label="Application track selector">
+                <button type="button" class="track-tab" data-track-tab="tutor" aria-pressed="true">
+                  <span class="track-tab-title" data-i18n-en="Field Tutor (Guidance & Guides)" data-i18n-ar="مُحاضر مجال (الإرشاد والأدلة)">Field Tutor (Guidance &amp; Guides)</span>
+                  <span class="track-tab-sub" data-i18n-en="Math, Physics, Chemistry, Bio, CS, Robotics, Research, Admissions" data-i18n-ar="رياضيات، فيزياء، كيمياء، أحياء، حاسب، روبوتات، بحث، منح">Math, Physics, Chemistry, Bio, CS, Robotics, Research, Admissions</span>
+                </button>
+                <button type="button" class="track-tab" data-track-tab="team" aria-pressed="false">
+                  <span class="track-tab-title" data-i18n-en="Operational Team" data-i18n-ar="فريق تنظيمي / تشغيلي">Operational Team</span>
+                  <span class="track-tab-sub" data-i18n-en="HR, PR, Marketing, Social Media, Content, Tech" data-i18n-ar="HR، PR، تسويق، سوشيال ميديا، محتوى، تقنية">HR, PR, Marketing, Social Media, Content, Tech</span>
+                </button>
+              </div>
+              <input id="track-input" type="hidden" value="tutor" />
+            </div>
+
+            <!-- Tutor-Specific Controls -->
+            <div id="tutor-section">
+              <div class="field-group">
+                <label for="tutor-field">
+                  <span data-i18n-en="Field to Tutor" data-i18n-ar="المجال الذي ستُحاضر فيه">Field to Tutor</span><span class="req">*</span>
+                </label>
+                <select id="tutor-field">
+                  <option value="Math" data-i18n-en="Math" data-i18n-ar="الرياضيات">Math</option>
+                  <option value="Physics" data-i18n-en="Physics" data-i18n-ar="الفيزياء">Physics</option>
+                  <option value="Chemistry" data-i18n-en="Chemistry" data-i18n-ar="الكيمياء">Chemistry</option>
+                  <option value="Biology" data-i18n-en="Biology" data-i18n-ar="الأحياء">Biology</option>
+                  <option value="CS" data-i18n-en="Computer Science (CS)" data-i18n-ar="علوم الحاسب (CS)">Computer Science (CS)</option>
+                  <option value="Robotics" data-i18n-en="Robotics" data-i18n-ar="الروبوتات">Robotics</option>
+                  <option value="Research" data-i18n-en="Research" data-i18n-ar="البحث العلمي">Research</option>
+                  <option value="Admissions" data-i18n-en="Admissions" data-i18n-ar="القبول والمنح">Admissions</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="tutor-credentials">
+                  <span data-i18n-en="Standout Achievements & Distinction (Published Paper, International Rank, etc.)" data-i18n-ar="الإنجازات والتميّز في المجال (ورقة بحثية منشورة، ترتيب دولي، إلخ)">
+                    Standout Achievements &amp; Distinction (Published Paper, International Rank, etc.)
+                  </span><span class="req">*</span>
+                </label>
+                <textarea
+                  id="tutor-credentials"
+                  required
+                  minlength="15"
+                  placeholder="List published papers (with DOI/journal), international Olympiad/competition ranks, university admissions outcomes, or verifiable research honors."
+                  data-i18n-ph-en="List published papers (with DOI/journal), international Olympiad/competition ranks, university admissions outcomes, or verifiable research honors."
+                  data-i18n-ph-ar="اذكر الأوراق البحثية المنشورة، أو الترتيب والميداليات في المسابقات الدولية، أو الإنجازات الأكاديمية الموثقة في هذا المجال."
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Operational Team-Specific Controls -->
+            <div id="team-section" class="hidden">
+              <div class="field-group">
+                <label for="org-team">
+                  <span data-i18n-en="Preferred Operational Team" data-i18n-ar="الفريق التنظيمي المطلوب">Preferred Operational Team</span><span class="req">*</span>
+                </label>
+                <select id="org-team">
+                  <option value="HR" data-i18n-en="Human Resources (HR)" data-i18n-ar="الموارد البشرية (HR)">Human Resources (HR)</option>
+                  <option value="PR" data-i18n-en="Public Relations (PR)" data-i18n-ar="العلاقات العامة (PR)">Public Relations (PR)</option>
+                  <option value="Marketing" data-i18n-en="Marketing" data-i18n-ar="التسويق">Marketing</option>
+                  <option value="Social Media" data-i18n-en="Social Media" data-i18n-ar="التواصل الاجتماعي">Social Media</option>
+                  <option value="Content Production" data-i18n-en="Content Production" data-i18n-ar="إنتاج المحتوى">Content Production</option>
+                  <option value="Tech & Systems" data-i18n-en="Tech & Systems" data-i18n-ar="التقنية والأنظمة">Tech &amp; Systems</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Applicant Info -->
+            <div class="row-2 field-group">
+              <div>
+                <label for="app-name"><span data-i18n-en="Full Name" data-i18n-ar="الاسم الكامل">Full Name</span><span class="req">*</span></label>
+                <input
+                  id="app-name"
+                  type="text"
+                  required
+                  minlength="2"
+                  maxlength="120"
+                  placeholder="Your full name"
+                  data-i18n-ph-en="Your full name"
+                  data-i18n-ph-ar="اسمك بالكامل"
+                />
+              </div>
+              <div>
+                <label for="app-email"><span data-i18n-en="Email Address" data-i18n-ar="البريد الإلكتروني">Email Address</span><span class="req">*</span></label>
+                <input id="app-email" type="email" required placeholder="you@example.com" />
+              </div>
+            </div>
+
+            <div class="row-3 field-group">
+              <div>
+                <label for="app-phone"><span data-i18n-en="Phone / WhatsApp" data-i18n-ar="رقم الهاتف / واتساب">Phone / WhatsApp</span><span class="req">*</span></label>
+                <input id="app-phone" type="tel" required placeholder="01xxxxxxxxx" class="mono" />
+              </div>
+              <div>
+                <label for="app-school"><span data-i18n-en="School / University" data-i18n-ar="المدرسة / الجامعة">School / University</span></label>
+                <input
+                  id="app-school"
+                  type="text"
+                  placeholder="e.g. STEM October / Cairo Uni"
+                  data-i18n-ph-en="e.g. STEM October / Cairo Uni"
+                  data-i18n-ph-ar="مثال: STEM أكتوبر / جامعة القاهرة"
+                />
+              </div>
+              <div>
+                <label for="app-gov"><span data-i18n-en="Governorate" data-i18n-ar="المحافظة">Governorate</span></label>
+                <input
+                  id="app-gov"
+                  type="text"
+                  placeholder="e.g. Giza"
+                  data-i18n-ph-en="e.g. Giza"
+                  data-i18n-ph-ar="مثال: الجيزة"
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="app-link">
+                <span data-i18n-en="Proof, Portfolio, Paper, or LinkedIn URL" data-i18n-ar="رابط الأعمال، الورقة البحثية، أو LinkedIn">
+                  Proof, Portfolio, Paper, or LinkedIn URL
+                </span>
+              </label>
+              <input id="app-link" type="url" placeholder="https://..." />
+            </div>
+
+            <div class="field-group">
+              <label for="app-plan">
+                <span
+                  id="plan-label"
+                  data-i18n-en="Visual Content & Guidance Plan (How you would explain basics, study path, future & sources)"
+                  data-i18n-ar="خطة المحتوى المرئي والإرشاد (كيف ستشرح الأساسيات ومسار الدراسة والمستقبل والمصادر)"
+                >
+                  Visual Content &amp; Guidance Plan (How you would explain basics, study path, future &amp; sources)
+                </span><span class="req">*</span>
+              </label>
+              <textarea
+                id="app-plan"
+                required
+                minlength="20"
+                maxlength="3000"
+                placeholder="Outline how you would visually explain your field's basics and guide students on how to study, where to start, its future, and key resources."
+                data-i18n-ph-en="Outline how you would visually explain your field's basics and guide students on how to study, where to start, its future, and key resources."
+                data-i18n-ph-ar="اشرح باختصار رؤيتك لتقديم الأساسيات بصرياً، وتوجيه الطلاب حول طريقة الدراسة والبداية والمستقبل وأفضل المصادر."
+              ></textarea>
+            </div>
+
+            <button
+              id="submit-btn"
+              type="submit"
+              class="submit-btn"
+              data-i18n-en="Submit for Season 3 Early Priority"
+              data-i18n-ar="إرسال طلب الأولوية للموسم الثالث"
+            >
+              Submit for Season 3 Early Priority
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <script is:inline>
+      (function () {
+        var trackInput = document.getElementById('track-input');
+        var tutorSection = document.getElementById('tutor-section');
+        var teamSection = document.getElementById('team-section');
+        var tutorFieldEl = document.getElementById('tutor-field');
+        var tutorCredsEl = document.getElementById('tutor-credentials');
+        var orgTeamEl = document.getElementById('org-team');
+        var planLabelEl = document.getElementById('plan-label');
+        var appPlanEl = document.getElementById('app-plan');
+        var formEl = document.getElementById('volunteering-form');
+        var alertEl = document.getElementById('form-alert');
+        var submitBtn = document.getElementById('submit-btn');
+
+        function isAr() {
+          return document.documentElement.lang === 'ar';
+        }
+
+        function setTrack(track) {
+          var isTutor = track !== 'team';
+          trackInput.value = isTutor ? 'tutor' : 'team';
+
+          document.querySelectorAll('[data-track-tab]').forEach(function (btn) {
+            var active = btn.getAttribute('data-track-tab') === (isTutor ? 'tutor' : 'team');
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+
+          tutorSection.classList.toggle('hidden', !isTutor);
+          teamSection.classList.toggle('hidden', isTutor);
+          tutorCredsEl.required = isTutor;
+
+          if (isTutor) {
+            planLabelEl.setAttribute(
+              'data-i18n-en',
+              'Visual Content & Guidance Plan (How you would explain basics, study path, future & sources)'
+            );
+            planLabelEl.setAttribute(
+              'data-i18n-ar',
+              'خطة المحتوى المرئي والإرشاد (كيف ستشرح الأساسيات ومسار الدراسة والمستقبل والمصادر)'
+            );
+            appPlanEl.setAttribute(
+              'data-i18n-ph-en',
+              "Outline how you would visually explain your field's basics and guide students on how to study, where to start, its future, and key resources."
+            );
+            appPlanEl.setAttribute(
+              'data-i18n-ph-ar',
+              'اشرح باختصار رؤيتك لتقديم الأساسيات بصرياً، وتوجيه الطلاب حول طريقة الدراسة والبداية والمستقبل وأفضل المصادر.'
+            );
+          } else {
+            planLabelEl.setAttribute('data-i18n-en', 'Relevant Experience & Motivation');
+            planLabelEl.setAttribute('data-i18n-ar', 'الخبرة ذات الصلة والدافع للانضمام');
+            appPlanEl.setAttribute(
+              'data-i18n-ph-en',
+              'Describe past projects, campaigns, community initiatives, or leadership roles relevant to your chosen team.'
+            );
+            appPlanEl.setAttribute(
+              'data-i18n-ph-ar',
+              'اذكر المشاريع أو الحملات أو المبادرات الطلابية السابقة ذات الصلة بالفريق الذي اخترته.'
+            );
+          }
+          applyTranslations(isAr() ? 'ar' : 'en');
+        }
+
+        function applyTranslations(lang) {
+          var arabic = lang === 'ar';
+          document.documentElement.lang = arabic ? 'ar' : 'en';
+          document.documentElement.dir = arabic ? 'rtl' : 'ltr';
+          try {
+            localStorage.setItem('tf-lang', arabic ? 'ar' : 'en');
+          } catch (_) {}
+
+          document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+            if (b.getAttribute('data-lang-btn') === (arabic ? 'ar' : 'en')) {
+              b.setAttribute('aria-current', 'true');
+            } else {
+              b.removeAttribute('aria-current');
+            }
+          });
+
+          document.querySelectorAll('[data-i18n-en]').forEach(function (el) {
+            var val = el.getAttribute(arabic ? 'data-i18n-ar' : 'data-i18n-en');
+            if (val !== null) el.textContent = val;
+          });
+
+          document.querySelectorAll('[data-i18n-ph-en]').forEach(function (el) {
+            var ph = el.getAttribute(arabic ? 'data-i18n-ph-ar' : 'data-i18n-ph-en');
+            if (ph !== null) el.setAttribute('placeholder', ph);
+          });
+        }
+
+        document.querySelectorAll('[data-track-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setTrack(btn.getAttribute('data-track-tab') || 'tutor');
+          });
+        });
+
+        document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyTranslations(btn.getAttribute('data-lang-btn') || 'en');
+          });
+        });
+
+        var themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            var next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try {
+              localStorage.setItem('tf-theme', next);
+            } catch (_) {}
+          });
+        }
+
+        /* Read Query Params for Pre-Selection */
+        var params = new URLSearchParams(window.location.search);
+        var qTrack = params.get('track');
+        var qField = params.get('field');
+        var qTeam = params.get('team');
+
+        if (qTrack === 'team') {
+          setTrack('team');
+        } else {
+          setTrack('tutor');
+        }
+
+        if (qField && tutorFieldEl) {
+          for (var i = 0; i < tutorFieldEl.options.length; i++) {
+            if (tutorFieldEl.options[i].value.toLowerCase() === qField.toLowerCase()) {
+              tutorFieldEl.value = tutorFieldEl.options[i].value;
+              break;
+            }
+          }
+        }
+
+        if (qTeam && orgTeamEl) {
+          for (var j = 0; j < orgTeamEl.options.length; j++) {
+            if (orgTeamEl.options[j].value.toLowerCase() === qTeam.toLowerCase()) {
+              orgTeamEl.value = orgTeamEl.options[j].value;
+              break;
+            }
+          }
+        }
+
+        if (document.documentElement.lang === 'ar') {
+          applyTranslations('ar');
+        }
+
+        if (formEl && alertEl) {
+          formEl.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var ar = isAr();
+            var isTutor = trackInput.value !== 'team';
+            var target = isTutor ? 'Tutor:' + tutorFieldEl.value : 'Team:' + orgTeamEl.value;
+
+            submitBtn.disabled = true;
+            alertEl.textContent = ar ? 'جارٍ إرسال الطلب...' : 'Submitting Season 3 early priority application...';
+            alertEl.className = 'alert-box';
+            alertEl.classList.remove('hidden');
+
+            try {
+              var res = await fetch(
+                'https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/volunteers',
+                {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    fields: {
+                      fullName: { stringValue: document.getElementById('app-name').value.trim() },
+                      email: { stringValue: document.getElementById('app-email').value.trim().toLowerCase() },
+                      phone: { stringValue: document.getElementById('app-phone').value.trim() },
+                      school: { stringValue: document.getElementById('app-school').value.trim() },
+                      governorate: { stringValue: document.getElementById('app-gov').value.trim() },
+                      applicationTrack: { stringValue: isTutor ? 'Field_Tutor' : 'Operational_Team' },
+                      track: { stringValue: target },
+                      credentials: { stringValue: isTutor ? tutorCredsEl.value.trim() : '' },
+                      cvUrl: { stringValue: document.getElementById('app-link').value.trim() },
+                      motivation: { stringValue: appPlanEl.value.trim() },
+                      seasonCohort: { stringValue: 'Season_3_Early_Priority' },
+                      status: { stringValue: 'early_priority' },
+                      createdAt: { stringValue: new Date().toISOString() },
+                    },
+                  }),
+                }
+              );
+              if (!res.ok) throw new Error('Submission failed');
+              alertEl.textContent = ar
+                ? 'تم استلام طلبك بنجاح وإدراجه في قائمة الأولوية المبكرة للموسم الثالث.'
+                : 'Application received. Your profile is queued for Season 3 early priority consideration.';
+              alertEl.className = 'alert-box is-success';
+              formEl.reset();
+              setTrack(trackInput.value);
+            } catch (_) {
+              alertEl.textContent = ar
+                ? 'تعذّر إرسال الطلب حالياً. يرجى التحقق من البيانات والمحاولة مجدداً.'
+                : 'Could not submit application right now. Please check your inputs and try again.';
+              alertEl.className = 'alert-box is-error';
+            } finally {
+              submitBtn.disabled = false;
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

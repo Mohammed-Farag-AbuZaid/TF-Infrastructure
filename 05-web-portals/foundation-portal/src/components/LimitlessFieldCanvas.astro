@@ -1,0 +1,597 @@
+---
+export interface Props {
+  lang?: 'en' | 'ar';
+}
+
+const { lang = 'en' } = Astro.props;
+const isAr = lang === 'ar';
+
+const commandItems = [
+  {
+    key: 'isef',
+    title: isAr ? 'دليل آيسف ISEF للبحث العلمي' : 'ISEF Scientific Research Guide',
+    sub: 'guides.tfunions.com/guide/isef',
+    tag: isAr ? 'بحث علمي' : 'RESEARCH',
+    href: 'https://guides.tfunions.com/guide/isef',
+  },
+  {
+    key: 'ielts',
+    title: isAr ? 'حجز ومذاكرة أيلتس مصر 2026' : 'IELTS Egypt 2026 Booking & Prep',
+    sub: 'guides.tfunions.com/guide/ielts',
+    tag: isAr ? 'اختبارات' : 'EXAM',
+    href: 'https://guides.tfunions.com/guide/ielts',
+  },
+  {
+    key: 'sat',
+    title: isAr ? 'دليل الديجيتال سات SAT في مصر' : 'Digital SAT Egypt Guide',
+    sub: 'guides.tfunions.com/guide/sat',
+    tag: isAr ? 'اختبارات' : 'EXAM',
+    href: 'https://guides.tfunions.com/guide/sat',
+  },
+  {
+    key: 'eoi',
+    title: isAr ? 'أولمبياد المعلوماتية المصري EOI (C++)' : 'EOI Informatics Olympiad (C++)',
+    sub: 'guides.tfunions.com/guide/eoi',
+    tag: isAr ? 'أولمبياد' : 'OLYMPIAD',
+    href: 'https://guides.tfunions.com/guide/eoi',
+  },
+  {
+    key: 'scholarships',
+    title: isAr ? 'رادار المنح والقبول الجامعي' : 'Scholarships & Admissions Radar',
+    sub: isAr ? 'news.tfunions.com/ar/' : 'news.tfunions.com/',
+    tag: isAr ? 'منح' : 'RADAR',
+    href: isAr ? 'https://news.tfunions.com/ar/' : 'https://news.tfunions.com/',
+  },
+  {
+    key: 'activities',
+    title: isAr ? 'أطلس 283 نشاطاً سنوياً' : '283 Annual Activities Atlas',
+    sub: 'news.tfunions.com/activities',
+    tag: isAr ? 'أنشطة' : 'ATLAS',
+    href: 'https://news.tfunions.com/activities',
+  },
+  {
+    key: 'chapters',
+    title: isAr ? 'فصول 27 محافظة مصرية' : '27 Governorate Student Chapters',
+    sub: 'connect.tfunions.com',
+    tag: isAr ? 'فصول' : 'EGYPT',
+    href: 'https://connect.tfunions.com/',
+  },
+  {
+    key: 'ledger',
+    title: isAr ? 'السجل المالي المفتوح والشهادات' : 'Open Financial Ledger & Transparency',
+    sub: '/transparency',
+    tag: isAr ? 'مالية' : 'AUDIT',
+    href: '/transparency',
+  },
+  {
+    key: 'desk',
+    title: isAr ? 'مكتب الاتحاد المباشر' : 'Live Union Desk & Priorities',
+    sub: '/desk',
+    tag: isAr ? 'مباشر' : 'LIVE',
+    href: '/desk',
+  },
+  {
+    key: 'ask',
+    title: isAr ? 'اسأل زين المستشار الذكي (118K+)' : 'Ask Zain AI Advisor (118K+ Chunks)',
+    sub: 'guides.tfunions.com/ask',
+    tag: 'AI RAG',
+    href: 'https://guides.tfunions.com/ask',
+  },
+  {
+    key: 'team',
+    title: isAr ? 'دليل الفريق والمؤسسين' : 'Team Directory & Founders',
+    sub: '/team',
+    tag: isAr ? 'الفريق' : 'TEAM',
+    href: '/team',
+  },
+  {
+    key: 'volunteer',
+    title: isAr ? 'التطوع وأولوية الموسم الثالث' : 'Volunteer & Season 3 Early Priority',
+    sub: '/volunteer',
+    tag: isAr ? 'تطوع' : 'VOLUNTEER',
+    href: '/volunteer',
+  },
+];
+---
+
+<!-- Fixed Architectural Spatial Field Canvas -->
+<canvas id="tf-limitless-canvas" class="tf-limitless-canvas" aria-hidden="true"></canvas>
+
+<!-- Quiet Coordinate Telemetry HUD (desktop default mode) -->
+<div id="tf-coord-hud" class="tf-coord-hud mono hidden md:flex items-center gap-2" aria-hidden="true" dir="ltr">
+  <span class="tf-coord-dot"></span>
+  <span id="tf-coord-text">30.04°N 31.24°E · CAIRO</span>
+</div>
+
+<!-- Full-Bleed ATLAS Overlay (active only in ATLAS mode) -->
+<section
+  id="tf-atlas-overlay"
+  class="tf-spatial-overlay hidden"
+  aria-label={isAr ? 'أطلس 27 محافظة مصرية' : '27 Egyptian Governorates Spatial Atlas'}
+>
+  <div class="tf-overlay-bar ed-wrap">
+    <div class="flex flex-wrap items-center justify-between gap-3 w-full">
+      <div class="flex items-center gap-3">
+        <span class="mono text-[11px] uppercase tracking-[0.12em] text-tf-brand font-bold">
+          {isAr ? 'وضع الأطلس المكاني · 27 محافظة' : 'SPATIAL ATLAS · 27 GOVERNORATES'}
+        </span>
+        <span class="mono text-[11px] text-tf-muted hidden sm:inline">
+          {isAr ? 'انقر أي نقطة أو محافظة على الخريطة' : 'Hover or click any governorate survey node'}
+        </span>
+      </div>
+      <button type="button" class="press-btn !text-[11px] !py-1.5" data-tf-exit-mode>
+        {isAr ? 'ESC · العودة للإصدار' : 'ESC · Exit to Press'}
+      </button>
+    </div>
+  </div>
+
+  <div class="tf-atlas-hud ed-wrap pointer-events-none">
+    <div class="tf-atlas-card pointer-events-auto" data-atlas-card>
+      <div class="flex items-baseline justify-between gap-4 border-b border-tf-border pb-3">
+        <div>
+          <div class="mono text-[10.5px] uppercase tracking-[0.1em] text-tf-accent font-semibold" id="tf-atlas-coords" dir="ltr">
+            30.04°N · 31.24°E
+          </div>
+          <h2 class="font-display text-[26px] sm:text-[32px] font-bold text-tf-ink m-0 leading-tight" id="tf-atlas-name">
+            {isAr ? 'القاهرة · Cairo' : 'Cairo · القاهرة'}
+          </h2>
+        </div>
+        <span class="ed-stamp" id="tf-atlas-idx">01 / 27</span>
+      </div>
+
+      <p class="text-[13.5px] text-tf-muted mt-3 mb-4" id="tf-atlas-note">
+        {isAr
+          ? 'شبكة طلابية مفتوحة للبحث العلمي، الأولمبياد، وحلقات المذاكرة المجانية.'
+          : 'Open student chapter network for ISEF research, Olympiads, and peer study circles.'}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href="https://connect.tfunions.com/" class="ed-btn-primary !min-h-[38px] !py-1.5 !px-3.5 text-[13px]">
+          <span>{isAr ? 'فصول المحافظة' : 'Open Chapter Portal'}</span>
+          <span class="tf-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="https://guides.tfunions.com/" class="ed-btn-secondary !min-h-[38px] !py-1.5 !px-3.5 text-[13px]">
+          <span>{isAr ? '158 دليلاً مجانياً' : '158 Field Guides'}</span>
+        </a>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-tf-border flex flex-wrap gap-1.5 max-h-[120px] overflow-y-auto" id="tf-atlas-pills"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Full-Viewport COMMAND Overlay (active only in COMMAND mode) -->
+<section
+  id="tf-cmd-overlay"
+  class="tf-spatial-overlay hidden"
+  aria-label={isAr ? 'وحدة أوامر الاتحاد السريعة' : 'TF Unions Command Console'}
+>
+  <div class="ed-wrap w-full max-w-[780px] pt-16 sm:pt-24 pb-12 px-4">
+    <div class="tf-cmd-shell">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-tf-border-strong">
+        <span class="mono text-[11px] uppercase tracking-[0.12em] text-tf-brand font-bold">
+          {isAr ? 'لوحة الأوامر السريعة · TF UNIONS' : 'COMMAND CONSOLE · DIRECT ACCESS'}
+        </span>
+        <button type="button" class="press-btn !text-[11px] !py-1" data-tf-exit-mode>
+          {isAr ? 'ESC · خروج' : 'ESC · Exit'}
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-tf-border-strong bg-tf-canvas">
+        <span class="mono text-[16px] font-bold text-tf-brand" aria-hidden="true">&gt;</span>
+        <label class="sr-only" for="tf-cmd-input">
+          {isAr ? 'ابحث عن دليل أو أداة أو منحة' : 'Jump to any guide, platform, or tool'}
+        </label>
+        <input
+          id="tf-cmd-input"
+          type="text"
+          autocomplete="off"
+          placeholder={isAr ? 'اكتب: ISEF، أيلتس، SAT، منح، شفافية...' : 'Type: isef, ielts, sat, scholarships, ask zain, ledger...'}
+          class="w-full bg-transparent border-0 outline-none text-[16px] text-tf-ink placeholder:text-tf-muted"
+          data-cmd-input
+        />
+        <span class="mono text-[11px] text-tf-muted shrink-0 hidden sm:inline" id="tf-cmd-count">
+          {commandItems.length} / {commandItems.length}
+        </span>
+      </div>
+
+      <div class="divide-y divide-[var(--rule)] max-h-[55vh] overflow-y-auto" id="tf-cmd-list">
+        {commandItems.map((item, i) => (
+          <a
+            href={item.href}
+            class="tf-cmd-row"
+            data-cmd-item
+            data-cmd-search={`${item.key} ${item.title} ${item.sub} ${item.tag}`.toLowerCase()}
+            data-cmd-idx={i}
+          >
+            <div class="min-w-0 flex-1">
+              <div class="text-[14.5px] font-semibold text-tf-ink truncate">{item.title}</div>
+              <div class="mono text-[11px] text-tf-muted truncate mt-0.5" dir="ltr">{item.sub}</div>
+            </div>
+            <span class="ed-stamp shrink-0">{item.tag}</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="px-4 py-2.5 border-t border-tf-border flex flex-wrap items-center justify-between gap-2 mono text-[10.5px] text-tf-muted">
+        <span>{isAr ? 'مفاتيح الاختصار: 1 الإصدار · 2 الأطلس · 3 الأوامر' : 'SHORTCUTS: [1] PRESS · [2] ATLAS · [3] COMMAND · [ESC] RESET'}</span>
+        <span>{isAr ? 'Enter للفتح المباشر' : 'ENTER TO OPEN'}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ isAr }}>
+  (function () {
+    var canvas = document.getElementById('tf-limitless-canvas');
+    var coordHud = document.getElementById('tf-coord-text');
+    var atlasOverlay = document.getElementById('tf-atlas-overlay');
+    var cmdOverlay = document.getElementById('tf-cmd-overlay');
+    var cmdInput = document.getElementById('tf-cmd-input');
+    var cmdCount = document.getElementById('tf-cmd-count');
+    var atlasNameEl = document.getElementById('tf-atlas-name');
+    var atlasCoordsEl = document.getElementById('tf-atlas-coords');
+    var atlasIdxEl = document.getElementById('tf-atlas-idx');
+    var atlasPillsWrap = document.getElementById('tf-atlas-pills');
+
+    if (!canvas) return;
+
+    // Real 27 Egyptian Governorates proportional spatial survey array
+    var govs = [
+      { id: 1, en: 'Alexandria', ar: 'الإسكندرية', lat: 31.20, lon: 29.92, nx: 0.36, ny: 0.14 },
+      { id: 2, en: 'Matrouh', ar: 'مطروح', lat: 31.35, lon: 27.24, nx: 0.14, ny: 0.16 },
+      { id: 3, en: 'Beheira', ar: 'البحيرة', lat: 31.04, lon: 30.47, nx: 0.42, ny: 0.20 },
+      { id: 4, en: 'Kafr El Sheikh', ar: 'كفر الشيخ', lat: 31.11, lon: 30.94, nx: 0.48, ny: 0.16 },
+      { id: 5, en: 'Dakahlia', ar: 'الدقهلية', lat: 31.04, lon: 31.38, nx: 0.55, ny: 0.18 },
+      { id: 6, en: 'Damietta', ar: 'دمياط', lat: 31.42, lon: 31.81, nx: 0.59, ny: 0.13 },
+      { id: 7, en: 'Port Said', ar: 'بورسعيد', lat: 31.26, lon: 32.30, nx: 0.65, ny: 0.14 },
+      { id: 8, en: 'North Sinai', ar: 'شمال سيناء', lat: 31.13, lon: 33.80, nx: 0.80, ny: 0.16 },
+      { id: 9, en: 'Gharbia', ar: 'الغربية', lat: 30.88, lon: 31.03, nx: 0.49, ny: 0.23 },
+      { id: 10, en: 'Sharkia', ar: 'الشرقية', lat: 30.59, lon: 31.50, nx: 0.58, ny: 0.25 },
+      { id: 11, en: 'Ismailia', ar: 'الإسماعيلية', lat: 30.60, lon: 32.27, nx: 0.66, ny: 0.24 },
+      { id: 12, en: 'Monufia', ar: 'المنوفية', lat: 30.59, lon: 30.98, nx: 0.48, ny: 0.29 },
+      { id: 13, en: 'Qalyubia', ar: 'القليوبية', lat: 30.33, lon: 31.24, nx: 0.53, ny: 0.31 },
+      { id: 14, en: 'Cairo', ar: 'القاهرة', lat: 30.04, lon: 31.24, nx: 0.54, ny: 0.36 },
+      { id: 15, en: 'Giza', ar: 'الجيزة', lat: 30.01, lon: 31.21, nx: 0.48, ny: 0.38 },
+      { id: 16, en: 'Suez', ar: 'السويس', lat: 29.97, lon: 32.55, nx: 0.68, ny: 0.34 },
+      { id: 17, en: 'South Sinai', ar: 'جنوب سيناء', lat: 28.24, lon: 33.62, nx: 0.81, ny: 0.42 },
+      { id: 18, en: 'Faiyum', ar: 'الفيوم', lat: 29.31, lon: 30.84, nx: 0.44, ny: 0.44 },
+      { id: 19, en: 'Beni Suef', ar: 'بني سويف', lat: 29.07, lon: 31.10, nx: 0.50, ny: 0.49 },
+      { id: 20, en: 'Minya', ar: 'المنيا', lat: 28.11, lon: 30.75, nx: 0.48, ny: 0.57 },
+      { id: 21, en: 'Asyut', ar: 'أسيوط', lat: 27.18, lon: 31.18, nx: 0.52, ny: 0.64 },
+      { id: 22, en: 'New Valley', ar: 'الوادي الجديد', lat: 25.44, lon: 30.55, nx: 0.25, ny: 0.72 },
+      { id: 23, en: 'Sohag', ar: 'سوهاج', lat: 26.56, lon: 31.69, nx: 0.57, ny: 0.70 },
+      { id: 24, en: 'Qena', ar: 'قنا', lat: 26.16, lon: 32.72, nx: 0.64, ny: 0.74 },
+      { id: 25, en: 'Luxor', ar: 'الأقصر', lat: 25.69, lon: 32.64, nx: 0.62, ny: 0.79 },
+      { id: 26, en: 'Red Sea', ar: 'البحر الأحمر', lat: 27.26, lon: 33.81, nx: 0.78, ny: 0.66 },
+      { id: 27, en: 'Aswan', ar: 'أسوان', lat: 24.09, lon: 32.90, nx: 0.66, ny: 0.89 },
+    ];
+
+    // Precompute 2 nearest neighbors per node for architectural triangulation lines
+    var edges = [];
+    var edgeSeen = {};
+    for (var i = 0; i < govs.length; i++) {
+      var dists = [];
+      for (var j = 0; j < govs.length; j++) {
+        if (i === j) continue;
+        var dx = govs[i].nx - govs[j].nx;
+        var dy = govs[i].ny - govs[j].ny;
+        dists.push({ j: j, d: dx * dx + dy * dy });
+      }
+      dists.sort(function (a, b) { return a.d - b.d; });
+      for (var k = 0; k < 2; k++) {
+        var bIdx = dists[k].j;
+        var key = i < bIdx ? i + '-' + bIdx : bIdx + '-' + i;
+        if (!edgeSeen[key]) {
+          edgeSeen[key] = true;
+          edges.push([i, bIdx]);
+        }
+      }
+    }
+
+    var currentMode = 'press';
+    var selectedGovIdx = 13; // Cairo
+    var hoverGovIdx = -1;
+    var pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var width = 0;
+    var height = 0;
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var rafId = null;
+
+    function selectGov(idx) {
+      if (idx < 0 || idx >= govs.length) return;
+      selectedGovIdx = idx;
+      var g = govs[idx];
+      if (atlasNameEl) {
+        atlasNameEl.textContent = isAr ? g.ar + ' · ' + g.en : g.en + ' · ' + g.ar;
+      }
+      if (atlasCoordsEl) {
+        atlasCoordsEl.textContent = g.lat.toFixed(2) + '°N · ' + g.lon.toFixed(2) + '°E';
+      }
+      if (atlasIdxEl) {
+        atlasIdxEl.textContent = String(g.id).padStart(2, '0') + ' / 27';
+      }
+      if (atlasPillsWrap) {
+        atlasPillsWrap.querySelectorAll('button').forEach(function (btn) {
+          var active = Number(btn.getAttribute('data-gov-idx')) === idx;
+          btn.setAttribute('aria-pressed', String(active));
+          if (active) {
+            btn.classList.add('!bg-[var(--brand)]', '!text-white', '!border-[var(--brand)]');
+          } else {
+            btn.classList.remove('!bg-[var(--brand)]', '!text-white', '!border-[var(--brand)]');
+          }
+        });
+      }
+    }
+
+    if (atlasPillsWrap) {
+      atlasPillsWrap.innerHTML = govs.map(function (g, idx) {
+        return (
+          '<button type="button" data-gov-idx="' + idx + '" aria-pressed="' + (idx === selectedGovIdx) + '" ' +
+          'class="px-2 py-0.5 text-[11px] font-medium border border-tf-border bg-tf-canvas text-tf-ink hover:border-tf-ink transition-colors rounded-[2px]">' +
+          (isAr ? g.ar : g.en) +
+          '</button>'
+        );
+      }).join('');
+      atlasPillsWrap.querySelectorAll('button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectGov(Number(btn.getAttribute('data-gov-idx')));
+        });
+      });
+      selectGov(selectedGovIdx);
+    }
+
+    function setMode(nextMode) {
+      if (nextMode !== 'press' && nextMode !== 'atlas' && nextMode !== 'command') nextMode = 'press';
+      currentMode = nextMode;
+      document.body.setAttribute('data-tf-mode', nextMode);
+
+      document.querySelectorAll('.mode-pill[data-mode]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-mode') === nextMode));
+      });
+
+      if (atlasOverlay) atlasOverlay.classList.toggle('hidden', nextMode !== 'atlas');
+      if (cmdOverlay) cmdOverlay.classList.toggle('hidden', nextMode !== 'command');
+
+      if (nextMode === 'atlas') {
+        canvas.style.pointerEvents = 'auto';
+      } else {
+        canvas.style.pointerEvents = 'none';
+      }
+
+      if (nextMode === 'command' && cmdInput) {
+        setTimeout(function () { cmdInput.focus(); }, 30);
+      }
+
+      if (reducedMotion) drawFrame();
+    }
+
+    window.addEventListener('tf-mode-change', function (e) {
+      if (e && e.detail) setMode(String(e.detail));
+    });
+
+    document.querySelectorAll('[data-tf-exit-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () { setMode('press'); });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && currentMode !== 'press') {
+        e.preventDefault();
+        setMode('press');
+        return;
+      }
+      var tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      var isEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+      if (isEditable || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === '1') setMode('press');
+      else if (e.key === '2') setMode('atlas');
+      else if (e.key === '3') setMode('command');
+    });
+
+    // Command filtering logic
+    if (cmdInput) {
+      var cmdRows = Array.prototype.slice.call(document.querySelectorAll('[data-cmd-item]'));
+      function filterCommands() {
+        var q = cmdInput.value.trim().toLowerCase();
+        var visible = 0;
+        cmdRows.forEach(function (row) {
+          var hay = row.getAttribute('data-cmd-search') || '';
+          var match = !q || hay.indexOf(q) !== -1;
+          row.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+        if (cmdCount) cmdCount.textContent = visible + ' / ' + cmdRows.length;
+      }
+      cmdInput.addEventListener('input', filterCommands);
+      cmdInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          var firstVisible = cmdRows.find(function (r) { return !r.classList.contains('hidden'); });
+          if (firstVisible && firstVisible.href) {
+            window.location.href = firstVisible.href;
+          }
+        }
+      });
+    }
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function getNodeScreenPos(g) {
+      // Pad nicely inside viewport; right-offset in Atlas LTR so card doesn't cover nodes
+      var padX = width * 0.14;
+      var padY = height * 0.14;
+      var spanW = width - padX * 2;
+      var spanH = height - padY * 2;
+      var bx = padX + g.nx * spanW;
+      var by = padY + g.ny * spanH;
+
+      if (pointer.x > -1000) {
+        var dx = bx - pointer.x;
+        var dy = by - pointer.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 180 && dist > 0.1) {
+          var pull = (1 - dist / 180) * (currentMode === 'atlas' ? 10 : 6);
+          bx -= (dx / dist) * pull;
+          by -= (dy / dist) * pull;
+        }
+      }
+      return { x: bx, y: by };
+    }
+
+    function findNearestGov(px, py) {
+      var bestIdx = -1;
+      var bestDist = Infinity;
+      for (var i = 0; i < govs.length; i++) {
+        var pos = getNodeScreenPos(govs[i]);
+        var d = Math.hypot(pos.x - px, pos.y - py);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = i;
+        }
+      }
+      return { idx: bestIdx, dist: bestDist };
+    }
+
+    window.addEventListener('pointermove', function (e) {
+      pointer.tx = e.clientX;
+      pointer.ty = e.clientY;
+      if (pointer.x < -1000) {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }
+      var res = findNearestGov(e.clientX, e.clientY);
+      hoverGovIdx = res.dist < 64 ? res.idx : -1;
+      if (coordHud && res.idx >= 0) {
+        var g = govs[res.idx];
+        coordHud.textContent = g.lat.toFixed(2) + '°N ' + g.lon.toFixed(2) + '°E · ' + g.en.toUpperCase();
+      }
+      if (currentMode === 'atlas') {
+        canvas.style.cursor = hoverGovIdx >= 0 ? 'pointer' : 'crosshair';
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('click', function (e) {
+      if (currentMode !== 'atlas') return;
+      var res = findNearestGov(e.clientX, e.clientY);
+      if (res.idx >= 0 && res.dist < 72) {
+        selectGov(res.idx);
+      }
+    });
+
+    function drawFrame() {
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      if (pointer.tx > -1000) {
+        pointer.x += (pointer.tx - pointer.x) * 0.14;
+        pointer.y += (pointer.ty - pointer.y) * 0.14;
+      }
+
+      var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+      var isAtlas = currentMode === 'atlas';
+      var lineAlpha = isAtlas ? (isDark ? 0.24 : 0.18) : (isDark ? 0.08 : 0.06);
+      var nodeAlpha = isAtlas ? (isDark ? 0.72 : 0.65) : (isDark ? 0.26 : 0.22);
+
+      var lineColor = isDark ? 'rgba(244, 241, 234, ' + lineAlpha + ')' : 'rgba(22, 21, 19, ' + lineAlpha + ')';
+      var accentColor = isDark ? '#E06D53' : '#C2412D';
+      var tealColor = isDark ? '#2DD4BF' : '#0F766E';
+      var textColor = isDark ? 'rgba(244, 241, 234, 0.85)' : 'rgba(22, 21, 19, 0.85)';
+
+      var positions = govs.map(getNodeScreenPos);
+
+      // Subtle architectural survey grid in Atlas mode
+      if (isAtlas) {
+        ctx.strokeStyle = isDark ? 'rgba(244,241,234,0.04)' : 'rgba(22,21,19,0.04)';
+        ctx.lineWidth = 1;
+        var step = 64;
+        for (var gx = 0; gx < width; gx += step) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, height);
+          ctx.stroke();
+        }
+        for (var gy = 0; gy < height; gy += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(width, gy);
+          ctx.stroke();
+        }
+      }
+
+      // Edges
+      ctx.lineWidth = 1;
+      for (var e = 0; e < edges.length; e++) {
+        var a = positions[edges[e][0]];
+        var b = positions[edges[e][1]];
+        var touchesFocus = isAtlas && (edges[e][0] === selectedGovIdx || edges[e][1] === selectedGovIdx || edges[e][0] === hoverGovIdx || edges[e][1] === hoverGovIdx);
+        ctx.strokeStyle = touchesFocus ? accentColor : lineColor;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+
+      // Nodes
+      for (var n = 0; n < govs.length; n++) {
+        var p = positions[n];
+        var isSelected = isAtlas && n === selectedGovIdx;
+        var isHovered = isAtlas && n === hoverGovIdx;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, isSelected ? 5 : isHovered ? 4 : (isAtlas ? 2.5 : 1.75), 0, Math.PI * 2);
+        if (isSelected) {
+          ctx.fillStyle = accentColor;
+        } else if (isHovered) {
+          ctx.fillStyle = tealColor;
+        } else {
+          ctx.fillStyle = isDark ? 'rgba(244,241,234,' + nodeAlpha + ')' : 'rgba(22,21,19,' + nodeAlpha + ')';
+        }
+        ctx.fill();
+
+        if (isSelected || isHovered || (isAtlas && width >= 640 && (n === 0 || n === 1 || n === 7 || n === 13 || n === 17 || n === 21 || n === 26))) {
+          ctx.font = '600 10px "IBM Plex Mono", monospace';
+          ctx.fillStyle = isSelected ? accentColor : textColor;
+          ctx.fillText(govs[n].en.toUpperCase(), p.x + 8, p.y + 3);
+        }
+      }
+
+      // Faint pointer crosshair lines
+      if (pointer.x > 0 && pointer.y > 0) {
+        ctx.strokeStyle = isDark ? 'rgba(224, 109, 83, 0.08)' : 'rgba(194, 65, 45, 0.08)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pointer.x, 0);
+        ctx.lineTo(pointer.x, height);
+        ctx.moveTo(0, pointer.y);
+        ctx.lineTo(width, pointer.y);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function tick() {
+      drawFrame();
+      if (!reducedMotion) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    drawFrame();
+    if (!reducedMotion) {
+      rafId = requestAnimationFrame(tick);
+    }
+  })();
+</script>

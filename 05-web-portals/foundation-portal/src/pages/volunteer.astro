@@ -1,71 +1,495 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const tracks = [
+const tutorFields = [
   {
-    id: 'TF_News_Researcher',
-    name: 'TF News Researcher',
-    division: 'Admissions & Aid',
-    summary: 'Audit global university scholarship rules, full-need aid requirements, and summer fellowship deadlines across verified sources.',
+    key: 'Math',
+    nameEn: 'Math',
+    nameAr: 'الرياضيات',
+    descEn: 'Olympiad problem-solving, proof foundations, contest progression paths, future academic careers, and vetted textbook/problem sources.',
+    descAr: 'أساسيات البراهين وأولمبياد الرياضيات، مسارات التدرّج في المسابقات، المستقبل الأكاديمي للمجال، وأهم المصادر والكتب الموثوقة.',
   },
   {
-    id: 'TF_Guide_Author',
-    name: 'TF Guides Author',
-    division: 'Editorial & Roadmaps',
-    summary: 'Author structured ISEF research blueprints, Olympiad problem checklists, and LaTeX manuscript templates.',
+    key: 'Physics',
+    nameEn: 'Physics',
+    nameAr: 'الفيزياء',
+    descEn: 'Core mechanics through modern physics, experimental thinking, how to prepare for IPhO/national tracks, and structured study sources.',
+    descAr: 'من الميكانيكا للفيزياء الحديثة، طريقة بناء الفهم النظري والعملي، الاستعداد للمسابقات الدولية، وأفضل المراجع للدراسة.',
   },
   {
-    id: 'Engineering_Flutter',
-    name: 'Engineering & Flutter',
-    division: 'Systems Architecture',
-    summary: 'Build fast student web portals in Astro, cloud APIs, and responsive Dart/Flutter clients.',
+    key: 'Chemistry',
+    nameEn: 'Chemistry',
+    nameAr: 'الكيمياء',
+    descEn: 'Organic, physical, and analytical foundations, reaction reasoning, preparing for IChO tracks, future chemical fields, and trusted books.',
+    descAr: 'الأساسيات العضوية والفيزيائية والتحليلية، فهم التفاعلات، التحضير لمسارات أولمبياد الكيمياء IChO، مستقبل التخصص، وأهم المصادر.',
   },
   {
-    id: 'Community_Ambassador',
-    name: 'Community & Chapters',
-    division: 'Governorate Outreach',
-    summary: 'Coordinate STEM school circles, governorate onboarding workshops, and peer review sessions on TF Connect.',
+    key: 'Biology',
+    nameEn: 'Biology',
+    nameAr: 'الأحياء',
+    descEn: 'Foundations from cellular logic to genetics, visual study breakdowns, where to start for IBO & USABO-style tracks, and trusted references.',
+    descAr: 'من البيولوجيا الخلوية إلى الوراثة، تبسيط مرئي للمفاهيم، خريطة البداية في الأولمبياد والمسابقات، والمصادر المعتمدة.',
+  },
+  {
+    key: 'CS',
+    nameEn: 'Computer Science (CS)',
+    nameAr: 'علوم الحاسب',
+    descEn: 'Algorithms, competitive programming, systems thinking, building real engineering portfolios, future tech tracks, and guided resources.',
+    descAr: 'الخوارزميات والبرمجة التنافسية، التفكير الهندسي وبناء المشاريع الحقيقية، مستقبل تخصصات الحاسب، وأهم منصات التعلم.',
+  },
+  {
+    key: 'Robotics',
+    nameEn: 'Robotics',
+    nameAr: 'الروبوتات',
+    descEn: 'Embedded systems, kinematics, sensors, control loops, competitive robotics (VEX/FRC/RoboCup), engineering roadmaps, and hardware sources.',
+    descAr: 'الأنظمة المدمجة، الميكانيكا والحساسات والتحكم، الاستعداد لمسابقات الروبوتات، مسار التعلم الهندسي، وأفضل مصادر العتاد والبرمجة.',
+  },
+  {
+    key: 'Research',
+    nameEn: 'Research',
+    nameAr: 'البحث العلمي',
+    descEn: 'How to frame a research question, read academic papers, run experiments or literature reviews, prepare for ISEF, and publish ethically.',
+    descAr: 'كيفية صياغة سؤال بحثي، قراءة الأوراق العلمية، تصميم التجارب أو المراجعات العلمية، التحضير لـ ISEF، والنشر الأكاديمي السليم.',
+  },
+  {
+    key: 'Admissions',
+    nameEn: 'Admissions',
+    nameAr: 'القبول والمنح',
+    descEn: 'Navigating international admissions, full-need financial aid, personal statements, honors lists, timelines, and verified country guides.',
+    descAr: 'فهم منظومة التقديم للجامعات الدولية والمنح الكاملة، كتابة المقالات الشخصية، ترتيب الإنجازات، والمواعيد والمصادر الدقيقة.',
+  },
+];
+
+const orgTeams = [
+  {
+    key: 'HR',
+    nameEn: 'Human Resources (HR)',
+    nameAr: 'الموارد البشرية (HR)',
+    descEn: 'Manage applicant screening, onboarding cohorts, contributor follow-ups, and volunteer team health across TF Unions.',
+    descAr: 'إدارة فرز المتقدمين، وتهيئة الدفعات الجديدة، ومتابعة أداء وتكامل المتطوعين عبر فرق الاتحاد.',
+  },
+  {
+    key: 'PR',
+    nameEn: 'Public Relations (PR)',
+    nameAr: 'العلاقات العامة (PR)',
+    descEn: 'Build partnerships with academic tutors, schools, scientific competitions, and guest speakers across Egypt.',
+    descAr: 'بناء الشراكات مع الموجهين الأكاديميين والمدارس والمسابقات العلمية والمتحدثين في مصر.',
+  },
+  {
+    key: 'Marketing',
+    nameEn: 'Marketing',
+    nameAr: 'التسويق',
+    descEn: 'Design outreach campaigns so standout students across all 27 governorates discover TF Guides, TF News, and TF Connect.',
+    descAr: 'تصميم حملات الوصول للطلاب المتميزين في جميع المحافظات للتعريف بأدلة ومنصات الاتحاد المجانية.',
+  },
+  {
+    key: 'Social Media',
+    nameEn: 'Social Media',
+    nameAr: 'التواصل الاجتماعي',
+    descEn: 'Manage community presence, deadline reminders, and student engagement across social platforms.',
+    descAr: 'إدارة الحضور الرقمي للاتحاد، والتذكير بمواعيد الفرص والمنح، والتفاعل مع المجتمع الطلابي.',
+  },
+  {
+    key: 'Content Production',
+    nameEn: 'Content Production',
+    nameAr: 'إنتاج المحتوى',
+    descEn: 'Write, edit, and structure visual explainers, student field guides, and bilingual educational scripts.',
+    descAr: 'كتابة وتحرير وتنسيق الشروحات المرئية والأدلة الطلابية والمحتوى التعليمي باللغتين.',
+  },
+  {
+    key: 'Tech & Systems',
+    nameEn: 'Tech & Systems',
+    nameAr: 'التقنية والأنظمة',
+    descEn: 'Build and maintain student portals, automation tools, and open infrastructure powering TF Unions.',
+    descAr: 'تطوير وصيانة المنصات الطلابية وأدوات الأتمتة والبنية التقنية المفتوحة لاتحاد TF Unions.',
   },
 ];
 ---
-<BaseLayout title="Volunteer Tracks" backLabel="Home" backHref="/">
-  <section class="mt-8 max-w-[900px]">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-      <div>
-        <div data-tf-copy="volunteer.eyebrow" class="inline-block pl-2.5 border-l-2 border-[#0F766E] text-[13px] font-medium text-[#525866]">
-          Contributor tracks
+<BaseLayout title="Volunteer" backLabel="TF Unions" backLabelAr="اتحاد طلاب مصر" backHref="/" fullBleed={true}>
+  <style is:inline>
+    .vol-band-tinted {
+      background: var(--paper-2);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .vol-accent-rule {
+      width: 56px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+      margin: 12px auto 0;
+    }
+    .vol-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .vol-card:hover {
+      border-color: var(--rule-strong);
+      transform: translateY(-2px);
+    }
+    .vol-notice-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 9px 14px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-inline-start: 3px solid var(--accent);
+      font-size: 13px;
+      line-height: 1.4;
+      max-width: 100%;
+    }
+    .vol-notice-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .vol-notice-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--rule-strong);
+      flex-shrink: 0;
+    }
+    .vol-criteria-box {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: clamp(20px, 2.5vw, 28px);
+    }
+    .vol-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--paper-2);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+    }
+    .vol-step-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: var(--accent-wash);
+      border: 1px solid var(--rule-strong);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+  </style>
+
+  <!-- Band 1: Hero & Season 3 Early Priority Process -->
+  <section id="volunteer-hero" class="py-12 sm:py-16" aria-label="Volunteer Overview">
+    <div class="fellows-wrap">
+      <div class="fellows-hero-grid">
+        <div>
+          <div class="mb-5">
+            <div class="vol-notice-bar" role="status">
+              <span class="inline-flex items-center gap-2 font-bold text-tf-ink">
+                <span class="vol-notice-dot" aria-hidden="true"></span>
+                <span data-i18n-en="Season 2 Closed" data-i18n-ar="الموسم الثاني مغلق">Season 2 Closed</span>
+              </span>
+              <span class="vol-notice-divider" aria-hidden="true"></span>
+              <span
+                class="font-medium text-tf-muted"
+                data-i18n-en="Season 3 Early Consideration Open"
+                data-i18n-ar="التقديم المبكر للموسم الثالث متاح"
+              >
+                Season 3 Early Consideration Open
+              </span>
+            </div>
+          </div>
+
+          <h1 class="fellows-serif fellows-h1">
+            <span data-i18n-en="Volunteer with TF " data-i18n-ar="تطوّع مع اتحاد ">Volunteer with TF </span>
+            <em data-i18n-en="Unions." data-i18n-ar="TF Unions.">Unions.</em>
+          </h1>
+
+          <p
+            data-i18n-en="Our volunteer program is currently not available for Season 2. However, if you want higher priority when recruitment opens, you can submit your application now for early consideration for Season 3."
+            data-i18n-ar="برنامج التطوّع غير متاح حالياً للموسم الثاني. لكن إذا كنت ترغب في الحصول على أولوية أعلى عند فتح باب الانضمام، يمكنك التقديم الآن للدراسة المبكرة ضمن الموسم الثالث."
+            class="text-[16px] leading-[1.72] text-tf-muted mt-4 max-w-[58ch] mb-0"
+          >
+            Our volunteer program is currently not available for Season 2. However, if you want higher priority when recruitment opens, you can submit your application now for early consideration for Season 3.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 sm:mt-8">
+            <a
+              href="https://forms.tfunions.com/volunteering"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="fellows-cta"
+            >
+              <span data-i18n-en="Apply for Season 3 Early Priority ↗" data-i18n-ar="قدّم لأولوية الموسم الثالث ↗">Apply for Season 3 Early Priority ↗</span>
+            </a>
+            <a href="https://verify.tfunions.com/" class="fellows-link">
+              <span data-i18n-en="Verify credentials →" data-i18n-ar="التحقق من الشهادات ←">Verify credentials →</span>
+            </a>
+          </div>
         </div>
-        <h1 data-tf-copy="volunteer.headline" class="font-display mt-2 text-[30px] sm:text-[36px] font-bold leading-[1.1] tracking-[-0.025em] text-[#161A22]">
-          Choose a volunteer track
-        </h1>
-        <p data-tf-copy="volunteer.subtitle" class="mt-2 text-[14.5px] leading-[1.6] text-[#525866] max-w-[60ch]">
-          Select any contributor division below to proceed directly to the application form. Approved contributors receive a verifiable TF Unions credential.
+
+        <div class="fellows-hero-aside">
+          <div class="rounded-[8px] bg-tf-surface border border-tf-border p-5 sm:p-6">
+            <h2
+              data-i18n-en="How Season 3 Early Priority Works"
+              data-i18n-ar="كيف تعمل الأولوية المبكرة للموسم الثالث"
+              class="fellows-serif text-[18px] font-extrabold text-tf-ink mt-0 mb-4"
+            >
+              How Season 3 Early Priority Works
+            </h2>
+
+            <ol class="list-none p-0 m-0 space-y-4">
+              <li class="flex items-start gap-3">
+                <span class="vol-step-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                  </svg>
+                </span>
+                <div>
+                  <div data-i18n-en="Submit Early" data-i18n-ar="قدّم مبكراً" class="text-[14px] font-bold text-tf-ink">Submit Early</div>
+                  <p class="text-[13px] leading-[1.55] text-tf-muted m-0">
+                    <span data-i18n-en="Choose a Field Tutor track or an Operational Team at " data-i18n-ar="اختر مسار محاضر مجال أو فريقاً تنظيمياً عبر ">
+                      Choose a Field Tutor track or an Operational Team at{' '}
+                    </span>
+                    <a href="https://forms.tfunions.com/volunteering" target="_blank" rel="noopener noreferrer" class="text-tf-brand font-semibold hover:underline">
+                      forms.tfunions.com/volunteering ↗
+                    </a>
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3">
+                <span class="vol-step-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15 8.5 22 9.3 17 14 18.5 21 12 17.5 5.5 21 7 14 2 9.3 9 8.5 12 2" />
+                  </svg>
+                </span>
+                <div>
+                  <div data-i18n-en="Priority Review" data-i18n-ar="أولوية المراجعة" class="text-[14px] font-bold text-tf-ink">Priority Review</div>
+                  <p
+                    data-i18n-en="Early consideration entries are screened first before public Season 3 onboarding opens."
+                    data-i18n-ar="تُراجع طلبات التقديم المبكر أولاً قبل فتح باب التقديم العام للموسم الثالث."
+                    class="text-[13px] leading-[1.55] text-tf-muted m-0"
+                  >
+                    Early consideration entries are screened first before public Season 3 onboarding opens.
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3">
+                <span class="vol-step-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+                <div>
+                  <div data-i18n-en="Verified Credential" data-i18n-ar="شهادة موثّقة" class="text-[14px] font-bold text-tf-ink">Verified Credential</div>
+                  <p
+                    data-i18n-en="Accepted contributors receive a verifiable TF Unions credential on verify.tfunions.com."
+                    data-i18n-ar="يحصل المتطوعون المقبولون على شهادة موثّقة يمكن التحقق منها عبر verify.tfunions.com."
+                    class="text-[13px] leading-[1.55] text-tf-muted m-0"
+                  >
+                    Accepted contributors receive a verifiable TF Unions credential on verify.tfunions.com.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 2: Field Tutors (Guidance & Visual Guides) -->
+  <section id="tutors" class="vol-band-tinted py-14 sm:py-16 scroll-mt-24" aria-label="Field Tutors for Guidance and Guides">
+    <div class="fellows-wrap">
+      <div class="text-center max-w-[68ch] mx-auto mb-10">
+        <span data-i18n-en="Guidance & Guides · Season 3" data-i18n-ar="الإرشاد والأدلة · الموسم الثالث" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+          Guidance &amp; Guides · Season 3
+        </span>
+        <h2 data-i18n-en="Field Tutors" data-i18n-ar="مُحاضرو المجالات العلمية" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+          Field Tutors
+        </h2>
+        <div class="vol-accent-rule" aria-hidden="true"></div>
+        <p
+          data-i18n-en="For Season 3, we are looking for tutors across eight core fields to produce visual content for TF Guides. Each tutor explains the fundamentals of their field, then provides full guidance: how to study, where to begin, the future of the field, and the best sources to trust."
+          data-i18n-ar="نبحث للموسم الثالث عن مُحاضرين في ثمانية مجالات رئيسية لإنتاج محتوى مرئي ضمن أدلة TF Guides. يشرح كل مُحاضر أساسيات مجاله، ثم يقدّم إرشاداً متكاملاً: كيف تدرس، ومن أين تبدأ، وما مستقبل هذا المجال، وأفضل المصادر الموثوقة."
+          class="text-[15.5px] leading-[1.7] text-tf-muted mt-4 mb-0"
+        >
+          For Season 3, we are looking for tutors across eight core fields to produce visual content for TF Guides. Each tutor explains the fundamentals of their field, then provides full guidance: how to study, where to begin, the future of the field, and the best sources to trust.
         </p>
       </div>
-      <a
-        href="https://verify.tfunions.com"
-        class="font-code text-[12px] px-3 py-1.5 rounded-lg bg-white border border-[#DFDDD6] text-[#525866] hover:border-[#1B365D] transition shrink-0"
-      >
-        Credential-backed
-      </a>
-    </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {tracks.map((t, idx) => (
-        <a
-          href={`/volunteer-apply?track=${encodeURIComponent(t.id)}`}
-          class="group bg-white border border-[#DFDDD6] hover:border-[#0F766E] rounded-xl p-6 shadow-[0_1px_2px_rgba(22,26,34,0.03)] flex flex-col justify-between transition"
-        >
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-code text-[12px] font-medium text-[#0B5F58]">{t.division}</span>
-              <span class="text-[#767D8C] group-hover:text-[#0B5F58] transition">Apply →</span>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {tutorFields.map((field) => (
+          <article class="vol-card">
+            <div>
+              <h3
+                data-i18n-en={field.nameEn}
+                data-i18n-ar={field.nameAr}
+                class="fellows-serif text-[20px] font-extrabold text-tf-ink m-0 leading-snug"
+              >
+                {field.nameEn}
+              </h3>
+              <p
+                data-i18n-en={field.descEn}
+                data-i18n-ar={field.descAr}
+                class="text-[14.5px] leading-[1.66] text-tf-muted mt-2.5 mb-0"
+              >
+                {field.descEn}
+              </p>
             </div>
-            <h2 data-tf-copy={`volunteer.track_${idx}_name`} class="font-display text-[20px] font-bold text-[#161A22] mt-2">{t.name}</h2>
-            <p data-tf-copy={`volunteer.track_${idx}_summary`} class="text-[13.5px] text-[#525866] mt-2 leading-[1.6]">{t.summary}</p>
+            <div class="pt-3 border-t border-tf-border">
+              <a
+                href={`https://forms.tfunions.com/volunteering?track=tutor&field=${encodeURIComponent(field.key)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[13.5px] font-semibold text-tf-brand hover:underline"
+              >
+                <span data-i18n-en={`Apply for ${field.nameEn} Tutor ↗`} data-i18n-ar={`قدّم كمُحاضر في ${field.nameAr} ↗`}>
+                  Apply for {field.nameEn} Tutor ↗
+                </span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Selective Characteristics Callout -->
+      <div class="vol-criteria-box mt-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-[66ch]">
+            <h3
+              data-i18n-en="How Tutors Are Selected"
+              data-i18n-ar="معايير اختيار مُحاضري المجالات"
+              class="fellows-serif text-[20px] font-extrabold text-tf-ink m-0"
+            >
+              How Tutors Are Selected
+            </h3>
+            <p
+              data-i18n-en="Because each field tutor shapes how thousands of students approach a discipline, selection is based on distinct, proven academic characteristics — not general interest alone."
+              data-i18n-ar="لأن مُحاضر كل مجال يوجّه آلاف الطلاب نحو بداية صحيحة، يتم الاختيار بناءً على تميّز علمي واضح ومُثبت في المجال نفسه، وليس بمجرد الرغبة العامة."
+              class="text-[14.5px] leading-[1.68] text-tf-muted mt-2 mb-0"
+            >
+              Because each field tutor shapes how thousands of students approach a discipline, selection is based on distinct, proven academic characteristics — not general interest alone.
+            </p>
           </div>
-        </a>
-      ))}
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <span class="vol-pill" data-i18n-en="Published Research Paper" data-i18n-ar="نشر ورقة بحثية في المجال">Published Research Paper</span>
+            <span class="vol-pill" data-i18n-en="High International Rank" data-i18n-ar="ترتيب دولي متقدّم">High International Rank</span>
+            <span class="vol-pill" data-i18n-en="Visual Teaching Ability" data-i18n-ar="قدرة على الشرح المرئي">Visual Teaching Ability</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 3: Operational & Creative Teams -->
+  <section id="teams" class="py-14 sm:py-16 scroll-mt-24" aria-label="Operational Teams">
+    <div class="fellows-wrap">
+      <div class="text-center max-w-[66ch] mx-auto mb-10">
+        <span data-i18n-en="Organization Teams · Season 3" data-i18n-ar="الفرق التنظيمية · الموسم الثالث" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+          Organization Teams · Season 3
+        </span>
+        <h2 data-i18n-en="Operational & Creative Teams" data-i18n-ar="الفرق التنظيمية والإبداعية" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+          Operational &amp; Creative Teams
+        </h2>
+        <div class="vol-accent-rule" aria-hidden="true"></div>
+        <p
+          data-i18n-en="Alongside the Guidance & Guides tutors, our core operational teams keep TF Unions running cleanly. Apply early to receive priority consideration when Season 3 opens."
+          data-i18n-ar="إلى جانب مُحاضري الإرشاد والأدلة، تدير فرقنا التنظيمية عمل الاتحاد يومياً. يمكنك التقديم المبكر للحصول على أولوية عند انطلاق الموسم الثالث."
+          class="text-[15.5px] leading-[1.7] text-tf-muted mt-4 mb-0"
+        >
+          Alongside the Guidance &amp; Guides tutors, our core operational teams keep TF Unions running cleanly. Apply early to receive priority consideration when Season 3 opens.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {orgTeams.map((team) => (
+          <article class="vol-card">
+            <div>
+              <h3
+                data-i18n-en={team.nameEn}
+                data-i18n-ar={team.nameAr}
+                class="fellows-serif text-[20px] font-extrabold text-tf-ink m-0 leading-snug"
+              >
+                {team.nameEn}
+              </h3>
+              <p
+                data-i18n-en={team.descEn}
+                data-i18n-ar={team.descAr}
+                class="text-[14.5px] leading-[1.66] text-tf-muted mt-2.5 mb-0"
+              >
+                {team.descEn}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-tf-border">
+              <a
+                href={`https://forms.tfunions.com/volunteering?track=team&team=${encodeURIComponent(team.key)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[13.5px] font-semibold text-tf-brand hover:underline"
+              >
+                <span data-i18n-en={`Apply for ${team.key} ↗`} data-i18n-ar={`قدّم في فريق ${team.nameAr} ↗`}>
+                  Apply for {team.key} ↗
+                </span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 4: Dedicated Application Portal Callout -->
+  <section id="apply" class="vol-band-tinted py-14 sm:py-16 scroll-mt-24" aria-label="Season 3 Early Consideration Form">
+    <div class="fellows-wrap">
+      <div class="max-w-[780px] mx-auto rounded-[8px] bg-tf-surface border border-tf-border-strong p-7 sm:p-10 text-center">
+        <span data-i18n-en="Season 3 Early Priority" data-i18n-ar="الأولوية المبكرة للموسم الثالث" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+          Season 3 Early Priority
+        </span>
+        <h2
+          data-i18n-en="Ready to apply early for Season 3?"
+          data-i18n-ar="مستعد للتقديم المبكر للموسم الثالث؟"
+          class="fellows-serif text-[26px] sm:text-[32px] font-extrabold text-tf-ink mt-2 mb-3"
+        >
+          Ready to apply early for Season 3?
+        </h2>
+        <p
+          data-i18n-en="All Season 3 early consideration applications — both for Field Tutors (Guidance & Guides) and Operational Teams (HR, PR, Marketing, Social Media, Content, Tech) — are collected on our dedicated forms portal."
+          data-i18n-ar="تُستقبل جميع طلبات الأولوية المبكرة للموسم الثالث — سواء لمُحاضري المجالات أو للفرق التنظيمية (HR, PR, التسويق، التواصل، المحتوى، والتقنية) — عبر بوابة النماذج المخصّصة."
+          class="text-[15px] leading-[1.7] text-tf-muted max-w-[58ch] mx-auto mb-6"
+        >
+          All Season 3 early consideration applications — both for Field Tutors (Guidance &amp; Guides) and Operational Teams (HR, PR, Marketing, Social Media, Content, Tech) — are collected on our dedicated forms portal.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="https://forms.tfunions.com/volunteering"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="fellows-cta"
+          >
+            <span data-i18n-en="Open forms.tfunions.com/volunteering ↗" data-i18n-ar="افتح نموذج التقديم ↗">Open forms.tfunions.com/volunteering ↗</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>

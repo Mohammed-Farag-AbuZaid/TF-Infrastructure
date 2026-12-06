@@ -1,4 +1,29 @@
 (function () {
+  function enforceAuthGate() {
+    try {
+      var loc = window.location;
+      if (!loc) return;
+      var host = String(loc.hostname || '').toLowerCase();
+      var search = String(loc.search || '');
+      var forceCheck = search.indexOf('enforce_auth=1') !== -1;
+      var isProdTf = (host === 'tfunions.com' || host.endsWith('.tfunions.com')) && host !== 'auth.tfunions.com';
+      if (!isProdTf && !forceCheck) return;
+      if (host === 'auth.tfunions.com') return;
+
+      var hasHint = /(?:^|;\s*)tf_user_hint=/.test(document.cookie || '');
+      var hasLocal = false;
+      try {
+        hasLocal = Boolean(localStorage.getItem('tf_sso_user'));
+      } catch (_) {}
+
+      if (!hasHint && !hasLocal) {
+        document.documentElement.style.visibility = 'hidden';
+        loc.replace('https://auth.tfunions.com/?redirect_to=' + encodeURIComponent(loc.href));
+      }
+    } catch (_) {}
+  }
+  enforceAuthGate();
+
   var savedTheme = null;
   try {
     savedTheme = localStorage.getItem('tf-theme');
@@ -66,83 +91,43 @@
   var PORTALS = [
     {
       host: 'www.tfunions.com',
-      title: 'TF Foundation',
-      titleAr: 'اتحاد طلاب مصر (الرئيسية)',
-      desc: 'Mission, Live Desk, Team & Open Ledger',
-      descAr: 'الرسالة، المكتب المباشر، الفريق والميزانية',
+      title: 'TF Unions',
+      titleAr: 'TF Unions (الرئيسية)',
+      desc: 'Home, About, Team & Open Ledger',
+      descAr: 'الرئيسية، عن الاتحاد، الفريق والميزانية',
       url: 'https://www.tfunions.com/',
-      badge: 'Core',
-      badgeAr: 'أساسي',
     },
     {
       host: 'news.tfunions.com',
       title: 'TF News',
-      titleAr: 'أخبار المنح والقبول',
-      desc: 'Scholarships, admissions, deadlines & calendar',
-      descAr: 'المنح الدراسية والقبول الجامعي والمواعيد',
+      titleAr: 'TF News · المنح والأخبار',
+      desc: 'Scholarships, competitions & admissions',
+      descAr: 'المنح الدراسية والمسابقات والقبول الجامعي',
       url: 'https://news.tfunions.com/',
-      badge: 'Opportunities',
-      badgeAr: 'الفرص',
     },
     {
       host: 'guides.tfunions.com',
       title: 'TF Guides',
-      titleAr: 'الأدلة والمسارات',
-      desc: 'Interactive roadmaps, Blind-Spot Radar & Ask AI',
-      descAr: 'مسارات تفاعلية، رادار النقاط العمياء والمستشار',
+      titleAr: 'TF Guides · الأدلة وزين',
+      desc: '158 study guides, roadmaps & Zain AI',
+      descAr: '١٥٨ دليل دراسة ومسارات والمستشار زين',
       url: 'https://guides.tfunions.com/',
-      badge: 'Roadmaps',
-      badgeAr: 'المسارات',
     },
     {
       host: 'connect.tfunions.com',
       title: 'TF Connect',
-      titleAr: 'فصول المحافظات',
-      desc: '27-governorate student chapters & study circles',
+      titleAr: 'TF Connect · الفصول',
+      desc: '27-governorate chapters & study circles',
       descAr: 'فصول المحافظات الـ ٢٧ وحلقات الدراسة',
       url: 'https://connect.tfunions.com/',
-      badge: '27 Govs',
-      badgeAr: '٢٧ محافظة',
     },
     {
       host: 'verify.tfunions.com',
       title: 'TF Verify',
-      titleAr: 'التحقق من الشهادات',
-      desc: 'Verify official TFU credential serial codes',
-      descAr: 'التحقق من الأرقام التسلسلية للشهادات',
+      titleAr: 'TF Verify · الشهادات',
+      desc: 'Volunteer certificates verification',
+      descAr: 'التحقق من شهادات المتطوعين',
       url: 'https://verify.tfunions.com/',
-      badge: 'Trust',
-      badgeAr: 'موثوق',
-    },
-    {
-      host: 'docs.tfunions.com',
-      title: 'TF Docs',
-      titleAr: 'التوثيق التقني',
-      desc: 'Platform handbook, SSO Passport & REST API',
-      descAr: 'دليل المنصة، الدخول الموحد وواجهات API',
-      url: 'https://docs.tfunions.com/',
-      badge: 'API',
-      badgeAr: 'توثيق',
-    },
-    {
-      host: 'auth.tfunions.com',
-      title: 'TF Passport',
-      titleAr: 'جواز الدخول الموحد',
-      desc: 'One account across all TF Unions portals',
-      descAr: 'حساب موحّد لجميع منصات الاتحاد',
-      url: 'https://auth.tfunions.com/',
-      badge: 'SSO',
-      badgeAr: 'دخول',
-    },
-    {
-      host: 'dashboard.tfunions.com',
-      title: 'TF Dashboard',
-      titleAr: 'لوحة العمليات والفريق',
-      desc: 'Team workspace, roles, tasks & copy studio',
-      descAr: 'إدارة الفريق والمهام والمحتوى',
-      url: 'https://dashboard.tfunions.com/',
-      badge: 'Team',
-      badgeAr: 'الفريق',
     },
   ];
 
@@ -190,7 +175,6 @@
     { label: 'Verified Resource Vault', ar: 'مكتبة الموارد الموثقة', url: 'https://guides.tfunions.com/vault', cat: 'Guides' },
     { label: '27-Governorate Chapters Atlas (TF Connect)', ar: 'فصول المحافظات الـ ٢٧', url: 'https://connect.tfunions.com/', cat: 'Chapters' },
     { label: 'Launch / Propose a Governorate Chapter', ar: 'أطلق فصلاً في محافظتك', url: 'https://connect.tfunions.com/propose', cat: 'Chapters' },
-    { label: 'Live Union Desk', ar: 'المكتب المباشر للاتحاد', url: 'https://www.tfunions.com/desk', cat: 'Live Desk' },
     { label: 'Foundation Home (EN)', ar: 'الرئيسية بالإنجليزية', url: 'https://www.tfunions.com/', cat: 'About & Ledger' },
     { label: 'Foundation Home (العربية)', ar: 'الصفحة الرئيسية للاتحاد', url: 'https://www.tfunions.com/ar/', cat: 'About & Ledger' },
     { label: 'Open Financial Ledger (EGP Public Audit)', ar: 'السجل المالي المفتوح', url: 'https://www.tfunions.com/transparency', cat: 'About & Ledger' },
@@ -198,10 +182,9 @@
     { label: 'Team & Season 1–2 Directory', ar: 'دليل الفريق والمواسم', url: 'https://www.tfunions.com/team', cat: 'About & Ledger' },
     { label: 'Volunteer with TF Unions', ar: 'تطوّع معنا', url: 'https://www.tfunions.com/volunteer', cat: 'About & Ledger' },
     { label: 'State of Egyptian Youth 2026 Report', ar: 'تقرير حالة الشباب المصري ٢٠٢٦', url: 'https://www.tfunions.com/report-2026', cat: 'About & Ledger' },
-    { label: 'Non-Profit Charter & Bylaws', ar: 'ميثاق الاتحاد غير الهادف للربح', url: 'https://www.tfunions.com/charter', cat: 'About & Ledger' },
-    { label: 'Support TF Unions Infrastructure', ar: 'ادعم البنية التحتية للاتحاد', url: 'https://www.tfunions.com/support', cat: 'About & Ledger' },
+    { label: 'Non-Profit Charter & Bylaws', ar: 'ميثاق الاتحاد غير الهادف للربح', url: 'https://www.tfunions.com/about#charter', cat: 'About & Ledger' },
+    { label: 'Support TF Unions Infrastructure', ar: 'ادعم البنية التحتية للاتحاد', url: 'https://www.tfunions.com/transparency#support', cat: 'About & Ledger' },
     { label: 'Verify a Certificate (TF Verify)', ar: 'التحقق من شهادة رسمية', url: 'https://verify.tfunions.com/', cat: 'Verify' },
-    { label: 'Platform Handbook & REST API (TF Docs)', ar: 'التوثيق وواجهات البرمجة', url: 'https://docs.tfunions.com/', cat: 'Docs' },
     { label: 'TF Passport Single Sign-On', ar: 'جواز الدخول الموحد', url: 'https://auth.tfunions.com/', cat: 'Account' },
     { label: 'Team Operations Dashboard', ar: 'لوحة عمليات الفريق', url: 'https://dashboard.tfunions.com/', cat: 'Account' },
   ].concat(
@@ -452,19 +435,18 @@
           var left = document.createElement('span');
           var t = document.createElement('span');
           t.className = 'tf-switcher-item__title';
+          t.setAttribute('data-portal-title-en', p.title);
+          t.setAttribute('data-portal-title-ar', p.titleAr);
           t.textContent = ar ? p.titleAr : p.title;
           var d = document.createElement('span');
           d.className = 'tf-switcher-item__desc';
+          d.setAttribute('data-portal-desc-en', p.desc);
+          d.setAttribute('data-portal-desc-ar', p.descAr);
           d.textContent = ar ? p.descAr : p.desc;
           left.appendChild(t);
           left.appendChild(d);
 
-          var badge = document.createElement('span');
-          badge.className = 'tf-switcher-item__badge';
-          badge.textContent = ar ? p.badgeAr : p.badge;
-
           a.appendChild(left);
-          a.appendChild(badge);
           menu.appendChild(a);
         });
         wrap.appendChild(menu);
@@ -481,6 +463,19 @@
         }
       });
     });
+
+    if (!window.__tfSwitcherLangBound) {
+      window.__tfSwitcherLangBound = true;
+      document.addEventListener('tf:langchange', function (e) {
+        var isArNow = (e && e.detail && e.detail.lang === 'ar') || isRtlPage();
+        document.querySelectorAll('[data-portal-title-en]').forEach(function (el) {
+          el.textContent = el.getAttribute(isArNow ? 'data-portal-title-ar' : 'data-portal-title-en') || el.textContent;
+        });
+        document.querySelectorAll('[data-portal-desc-en]').forEach(function (el) {
+          el.textContent = el.getAttribute(isArNow ? 'data-portal-desc-ar' : 'data-portal-desc-en') || el.textContent;
+        });
+      });
+    }
   }
 
   function hydrateSsoSlots() {
@@ -520,7 +515,12 @@
           localStorage.removeItem('tf_sso_token');
           localStorage.removeItem('tf_sso_user');
         } catch (_) {}
-        window.location.reload();
+        var h = String((window.location && window.location.hostname) || '').toLowerCase();
+        if ((h === 'tfunions.com' || h.endsWith('.tfunions.com')) && h !== 'auth.tfunions.com') {
+          window.location.replace('https://auth.tfunions.com/');
+        } else {
+          window.location.reload();
+        }
       });
 
       slot.appendChild(badge);
@@ -554,24 +554,6 @@
       bar.setAttribute('aria-hidden', 'true');
       document.body.insertBefore(bar, document.body.firstChild);
     }
-    if (!document.querySelector('.page-bg-wrap')) {
-      var wrap = document.createElement('div');
-      wrap.className = 'page-bg-wrap';
-      wrap.setAttribute('aria-hidden', 'true');
-      wrap.innerHTML =
-        '<img class="page-bg-img page-bg-light" src="/images/bg-window-light.jpg" alt="" />' +
-        '<img class="page-bg-img page-bg-dark" src="/images/bg-window-dark.jpg" alt="" />';
-      document.body.insertBefore(wrap, document.body.firstChild);
-    }
-    if (!document.querySelector('.page-bg-veil')) {
-      var veil = document.createElement('div');
-      veil.className = 'page-bg-veil';
-      veil.setAttribute('aria-hidden', 'true');
-      document.body.insertBefore(veil, document.body.firstChild);
-    }
-    document.querySelectorAll('.page-bg-img').forEach(function (img) {
-      if (img.decode) img.decode().catch(function () {});
-    });
 
     var progressBar = document.getElementById('scroll-progress');
     if (progressBar && !window.__tfScrollBound) {

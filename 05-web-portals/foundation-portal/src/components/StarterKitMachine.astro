@@ -1,0 +1,281 @@
+---
+export interface Props {
+  lang?: 'en' | 'ar';
+  machineId?: string;
+}
+
+const { lang = 'en', machineId = 'starter-kit-machine' } = Astro.props;
+const isAr = lang === 'ar';
+
+const tracks = isAr
+  ? [
+      { id: 'thanaweya', label: 'ثانوية عامة' },
+      { id: 'stem', label: 'مدارس STEM' },
+      { id: 'igcse', label: 'IGCSE' },
+      { id: 'american', label: 'الدبلومة الأمريكية' },
+      { id: 'azhar', label: 'الأزهر الشريف' },
+      { id: 'uni', label: 'طالب جامعي' },
+    ]
+  : [
+      { id: 'thanaweya', label: 'Thanaweya Amma' },
+      { id: 'stem', label: 'STEM Schools' },
+      { id: 'igcse', label: 'IGCSE' },
+      { id: 'american', label: 'American Diploma' },
+      { id: 'azhar', label: 'Al-Azhar' },
+      { id: 'uni', label: 'University' },
+    ];
+
+const goals = isAr
+  ? [
+      { id: 'scholarships', label: 'منح دراسية' },
+      { id: 'olympiads', label: 'أولمبياد رياضيات/برمجة' },
+      { id: 'research', label: 'آيسف والبحث العلمي' },
+      { id: 'tech_tests', label: 'SAT / IELTS / برمجة' },
+    ]
+  : [
+      { id: 'scholarships', label: 'Scholarships' },
+      { id: 'olympiads', label: 'Olympiads (Math/CS)' },
+      { id: 'research', label: 'ISEF & Research' },
+      { id: 'tech_tests', label: 'SAT / IELTS / Coding' },
+    ];
+---
+<section class="ed-wrap pb-12" aria-label={isAr ? 'مُركّب حزمة البداية الفورية' : 'Interactive Starter-Kit machine'}>
+  <div id={machineId} class="ed-box p-6 sm:p-8" data-is-ar={String(isAr)}>
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-tf-border-strong">
+      <div>
+        <span class="mono text-[10.5px] uppercase tracking-[0.12em] text-tf-brand">
+          {isAr ? 'مُركّب البداية الفوري · بدون تسجيل دخول' : 'TOUCH-IT-FIRST · SEASON 2 STARTER-KIT MACHINE'}
+        </span>
+        <h2 class="font-display text-[22px] sm:text-[26px] font-bold text-tf-ink mt-1 mb-0">
+          {isAr ? 'جرّب المنظومة الآن: حدد مسارك وهدفك' : 'Build your instant 3-step student starter kit'}
+        </h2>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="sk-gears" aria-hidden="true">
+          <svg class="sk-gear-1" width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M14 2h4l.9 3.1a9.8 9.8 0 0 1 2.7 1.1l2.8-1.6 2.8 2.8-1.6 2.8c.5.8.9 1.7 1.1 2.7L30 14v4l-3.1.9a9.8 9.8 0 0 1-1.1 2.7l1.6 2.8-2.8 2.8-2.8-1.6a9.8 9.8 0 0 1-2.7 1.1L18 30h-4l-.9-3.1a9.8 9.8 0 0 1-2.7-1.1l-2.8 1.6-2.8-2.8 1.6-2.8a9.8 9.8 0 0 1-1.1-2.7L2 18v-4l3.1-.9a9.8 9.8 0 0 1 1.1-2.7L4.6 7.6l2.8-2.8 2.8 1.6c.8-.5 1.7-.9 2.7-1.1L14 2Z" stroke="#C2412D" stroke-width="2" fill="var(--accent-wash)"/>
+            <circle cx="16" cy="16" r="4" stroke="#C2412D" stroke-width="2" fill="var(--surface)"/>
+          </svg>
+          <svg class="sk-gear-2" width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M14 2h4l.9 3.1a9.8 9.8 0 0 1 2.7 1.1l2.8-1.6 2.8 2.8-1.6 2.8c.5.8.9 1.7 1.1 2.7L30 14v4l-3.1.9a9.8 9.8 0 0 1-1.1 2.7l1.6 2.8-2.8 2.8-2.8-1.6a9.8 9.8 0 0 1-2.7 1.1L18 30h-4l-.9-3.1a9.8 9.8 0 0 1-2.7-1.1l-2.8 1.6-2.8-2.8 1.6-2.8a9.8 9.8 0 0 1-1.1-2.7L2 18v-4l3.1-.9a9.8 9.8 0 0 1 1.1-2.7L4.6 7.6l2.8-2.8 2.8 1.6c.8-.5 1.7-.9 2.7-1.1L14 2Z" stroke="#134E4A" stroke-width="2.2" fill="var(--stamp-wash)"/>
+            <circle cx="16" cy="16" r="4" stroke="#134E4A" stroke-width="2.2" fill="var(--surface)"/>
+          </svg>
+        </div>
+        <span class="ed-stamp">{isAr ? 'نتيجة فورية' : 'INSTANT OUTPUT'}</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5 items-start">
+      <!-- Left Tactile Controls (5 cols) -->
+      <div class="lg:col-span-5 space-y-5">
+        <div>
+          <div class="mono text-[11px] uppercase tracking-[0.08em] text-tf-muted mb-2.5">
+            {isAr ? '01. اختَر نظامك الدراسي' : '01. Choose your school track'}
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label={isAr ? 'النظام الدراسي' : 'School track'}>
+            {tracks.map((t, i) => (
+              <button
+                type="button"
+                class="press-btn"
+                data-sk-track={t.id}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div class="mono text-[11px] uppercase tracking-[0.08em] text-tf-muted mb-2.5">
+            {isAr ? '02. اختَر هدفك الأساسي' : '02. Choose your primary goal'}
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label={isAr ? 'الهدف الأساسي' : 'Primary goal'}>
+            {goals.map((g, i) => (
+              <button
+                type="button"
+                class="press-btn"
+                data-sk-goal={g.id}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Live Stamped Kit Output (7 cols) -->
+      <div class="lg:col-span-7 bg-tf-sunken border border-tf-border-strong rounded-[2px] p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-tf-border-strong">
+          <span class="mono text-[11px] font-bold text-tf-ink" data-sk-summary>
+            {isAr ? 'حزمة: ثانوية عامة × منح دراسية' : 'KIT: Thanaweya Amma × Scholarships'}
+          </span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="icon-btn !min-h-[26px] !px-2.5 !text-[10.5px]" data-sk-copy>
+              {isAr ? 'نسخ الحزمة' : 'Copy Kit'}
+            </button>
+            <span class="ed-stamp ed-stamp--accent" data-sk-stamp>{isAr ? 'جاهز للتنفيذ' : 'STAMPED READY'}</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-4">
+          <a data-sk-guide-link href="https://guides.tfunions.com/guide/turkiye_burslari" class="ed-box p-4 hover:border-tf-ink block">
+            <div class="mono text-[10px] uppercase tracking-[0.1em] text-tf-brand">
+              {isAr ? '01 · الدليل الميداني' : '01 · PRIMARY GUIDE'}
+            </div>
+            <div data-sk-guide-title class="font-display text-[15.5px] font-bold text-tf-ink mt-1">
+              {isAr ? 'المنحة التركية ومقارنة المنح الدولية' : 'Turkiye Burslari & Global Aid'}
+            </div>
+            <div class="mono text-[11px] text-tf-muted mt-2">guides.tfunions.com →</div>
+          </a>
+
+          <a data-sk-act-link href="https://news.tfunions.com/activities" class="ed-box p-4 hover:border-tf-ink block">
+            <div class="mono text-[10px] uppercase tracking-[0.1em] text-tf-accent">
+              {isAr ? '02 · أطلس الأنشطة (283)' : '02 · ACTIVITY ATLAS (283)'}
+            </div>
+            <div data-sk-act-title class="font-display text-[15.5px] font-bold text-tf-ink mt-1">
+              {isAr ? 'منح وبرامج التبادل والقيادة الشبابية' : 'Summer Programs & Youth Exchange'}
+            </div>
+            <div class="mono text-[11px] text-tf-muted mt-2">news.tfunions.com/activities →</div>
+          </a>
+        </div>
+
+        <p data-sk-tip class="margin-note mt-4 mb-0">
+          {isAr
+            ? 'نصيحة زين: ابدأ بتوثيق أوراق المدرسة وبيان الدرجات بدري، وحضّر شهادة IELTS أو اختبار اللغة المطلوب قبل فتح نافذة التقديم بـ 3 شهور.'
+            : 'Zain note: Get official school transcripts and language scores ready 3 months before winter scholarship windows open.'}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ machineId }}>
+  (function () {
+    var root = document.getElementById(machineId);
+    if (!root) return;
+    var isAr = root.getAttribute('data-is-ar') === 'true';
+    var state = { track: 'thanaweya', goal: 'scholarships' };
+
+    var GUIDE_MAP = {
+      scholarships: {
+        thanaweya: { slug: 'turkiye_burslari', en: 'Turkiye Burslari & Global Scholarships', ar: 'دليل المنحة التركية والمنح الدولية', actEn: 'Youth Exchange & Leadership Atlas', actAr: 'برامج القيادة والتبادل الشبابي (56 برنامج)', tipEn: 'Translate transcripts early and prepare motivation essays before January deadlines.', tipAr: 'جهّز كشف الدرجات وخطاب النية وشهادة اللغة قبل فتح نافذة المنح بـ 3 شهور.' },
+        stem: { slug: 'zewail_city_scholarships', en: 'Zewail City, NU & E-JUST Scholarships', ar: 'منح مدينة زويل والنيل واليابانية E-JUST', actEn: 'International Science & Olympiad Atlas', actAr: 'مسابقات البحث العلمي والمنح التقنية', tipEn: 'Combine Capstone portfolio with URT / math mastery to unlock 100% merit tuition waivers.', tipAr: 'اربط مشروع الكابستون بأولمبياد أو منحة زويل وGUC لرفع فرص الإعفاء الكامل.' },
+        igcse: { slug: 'study_in_uk', en: 'Study in UK & Merit Aid Playbook', ar: 'دليل الدراسة والمنح في بريطانيا وأوروبا', actEn: 'Academic Writing & Global Competitions', actAr: 'مسابقات الكتابة والمنح الأوروبية', tipEn: 'Match 3 A-Levels + IELTS Band 7.0 early with UCAS personal statement drafts.', tipAr: 'خطط لمواد A-Level مع IELTS بدري، وراجع دليل الجامعات البريطانية والأوروبية.' },
+        american: { slug: 'fulbright_egypt_usa', en: 'USA Admissions & Aid Guide', ar: 'الدراسة في أمريكا ومنح القبول', actEn: 'US Pre-College & Research Programs', actAr: 'برامج الصيف الجامعية والتبادل الأمريكي', tipEn: 'Balance Digital SAT 1450+ with 2 authentic extracurricular spikes before Early Action.', tipAr: 'ركز على Digital SAT 1450+ مع نشاطين عمليين حقيقيين قبل مواعيد Early Action.' },
+        azhar: { slug: 'al_azhar_education_and_abroad', en: 'Al-Azhar Education & Global Scholarships', ar: 'دليل طلاب الأزهر والمنح الدولية', actEn: 'Languages, Essays & Youth Leadership', actAr: 'مسابقات اللغات والقيادة الشبابية', tipEn: 'Pair official Al-Azhar bilingual transcripts with IELTS/Turkish/German tracks for dual eligibility.', tipAr: 'استخرج بيان الدرجات المترجم رسمياً واستفد من كل المنح الحكومية المتاحة للأزهر.' },
+        uni: { slug: 'daad_and_german_foundations', en: 'DAAD, Erasmus & Master Scholarships', ar: 'منح DAAD وألمانيا والماجستير الممول', actEn: 'University Research & Leadership Fellowships', actAr: 'زمالات البحث والتطوع الجامعي', tipEn: 'Keep GPA high and stack 1–2 published research papers or internships before senior year.', tipAr: 'حافظ على التقدير العام وجهز خبرة بحثية أو تدريب عملي قبل سنة التخرج.' },
+      },
+      olympiads: {
+        thanaweya: { slug: 'eoi_ioi_informatics', en: 'EOI & IOI Competitive Programming (C++)', ar: 'أولمبياد المعلوماتية المصري (EOI & IOI)', actEn: 'Math & CS Olympiad Directory (37)', actAr: 'دليل أولمبياد الرياضيات والبرمجة (37)', tipEn: 'Thanaweya students compete equally in EOI — start C++ + USACO Guide Bronze this week.', tipAr: 'طلبة ثانوي عام بيتأهلوا زي STEM بالظبط — ابدأ C++ وUSACO Guide من الأسبوع ده.' },
+        stem: { slug: 'imo_math_olympiad', en: 'IMO & Egyptian Math Olympiad', ar: 'أولمبياد الرياضيات المصري والدولي (IMO)', actEn: '37 STEM Math & Physics Olympiads', actAr: '37 مسابقة أولمبياد رياضيات وفيزياء', tipEn: 'Dedicate 90 minutes daily to proof-writing (Number Theory & Combinatorics) before MCIT/MOE qualifiers.', tipAr: 'خصص 90 دقيقة يومياً لبرهان المسائل في نظرية الأعداد والتركيبات قبل التصفيات.' },
+        igcse: { slug: 'ipho_physics_olympiad', en: 'IPhO & Egyptian Physics Olympiad', ar: 'أولمبياد الفيزياء المصري والدولي (IPhO)', actEn: 'Global Physics & Astronomy Challenges', actAr: 'مسابقات الفيزياء والفلك الدولية (IAAC / IPhO)', tipEn: 'Bridge from IGCSE Physics into calculus-based mechanics (Morin / Halliday-Resnick).', tipAr: 'اربط بين IGCSE والفيزياء بالتفاضل والتكامل مع تدريب عملي في القياس والرسوم.' },
+        american: { slug: 'amc_aime_math', en: 'AMC 10/12 & AIME Competition Playbook', ar: 'دليل مسابقات AMC وAIME للرياضيات', actEn: 'US & Global Math Challenges', actAr: 'تحديات الرياضيات الأمريكية والدولية', tipEn: 'Register through official AMC centers early and solve 5 AoPS timed past papers.', tipAr: 'سجّل بدري في المراكز المعتمدة لـ AMC وتدرّب على نماذج AoPS بتوقيت الامتحان.' },
+        azhar: { slug: 'eoi_ioi_informatics', en: 'EOI Informatics & Problem Solving', ar: 'أولمبياد المعلوماتية وحل المشكلات (EOI)', actEn: 'National Tech & Olympiad Tracks', actAr: 'مسارات الأولمبياد الوطنية والبرمجة', tipEn: 'Master C++ STL and solve Codeforces Div. 2 A–C problems daily.', tipAr: 'اتقن أساسيات C++ STL وحل مسائل Codeforces يومياً للتأهل لمعسكرات التدريب.' },
+        uni: { slug: 'ecpc_icpc_programming', en: 'ECPC & ICPC Collegiate Programming', ar: 'مسابقة البرمجة الجامعية ECPC وICPC', actEn: 'Coding & Cybersecurity Competitions (25)', actAr: '25 مسابقة برمجة وأمن سيبراني للجامعات', tipEn: 'Form a 3-student university team early and train via your faculty ICPC community chapter.', tipAr: 'كوّن فريق من 3 طلاب في كليتك بدري وانضم لكوميونتي تدريب ICPC بالجامعة.' },
+      },
+      research: {
+        thanaweya: { slug: 'isef', en: 'Regeneron ISEF & Egypt National Fairs', ar: 'الدليل الشامل لمعرض آيسف ISEF مصر', actEn: '36 Science & Research Fairs', actAr: '36 مسابقة ومعرض بحث علمي للطلاب', tipEn: 'Contact your governorate CDT center in autumn and lock a university supervisor before building.', tipAr: 'تواصل مع مركز التطوير التكنولوجي CDT بمحافظتك في الخريف لتسجيل فكرتك رسمياً.' },
+        stem: { slug: 'rsi_mit_research', en: 'RSI at MIT & Top Research Camps', ar: 'معسكر RSI والبحث العلمي المتقدم', actEn: 'Elite Summer Research Programs (56)', actAr: 'برامج البحث الصيفية العالمية (56 برنامج)', tipEn: 'Go beyond Capstone metrics — publish a clean literature review and pre-register methodology.', tipAr: 'ارفع مستوى بحثك فوق الكابستون المعتاد ووثّق المنهجية والنتائج الإحصائية بدقة.' },
+        igcse: { slug: 'scientific_research_and_publishing', en: 'Scientific Research & Student Publishing', ar: 'منهجية البحث العلمي والنشر للطلاب', actEn: 'Research & Paper Writing Competitions', actAr: 'مسابقات البحث والأوراق العلمية', tipEn: 'Combine A-Level lab depth with Zotero reference hygiene and peer-reviewed journal formats.', tipAr: 'استخدم قوة المعمل مع أداة Zotero لكتابة ورقة بحثية مضبوطة حسب معايير التحكيم.' },
+        american: { slug: 'conrad_challenge', en: 'Conrad Challenge & STEM Entrepreneurship', ar: 'تحدي كونراد والابتكار العلمي', actEn: '33 Entrepreneurship & Pitch Challenges', actAr: '33 مسابقة ابتكار وريادة أعمال طلابية', tipEn: 'Pair an engineering prototype with customer validation interviews for your Innovation Brief.', tipAr: 'ادمج النموذج الهندسي الأولي مع مقابلات مستخدمين حقيقيين لرفع تقييم المشروع.' },
+        azhar: { slug: 'isef', en: 'ISEF Egypt & Governorate Research Fairs', ar: 'دليل البحث العلمي ومسابقات آيسف', actEn: 'Science, Research & Essay Fairs', actAr: 'مسابقات العلوم والبحث المتاحة بمصر', tipEn: 'Pick an unsolved local agricultural, water, or energy bottleneck backed by measurable lab data.', tipAr: 'اختر مشكلة مصرية ملموسة في المياه أو الطاقة أو الزراعة وأثبت الحل بقياسات حقيقية.' },
+        uni: { slug: 'scientific_research_and_publishing', en: 'Academic Research & Publishing Roadmaps', ar: 'النشر العلمي والأبحاث لطلاب الجامعات', actEn: 'Undergraduate Research Fellowships', actAr: 'زمالات ومنح الأبحاث الجامعية', tipEn: 'Assist a faculty lab for 1 semester and target an IEEE / Springer student workshop paper.', tipAr: 'انضم لمعمل بحثي مع دكتور جامعي واستهدف نشر أول ورقة عمل في مؤتمر طلابي.' },
+      },
+      tech_tests: {
+        thanaweya: { slug: 'ielts', en: 'IELTS Egypt 2026 Playbook', ar: 'دليل أيلتس في مصر (تحديث 2026)', actEn: '24/7 Test Prep & Exchange Tracks', actAr: 'فرص التبادل والمنح المشروطة باللغة', tipEn: 'Egypt IELTS is computer-based (1–5 days results); lock target Band 6.5–7.5 before applications.', tipAr: 'أيلتس في مصر على الكمبيوتر ونتيجته في 1-5 أيام — خلّصه بدري قبل زحمة المنح.' },
+        stem: { slug: 'digital_sat', en: 'Digital SAT (Bluebook & Desmos)', ar: 'دليل Digital SAT الشامل (Bluebook)', actEn: 'US & Egypt Merit Scholarship Directory', actAr: 'المنح الدولية والمحلية المتاحة لطلاب STEM', tipEn: 'Master Bluebook adaptive modules and Desmos regression shortcuts to save 8+ min in Math.', tipAr: 'احترف حاسبة Desmos في موديولات SAT Math لتوفير وقت حاسم وضمان 750+.' },
+        igcse: { slug: 'ielts', en: 'IELTS Academic & UK/EU Requirements', ar: 'دليل IELTS Academic للتقديم بالخارج', actEn: 'UK, German & Global Uni Programs', actAr: 'مسارات الجامعات الدولية والبرامج الصيفية', tipEn: 'Confirm if your target university accepts your IGCSE First/Second Language grade before booking.', tipAr: 'اتأكد الأول لو الجامعة بتعفيك بدرجة IGCSE English ولا لازم تحجز أيلتس رسمي.' },
+        american: { slug: 'digital_sat', en: 'Digital SAT 1500+ Strategy', ar: 'خطة Digital SAT للوصول لـ 1500+', actEn: 'Top Pre-College & Research Camps', actAr: 'المعسكرات والبرامج الصيفية العالمية', tipEn: 'Separate Bluebook practice tests from Khan Academy drills and log every missed rule.', tipAr: 'حل اختبارات Bluebook بحذر وسجّل كل قاعدة ناسيها في كراسة أخطاء يومية.' },
+        azhar: { slug: 'cs50_and_programming_fundamentals', en: 'CS50x & Programming From Zero', ar: 'دليل CS50 وأساسيات البرمجة من الصفر', actEn: '25 Coding, Web & Cybersecurity Tracks', actAr: '25 مسابقة وفرصة في البرمجة والأمن السيبراني', tipEn: 'Combine CS50 C/Python problem sets with English reading so you transition straight into global tracks.', tipAr: 'ابدأ CS50 مع تحسين مصطلحات الإنجليزي التقنية لتدخل بعدها مسابقات البرمجة والمنح.' },
+        uni: { slug: 'ai_ml_and_data_analysis', en: 'AI, ML & Data Science Roadmap', ar: 'مسار الذكاء الاصطناعي وتحليل البيانات', actEn: 'Tech Internships & Coding Challenges', actAr: 'تدريبات الشركات ومسابقات التقنية (25+)', tipEn: 'Ship 2 clean GitHub notebooks on real Egyptian/open datasets rather than watching passive videos.', tipAr: 'نفّذ مشروعين عمليين حقيقيين على GitHub ببيانات حقيقية بدل متابعة الكورسات فقط.' },
+      },
+    };
+
+    var gLink = root.querySelector('[data-sk-guide-link]');
+    var gTitle = root.querySelector('[data-sk-guide-title]');
+    var aLink = root.querySelector('[data-sk-act-link]');
+    var aTitle = root.querySelector('[data-sk-act-title]');
+    var tipEl = root.querySelector('[data-sk-tip]');
+    var sumEl = root.querySelector('[data-sk-summary]');
+    var stampEl = root.querySelector('[data-sk-stamp]');
+    var copyBtn = root.querySelector('[data-sk-copy]');
+    var gear1 = root.querySelector('.sk-gear-1');
+    var gear2 = root.querySelector('.sk-gear-2');
+    var gearAngle = 0;
+    var currentCopyText = '';
+
+    function render(animate) {
+      var rec = (GUIDE_MAP[state.goal] && GUIDE_MAP[state.goal][state.track]) || GUIDE_MAP.scholarships.thanaweya;
+      var guideUrl = 'https://guides.tfunions.com/guide/' + rec.slug;
+      var actUrl = 'https://news.tfunions.com/activities';
+      if (gLink) gLink.href = guideUrl;
+      if (gTitle) gTitle.textContent = isAr ? rec.ar : rec.en;
+      if (aLink) aLink.href = actUrl;
+      if (aTitle) aTitle.textContent = isAr ? rec.actAr : rec.actEn;
+      var fullTip = (isAr ? 'تكة زين: ' : 'Zain Note: ') + (isAr ? rec.tipAr : rec.tipEn);
+      if (tipEl) tipEl.textContent = fullTip;
+
+      var tBtn = root.querySelector('[data-sk-track="' + state.track + '"]');
+      var gBtn = root.querySelector('[data-sk-goal="' + state.goal + '"]');
+      var kitHeader = (isAr ? 'حزمة: ' : 'KIT: ') + (tBtn ? tBtn.textContent.trim() : '') + ' × ' + (gBtn ? gBtn.textContent.trim() : '');
+      if (sumEl) sumEl.textContent = kitHeader;
+
+      currentCopyText =
+        kitHeader + '\n' +
+        '• ' + (isAr ? rec.ar : rec.en) + ': ' + guideUrl + '\n' +
+        '• ' + (isAr ? rec.actAr : rec.actEn) + ': ' + actUrl + '\n' +
+        '• ' + fullTip + '\n' +
+        'TF Unions: https://chat.whatsapp.com/DSiidKAP0TP84vXA9Pand7';
+
+      if (animate) {
+        gearAngle += 45;
+        if (gear1) gear1.style.transform = 'rotate(' + gearAngle + 'deg)';
+        if (gear2) gear2.style.transform = 'rotate(' + (-gearAngle) + 'deg)';
+        if (stampEl) {
+          stampEl.classList.remove('stamp-thud');
+          void stampEl.offsetWidth;
+          stampEl.classList.add('stamp-thud');
+        }
+      }
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        if (!currentCopyText) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(currentCopyText).catch(function () {});
+          }
+        } catch (e) {}
+        copyBtn.textContent = isAr ? 'تم النسخ ✓' : 'Copied ✓';
+        setTimeout(function () {
+          copyBtn.textContent = isAr ? 'نسخ الحزمة' : 'Copy Kit';
+        }, 2000);
+      });
+    }
+
+    root.querySelectorAll('[data-sk-track]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.track = btn.getAttribute('data-sk-track') || 'thanaweya';
+        root.querySelectorAll('[data-sk-track]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        render(true);
+      });
+    });
+
+    root.querySelectorAll('[data-sk-goal]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.goal = btn.getAttribute('data-sk-goal') || 'scholarships';
+        root.querySelectorAll('[data-sk-goal]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        render(true);
+      });
+    });
+
+    render(false);
+  })();
+</script>

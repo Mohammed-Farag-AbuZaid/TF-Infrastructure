@@ -34,7 +34,6 @@ jobs:
         dir:
           - 05-web-portals/foundation-portal
           - 05-web-portals/verify-portal
-          - 05-web-portals/docs-portal
           - 05-web-portals/connect-portal
           - 05-web-portals/guides-portal
           - 05-web-portals/news-portal

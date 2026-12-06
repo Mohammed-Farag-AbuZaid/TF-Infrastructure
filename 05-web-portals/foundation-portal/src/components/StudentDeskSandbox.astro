@@ -1,0 +1,287 @@
+---
+export interface Props {
+  lang?: 'en' | 'ar';
+  sandboxId?: string;
+}
+
+const { lang = 'en', sandboxId = 'student-desk-sandbox' } = Astro.props;
+const isAr = lang === 'ar';
+---
+<section class="ed-wrap pb-12" aria-label={isAr ? 'مكتب الطالب التفاعلي' : 'Interactive student workbench'}>
+  <div id={sandboxId} class="desk-sandbox p-5 sm:p-8" data-is-ar={String(isAr)}>
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-white/15 mb-5">
+      <div>
+        <span class="mono text-[10.5px] uppercase tracking-[0.12em] text-[#5EEAD4]">
+          {isAr ? 'مساحة الطالب التفاعلية · اسحب الأشياء أو اضغط الأزرار' : 'INTERACTIVE DESK · DRAG ITEMS AROUND OR PRESS A / B / C'}
+        </span>
+        <h2 class="font-display text-[22px] sm:text-[26px] font-bold text-[#FCFBF8] mt-1 mb-0">
+          {isAr ? 'بيجر زين وتذكرة السفر وملاحظات المصريين' : 'Zain Pocket Pager, Cairo Pass & Blind-Spot Notes'}
+        </h2>
+      </div>
+      <button type="button" class="flap-ctrl shrink-0" data-desk-tidy>
+        {isAr ? 'ترتيب المكتب ↻' : 'Tidy Desk ↻'}
+      </button>
+    </div>
+
+    <div class="desk-stage" data-desk-stage>
+      <!-- 1. Playable Bare-PCB Zain Pocket Pager (Sprig-inspired) -->
+      <article
+        class="desk-item pcb-pager"
+        data-desk-card="pager"
+        data-default-x="16"
+        data-default-y="18"
+        style="left: 16px; top: 18px; z-index: 4;"
+      >
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10 mb-2.5">
+          <span class="mono text-[10px] text-[#5EEAD4] font-bold">ZAIN PAGER v2.6 · PCB</span>
+          <span class="mono text-[9.5px] text-[#A8A29E]">{isAr ? 'اسحبني ⠿' : 'DRAG ⠿'}</span>
+        </div>
+
+        <div class="pcb-lcd" dir="auto">
+          <div class="text-[10px] text-[#E06D53]" data-pager-mode>
+            {isAr ? 'MODE: اختر A أو B أو C' : 'MODE: PRESS A / B / C'}
+          </div>
+          <div class="text-[12.5px] font-bold text-[#E9FFD2] mt-1 leading-snug" data-pager-title>
+            {isAr ? 'جهاز استكشاف الفرص السريع (158 دليل + 283 نشاط)' : 'Pocket Discovery Unit — tap a button below for a real Egyptian lead'}
+          </div>
+          <a
+            href="https://guides.tfunions.com/"
+            data-pager-link
+            class="inline-block mt-2 text-[10.5px] text-[#5EEAD4] underline"
+          >
+            {isAr ? 'افتح ←' : 'OPEN →'}
+          </a>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button type="button" class="pcb-btn" data-pager-act="guide" title="Random Guide">A · {isAr ? 'دليل' : 'Guide'}</button>
+            <button type="button" class="pcb-btn !bg-[#4FA39B]" data-pager-act="activity" title="Random Activity">B · {isAr ? 'نشاط' : 'Act'}</button>
+            <button type="button" class="pcb-btn !bg-[#FBBF24]" data-pager-act="tip" title="Blind-Spot Tip">C · {isAr ? 'سر' : 'Tip'}</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Punchable Cairo Boarding Pass -->
+      <article
+        class="desk-item boarding-pass"
+        data-desk-card="pass"
+        data-default-x="365"
+        data-default-y="22"
+        style="left: 365px; top: 22px; transform: rotate(-1.5deg); z-index: 3;"
+      >
+        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-dashed border-[#C4BCAC]">
+          <span class="mono text-[10px] font-bold text-[#C2412D]" dir="ltr">CAI → GLOBAL</span>
+          <span class="mono text-[9.5px] text-[#57534E]">PASS № S2</span>
+        </div>
+        <div class="mt-2 font-display text-[15px] font-bold text-[#161513]">
+          {isAr ? 'تذكرة عبور الموسم الثاني' : 'Season 2 Boarding Pass'}
+        </div>
+        <p class="text-[12px] text-[#57534E] mt-1 mb-2.5">
+          {isAr ? 'ثانوية عام · STEM · IGCSE · أزهر · دولي' : 'All Egyptian tracks · $0 fee · Free access'}
+        </p>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#DED8CC]">
+          <span class="mono text-[10.5px] font-semibold text-[#134E4A]" data-pass-status>
+            {isAr ? 'غير مخرومة' : 'UNPUNCHED'}
+          </span>
+          <button type="button" class="ed-btn-primary !min-h-[28px] !px-2.5 !text-[11px]" data-pass-punch>
+            {isAr ? 'اخرم التذكرة ✂' : 'Punch Ticket ✂'}
+          </button>
+        </div>
+      </article>
+
+      <!-- 3. Flip-Through Yellow Blind-Spot Sticky Note -->
+      <article
+        class="desk-item sticky-note"
+        data-desk-card="note"
+        data-default-x="675"
+        data-default-y="32"
+        style="left: 675px; top: 32px; transform: rotate(2.1deg); z-index: 2;"
+      >
+        <div class="sticky-tape" aria-hidden="true"></div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="mono text-[10px] font-bold text-[#B45309]" data-note-idx>BLIND SPOT 1/5</span>
+          <button type="button" class="mono text-[10.5px] font-bold text-[#161513] underline" data-note-next>
+            {isAr ? 'الورقة التالية →' : 'Next note →'}
+          </button>
+        </div>
+        <p class="text-[13px] font-medium text-[#161513] mt-2 mb-0 leading-snug" data-note-text>
+          {isAr
+            ? 'أيلتس مصر في 2026 بقى على الكمبيوتر (النتيجة في 1-5 أيام) وفيه خيار Writing on Paper.'
+            : 'Egypt IELTS retired paper-only in mid-2026; computer results arrive in 1–5 days with Writing on Paper.'}
+        </p>
+      </article>
+
+      <!-- 4. Brass Field Compass Emblem -->
+      <article
+        class="desk-item desk-compass"
+        data-desk-card="compass"
+        data-default-x="400"
+        data-default-y="228"
+        style="left: 400px; top: 228px; transform: rotate(1.2deg); z-index: 2;"
+      >
+        <div class="flex items-center gap-2.5">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" stroke="#161513" stroke-width="1.8" fill="#F4F1EA"/>
+            <polygon points="16,5 19,16 16,14 13,16" fill="#C2412D"/>
+            <polygon points="16,27 19,16 16,18 13,16" fill="#134E4A"/>
+          </svg>
+          <div>
+            <div class="mono text-[10px] font-bold text-[#C2412D]" dir="ltr">27 GOVS ATLAS</div>
+            <div class="font-display text-[13px] font-bold text-[#161513]">
+              {isAr ? 'بوصلة المحافظات' : 'Egypt Field Compass'}
+            </div>
+          </div>
+        </div>
+        <a href="https://connect.tfunions.com/" class="mt-2 inline-block mono text-[10.5px] font-semibold text-[#134E4A] underline">
+          connect.tfunions.com →
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ sandboxId }}>
+  (function () {
+    var root = document.getElementById(sandboxId);
+    if (!root) return;
+    var isAr = root.getAttribute('data-is-ar') === 'true';
+    var stage = root.querySelector('[data-desk-stage]');
+
+    // A/B/C Zain Pocket Pager logic
+    var GUIDES = [
+      { slug: 'isef', en: 'Regeneron ISEF & Egypt National Fairs', ar: 'معرض آيسف للعلوم والهندسة (ISEF)' },
+      { slug: 'eoi_ioi_informatics', en: 'EOI & IOI Competitive Programming (C++)', ar: 'أولمبياد المعلوماتية المصري والدولي (EOI)' },
+      { slug: 'digital_sat', en: 'Digital SAT (Bluebook & Desmos)', ar: 'دليل Digital SAT الشامل' },
+      { slug: 'ielts', en: 'IELTS Egypt 2026 Computer-Based Playbook', ar: 'دليل أيلتس مصر المحدث (2026)' },
+      { slug: 'imo_math_olympiad', en: 'IMO & Egyptian Mathematical Olympiad', ar: 'أولمبياد الرياضيات المصري والدولي' },
+      { slug: 'zewail_city_scholarships', en: 'Zewail City Merit Scholarships', ar: 'منح مدينة زويل للعلوم والتكنولوجيا' },
+      { slug: 'daad_and_german_foundations', en: 'DAAD & German Study Foundations', ar: 'منح ألمانيا ومؤسسة DAAD' },
+    ];
+    var ACTS = [
+      { titleEn: '283 Activities · NASA Space Apps & Robotics', titleAr: '283 نشاطاً · هاكاثون ناسا ومسابقات الروبوتات', url: 'https://news.tfunions.com/activities' },
+      { titleEn: '37 Math & Science Olympiads in Egypt', titleAr: '37 مسابقة أولمبياد رياضيات وعلوم للمصريين', url: 'https://news.tfunions.com/activities' },
+      { titleEn: '56 Summer & Pre-College Research Camps', titleAr: '56 برنامج ومعسكر بحثي وصيفي حول العالم', url: 'https://news.tfunions.com/activities' },
+    ];
+    var TIPS = isAr
+      ? [
+          'سجّل في مراكز التطوير التكنولوجي CDT في محافظتك بدري عشان تدخل تصفيات ISEF من أي مدرسة.',
+          'في EOI لغة C++ هي المعتمدة لحل المسائل في وقت التشغيل — ابدأ من USACO Guide Bronze.',
+          'امتحانات Digital SAT بتشتغل على Bluebook وفيها آلة حاسبة Desmos مدمجة بالكامل.',
+          'لو منحتك عايزة شهادة لغة: أيلتس مصر نتيجته في 1-5 أيام، وممكن تمتحن DET من البيت.',
+          'روابط Drive وDropbox في كل الأدلة الـ 158 مفتوحة مباشرة بدون حجب أو اشتراكات.',
+        ]
+      : [
+          'Register through your governorate CDT center in autumn to enter ISEF qualifiers from any Egyptian school.',
+          'C++ STL is mandatory in EOI/IOI camps because Python/Java struggle on tight memory and time limits.',
+          'Desmos graphing calculator is built into every Digital SAT Math module — learn its regression shortcuts.',
+          'Need fast English scores? Egypt computer-based IELTS posts results in 1–5 days, or check DET.',
+          'All Drive and Dropbox libraries across our 158 guides are verified open — zero paywalls.',
+        ];
+
+    var pMode = root.querySelector('[data-pager-mode]');
+    var pTitle = root.querySelector('[data-pager-title]');
+    var pLink = root.querySelector('[data-pager-link]');
+    var gIdx = 0, aIdx = 0, tIdx = 0;
+
+    root.querySelectorAll('[data-pager-act]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var act = btn.getAttribute('data-pager-act');
+        if (act === 'guide') {
+          var item = GUIDES[gIdx % GUIDES.length];
+          gIdx++;
+          if (pMode) pMode.textContent = isAr ? 'A · دليل عشوائي (' + gIdx + ')' : 'A · RANDOM GUIDE #' + gIdx;
+          if (pTitle) pTitle.textContent = isAr ? item.ar : item.en;
+          if (pLink) { pLink.href = 'https://guides.tfunions.com/guide/' + item.slug; pLink.textContent = isAr ? 'اقرأ الدليل ←' : 'READ GUIDE →'; }
+        } else if (act === 'activity') {
+          var actItem = ACTS[aIdx % ACTS.length];
+          aIdx++;
+          if (pMode) pMode.textContent = isAr ? 'B · أطلس 283 نشاطاً' : 'B · 283-ACTIVITY ATLAS';
+          if (pTitle) pTitle.textContent = isAr ? actItem.titleAr : actItem.titleEn;
+          if (pLink) { pLink.href = actItem.url; pLink.textContent = isAr ? 'تصفّح الأطلس ←' : 'OPEN ATLAS →'; }
+        } else {
+          var tip = TIPS[tIdx % TIPS.length];
+          tIdx++;
+          if (pMode) pMode.textContent = isAr ? 'C · سر ميداني #' + ((tIdx - 1) % TIPS.length + 1) : 'C · FIELD TIP #' + ((tIdx - 1) % TIPS.length + 1);
+          if (pTitle) pTitle.textContent = tip;
+          if (pLink) { pLink.href = 'https://guides.tfunions.com/blind-spots'; pLink.textContent = isAr ? 'كل النقاط العمياء ←' : 'BLIND SPOTS →'; }
+        }
+      });
+    });
+
+    // Boarding Pass punch toggle
+    var passCard = root.querySelector('[data-desk-card="pass"]');
+    var punchBtn = root.querySelector('[data-pass-punch]');
+    var passStatus = root.querySelector('[data-pass-status]');
+    if (punchBtn && passCard && passStatus) {
+      punchBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var next = !passCard.classList.toggle('is-punched');
+        var punched = passCard.classList.contains('is-punched');
+        passStatus.textContent = punched ? (isAr ? 'مختوم · مصرح ✓' : 'PUNCHED · VERIFIED ✓') : (isAr ? 'غير مخرومة' : 'UNPUNCHED');
+        punchBtn.textContent = punched ? (isAr ? 'مخرومة ✓' : 'Punched ✓') : (isAr ? 'اخرم التذكرة ✂' : 'Punch Ticket ✂');
+      });
+    }
+
+    // Sticky note cycler
+    var noteText = root.querySelector('[data-note-text]');
+    var noteIdxEl = root.querySelector('[data-note-idx]');
+    var noteNextBtn = root.querySelector('[data-note-next]');
+    var notePtr = 0;
+    if (noteNextBtn && noteText && noteIdxEl) {
+      noteNextBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        notePtr = (notePtr + 1) % TIPS.length;
+        noteText.textContent = TIPS[notePtr];
+        noteIdxEl.textContent = 'BLIND SPOT ' + (notePtr + 1) + '/' + TIPS.length;
+      });
+    }
+
+    // Pointer-draggable desk items on desktop (> 900px)
+    var topZ = 10;
+    root.querySelectorAll('.desk-item').forEach(function (el) {
+      el.addEventListener('pointerdown', function (e) {
+        if (window.innerWidth <= 900) return;
+        if (e.target && e.target.closest && e.target.closest('button, a, input')) return;
+        topZ++;
+        el.style.zIndex = String(topZ);
+        el.classList.add('is-dragging');
+        var startX = e.clientX;
+        var startY = e.clientY;
+        var origLeft = el.offsetLeft;
+        var origTop = el.offsetTop;
+
+        function onMove(ev) {
+          if (!stage) return;
+          var maxX = Math.max(0, stage.clientWidth - el.offsetWidth);
+          var maxY = Math.max(0, stage.clientHeight - el.offsetHeight);
+          var nx = Math.max(0, Math.min(maxX, origLeft + (ev.clientX - startX)));
+          var ny = Math.max(0, Math.min(maxY, origTop + (ev.clientY - startY)));
+          el.style.left = nx + 'px';
+          el.style.top = ny + 'px';
+        }
+        function onUp() {
+          el.classList.remove('is-dragging');
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+        }
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+      });
+    });
+
+    // Tidy desk button
+    var tidyBtn = root.querySelector('[data-desk-tidy]');
+    if (tidyBtn) {
+      tidyBtn.addEventListener('click', function () {
+        root.querySelectorAll('.desk-item').forEach(function (el) {
+          var dx = el.getAttribute('data-default-x');
+          var dy = el.getAttribute('data-default-y');
+          if (dx) el.style.left = dx + 'px';
+          if (dy) el.style.top = dy + 'px';
+        });
+      });
+    }
+  })();
+</script>

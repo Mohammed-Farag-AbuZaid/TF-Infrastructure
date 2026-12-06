@@ -1,0 +1,120 @@
+---
+export interface Props {
+  lang?: 'en' | 'ar';
+}
+
+const { lang = 'en' } = Astro.props;
+const isAr = lang === 'ar';
+
+const frames = isAr
+  ? [
+      { code: '01A · JUL 2025', title: 'تأسيس اتحاد طلاب مصر', note: 'انطلاق الموسم الأول من القاهرة لخدمة طلاب مصر مجاناً بدون أي قيود.' },
+      { code: '02A · 158 GUIDES', title: 'بناء موسوعة الأدلة الطلابية', note: '158 دليلاً عملياً للمنح والأولمبياد مكتوبين بتجارب المصريين وروابط Drive مباشرة.' },
+      { code: '03A · 283 ATLAS', title: 'أطلس الأنشطة والمنح السنوية', note: '283 نشاطاً ومسابقاً ومعسكراً موثقاً بمواعيده السنوية وشروط المصريين.' },
+      { code: '04A · OCT 2026', title: 'انضمام زين AI للرد والتنظيم', note: 'مساعد ذكي مربوط بقاعدة بيانات حية والبحث الرسمي لمساعدة الطلاب يومياً.' },
+      { code: '05A · SEASON 2', title: 'مراجعة الأقران للتوب 50', note: 'أوائل المسابقات والمنح في مصر يراجعون أهم 50 دليلاً خلال 5 أشهر.' },
+    ]
+  : [
+      { code: '01A · JUL 2025', title: 'Foundation Launch in Egypt', note: 'Started Season 1 across Egyptian student circles — open, independent, and $0 SaaS cost.' },
+      { code: '02A · 158 GUIDES', title: 'Field-Manual Archive Built', note: '158 Egyptian student-voice guides with From-Zero / Fast-Track roadmaps and open Drive libraries.' },
+      { code: '03A · 283 ATLAS', title: 'Annual Activities Verified', note: '283 competitions, olympiads, and research programs tracked with Egypt eligibility rules.' },
+      { code: '04A · OCT 2026', title: 'Zain AI Joined Operations', note: 'Hybrid RAG + live search verification pipeline launched for TF News and TF Chat.' },
+      { code: '05A · SEASON 2', title: 'Top-50 Student Peer Review', note: 'IMO, ISEF, SAT & scholarship alumni auditing our flagship 50 guides over Months 1–5.' },
+    ];
+
+const faqs = isAr
+  ? [
+      {
+        q: 'هل فعلاً كل الخدمات والأدلة مجانية 100% ومفيش إعلانات أو بيع كورسات؟',
+        a: 'أيوه 100%. إحنا مبادرتنا غير هادفة للربح وسجلنا المالي مفتوح علناً في صفحة الميزانية (/transparency)، ومصاريف المنصات $0 SaaS بفضل الاستضافة الطلابية ومبادرات الدعم المجتمعي.',
+      },
+      {
+        q: 'ينفع أستفيد لو أنا في ثانوي عام أو أزهر مش مدارس STEM أو دولي؟',
+        a: 'طبعاً. أغلب المسابقات الدولية زي آيسف ISEF، أولمبياد المعلوماتية EOI، المنحة التركية، زويل، وDAAD مفتوحة تماماً للثانوية العامة والأزهر — وكل دليل بيشرح خطوات التقديم الخاصة بنظامك.',
+      },
+      {
+        q: 'مين اللي كاتب الأدلة ومين بيراجع المعلومات؟',
+        a: 'النسخ الأساسية اتكتبت وراجعتها دفعة طلاب ومؤسسين مصريين، وفي الموسم الثاني شغالة حلقة مراجعة (System 6) بتبعت أهم 50 دليل لاثنين من الطلاب المتخصصين اللي جابوا درجات أو ميداليات في نفس الموضوع.',
+      },
+      {
+        q: 'أشارك إزاي كمتطوع، مراجع دليل، أو مسؤول فرع في محافظتي؟',
+        a: 'تقدر تقدم مباشرة من صفحة مسارات التطوع (/volunteer) أو تنضم لمجتمع واتساب وترد على دعوات مراجعة الأدلة في تخصصك.',
+      },
+    ]
+  : [
+      {
+        q: 'Is this really 100% free with zero ads or hidden paid courses?',
+        a: 'Yes — 100%. Every expense and receipt is published openly on our transparency ledger (/transparency), running on self-hosted student infrastructure at $0/mo commercial SaaS cost.',
+      },
+      {
+        q: 'Can Thanaweya Amma or Al-Azhar students join, not just STEM / international schools?',
+        a: 'Absolutely. Olympiads (EOI/IMO), ISEF governorate centers (CDTs), national university scholarships (Zewail, GUC, NU), and global scholarships accept all tracks — each guide explains exact eligibility.',
+      },
+      {
+        q: 'Who wrote and verifies the 158 guides and 283 activities?',
+        a: 'Built by Egyptian student contributors and audited in Season 2 through a 2-student peer-review loop pairing Top-50 flagship guides with verified alumni (IMO, ISEF, SAT 1500+, DAAD/Fulbright scholars).',
+      },
+      {
+        q: 'How can I contribute, peer-review a guide, or start a governorate study circle?',
+        a: 'Apply through our volunteer tracks (/volunteer), propose a governorate chapter at connect.tfunions.com, or join our WhatsApp community when Season 2 callouts go out.',
+      },
+    ];
+---
+<section class="ed-wrap pb-12" aria-label={isAr ? 'أرشيف الصور المصغرة والأسئلة الصريحة' : 'Documentary filmstrip and candid student Q&A'}>
+  <!-- 35mm Documentary Filmstrip -->
+  <div class="filmstrip mb-8">
+    <div class="film-sprockets" aria-hidden="true"></div>
+    <div class="film-track" role="list">
+      {frames.map((f) => (
+        <article class="film-frame" role="listitem">
+          <div class="flex items-center justify-between gap-2">
+            <span class="film-code">{f.code}</span>
+            <span class="mono text-[9.5px] text-[#A8A29E]">35MM</span>
+          </div>
+          <div>
+            <h3 class="font-display text-[14.5px] font-bold text-[#FCFBF8] m-0">{f.title}</h3>
+            <p class="text-[12.5px] text-[#D8D3C9] mt-1.5 mb-0 leading-relaxed">{f.note}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="film-sprockets" aria-hidden="true"></div>
+  </div>
+
+  <!-- Candid Student Q&A + Authorship Strip -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-4">
+      <span class="mono text-[10.5px] uppercase tracking-[0.12em] text-tf-brand">
+        {isAr ? 'أسئلة صريحة من الطلاب' : 'NO HYPE · REAL QUESTIONS'}
+      </span>
+      <h2 class="font-display text-[24px] font-bold text-tf-ink mt-1.5 mb-2">
+        {isAr ? 'أول حاجة الطلاب بيسألوها' : 'First questions students ask us'}
+      </h2>
+      <p class="text-[14px] text-tf-muted leading-relaxed mb-4">
+        {isAr
+          ? 'إجابات مباشرة بدون كلام تسويقي — كل حاجة موثقة بشفافية على المنصة.'
+          : 'Straight answers without marketing copy — everything is open to inspect or challenge.'}
+      </p>
+      <p class="margin-note">
+        <strong>{isAr ? 'صُنِع بأيدي:' : 'Built by:'}</strong>{' '}
+        {isAr
+          ? 'محمد فرج ومحمد عبد الغني وفريق طلاب الموسم الأول والموسم الثاني + زين AI.'
+          : 'Mohammed Farag, Mohammed Abdelghany, Egyptian Season 1 & 2 student leads + Zain AI.'}
+      </p>
+    </div>
+
+    <div class="lg:col-span-8 border-t border-tf-ink">
+      {faqs.map((item) => (
+        <details class="border-b border-tf-border-strong group">
+          <summary class="py-4 px-1 flex items-center justify-between gap-4 cursor-pointer list-none font-display text-[15.5px] font-bold text-tf-ink hover:text-tf-brand">
+            <span>{item.q}</span>
+            <span class="mono text-[14px] text-tf-brand shrink-0 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="px-1 pb-4 pt-0 text-[14px] text-tf-muted leading-relaxed m-0">
+            {item.a}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

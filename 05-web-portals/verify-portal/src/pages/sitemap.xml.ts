@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 const SITE = 'https://verify.tfunions.com';
-const PATHS = ['/', '/schema'];
+const PATHS = ['/'];
 
 export const GET: APIRoute = () => {
   const lastmod = new Date().toISOString().slice(0, 10);

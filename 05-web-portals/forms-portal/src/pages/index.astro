@@ -1,0 +1,105 @@
+---
+---
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forms — TF Unions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Readex+Pro:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('tf-theme');
+          var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute('data-theme', t || (dark ? 'dark' : 'light'));
+          if (localStorage.getItem('tf-lang') === 'ar') {
+            document.documentElement.lang = 'ar';
+            document.documentElement.dir = 'rtl';
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <style is:inline>
+      :root {
+        --paper: #f4f1ea;
+        --paper-2: #ece7db;
+        --surface: #fcfbf8;
+        --ink: #161513;
+        --muted: #57534e;
+        --rule: #ded8cc;
+        --rule-strong: #c4bcac;
+        --accent: #c2412d;
+      }
+      [data-theme='dark'] {
+        --paper: #12110f;
+        --paper-2: #191714;
+        --surface: #1c1a17;
+        --ink: #efece6;
+        --muted: #c4beb4;
+        --rule: #2c2825;
+        --rule-strong: #3d3731;
+        --accent: #e06d53;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 48px 20px;
+      }
+      .card {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        padding: 24px;
+        margin-top: 24px;
+      }
+      .card:hover { border-color: var(--rule-strong); }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        padding: 10px 20px;
+        background: var(--accent);
+        color: #fff;
+        border: 1px solid var(--ink);
+        border-radius: 4px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1 style="margin:0 0 8px; font-size: clamp(1.8rem, 4vw, 2.6rem);">TF Unions <span style="color: var(--accent);">Forms</span></h1>
+      <p style="margin:0; color: var(--muted);">Official application portal for TF Unions programs and Season 3 early consideration.</p>
+      <a class="card" href="/volunteering">
+        <div style="font-size: 12px; font-family: 'IBM Plex Mono', monospace; color: var(--accent); font-weight: 600;">SEASON 3 · EARLY PRIORITY</div>
+        <h2 style="margin: 6px 0 8px; font-size: 22px;">Volunteering &amp; Field Tutors Application</h2>
+        <p style="margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6;">
+          Apply early for Season 3 — either as a Field Tutor (Math, Physics, Chemistry, Biology, CS, Robotics, Research, Admissions) or in an Operational Team (HR, PR, Marketing, Social Media, Content, Tech).
+        </p>
+        <span class="cta">Open Volunteering Form →</span>
+      </a>
+    </main>
+  </body>
+</html>

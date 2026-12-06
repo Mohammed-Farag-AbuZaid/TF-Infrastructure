@@ -1,0 +1,130 @@
+---
+export interface Props {
+  lang?: 'en' | 'ar';
+  deskId?: string;
+}
+
+const { lang = 'en', deskId = 'ask-zain-desk' } = Astro.props;
+const isAr = lang === 'ar';
+
+const promptChips = isAr
+  ? [
+      'حجز أيلتس مصر 2026؟',
+      'التقديم في ISEF من ثانوية عامة',
+      'منح ألمانيا للمصريين (DAAD)',
+    ]
+  : [
+      'IELTS Egypt 2026 booking?',
+      'Enter ISEF from Thanaweya Amma',
+      'DAAD German scholarships',
+    ];
+---
+<section class="ed-wrap pb-12" aria-label={isAr ? 'اسأل زين مباشرة' : 'Ask Zain AI Desk'}>
+  <div id={deskId} class="ed-box p-6 sm:p-8" data-is-ar={String(isAr)}>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-tf-border-strong">
+      <h2 class="font-display text-[22px] sm:text-[26px] font-bold text-tf-ink m-0">
+        {isAr ? 'اسأل زين' : 'Ask Zain'}
+      </h2>
+      <a href="https://guides.tfunions.com/ask" class="ed-stamp">
+        {isAr ? 'صفحة المستشار الكاملة ←' : 'Full Advisor Desk →'}
+      </a>
+    </div>
+
+    <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label={isAr ? 'أسئلة سريعة' : 'Quick sample questions'}>
+      {promptChips.map((q) => (
+        <button type="button" class="press-btn !text-[12px] !py-1.5" data-zain-chip={q}>
+          {q}
+        </button>
+      ))}
+    </div>
+
+    <form class="mt-4 flex flex-col sm:flex-row gap-2.5" data-zain-form>
+      <label class="sr-only" for={`${deskId}-input`}>
+        {isAr ? 'اكتب سؤالك هنا' : 'Type your question'}
+      </label>
+      <input
+        id={`${deskId}-input`}
+        type="text"
+        required
+        placeholder={isAr ? 'اكتب سؤالك بالعربي أو بالإنجليزي (مثلاً: مواعيد ومصاريف Digital SAT)...' : 'Ask in Arabic or English (e.g., Digital SAT centers in Egypt)...'}
+        class="flex-1 min-w-0 h-11 px-3.5 bg-tf-canvas border border-tf-border-strong rounded-[2px] text-[14px] text-tf-ink placeholder:text-tf-muted"
+        data-zain-input
+      />
+      <button type="submit" class="ed-btn-primary shrink-0 !min-h-[44px]" data-zain-submit>
+        {isAr ? 'اسأل زين ←' : 'Ask Zain →'}
+      </button>
+    </form>
+
+    <div class="hidden mt-4 border-t border-tf-border pt-4" data-zain-result-wrap aria-live="polite">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="mono text-[10.5px] uppercase tracking-[0.08em] text-tf-brand font-bold" data-zain-status>
+          {isAr ? 'إجابة زين' : 'ZAIN DISPATCH'}
+        </span>
+        <a href="https://guides.tfunions.com/ask" class="mono text-[11px] text-tf-accent hover:underline">
+          {isAr ? 'اكمل في guides.tfunions.com/ask ←' : 'Continue on guides.tfunions.com/ask →'}
+        </a>
+      </div>
+      <div class="margin-note margin-note--stamp whitespace-pre-line text-tf-ink" data-zain-answer></div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ deskId }}>
+  (function () {
+    var root = document.getElementById(deskId);
+    if (!root) return;
+    var isAr = root.getAttribute('data-is-ar') === 'true';
+    var form = root.querySelector('[data-zain-form]');
+    var input = root.querySelector('[data-zain-input]');
+    var submitBtn = root.querySelector('[data-zain-submit]');
+    var wrap = root.querySelector('[data-zain-result-wrap]');
+    var statusEl = root.querySelector('[data-zain-status]');
+    var ansEl = root.querySelector('[data-zain-answer]');
+
+    async function askZain(q) {
+      if (!q) return;
+      if (wrap) wrap.classList.remove('hidden');
+      if (submitBtn) submitBtn.disabled = true;
+      if (statusEl) statusEl.textContent = isAr ? 'جاري البحث في قاعدة المعرفة الموثقة...' : 'SEARCHING 118K+ VERIFIED CHUNKS...';
+      if (ansEl) ansEl.textContent = isAr ? 'ثوانٍ وهنجيب لك التفاصيل الموثقة من الأدلة...' : 'Querying verified Egyptian student guides...';
+
+      try {
+        var resp = await fetch('https://n8n.tfunions.com/tf-rag/api/rag/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q, top_k: 4 }),
+        });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        var data = await resp.json();
+        var text = (data && (data.answer || data.response || data.result)) || '';
+        if (!text) throw new Error('Empty answer');
+        if (statusEl) statusEl.textContent = isAr ? 'إجابة موثقة من TF RAG' : 'GROUNDED ANSWER · TF RAG';
+        if (ansEl) ansEl.textContent = text;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = isAr ? 'افتح المستشار المباشر' : 'DIRECT ADVISOR ROUTE';
+        if (ansEl) {
+          ansEl.textContent = isAr
+            ? 'الرد المباشر شغّال بالكامل على guides.tfunions.com/ask — اضغط الرابط فوق لفتح سؤالك مباشرة مع زين.'
+            : 'Live multi-turn RAG runs directly at guides.tfunions.com/ask — open the link above to run this query.';
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    root.querySelectorAll('[data-zain-chip]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var q = chip.getAttribute('data-zain-chip') || '';
+        if (input) input.value = q;
+        askZain(q);
+      });
+    });
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        askZain(input ? input.value.trim() : '');
+      });
+    }
+  })();
+</script>

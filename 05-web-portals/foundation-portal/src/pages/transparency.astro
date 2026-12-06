@@ -1,115 +1,177 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Open Ledger" backLabel="TF Unions" backHref="/" fullBleed={true}>
-  <!-- Crisp White Treasury Header + Public Audit Hero -->
-  <section class="tf-band-white py-10 sm:py-12">
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <p data-tf-copy="ledger.eyebrow" class="font-mono text-[12px] text-tf-muted">
-            Financial accountability registry · 100% Public Audit
-          </p>
-          <h1 data-tf-copy="ledger.headline" class="font-display mt-2 text-[30px] sm:text-[40px] font-bold leading-[1.08] tracking-[-0.025em] text-tf-ink">
-            Open financial ledger
+<BaseLayout title="Open Ledger" backLabel="TF Unions" backLabelAr="اتحاد طلاب مصر" backHref="/" fullBleed={true}>
+  <style is:inline>
+    .ledger-band-tinted {
+      background: var(--paper-2);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .ledger-btn-secondary {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+      white-space: nowrap;
+    }
+    .ledger-btn-secondary:hover {
+      border-color: var(--ink);
+      background: var(--paper-2);
+    }
+    .ledger-tab {
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+    .ledger-tab:hover {
+      color: var(--ink);
+    }
+    .ledger-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .ledger-input,
+    .ledger-select {
+      height: 40px;
+      padding-inline: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .ledger-input::placeholder {
+      color: var(--subtle);
+    }
+  </style>
+
+  <!-- Band 1: Treasury Overview, Metrics & Chart -->
+  <section class="py-12 sm:py-16" aria-label="Open Financial Ledger Overview">
+    <div class="fellows-wrap space-y-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-[64ch]">
+          <h1 class="fellows-serif fellows-h1">
+            <span data-i18n-en="Open Financial " data-i18n-ar="السجل المالي ">Open Financial </span>
+            <em data-i18n-en="Ledger." data-i18n-ar="المفتوح.">Ledger.</em>
           </h1>
-          <p data-tf-copy="ledger.subtitle" class="mt-2.5 text-[15px] leading-[1.65] text-tf-muted max-w-[640px]">
-            100% volunteer-run with $0/mo commercial SaaS overhead. Every contribution receipt and server infrastructure expense publishes publicly in Egyptian Pounds.
+          <p
+            data-tf-copy="ledger.subtitle"
+            data-i18n-en="100% volunteer-run with $0/mo commercial SaaS overhead. Every contribution receipt and infrastructure expense publishes publicly in Egyptian Pounds."
+            data-i18n-ar="تشغيل تطوّعي ١٠٠٪ بتكلفة اشتراكات تجارية $0 شهرياً. كل إيصال تبرّع وكل مصروف بنية تحتية يُنشر علناً بالجنيه المصري."
+            class="mt-4 text-[16px] leading-[1.72] text-tf-muted mb-0"
+          >
+            100% volunteer-run with $0/mo commercial SaaS overhead. Every contribution receipt and infrastructure expense publishes publicly in Egyptian Pounds.
           </p>
         </div>
-        <div class="flex flex-wrap gap-2 shrink-0">
-          <button
-            id="export-csv-btn"
-            type="button"
-            class="h-9 px-3.5 rounded-lg bg-tf-band hover:bg-tf-sunken border border-tf-border text-tf-ink text-[12.5px] font-medium transition cursor-pointer"
-          >
-            Export CSV
-          </button>
-          <button
-            id="export-json-btn"
-            type="button"
-            class="h-9 px-3.5 rounded-lg bg-tf-band hover:bg-tf-sunken border border-tf-border text-tf-ink text-[12.5px] font-medium transition cursor-pointer"
-          >
-            Export JSON
-          </button>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
           <a
-            data-tf-copy="ledger.support_cta"
-            href="/support"
-            class="h-9 px-4 inline-flex items-center gap-1 rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-semibold transition"
+            href="https://hcb.hackclub.com/tfunions"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="fellows-cta"
           >
-            <span>Support TF Unions</span> <span class="tf-arrow" aria-hidden="true">→</span>
+            <span data-i18n-en="View on HCB ↗" data-i18n-ar="عرض على HCB ↗">View on HCB ↗</span>
           </a>
         </div>
       </div>
 
-      <!-- Dark Efficiency & Trust Banner (Calm 1-Level) -->
-      <div class="panel-grad-dark p-6 sm:p-7 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-            Zero Commercial Overhead · Self-Hosted Student Stack
+      <!-- Borderless 4-Metric Typographic Stat Row -->
+      <div class="pt-6 border-t border-tf-border grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div>
+          <div data-tf-copy="ledger.metric_reserve_label" data-i18n-en="Current balance" data-i18n-ar="الرصيد الحالي" class="text-[13px] font-medium text-tf-muted">
+            Current balance
           </div>
-          <div class="font-display text-[20px] sm:text-[22px] font-bold text-white">
-            $0 / mo Commercial SaaS · Verified Public Receipts
+          <div id="metric-reserve" class="font-mono mt-1.5 text-[24px] sm:text-[28px] font-bold text-tf-brand">
+            0 EGP
           </div>
-          <p class="text-[13.5px] text-slate-300 max-w-[66ch]">
-            All 8 portals, SSO identity, and student databases run cleanly on free/self-hosted architecture — keeping operations 100% ad-free and accountable.
-          </p>
         </div>
-        <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <a href="https://verify.tfunions.com/" class="h-10 px-4 inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-slate-100 text-[#0F172A] text-[13px] font-semibold transition">
-            <span>Verify a certificate</span> <span class="tf-arrow" aria-hidden="true">→</span>
-          </a>
-          <a href="/charter" class="h-10 px-4 inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[13px] font-semibold transition">
-            <span>Read Non-Profit Charter</span> <span class="tf-arrow" aria-hidden="true">→</span>
-          </a>
+        <div>
+          <div data-tf-copy="ledger.metric_inflows_label" data-i18n-en="Total raised" data-i18n-ar="إجمالي الوارد" class="text-[13px] font-medium text-tf-muted">
+            Total raised
+          </div>
+          <div id="metric-inflows" class="font-mono mt-1.5 text-[24px] sm:text-[28px] font-bold text-tf-accent-text">
+            0 EGP
+          </div>
+        </div>
+        <div>
+          <div data-tf-copy="ledger.metric_outflows_label" data-i18n-en="Total spent" data-i18n-ar="إجمالي المنصرف" class="text-[13px] font-medium text-tf-muted">
+            Total spent
+          </div>
+          <div id="metric-outflows" class="font-mono mt-1.5 text-[24px] sm:text-[28px] font-bold text-tf-ink">
+            0 EGP
+          </div>
+        </div>
+        <div>
+          <div data-tf-copy="ledger.metric_saas_label" data-i18n-en="Commercial SaaS spend" data-i18n-ar="الإنفاق التجاري" class="text-[13px] font-medium text-tf-muted">
+            Commercial SaaS spend
+          </div>
+          <div data-tf-copy="ledger.metric_saas_val" class="font-mono mt-1.5 text-[24px] sm:text-[28px] font-bold text-tf-ink">
+            $0 / mo
+          </div>
         </div>
       </div>
 
-      <!-- Borderless 4-Metric Typographic Stat Row + Single 1-Level Chart Card -->
-      <div class="pt-4 pb-2 border-t border-tf-border grid grid-cols-2 lg:grid-cols-4 gap-8">
-        <div>
-          <div data-tf-copy="ledger.metric_reserve_label" class="text-[12.5px] text-tf-muted">Current balance</div>
-          <div id="metric-reserve" class="font-mono mt-1 text-[26px] sm:text-[28px] font-bold text-tf-brand">0 EGP</div>
-        </div>
-        <div>
-          <div data-tf-copy="ledger.metric_inflows_label" class="text-[12.5px] text-tf-muted">Total raised</div>
-          <div id="metric-inflows" class="font-mono mt-1 text-[26px] sm:text-[28px] font-bold text-tf-accent-text">0 EGP</div>
-        </div>
-        <div>
-          <div data-tf-copy="ledger.metric_outflows_label" class="text-[12.5px] text-tf-muted">Total spent</div>
-          <div id="metric-outflows" class="font-mono mt-1 text-[26px] sm:text-[28px] font-bold text-tf-ink">0 EGP</div>
-        </div>
-        <div>
-          <div data-tf-copy="ledger.metric_saas_label" class="text-[12.5px] text-tf-muted">Commercial SaaS spend</div>
-          <div data-tf-copy="ledger.metric_saas_val" class="font-mono mt-1 text-[26px] sm:text-[28px] font-bold text-tf-ink">$0 / mo</div>
-        </div>
-      </div>
-
-      <div class="panel-grad p-6 sm:p-8">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <!-- Treasury Ratio Chart Card -->
+      <div class="rounded-[8px] bg-tf-surface border border-tf-border p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
-            <span class="font-mono text-[11.5px] text-tf-subtle">№ 01 · Treasury Ratio</span>
-            <p data-tf-copy="ledger.chart_caption" class="text-[13.5px] text-tf-muted mt-0.5">Direct-labeled comparison of verified inflows, server infrastructure expenses, and net reserve.</p>
+            <h2 data-i18n-en="Treasury Ratio" data-i18n-ar="نسب الخزانة" class="fellows-serif text-[20px] font-bold text-tf-ink m-0">
+              Treasury Ratio
+            </h2>
+            <p
+              data-tf-copy="ledger.chart_caption"
+              data-i18n-en="Direct comparison of verified inflows, infrastructure expenses, and net reserve."
+              data-i18n-ar="مقارنة مباشرة للواردات الموثقة ومصروفات البنية التحتية والرصيد الصافي."
+              class="text-[14px] text-tf-muted mt-1 mb-0"
+            >
+              Direct comparison of verified inflows, infrastructure expenses, and net reserve.
+            </p>
           </div>
-          <span class="font-mono text-[11.5px] text-tf-muted">Live Firestore Ledger</span>
+          <span
+            data-i18n-en="Live Public Ledger"
+            data-i18n-ar="سجل علني مباشر"
+            class="font-mono text-[12px] font-semibold text-tf-brand"
+          >
+            Live Public Ledger
+          </span>
         </div>
-        <svg id="ledger-bar-chart" viewBox="0 0 680 132" class="w-full h-auto block" role="img" aria-label="Treasury inflows, outflows, and net reserve chart">
-          <text x="0" y="24" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#4B5563">Total raised</text>
-          <rect id="bar-inflows" x="148" y="10" width="0" height="20" rx="5" fill="#059669" />
-          <text id="lbl-inflows" x="158" y="25" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#047857">0 EGP</text>
 
-          <text x="0" y="66" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#4B5563">Total spent</text>
-          <rect id="bar-outflows" x="148" y="52" width="0" height="20" rx="5" fill="#64748B" />
-          <text id="lbl-outflows" x="158" y="67" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#0F172A">0 EGP</text>
+        <svg id="ledger-bar-chart" viewBox="0 0 680 132" class="w-full h-auto block" style="direction: ltr;" role="img" aria-label="Treasury inflows, outflows, and net reserve chart">
+          <text id="chart-lbl-inflows" x="0" y="24" font-family="Plus Jakarta Sans, IBM Plex Sans Arabic, sans-serif" font-size="13" fill="var(--tf-text-muted)">Total raised</text>
+          <rect id="bar-inflows" x="148" y="10" width="0" height="20" rx="4" fill="var(--tf-accent-text)" />
+          <text id="lbl-inflows" x="158" y="25" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="var(--tf-accent-text)">0 EGP</text>
 
-          <text x="0" y="108" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#4B5563">Current balance</text>
-          <rect id="bar-reserve" x="148" y="94" width="0" height="20" rx="5" fill="#F1F5F9" stroke="#0F294A" stroke-width="1.5" stroke-dasharray="4 3" />
-          <text id="lbl-reserve" x="158" y="109" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#0F294A">0 EGP</text>
+          <text id="chart-lbl-outflows" x="0" y="66" font-family="Plus Jakarta Sans, IBM Plex Sans Arabic, sans-serif" font-size="13" fill="var(--tf-text-muted)">Total spent</text>
+          <rect id="bar-outflows" x="148" y="52" width="0" height="20" rx="4" fill="var(--tf-text-subtle)" />
+          <text id="lbl-outflows" x="158" y="67" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="var(--tf-text)">0 EGP</text>
+
+          <text id="chart-lbl-reserve" x="0" y="108" font-family="Plus Jakarta Sans, IBM Plex Sans Arabic, sans-serif" font-size="13" fill="var(--tf-text-muted)">Current balance</text>
+          <rect id="bar-reserve" x="148" y="94" width="0" height="20" rx="4" fill="var(--tf-surface-sunken)" stroke="var(--tf-brand)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text id="lbl-reserve" x="158" y="109" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="var(--tf-brand)">0 EGP</text>
         </svg>
 
         <div id="category-breakdown-wrap" class="hidden mt-6 pt-5 border-t border-tf-border space-y-2.5">
           <div class="flex items-center justify-between text-[12.5px]">
-            <span class="font-semibold text-tf-ink">Spending by category</span>
+            <span data-i18n-en="Spending by category" data-i18n-ar="الإنفاق حسب التصنيف" class="font-semibold text-tf-ink">Spending by category</span>
             <span id="cat-breakdown-total" class="font-mono text-tf-muted"></span>
           </div>
           <div id="cat-breakdown-bar" class="h-2.5 w-full rounded-full overflow-hidden flex bg-tf-band"></div>
@@ -119,61 +181,68 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
-  <!-- Tinted Searchable Audit Trail Band -->
-  <section class="tf-band-tinted py-8 sm:py-12">
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
-      <div class="panel-grad overflow-hidden">
-    <div class="px-6 py-4 surface-subtle border-b border-hairline space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap gap-1.5">
-          <button type="button" data-ledger-filter="all" class="ledger-tab active px-3.5 py-1.5 rounded-lg text-[12.5px] font-semibold bg-tf-brand text-white transition cursor-pointer">All transactions</button>
-          <button type="button" data-ledger-filter="inflow" class="ledger-tab px-3.5 py-1.5 rounded-lg text-[12.5px] font-medium text-tf-muted hover:text-tf-ink transition cursor-pointer">Raised (+)</button>
-          <button type="button" data-ledger-filter="outflow" class="ledger-tab px-3.5 py-1.5 rounded-lg text-[12.5px] font-medium text-tf-muted hover:text-tf-ink transition cursor-pointer">Spent (-)</button>
+  <!-- Band 2: Searchable Audit Trail -->
+  <section class="ledger-band-tinted py-12 sm:py-16" aria-label="Public Audit Trail">
+    <div class="fellows-wrap">
+      <div class="rounded-[8px] bg-tf-surface border border-tf-border overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-tf-border space-y-3" style="background: var(--paper-2);">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex flex-wrap gap-1.5" role="group" aria-label="Filter transactions by type">
+              <button type="button" data-ledger-filter="all" data-i18n-en="All transactions" data-i18n-ar="جميع المعاملات" class="ledger-tab active">All transactions</button>
+              <button type="button" data-ledger-filter="inflow" data-i18n-en="Raised (+)" data-i18n-ar="الوارد (+)" class="ledger-tab">Raised (+)</button>
+              <button type="button" data-ledger-filter="outflow" data-i18n-en="Spent (-)" data-i18n-ar="المنصرف (-)" class="ledger-tab">Spent (-)</button>
+            </div>
+            <span id="ledger-status-label" class="font-mono text-[12px] text-tf-muted">Loading ledger...</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_230px] gap-2.5">
+            <input
+              id="ledger-search"
+              type="search"
+              placeholder="Search memo, contributor, vendor, channel..."
+              data-i18n-ph-en="Search memo, contributor, vendor, channel..."
+              data-i18n-ph-ar="ابحث في الوصف أو المتبرع أو القناة..."
+              aria-label="Search financial records"
+              class="ledger-input focus:outline-none"
+            />
+            <select
+              id="ledger-cat-filter"
+              aria-label="Filter by category"
+              class="ledger-select focus:outline-none"
+            >
+              <option value="all" data-i18n-en="All categories" data-i18n-ar="جميع التصنيفات">All categories</option>
+              <option value="Donations" data-i18n-en="Donations" data-i18n-ar="التبرعات">Donations</option>
+              <option value="Infrastructure" data-i18n-en="Infrastructure" data-i18n-ar="البنية التحتية">Infrastructure</option>
+              <option value="Events & Workshops" data-i18n-en="Events & Workshops" data-i18n-ar="الفعاليات وورش العمل">Events &amp; Workshops</option>
+              <option value="Grants & Prizes" data-i18n-en="Grants & Prizes" data-i18n-ar="المنح والجوائز">Grants &amp; Prizes</option>
+              <option value="Hardware & Kits" data-i18n-en="Hardware & Kits" data-i18n-ar="الأجهزة والمعدات">Hardware &amp; Kits</option>
+              <option value="Operations" data-i18n-en="Operations" data-i18n-ar="التشغيل">Operations</option>
+              <option value="Other" data-i18n-en="Other" data-i18n-ar="أخرى">Other</option>
+            </select>
+          </div>
         </div>
-        <span id="ledger-status-label" class="font-code text-[12px] text-tf-muted">Loading ledger...</span>
-      </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-[1fr_220px] gap-2.5">
-        <input
-          id="ledger-search"
-          type="search"
-          placeholder="Search memo, contributor, vendor, channel..."
-          class="h-9 px-3 rounded-lg bg-tf-surface border border-tf-border text-[13px] text-tf-ink focus:border-tf-brand focus:outline-none"
-        />
-        <select
-          id="ledger-cat-filter"
-          aria-label="Filter by category"
-          class="h-9 px-3 rounded-lg bg-tf-surface border border-tf-border text-[13px] text-tf-ink focus:border-tf-brand focus:outline-none"
-        >
-          <option value="all">All categories</option>
-          <option value="Donations">Donations</option>
-          <option value="Infrastructure">Infrastructure</option>
-          <option value="Events & Workshops">Events &amp; Workshops</option>
-          <option value="Grants & Prizes">Grants &amp; Prizes</option>
-          <option value="Hardware & Kits">Hardware &amp; Kits</option>
-          <option value="Operations">Operations</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="overflow-x-auto">
-      <table class="w-full text-left border-collapse text-[14px]">
-        <thead>
-          <tr class="bg-[#F3F2EE] border-b border-[#DFDDD6] text-[12px] font-medium text-[#767D8C]">
-            <th class="py-3 px-6">Date</th>
-            <th class="py-3 px-4">Memo &amp; Counterparty</th>
-            <th class="py-3 px-4">Category</th>
-            <th class="py-3 px-4">Channel</th>
-            <th class="py-3 px-4">Status</th>
-            <th class="py-3 px-6 text-right">Amount</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-[#EAE8E1]" id="ledger-rows">
-          <tr><td colspan="6" class="py-8 px-6 text-center text-[#767D8C]">Loading financial records...</td></tr>
-        </tbody>
-      </table>
-    </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-start border-collapse text-[14px]">
+            <thead>
+              <tr class="bg-tf-sunken border-b border-tf-border text-[12px] font-semibold text-tf-muted">
+                <th class="py-3 px-6" data-i18n-en="Date" data-i18n-ar="التاريخ">Date</th>
+                <th class="py-3 px-4" data-i18n-en="Memo & Counterparty" data-i18n-ar="البيان والجهة">Memo &amp; Counterparty</th>
+                <th class="py-3 px-4" data-i18n-en="Category" data-i18n-ar="التصنيف">Category</th>
+                <th class="py-3 px-4" data-i18n-en="Channel" data-i18n-ar="القناة">Channel</th>
+                <th class="py-3 px-4" data-i18n-en="Status" data-i18n-ar="الحالة">Status</th>
+                <th class="py-3 px-6 text-end" data-i18n-en="Amount" data-i18n-ar="المبلغ">Amount</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-tf-border" id="ledger-rows">
+              <tr>
+                <td colspan="6" class="py-8 px-6 text-center text-tf-muted" data-i18n-en="Loading financial records..." data-i18n-ar="جارٍ تحميل السجل المالي...">
+                  Loading financial records...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -181,57 +250,70 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <!-- Public Transaction Receipt & Audit Modal -->
   <div
     id="tx-detail-modal"
-    class="hidden fixed inset-0 z-50 bg-[#0F1D33]/45 backdrop-blur-[1px] flex items-center justify-center p-4"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+    style="background: rgba(18, 17, 15, 0.68);"
     role="dialog"
     aria-modal="true"
     aria-labelledby="txm-title"
   >
-    <div class="w-full max-w-[540px] bg-white border border-[#DFDDD6] rounded-2xl shadow-xl overflow-hidden">
-      <div class="px-6 py-4 bg-[#FAF9F6] border-b border-[#DFDDD6] flex items-center justify-between gap-3">
+    <div class="w-full max-w-[540px] bg-tf-surface border border-tf-border-strong rounded-[8px] overflow-hidden">
+      <div class="px-6 py-4 bg-tf-sunken border-b border-tf-border flex items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
           <span id="txm-type-badge" class="px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold"></span>
-          <span id="txm-status-badge" class="px-2.5 py-0.5 rounded-full bg-[#EDF7F5] border border-[#BCE3DC] text-[#0B5F58] text-[11.5px] font-medium"></span>
+          <span id="txm-status-badge" class="px-2.5 py-0.5 rounded-full bg-tf-accent-soft border border-tf-accent-border text-tf-accent-text text-[11.5px] font-medium"></span>
         </div>
-        <button id="txm-close" type="button" class="h-8 px-3 rounded-lg border border-[#DFDDD6] bg-white text-[12.5px] font-medium text-[#525866] hover:text-[#161A22]">Close</button>
+        <button
+          id="txm-close"
+          type="button"
+          data-i18n-en="Close"
+          data-i18n-ar="إغلاق"
+          class="h-8 px-3 rounded-[4px] border border-tf-border bg-tf-surface text-[12.5px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer"
+        >
+          Close
+        </button>
       </div>
 
       <div class="p-6 space-y-5">
         <div>
-          <div id="txm-amount" class="font-code text-[28px] font-bold"></div>
-          <h2 id="txm-title" class="font-display text-[20px] font-bold text-[#161A22] mt-1"></h2>
-          <p id="txm-counterparty" class="text-[13.5px] text-[#525866] mt-0.5"></p>
+          <div id="txm-amount" class="font-mono text-[28px] font-bold"></div>
+          <h2 id="txm-title" class="fellows-serif text-[20px] font-bold text-tf-ink mt-1 mb-0"></h2>
+          <p id="txm-counterparty" class="text-[13.5px] text-tf-muted mt-0.5 mb-0"></p>
         </div>
 
-        <dl class="grid grid-cols-2 gap-3 text-[13px] bg-[#F3F2EE] border border-[#DFDDD6] rounded-xl p-4">
+        <dl class="grid grid-cols-2 gap-3 text-[13px] bg-tf-sunken border border-tf-border rounded-[8px] p-4 m-0">
           <div>
-            <dt class="text-[11px] uppercase tracking-wide text-[#767D8C]">Date</dt>
-            <dd id="txm-date" class="font-code font-medium text-[#161A22] mt-0.5"></dd>
+            <dt data-i18n-en="Date" data-i18n-ar="التاريخ" class="text-[11px] uppercase tracking-wide text-tf-muted">Date</dt>
+            <dd id="txm-date" class="font-mono font-medium text-tf-ink mt-0.5 m-0"></dd>
           </div>
           <div>
-            <dt class="text-[11px] uppercase tracking-wide text-[#767D8C]">Category</dt>
-            <dd id="txm-category" class="font-medium text-[#161A22] mt-0.5"></dd>
+            <dt data-i18n-en="Category" data-i18n-ar="التصنيف" class="text-[11px] uppercase tracking-wide text-tf-muted">Category</dt>
+            <dd id="txm-category" class="font-medium text-tf-ink mt-0.5 m-0"></dd>
           </div>
           <div>
-            <dt class="text-[11px] uppercase tracking-wide text-[#767D8C]">Channel</dt>
-            <dd id="txm-channel" class="font-medium text-[#161A22] mt-0.5"></dd>
+            <dt data-i18n-en="Channel" data-i18n-ar="القناة" class="text-[11px] uppercase tracking-wide text-tf-muted">Channel</dt>
+            <dd id="txm-channel" class="font-medium text-tf-ink mt-0.5 m-0"></dd>
           </div>
           <div>
-            <dt class="text-[11px] uppercase tracking-wide text-[#767D8C]">Audit ID</dt>
-            <dd id="txm-id" class="font-code text-[12px] text-[#525866] mt-0.5 truncate"></dd>
+            <dt data-i18n-en="Audit ID" data-i18n-ar="مرجع التدقيق" class="text-[11px] uppercase tracking-wide text-tf-muted">Audit ID</dt>
+            <dd id="txm-id" class="font-mono text-[12px] text-tf-muted mt-0.5 truncate m-0"></dd>
           </div>
         </dl>
 
         <div>
-          <div class="text-[12px] font-semibold text-[#525866] mb-1">Public audit note</div>
-          <p id="txm-notes" class="text-[13.5px] leading-relaxed text-[#161A22] bg-[#FAF9F6] border border-[#EAE8E1] rounded-lg p-3"></p>
+          <div data-i18n-en="Public audit note" data-i18n-ar="ملاحظة التدقيق العلني" class="text-[12px] font-semibold text-tf-muted mb-1">Public audit note</div>
+          <p id="txm-notes" class="text-[13.5px] leading-relaxed text-tf-ink bg-tf-sunken border border-tf-border rounded-[8px] p-3 m-0"></p>
         </div>
 
-        <div id="txm-receipt-wrap" class="pt-2 border-t border-[#EAE8E1] flex items-center justify-between gap-3"></div>
+        <div id="txm-receipt-wrap" class="pt-2 border-t border-tf-border flex items-center justify-between gap-3"></div>
       </div>
     </div>
   </div>
 
   <script is:inline>
+    function isAr() {
+      return document.documentElement.lang === 'ar';
+    }
+
     function esc(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -242,34 +324,35 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
 
     function fmtEgp(n) {
-      return Number(n || 0).toLocaleString('en-US') + ' EGP';
+      return Number(n || 0).toLocaleString(isAr() ? 'ar-EG' : 'en-US') + (isAr() ? ' ج.م' : ' EGP');
     }
 
     function safeHttpUrl(raw) {
-      const s = String(raw || '').trim();
+      var s = String(raw || '').trim();
       if (!s) return '';
       try {
-        const u = new URL(s);
+        var u = new URL(s);
         return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '';
-      } catch {
+      } catch (_) {
         return '';
       }
     }
 
-    const CAT_COLORS = {
-      'Infrastructure': '#1B365D',
-      'Events & Workshops': '#0F766E',
-      'Grants & Prizes': '#B45309',
-      'Hardware & Kits': '#334155',
-      'Operations': '#64748B',
-      'Donations': '#0B5F58',
-      'Other': '#94A3B8',
+    var CAT_COLORS = {
+      Infrastructure: '#c2412d',
+      'Events & Workshops': '#134e4a',
+      'Grants & Prizes': '#b45309',
+      'Hardware & Kits': '#3e5469',
+      Operations: '#6b4c7a',
+      Donations: '#134e4a',
+      Other: '#78716c',
     };
 
-    let allEntries = [];
-    let currentFilter = 'all';
-    let currentCategory = 'all';
-    let currentQuery = '';
+    var allEntries = [];
+    var currentFilter = 'all';
+    var currentCategory = 'all';
+    var currentQuery = '';
+    var lastTotals = { inflows: 0, outflows: 0, reserve: 0 };
 
     function entryCategory(e) {
       if (e.category && String(e.category).trim()) return String(e.category).trim();
@@ -277,54 +360,79 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
 
     function getFilteredEntries() {
-      const q = currentQuery.trim().toLowerCase();
-      return allEntries.filter((e) => {
+      var q = currentQuery.trim().toLowerCase();
+      return allEntries.filter(function (e) {
         if (currentFilter !== 'all' && e.entryType !== currentFilter) return false;
-        const cat = entryCategory(e);
+        var cat = entryCategory(e);
         if (currentCategory !== 'all' && cat !== currentCategory) return false;
         if (q) {
-          const hay = `${e.memo || ''} ${e.donorOrVendor || ''} ${cat} ${e.paymentChannel || ''} ${e.notes || ''} ${e.txDate || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+          var hay = [e.memo, e.donorOrVendor, cat, e.paymentChannel, e.notes, e.txDate]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
         }
         return true;
       });
     }
 
     function openTxModal(entry) {
-      const modal = document.getElementById('tx-detail-modal');
-      const isOutflow = entry.entryType === 'outflow';
-      const typeBadge = document.getElementById('txm-type-badge');
-      typeBadge.textContent = isOutflow ? 'Spent (-)' : 'Raised (+)';
+      var ar = isAr();
+      var modal = document.getElementById('tx-detail-modal');
+      var isOutflow = entry.entryType === 'outflow';
+      var typeBadge = document.getElementById('txm-type-badge');
+      typeBadge.textContent = isOutflow ? (ar ? 'منصرف (-)' : 'Spent (-)') : ar ? 'وارد (+)' : 'Raised (+)';
       typeBadge.className = isOutflow
-        ? 'px-2.5 py-0.5 rounded-full bg-[#F3F2EE] border border-[#DFDDD6] text-[#161A22] text-[11.5px] font-semibold'
-        : 'px-2.5 py-0.5 rounded-full bg-[#EDF7F5] border border-[#BCE3DC] text-[#0B5F58] text-[11.5px] font-semibold';
+        ? 'px-2.5 py-0.5 rounded-full bg-tf-sunken border border-tf-border text-tf-ink text-[11.5px] font-semibold'
+        : 'px-2.5 py-0.5 rounded-full bg-tf-accent-soft border border-tf-accent-border text-tf-accent-text text-[11.5px] font-semibold';
 
       document.getElementById('txm-status-badge').textContent = String(entry.verificationStatus || 'Verified').replace(/_/g, ' ');
-      const amtEl = document.getElementById('txm-amount');
-      amtEl.textContent = `${isOutflow ? '-' : '+'}${fmtEgp(entry.amountEgp)}`;
-      amtEl.className = `font-code text-[28px] font-bold ${isOutflow ? 'text-[#161A22]' : 'text-[#0B5F58]'}`;
+      var amtEl = document.getElementById('txm-amount');
+      amtEl.textContent = (isOutflow ? '-' : '+') + fmtEgp(entry.amountEgp);
+      amtEl.className = 'font-mono text-[28px] font-bold ' + (isOutflow ? 'text-tf-ink' : 'text-tf-accent-text');
 
-      document.getElementById('txm-title').textContent = entry.memo ? String(entry.memo) : String(entry.donorOrVendor || 'Ledger transaction');
+      document.getElementById('txm-title').textContent = entry.memo
+        ? String(entry.memo)
+        : String(entry.donorOrVendor || (ar ? 'معاملة مالية' : 'Ledger transaction'));
       document.getElementById('txm-counterparty').textContent = entry.memo
-        ? `Counterparty: ${entry.donorOrVendor || '—'}`
-        : `Registered entry`;
+        ? (ar ? 'الجهة: ' : 'Counterparty: ') + (entry.donorOrVendor || '—')
+        : ar
+          ? 'قيد مسجّل'
+          : 'Registered entry';
 
       document.getElementById('txm-date').textContent = entry.txDate || '—';
       document.getElementById('txm-category').textContent = entryCategory(entry);
       document.getElementById('txm-channel').textContent = String(entry.paymentChannel || '—').replace(/_/g, ' ');
       document.getElementById('txm-id').textContent = entry.id || '—';
-      document.getElementById('txm-notes').textContent = entry.notes && String(entry.notes).trim()
-        ? String(entry.notes).trim()
-        : 'No additional audit note recorded for this transaction.';
+      document.getElementById('txm-notes').textContent =
+        entry.notes && String(entry.notes).trim()
+          ? String(entry.notes).trim()
+          : ar
+            ? 'لا توجد ملاحظات تدقيق إضافية لهذه المعاملة.'
+            : 'No additional audit note recorded for this transaction.';
 
-      const receiptWrap = document.getElementById('txm-receipt-wrap');
-      const safeUrl = safeHttpUrl(entry.receiptUrl);
+      var receiptWrap = document.getElementById('txm-receipt-wrap');
+      var safeUrl = safeHttpUrl(entry.receiptUrl);
       if (safeUrl) {
-        let host = 'external receipt';
-        try { host = new URL(safeUrl).hostname; } catch {}
-        receiptWrap.innerHTML = `<span class="text-[12.5px] text-[#525866]">Receipt proof hosted on <span class="font-code">${esc(host)}</span></span><a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer" class="h-9 px-4 inline-flex items-center rounded-lg bg-[#1B365D] hover:bg-[#132847] text-white text-[12.5px] font-medium transition">View receipt proof ↗</a>`;
+        var host = 'external receipt';
+        try {
+          host = new URL(safeUrl).hostname;
+        } catch (_) {}
+        receiptWrap.innerHTML =
+          '<span class="text-[12.5px] text-tf-muted">' +
+          esc(ar ? 'الإيصال مستضاف على ' : 'Receipt proof hosted on ') +
+          '<span class="font-mono">' +
+          esc(host) +
+          '</span></span><a href="' +
+          esc(safeUrl) +
+          '" target="_blank" rel="noopener noreferrer" class="h-9 px-4 inline-flex items-center rounded-[4px] bg-tf-brand hover:bg-tf-brand-hover text-white text-[12.5px] font-medium transition">' +
+          esc(ar ? 'عرض الإيصال ↗' : 'View receipt proof ↗') +
+          '</a>';
       } else {
-        receiptWrap.innerHTML = `<span class="text-[12.5px] text-[#767D8C]">No external receipt proof link attached.</span>`;
+        receiptWrap.innerHTML =
+          '<span class="text-[12.5px] text-tf-muted">' +
+          esc(ar ? 'لا يوجد رابط إيصال خارجي مرفق.' : 'No external receipt proof link attached.') +
+          '</span>';
       }
 
       modal.classList.remove('hidden');
@@ -336,88 +444,110 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
 
     document.getElementById('txm-close').addEventListener('click', closeTxModal);
-    document.getElementById('tx-detail-modal').addEventListener('click', (e) => {
+    document.getElementById('tx-detail-modal').addEventListener('click', function (e) {
       if (e.target.id === 'tx-detail-modal') closeTxModal();
     });
-    document.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !document.getElementById('tx-detail-modal').classList.contains('hidden')) {
         closeTxModal();
       }
     });
 
     function renderTable() {
-      const tbody = document.getElementById('ledger-rows');
-      const filtered = getFilteredEntries();
-      const statusEl = document.getElementById('ledger-status-label');
+      var ar = isAr();
+      var tbody = document.getElementById('ledger-rows');
+      var filtered = getFilteredEntries();
+      var statusEl = document.getElementById('ledger-status-label');
       if (allEntries.length === 0) {
-        statusEl.textContent = '0 entries recorded';
+        statusEl.textContent = ar ? '٠ قيود مسجلة' : '0 entries recorded';
       } else if (filtered.length !== allEntries.length) {
-        statusEl.textContent = `Showing ${filtered.length} of ${allEntries.length} entries`;
+        statusEl.textContent = ar
+          ? 'عرض ' + filtered.length + ' من أصل ' + allEntries.length + ' قيود'
+          : 'Showing ' + filtered.length + ' of ' + allEntries.length + ' entries';
       } else {
-        statusEl.textContent = `${allEntries.length} verified ${allEntries.length === 1 ? 'entry' : 'entries'}`;
+        statusEl.textContent = ar
+          ? allEntries.length + ' قيداً موثقاً'
+          : allEntries.length + ' verified ' + (allEntries.length === 1 ? 'entry' : 'entries');
       }
 
       if (filtered.length === 0) {
         if (allEntries.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" class="p-6">
-            <div class="tf-empty-card">
-              <div class="tf-empty-card__title" data-tf-copy="ledger.empty_state">Zero-overhead bootstrap phase (0 EGP transacted)</div>
-              <p class="tf-empty-card__desc">Because 100% of engineering, mentoring, and hosting is volunteer-powered at $0 commercial SaaS cost, no funds have needed to be spent yet. Every future contribution or receipt will publish here with CSV/JSON exports.</p>
-              <div class="tf-empty-card__actions">
-                <a href="/support" class="h-9 px-4 inline-flex items-center rounded-lg bg-[#1B365D] text-white text-[13px] font-medium">Support infrastructure →</a>
-                <a href="https://verify.tfunions.com" class="h-9 px-4 inline-flex items-center rounded-lg bg-white border border-[#DFDDD6] text-[#161A22] text-[13px] font-medium">Verify a certificate</a>
-              </div>
-            </div>
-          </td></tr>`;
+          var emptyTitle = ar ? 'مرحلة التشغيل الصفري (٠ ج.م معاملات)' : 'Zero-overhead bootstrap phase (0 EGP transacted)';
+          var emptyDesc = ar
+            ? 'لأن ١٠٠٪ من الهندسة والإرشاد والاستضافة يعمل بجهد تطوّعي وبتكلفة برمجيات تجارية $0، لم نحتج لإنفاق أموال بعد. كل مساهمة أو إيصال مستقبلي سيُنشر هنا علناً.'
+            : 'Because 100% of engineering, mentoring, and hosting is volunteer-powered at $0 commercial SaaS cost, no funds have needed to be spent yet. Every future contribution or receipt will publish here publicly.';
+          var emptyHcb = ar ? 'عرض الحساب على HCB ↗' : 'View on HCB ↗';
+          var emptyVerify = ar ? 'التحقق من شهادة' : 'Verify a certificate';
+          tbody.innerHTML =
+            '<tr><td colspan="6" class="p-6"><div class="tf-empty-card"><div class="tf-empty-card__title">' +
+            esc(emptyTitle) +
+            '</div><p class="tf-empty-card__desc">' +
+            esc(emptyDesc) +
+            '</p><div class="tf-empty-card__actions"><a href="https://hcb.hackclub.com/tfunions" target="_blank" rel="noopener noreferrer" class="fellows-cta">' +
+            esc(emptyHcb) +
+            '</a><a href="https://verify.tfunions.com" class="ledger-btn-secondary">' +
+            esc(emptyVerify) +
+            '</a></div></div></td></tr>';
         } else {
-          tbody.innerHTML = `<tr><td colspan="6" data-tf-copy="ledger.empty_state" class="py-10 px-6 text-center text-[#767D8C]">No transactions match your current filter.</td></tr>`;
+          tbody.innerHTML =
+            '<tr><td colspan="6" class="py-10 px-6 text-center text-tf-muted">' +
+            esc(ar ? 'لا توجد معاملات مطابقة للتصفية الحالية.' : 'No transactions match your current filter.') +
+            '</td></tr>';
         }
         return;
       }
 
       tbody.replaceChildren();
-      filtered.forEach((e) => {
-        const isOutflow = e.entryType === 'outflow';
-        const sign = isOutflow ? '-' : '+';
-        const colorCls = isOutflow ? 'text-[#161A22]' : 'text-[#0B5F58]';
-        const statusLabel = String(e.verificationStatus || 'Verified').replace(/_/g, ' ');
-        const channelLabel = String(e.paymentChannel || '').replace(/_/g, ' ');
-        const cat = entryCategory(e);
-        const primaryTitle = e.memo && String(e.memo).trim() ? e.memo : e.donorOrVendor;
-        const secondarySub = e.memo && String(e.memo).trim() ? e.donorOrVendor : '';
-        const hasReceipt = Boolean(safeHttpUrl(e.receiptUrl));
+      filtered.forEach(function (e) {
+        var isOutflow = e.entryType === 'outflow';
+        var sign = isOutflow ? '-' : '+';
+        var colorCls = isOutflow ? 'text-tf-ink' : 'text-tf-accent-text';
+        var statusLabel = String(e.verificationStatus || 'Verified').replace(/_/g, ' ');
+        var channelLabel = String(e.paymentChannel || '').replace(/_/g, ' ');
+        var cat = entryCategory(e);
+        var primaryTitle = e.memo && String(e.memo).trim() ? e.memo : e.donorOrVendor;
+        var secondarySub = e.memo && String(e.memo).trim() ? e.donorOrVendor : '';
+        var hasReceipt = Boolean(safeHttpUrl(e.receiptUrl));
 
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-[#FAF9F6] transition cursor-pointer focus:bg-[#FAF9F6] focus:outline-none';
+        var tr = document.createElement('tr');
+        tr.className = 'hover:bg-tf-sunken/70 transition cursor-pointer focus:bg-tf-sunken/70 focus:outline-none';
         tr.tabIndex = 0;
         tr.setAttribute('role', 'button');
-        tr.setAttribute('aria-label', `Inspect transaction ${primaryTitle}`);
-        tr.innerHTML = `
-          <td class="py-3.5 px-6 font-code text-[12.5px] text-[#767D8C] whitespace-nowrap">${esc(e.txDate)}</td>
-          <td class="py-3.5 px-4">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-medium text-[#161A22]">${esc(primaryTitle)}</span>
-              ${hasReceipt ? '<span class="font-code px-1.5 py-0.5 rounded bg-[#F3F2EE] border border-[#DFDDD6] text-[10.5px] text-[#1B365D]">Receipt ↗</span>' : ''}
-            </div>
-            ${secondarySub ? `<div class="text-[12px] text-[#767D8C] mt-0.5">${esc(secondarySub)}</div>` : ''}
-          </td>
-          <td class="py-3.5 px-4">
-            <span class="px-2 py-0.5 rounded-md bg-[#F3F2EE] border border-[#DFDDD6] text-[11.5px] font-medium text-[#525866] whitespace-nowrap">
-              ${esc(cat)}
-            </span>
-          </td>
-          <td class="py-3.5 px-4 text-[#525866] whitespace-nowrap">${esc(channelLabel)}</td>
-          <td class="py-3.5 px-4">
-            <span class="px-2 py-0.5 rounded-md bg-[#EDF7F5] border border-[#BCE3DC] text-[11.5px] font-medium text-[#0B5F58] whitespace-nowrap">
-              ${esc(statusLabel)}
-            </span>
-          </td>
-          <td class="py-3.5 px-6 text-right font-code font-medium whitespace-nowrap ${colorCls}">
-            ${sign}${fmtEgp(e.amountEgp)}
-          </td>
-        `;
-        tr.addEventListener('click', () => openTxModal(e));
-        tr.addEventListener('keydown', (ev) => {
+        tr.setAttribute('aria-label', 'Inspect transaction ' + primaryTitle);
+        tr.innerHTML =
+          '<td class="py-3.5 px-6 font-mono text-[12.5px] text-tf-muted whitespace-nowrap">' +
+          esc(e.txDate) +
+          '</td>' +
+          '<td class="py-3.5 px-4"><div class="flex flex-wrap items-center gap-2"><span class="font-medium text-tf-ink">' +
+          esc(primaryTitle) +
+          '</span>' +
+          (hasReceipt
+            ? '<span class="font-mono px-1.5 py-0.5 rounded bg-tf-sunken border border-tf-border text-[10.5px] text-tf-brand">' +
+              esc(ar ? 'إيصال ↗' : 'Receipt ↗') +
+              '</span>'
+            : '') +
+          '</div>' +
+          (secondarySub ? '<div class="text-[12px] text-tf-muted mt-0.5">' + esc(secondarySub) + '</div>' : '') +
+          '</td>' +
+          '<td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-[4px] bg-tf-sunken border border-tf-border text-[11.5px] font-medium text-tf-muted whitespace-nowrap">' +
+          esc(cat) +
+          '</span></td>' +
+          '<td class="py-3.5 px-4 text-tf-muted whitespace-nowrap">' +
+          esc(channelLabel) +
+          '</td>' +
+          '<td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-[4px] bg-tf-accent-soft border border-tf-accent-border text-[11.5px] font-medium text-tf-accent-text whitespace-nowrap">' +
+          esc(statusLabel) +
+          '</span></td>' +
+          '<td class="py-3.5 px-6 text-end font-mono font-medium whitespace-nowrap ' +
+          colorCls +
+          '">' +
+          sign +
+          fmtEgp(e.amountEgp) +
+          '</td>';
+        tr.addEventListener('click', function () {
+          openTxModal(e);
+        });
+        tr.addEventListener('keydown', function (ev) {
           if (ev.key === 'Enter' || ev.key === ' ') {
             ev.preventDefault();
             openTxModal(e);
@@ -428,126 +558,94 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
 
     function renderCategoryBreakdown(docs) {
-      const wrap = document.getElementById('category-breakdown-wrap');
-      const bar = document.getElementById('cat-breakdown-bar');
-      const legend = document.getElementById('cat-breakdown-legend');
-      const totalEl = document.getElementById('cat-breakdown-total');
+      var wrap = document.getElementById('category-breakdown-wrap');
+      var bar = document.getElementById('cat-breakdown-bar');
+      var legend = document.getElementById('cat-breakdown-legend');
+      var totalEl = document.getElementById('cat-breakdown-total');
 
-      const outflows = docs.filter((d) => d.entryType === 'outflow');
-      const totalOut = outflows.reduce((acc, d) => acc + (Number(d.amountEgp) || 0), 0);
+      var outflows = docs.filter(function (d) {
+        return d.entryType === 'outflow';
+      });
+      var totalOut = outflows.reduce(function (acc, d) {
+        return acc + (Number(d.amountEgp) || 0);
+      }, 0);
       if (totalOut <= 0) {
         wrap.classList.add('hidden');
         return;
       }
 
-      const byCat = new Map();
-      outflows.forEach((d) => {
-        const cat = entryCategory(d);
+      var byCat = new Map();
+      outflows.forEach(function (d) {
+        var cat = entryCategory(d);
         byCat.set(cat, (byCat.get(cat) || 0) + (Number(d.amountEgp) || 0));
       });
-      const sorted = Array.from(byCat.entries()).sort((a, b) => b[1] - a[1]);
+      var sorted = Array.from(byCat.entries()).sort(function (a, b) {
+        return b[1] - a[1];
+      });
 
       wrap.classList.remove('hidden');
       totalEl.textContent = fmtEgp(totalOut);
       bar.replaceChildren();
       legend.replaceChildren();
 
-      sorted.forEach(([cat, amt]) => {
-        const pct = Math.max(2, Math.round((amt / totalOut) * 100));
-        const color = CAT_COLORS[cat] || '#64748B';
+      sorted.forEach(function (pair) {
+        var cat = pair[0];
+        var amt = pair[1];
+        var pct = Math.max(2, Math.round((amt / totalOut) * 100));
+        var color = CAT_COLORS[cat] || '#78716c';
 
-        const seg = document.createElement('div');
+        var seg = document.createElement('div');
         seg.style.width = ((amt / totalOut) * 100).toFixed(2) + '%';
         seg.style.backgroundColor = color;
-        seg.title = `${cat}: ${fmtEgp(amt)} (${pct}%)`;
+        seg.title = cat + ': ' + fmtEgp(amt) + ' (' + pct + '%)';
         bar.appendChild(seg);
 
-        const item = document.createElement('div');
+        var item = document.createElement('div');
         item.className = 'inline-flex items-center gap-1.5';
-        item.innerHTML = `<span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${color}"></span><span class="font-medium text-[#161A22]">${esc(cat)}</span><span class="font-code text-[11.5px] text-[#767D8C]">${pct}% (${fmtEgp(amt)})</span>`;
+        item.innerHTML =
+          '<span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:' +
+          color +
+          '"></span><span class="font-medium text-tf-ink">' +
+          esc(cat) +
+          '</span><span class="font-mono text-[11.5px] text-tf-muted">' +
+          pct +
+          '% (' +
+          fmtEgp(amt) +
+          ')</span>';
         legend.appendChild(item);
       });
     }
 
-    document.querySelectorAll('.ledger-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.ledger-tab').forEach((b) => {
-          b.className = 'ledger-tab px-3.5 py-1.5 rounded-lg text-[12px] font-medium text-[#525866] hover:text-[#161A22] border border-transparent transition';
-        });
-        btn.className = 'ledger-tab active px-3.5 py-1.5 rounded-lg text-[12px] font-medium bg-white text-[#161A22] border border-[#DFDDD6] shadow-[0_1px_1px_rgba(22,26,34,0.04)] transition';
-        currentFilter = btn.getAttribute('data-ledger-filter') || 'all';
-        renderTable();
-      });
-    });
+    function updateMetricsAndChart(inflows, outflows, reserve) {
+      var ar = isAr();
+      lastTotals = { inflows: inflows, outflows: outflows, reserve: reserve };
 
-    document.getElementById('ledger-search').addEventListener('input', (e) => {
-      currentQuery = e.target.value || '';
-      renderTable();
-    });
+      document.getElementById('metric-inflows').textContent = fmtEgp(inflows);
+      document.getElementById('metric-outflows').textContent = fmtEgp(outflows);
+      document.getElementById('metric-reserve').textContent = fmtEgp(reserve);
 
-    document.getElementById('ledger-cat-filter').addEventListener('change', (e) => {
-      currentCategory = e.target.value || 'all';
-      renderTable();
-    });
+      var lIn = document.getElementById('chart-lbl-inflows');
+      var lOut = document.getElementById('chart-lbl-outflows');
+      var lRes = document.getElementById('chart-lbl-reserve');
+      if (lIn) lIn.textContent = ar ? 'إجمالي الوارد' : 'Total raised';
+      if (lOut) lOut.textContent = ar ? 'إجمالي المنصرف' : 'Total spent';
+      if (lRes) lRes.textContent = ar ? 'الرصيد الحالي' : 'Current balance';
 
-    function triggerDownload(filename, content, mimeType) {
-      const blob = new Blob([content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    document.getElementById('export-csv-btn').addEventListener('click', () => {
-      const csvHdr = 'ID,Date,Memo,Contributor_or_Vendor,Category,Channel,Status,Type,Amount_EGP,Receipt_URL,Notes\n';
-      const escCsv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const lines = allEntries
-        .map((e) => [
-          escCsv(e.id),
-          escCsv(e.txDate),
-          escCsv(e.memo || ''),
-          escCsv(e.donorOrVendor),
-          escCsv(entryCategory(e)),
-          escCsv(e.paymentChannel),
-          escCsv(e.verificationStatus),
-          escCsv(e.entryType),
-          Number(e.amountEgp || 0),
-          escCsv(e.receiptUrl || ''),
-          escCsv(e.notes || ''),
-        ].join(','))
-        .join('\n');
-      triggerDownload('tfunions-open-ledger.csv', csvHdr + lines, 'text/csv;charset=utf-8;');
-    });
-
-    document.getElementById('export-json-btn').addEventListener('click', () => {
-      const payload = allEntries.map((e) => ({
-        id: e.id,
-        date: e.txDate || '',
-        memo: e.memo || '',
-        counterparty: e.donorOrVendor || '',
-        category: entryCategory(e),
-        channel: e.paymentChannel || '',
-        status: e.verificationStatus || '',
-        type: e.entryType || 'inflow',
-        amountEgp: Number(e.amountEgp || 0),
-        receiptUrl: safeHttpUrl(e.receiptUrl) || null,
-        notes: e.notes || '',
-      }));
-      triggerDownload('tfunions-open-ledger.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8;');
-    });
-
-    function updateChart(inflows, outflows, reserve) {
-      const iVal = Number(inflows) || 0;
-      const oVal = Number(outflows) || 0;
-      const rVal = Math.max(0, Number(reserve) || 0);
-      const maxVal = Math.max(iVal, oVal, rVal, 1);
-      const maxWidth = 380;
-      [['inflows', iVal], ['outflows', oVal], ['reserve', rVal]].forEach(([key, val]) => {
-        const w = val > 0 ? Math.max(12, Math.round((val / maxVal) * maxWidth)) : 0;
-        const bar = document.getElementById('bar-' + key);
-        const lbl = document.getElementById('lbl-' + key);
+      var iVal = Number(inflows) || 0;
+      var oVal = Number(outflows) || 0;
+      var rVal = Math.max(0, Number(reserve) || 0);
+      var maxVal = Math.max(iVal, oVal, rVal, 1);
+      var maxWidth = 380;
+      [
+        ['inflows', iVal],
+        ['outflows', oVal],
+        ['reserve', rVal],
+      ].forEach(function (pair) {
+        var key = pair[0];
+        var val = pair[1];
+        var w = val > 0 ? Math.max(12, Math.round((val / maxVal) * maxWidth)) : 0;
+        var bar = document.getElementById('bar-' + key);
+        var lbl = document.getElementById('lbl-' + key);
         if (bar) bar.setAttribute('width', String(w));
         if (lbl) {
           lbl.setAttribute('x', String(148 + w + 10));
@@ -555,6 +653,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         }
       });
     }
+
+    document.querySelectorAll('.ledger-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.ledger-tab').forEach(function (b) {
+          b.className = 'ledger-tab';
+        });
+        btn.className = 'ledger-tab active';
+        currentFilter = btn.getAttribute('data-ledger-filter') || 'all';
+        renderTable();
+      });
+    });
+
+    document.getElementById('ledger-search').addEventListener('input', function (e) {
+      currentQuery = e.target.value || '';
+      renderTable();
+    });
+
+    document.getElementById('ledger-cat-filter').addEventListener('change', function (e) {
+      currentCategory = e.target.value || 'all';
+      renderTable();
+    });
 
     function decodeFsVal(v) {
       if (!v || typeof v !== 'object') return undefined;
@@ -565,37 +684,47 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       return undefined;
     }
 
-    (async () => {
+    document.addEventListener('tf:langchange', function () {
+      updateMetricsAndChart(lastTotals.inflows, lastTotals.outflows, lastTotals.reserve);
+      renderCategoryBreakdown(allEntries);
+      renderTable();
+    });
+
+    (async function () {
       try {
-        const fsRes = await fetch('https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/ledgerEntries?pageSize=200', { cache: 'no-store' });
+        var fsRes = await fetch(
+          'https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/ledgerEntries?pageSize=200',
+          { cache: 'no-store' }
+        );
         if (fsRes.ok) {
-          const fsJson = await fsRes.json();
-          const docs = (fsJson.documents || []).map((doc) => {
-            const o = { id: doc.name.split('/').pop() };
-            const f = doc.fields || {};
-            Object.keys(f).forEach((k) => { o[k] = decodeFsVal(f[k]); });
+          var fsJson = await fsRes.json();
+          var docs = (fsJson.documents || []).map(function (doc) {
+            var o = { id: doc.name.split('/').pop() };
+            var f = doc.fields || {};
+            Object.keys(f).forEach(function (k) {
+              o[k] = decodeFsVal(f[k]);
+            });
             return o;
           });
-          docs.sort((a, b) => String(b.txDate || '').localeCompare(String(a.txDate || '')));
-          let inflows = 0;
-          let outflows = 0;
-          docs.forEach((d) => {
-            const amt = Number(d.amountEgp) || 0;
+          docs.sort(function (a, b) {
+            return String(b.txDate || '').localeCompare(String(a.txDate || ''));
+          });
+          var inflows = 0;
+          var outflows = 0;
+          docs.forEach(function (d) {
+            var amt = Number(d.amountEgp) || 0;
             if (d.entryType === 'outflow') outflows += amt;
             else inflows += amt;
           });
-          const reserve = inflows - outflows;
-          document.getElementById('metric-inflows').textContent = fmtEgp(inflows);
-          document.getElementById('metric-outflows').textContent = fmtEgp(outflows);
-          document.getElementById('metric-reserve').textContent = fmtEgp(reserve);
-          updateChart(inflows, outflows, reserve);
-          renderCategoryBreakdown(docs);
+          var reserve = inflows - outflows;
           allEntries = docs;
+          updateMetricsAndChart(inflows, outflows, reserve);
+          renderCategoryBreakdown(docs);
           renderTable();
           return;
         }
-      } catch {}
-      updateChart(0, 0, 0);
+      } catch (_) {}
+      updateMetricsAndChart(0, 0, 0);
       renderCategoryBreakdown([]);
       renderTable();
     })();

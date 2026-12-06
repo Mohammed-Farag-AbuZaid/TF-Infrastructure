@@ -1,14 +1,5 @@
 ---
-/**
- * Official Credential & Certificate Verifier (`https://verify.tfunions.com`)
- * Unified Calm Alabaster & Fjord Slate v2.1 shell + EN/AR bilingual toggle.
- */
-import '../styles/tf-tokens.css';
-import '../styles/tf-ui.css';
-
-const faviconSvg = encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1B365D"/><rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E"/><path d="M6.8 9.5h11.4v2.7h-4.2V23h-3V12.2H6.8V9.5zm10.8 0H25v2.7h-4.4v2.9h3.8v2.6h-3.8V23h-3V9.5z" fill="#FFFFFF"/></svg>`
-);
+import VerifyLayout from '../layouts/VerifyLayout.astro';
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -23,244 +14,144 @@ const structuredData = {
     url: 'https://www.tfunions.com',
   },
 };
-
-const primaryNav = [
-  { label: 'Home', labelAr: 'الرئيسية', href: 'https://www.tfunions.com/' },
-  { label: 'Opportunities', labelAr: 'الفرص', href: 'https://news.tfunions.com/' },
-  { label: 'Guides', labelAr: 'الأدلة', href: 'https://guides.tfunions.com/' },
-  { label: 'Chapters', labelAr: 'الفروع', href: 'https://connect.tfunions.com/' },
-  { label: 'Team', labelAr: 'الفريق', href: 'https://www.tfunions.com/team' },
-  { label: 'Ledger', labelAr: 'الميزانية', href: 'https://www.tfunions.com/transparency', active: true },
-];
 ---
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Verify Credential — TF Unions</title>
-    <meta name="theme-color" content="#F3F2EE" />
-    <meta property="og:title" content="Verify Credential — TF Unions" />
-    <meta property="og:description" content="Verify official TF Unions volunteer and leadership credential serial codes." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://verify.tfunions.com/og-card.svg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://verify.tfunions.com/og-card.svg" />
-    <link rel="canonical" href={Astro.url.href} />
-    <link rel="icon" type="image/svg+xml" href={`data:image/svg+xml,${faviconSvg}`} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-  </head>
-  <body class="min-h-screen antialiased flex flex-col">
-    <div id="scroll-progress" aria-hidden="true"></div>
-    <div class="page-bg-wrap" aria-hidden="true">
-      <img class="page-bg-img page-bg-light" src="/images/bg-window-light.jpg" alt="" />
-      <img class="page-bg-img page-bg-dark" src="/images/bg-window-dark.jpg" alt="" />
-    </div>
-    <div class="page-bg-veil" aria-hidden="true"></div>
-    <div class="tf-top-shell" role="banner">
-      <div class="tf-nav-wrap">
-        <div class="tf-nav-bar">
-          <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-            <a href="/" class="flex items-center gap-2.5 shrink-0 group">
-              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="rounded-[8px] shrink-0">
-                <rect width="32" height="32" rx="7" fill="#0F294A" />
-                <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#059669" />
-                <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
-              </svg>
-              <span class="font-display text-[18px] font-bold text-tf-ink leading-none block group-hover:text-tf-interactive transition">TF Verify</span>
-            </a>
+<VerifyLayout title="Verify Credential" subEn="VERIFY" subAr="التحقق" activeSub="lookup">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-            <div data-tf-switcher>
-              <button type="button" data-tf-switcher-btn class="tf-switcher-btn" aria-label="Switch TF Unions portal">
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.5"/><circle cx="8" cy="3" r="1.5"/><circle cx="13" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="8" cy="13" r="1.5"/><circle cx="13" cy="13" r="1.5"/></svg>
-                <span class="hidden sm:inline" data-i18n-en="Apps" data-i18n-ar="المنصات">Apps</span>
-              </button>
-            </div>
+  <style is:inline>
+    .verify-accent-rule {
+      width: 56px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+      margin: 14px auto 0;
+    }
+  </style>
 
-            <nav class="hidden lg:flex items-center gap-1 ms-2" aria-label="Main navigation">
-              {primaryNav.map((link) => (
-                <a
-                  href={link.href}
-                  class={`nav-toggle ${link.active ? 'is-active' : ''}`}
-                  data-i18n-en={link.label}
-                  data-i18n-ar={link.labelAr}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-          </div>
-
-          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button type="button" data-tf-cmd-open class="tf-cmd-trigger" aria-label="Quick search across TF Unions (Ctrl+K)">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-              <span class="hidden md:inline" data-i18n-en="Search" data-i18n-ar="بحث">Search</span>
-              <kbd class="hidden xl:inline-block">Ctrl K</kbd>
-            </button>
-
-            <button type="button" data-tf-theme-toggle class="tf-icon-btn" aria-label="Toggle color theme">
-              <svg class="tf-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-              <svg class="tf-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-            </button>
-
-            <button
-              type="button"
-              id="verify-lang-toggle"
-              class="tf-lang-btn"
-              aria-label="التبديل إلى العربية"
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              <span id="verify-lang-label">العربية</span>
-            </button>
-
-            <div data-tf-sso-slot class="hidden sm:flex items-center gap-2.5">
-              <a
-                href="https://auth.tfunions.com/?redirect_to=https://verify.tfunions.com"
-                class="h-9 px-3.5 inline-flex items-center rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition whitespace-nowrap"
-                data-i18n-en="Sign in"
-                data-i18n-ar="تسجيل الدخول"
-              >
-                Sign in
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <nav class="tf-subnav-strip" aria-label="Verifier sections">
-          <a href="/" class="tf-subnav-link is-active" data-i18n-en="Certificate Lookup" data-i18n-ar="التحقق من الشهادة">Certificate Lookup</a>
-          <a href="/schema" class="tf-subnav-link" data-i18n-en="Verification Schema" data-i18n-ar="بنية التحقق">Verification Schema</a>
-          <a href="https://www.tfunions.com/transparency" class="tf-subnav-link" data-i18n-en="Open Financial Ledger" data-i18n-ar="السجل المالي المفتوح">Open Financial Ledger</a>
-        </nav>
-      </div>
-    </div>
-
-    <main class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 py-7 sm:py-9 tf-page-enter">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <section class="lg:col-span-5 panel-grad p-6 sm:p-7">
-          <h1
-            data-tf-copy="verify.headline"
-            data-i18n-en="Verify a certificate"
-            data-i18n-ar="التحقق من شهادة رسمية"
-            class="font-display text-[28px] font-bold leading-[1.1] tracking-[-0.025em] text-tf-ink"
-          >
-            Verify a certificate
+  <section class="py-12 sm:py-16" aria-label="Certificate Verification">
+    <div class="fellows-wrap">
+      <div class="max-w-[760px] mx-auto">
+        <!-- Centered Hero Header -->
+        <div class="text-center mb-8 sm:mb-10">
+          <h1 class="fellows-h1">
+            <span data-i18n-en="Verify a " data-i18n-ar="التحقق من ">Verify a </span>
+            <em data-i18n-en="Certificate." data-i18n-ar="شهادة رسمية.">Certificate.</em>
           </h1>
           <p
             data-tf-copy="verify.subtitle"
-            data-i18n-en="Enter the permanent serial code printed on any TF Unions volunteer or leadership credential (TFU-YYYY-XXXXXX)."
-            data-i18n-ar="أدخل الرقم التسلسلي الدائم المطبوع على أي شهادة تطوع أو قيادة صادرة عن TF Unions بصيغة (TFU-YYYY-XXXXXX)."
-            class="mt-2.5 text-[14px] leading-[1.65] text-tf-muted"
+            data-i18n-en="Enter the permanent serial code printed on any TF Unions volunteer, field tutor, or leadership credential (TFU-YYYY-XXXXXX)."
+            data-i18n-ar="أدخل الرقم التسلسلي الدائم المطبوع على أي شهادة تطوّع أو تدريس أو قيادة صادرة عن TF Unions بصيغة (TFU-YYYY-XXXXXX)."
+            class="mt-4 text-[16px] leading-[1.72] text-tf-muted max-w-[56ch] mx-auto mb-0"
           >
-            Enter the permanent serial code printed on any TF Unions volunteer or leadership credential (TFU-YYYY-XXXXXX).
+            Enter the permanent serial code printed on any TF Unions volunteer, field tutor, or leadership credential (TFU-YYYY-XXXXXX).
           </p>
+          <div class="verify-accent-rule" aria-hidden="true"></div>
+        </div>
 
-          <form id="verify-form" class="mt-6 space-y-3">
-            <div class="relative">
-              <input
-                id="serial-input"
-                type="text"
-                required
-                dir="ltr"
-                placeholder="TFU-YYYY-XXXXXX"
-                class="w-full h-10 ps-3.5 pe-9 rounded-lg bg-tf-sunken/60 font-mono text-[14px] uppercase text-tf-ink placeholder-tf-subtle border border-tf-border focus:bg-tf-surface focus:border-tf-brand focus:outline-none transition"
-              />
-              <kbd class="hidden sm:inline-flex items-center justify-center absolute end-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded bg-tf-sunken border border-tf-border-strong text-[11px] font-mono text-tf-muted">/</kbd>
-            </div>
-            <button
-              data-tf-copy="verify.submit_btn"
-              data-i18n-en="Inspect credential record"
-              data-i18n-ar="فحص سجل الشهادة"
-              type="submit"
-              class="w-full h-10 rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white font-medium text-[14px] transition cursor-pointer"
+        <!-- Inline Horizontal Lookup Bar Card -->
+        <div class="rounded-[8px] bg-tf-surface border border-tf-border-strong p-5 sm:p-6">
+          <form id="verify-form">
+            <label
+              for="serial-input"
+              data-i18n-en="Certificate Serial Code"
+              data-i18n-ar="الرقم التسلسلي للشهادة"
+              class="block text-[13px] font-bold text-tf-ink mb-2"
             >
-              Inspect credential record
-            </button>
-          </form>
-        </section>
+              Certificate Serial Code
+            </label>
 
-        <section id="result-box" class="lg:col-span-7 panel-grad overflow-hidden">
-          <div class="px-6 py-3.5 bg-tf-sunken border-b border-tf-border flex items-center justify-between">
-            <span data-tf-copy="verify.dossier_title" data-i18n-en="Official Credential Dossier" data-i18n-ar="ملف الشهادة الرسمي" class="font-display text-[16px] font-semibold text-tf-ink">Official Credential Dossier</span>
-            <span data-tf-copy="verify.awaiting_label" data-i18n-en="Awaiting serial query" data-i18n-ar="بانتظار إدخال الرقم" class="font-mono text-[11.5px] text-tf-muted">Awaiting serial query</span>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div class="relative flex-1 min-w-0" dir="ltr">
+                <input
+                  id="serial-input"
+                  type="text"
+                  required
+                  dir="ltr"
+                  placeholder="TFU-YYYY-XXXXXX"
+                  aria-label="Certificate serial code"
+                  class="w-full h-12 rounded-[4px] font-mono text-[15px] uppercase text-tf-ink border border-tf-border-strong focus:outline-none"
+                  style="background: var(--paper-2); padding-left: 14px; padding-right: 42px;"
+                />
+                <kbd
+                  class="hidden sm:inline-flex items-center justify-center absolute top-1/2 -translate-y-1/2 w-5 h-5 rounded-[2px] border border-tf-border-strong text-[11px] font-mono text-tf-muted"
+                  style="background: var(--surface); right: 12px;"
+                >
+                  /
+                </kbd>
+              </div>
+
+              <button
+                data-tf-copy="verify.submit_btn"
+                data-i18n-en="Inspect credential"
+                data-i18n-ar="فحص الشهادة"
+                type="submit"
+                class="fellows-cta sm:shrink-0 !min-h-[48px] !px-6"
+              >
+                Inspect credential
+              </button>
+            </div>
+
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-tf-muted">
+              <span data-i18n-en="Format: TFU-YYYY-XXXXXX · Press / to search" data-i18n-ar="الصيغة: TFU-YYYY-XXXXXX · اضغط / للبحث">
+                Format: TFU-YYYY-XXXXXX · Press / to search
+              </span>
+              <a
+                href="https://www.tfunions.com/volunteer"
+                class="font-semibold text-tf-brand hover:underline"
+                data-i18n-en="Volunteer program ↗"
+                data-i18n-ar="برنامج التطوّع ↗"
+              >
+                Volunteer program ↗
+              </a>
+            </div>
+          </form>
+        </div>
+
+        <!-- Official Credential Dossier Directly Below -->
+        <section id="result-box" class="mt-6 rounded-[8px] bg-tf-surface border border-tf-border-strong overflow-hidden" aria-live="polite">
+          <div class="px-6 py-4 border-b border-tf-border flex flex-wrap items-center justify-between gap-3" style="background: var(--paper-2);">
+            <span
+              data-tf-copy="verify.dossier_title"
+              data-i18n-en="Official Credential Dossier"
+              data-i18n-ar="ملف الشهادة الرسمي"
+              class="fellows-serif text-[17px] font-bold text-tf-ink"
+            >
+              Official Credential Dossier
+            </span>
+            <span
+              data-tf-copy="verify.awaiting_label"
+              data-i18n-en="Awaiting serial query"
+              data-i18n-ar="بانتظار إدخال الرقم"
+              class="font-mono text-[12px] text-tf-muted"
+            >
+              Awaiting serial query
+            </span>
           </div>
           <div class="p-8 sm:p-10 text-center">
             <p
               data-tf-copy="verify.empty_prompt"
-              data-i18n-en="Enter a certificate serial code to verify authenticity directly against the TF Unions Credential Registry."
-              data-i18n-ar="أدخل الرقم التسلسلي للشهادة للتحقق مباشرةً من صحتها عبر سجل شهادات اتحاد طلاب مصر."
-              class="text-[14.5px] text-tf-muted max-w-[440px] mx-auto leading-relaxed"
+              data-i18n-en="Enter a certificate serial code above to verify authenticity directly against the TF Unions Credential Registry."
+              data-i18n-ar="أدخل الرقم التسلسلي للشهادة أعلاه للتحقق مباشرةً من صحتها عبر سجل شهادات اتحاد طلاب مصر."
+              class="text-[15px] text-tf-muted max-w-[46ch] mx-auto leading-[1.7] m-0"
             >
-              Enter a certificate serial code to verify authenticity directly against the TF Unions Credential Registry.
+              Enter a certificate serial code above to verify authenticity directly against the TF Unions Credential Registry.
             </p>
           </div>
         </section>
       </div>
-    </main>
+    </div>
+  </section>
 
-    <footer class="tf-eco-footer backdrop-blur-md" style="background-color: var(--bg-card-glass);">
-      <div class="max-w-[1160px] mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-[12px]">
-        <span data-tf-copy="verify.footer_note" data-i18n-en="TF Unions Official Credential Verification Registry" data-i18n-ar="السجل الرسمي للتحقق من شهادات TF Unions">TF Unions Official Credential Verification Registry</span>
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="https://news.tfunions.com">Opportunities</a>
-          <a href="https://guides.tfunions.com">Guides</a>
-          <a href="https://connect.tfunions.com">Chapters</a>
-          <a href="https://www.tfunions.com/desk">Live Desk</a>
-          <a href="https://www.tfunions.com/transparency">Open Ledger</a>
-          <a href="/schema" class="!text-tf-ink font-medium hover:underline" data-i18n-en="Verification schema" data-i18n-ar="بنية التحقق">Verification schema</a>
-        </div>
-      </div>
-    </footer>
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('verify-form');
+      var input = document.getElementById('serial-input');
+      var resultBox = document.getElementById('result-box');
+      var viewState = { kind: 'idle', data: null, serial: '', errKey: '' };
 
-    <!-- Unified 5-Bucket Mobile Dock -->
-    <nav class="tf-mobile-dock" aria-label="Mobile quick navigation">
-      <a href="https://news.tfunions.com/">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
-        <span data-i18n-en="Opps" data-i18n-ar="الفرص">Opps</span>
-      </a>
-      <a href="https://guides.tfunions.com/">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/></svg>
-        <span data-i18n-en="Guides" data-i18n-ar="الأدلة">Guides</span>
-      </a>
-      <a href="https://connect.tfunions.com/">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/></svg>
-        <span data-i18n-en="Chapters" data-i18n-ar="الفروع">Chapters</span>
-      </a>
-      <a href="https://www.tfunions.com/desk">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-        <span data-i18n-en="Desk" data-i18n-ar="المكتب">Desk</span>
-      </a>
-      <a href="https://www.tfunions.com/transparency" class="is-active" aria-current="page">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
-        <span data-i18n-en="Union" data-i18n-ar="الاتحاد">Union</span>
-      </a>
-    </nav>
-
-    <script src="/js/tf-chrome.js?v=20261203v4" defer></script>
-
-    <script is:inline>
-      let currentLang = 'en';
-      const langBtn = document.getElementById('verify-lang-toggle');
-      const langLbl = document.getElementById('verify-lang-label');
-      function applyVerifyLang(lang) {
-        currentLang = lang;
-        document.documentElement.lang = lang;
-        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-        if (langLbl) langLbl.textContent = lang === 'ar' ? 'EN' : 'العربية';
-        else if (langBtn) langBtn.textContent = lang === 'ar' ? 'EN' : 'العربية';
-        document.querySelectorAll('[data-i18n-en]').forEach((el) => {
-          const val = el.getAttribute(lang === 'ar' ? 'data-i18n-ar' : 'data-i18n-en');
-          if (val) el.textContent = val;
-        });
+      function isAr() {
+        return document.documentElement.lang === 'ar';
       }
-      langBtn?.addEventListener('click', () => {
-        applyVerifyLang(currentLang === 'en' ? 'ar' : 'en');
-      });
 
       function esc(str) {
         return String(str ?? '')
@@ -271,17 +162,6 @@ const primaryNav = [
           .replace(/'/g, '&#39;');
       }
 
-      const form = document.getElementById('verify-form');
-      const input = document.getElementById('serial-input');
-      const resultBox = document.getElementById('result-box');
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
-          e.preventDefault();
-          input?.focus();
-        }
-      });
-
       function decodeFsVal(v) {
         if (!v || typeof v !== 'object') return undefined;
         if ('stringValue' in v) return v.stringValue;
@@ -291,91 +171,192 @@ const primaryNav = [
         return undefined;
       }
 
+      function renderAwaiting() {
+        var ar = isAr();
+        resultBox.innerHTML =
+          '<div class="px-6 py-4 border-b border-tf-border flex flex-wrap items-center justify-between gap-3" style="background: var(--paper-2);">' +
+          '<span class="fellows-serif text-[17px] font-bold text-tf-ink">' +
+          esc(ar ? 'ملف الشهادة الرسمي' : 'Official Credential Dossier') +
+          '</span>' +
+          '<span class="font-mono text-[12px] text-tf-muted">' +
+          esc(ar ? 'بانتظار إدخال الرقم' : 'Awaiting serial query') +
+          '</span></div>' +
+          '<div class="p-8 sm:p-10 text-center"><p class="text-[15px] text-tf-muted max-w-[46ch] mx-auto leading-[1.7] m-0">' +
+          esc(
+            ar
+              ? 'أدخل الرقم التسلسلي للشهادة أعلاه للتحقق مباشرةً من صحتها عبر سجل شهادات اتحاد طلاب مصر.'
+              : 'Enter a certificate serial code above to verify authenticity directly against the TF Unions Credential Registry.'
+          ) +
+          '</p></div>';
+      }
+
+      function renderError(errKey, serial) {
+        var ar = isAr();
+        var msg = '';
+        if (errKey === 'invalid') {
+          msg = ar ? 'أدخل رقماً تسلسلياً صحيحاً (مثال: TFU-2026-000142).' : 'Enter a valid serial code (e.g. TFU-2026-000142).';
+        } else if (errKey === 'revoked') {
+          msg = ar ? 'تم إلغاء الشهادة ' + serial + '.' : 'Credential ' + serial + ' has been revoked.';
+        } else {
+          msg = ar ? 'لا توجد شهادة نشطة تطابق هذا الرقم التسلسلي.' : 'No active credential matches this serial code.';
+        }
+        resultBox.innerHTML =
+          '<div class="px-6 py-4 border-b border-tf-border flex flex-wrap items-center justify-between gap-3" style="background: var(--paper-2);">' +
+          '<span class="fellows-serif text-[17px] font-bold text-tf-ink">' +
+          esc(ar ? 'ملف الشهادة الرسمي' : 'Official Credential Dossier') +
+          '</span>' +
+          '<span class="font-mono text-[12px] text-tf-danger font-semibold">' +
+          esc(ar ? 'غير موثّقة' : 'Verification failed') +
+          '</span></div>' +
+          '<div class="p-8 sm:p-10 text-center"><p class="text-[15px] text-tf-danger font-semibold m-0">' +
+          esc(msg) +
+          '</p></div>';
+      }
+
+      function renderRecord(data, serial) {
+        var ar = isAr();
+        var shareUrl = 'https://verify.tfunions.com/?code=' + encodeURIComponent(serial);
+        resultBox.innerHTML =
+          '<div class="px-6 py-4 bg-tf-accent-soft border-b border-tf-accent-border flex flex-wrap items-center justify-between gap-3">' +
+          '<span class="tf-stamp">' +
+          esc(ar ? 'شهادة موثّقة وصحيحة' : 'Verified Authentic Credential') +
+          '</span>' +
+          '<span class="tf-serial-chip" dir="ltr">№ ' +
+          esc(serial) +
+          '</span></div>' +
+          '<div class="p-6 sm:p-8">' +
+          '<div class="text-[12.5px] font-medium text-tf-subtle">' +
+          esc(ar ? 'صادرة إلى' : 'Issued to recipient') +
+          '</div>' +
+          '<h2 class="fellows-serif mt-1 mb-0 text-[26px] sm:text-[28px] font-bold text-tf-ink" dir="auto">' +
+          esc(data.recipientName) +
+          '</h2>' +
+          '<p class="mt-1 mb-0 text-[15px] font-semibold text-tf-brand">' +
+          esc(data.roleTitle || 'Contributor') +
+          '</p>' +
+          '<div class="mt-6 pt-6 border-t border-tf-border grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px]">' +
+          '<div class="p-3.5 rounded-[6px] border border-tf-border" style="background: var(--paper-2);">' +
+          '<div class="text-tf-subtle text-[12px] font-medium">' +
+          esc(ar ? 'نوع الشهادة' : 'Credential type') +
+          '</div><div class="font-bold text-tf-ink mt-1">' +
+          esc(data.credentialType || 'Volunteer') +
+          '</div></div>' +
+          '<div class="p-3.5 rounded-[6px] border border-tf-border" style="background: var(--paper-2);">' +
+          '<div class="text-tf-subtle text-[12px] font-medium">' +
+          esc(ar ? 'ساعات التطوع' : 'Service hours') +
+          '</div><div class="font-mono font-bold text-tf-ink mt-1">' +
+          Number(data.hoursCredited || 0) +
+          (ar ? ' ساعة' : ' hrs') +
+          '</div></div>' +
+          '<div class="p-3.5 rounded-[6px] border border-tf-border" style="background: var(--paper-2);">' +
+          '<div class="text-tf-subtle text-[12px] font-medium">' +
+          esc(ar ? 'تاريخ الإصدار' : 'Issue date') +
+          '</div><div class="font-mono font-bold text-tf-ink mt-1">' +
+          esc(data.issueDate || '2026') +
+          '</div></div></div>' +
+          '<div class="mt-6 pt-5 border-t border-tf-border flex flex-wrap items-center justify-between gap-3">' +
+          '<span class="text-[12.5px] text-tf-subtle">' +
+          esc(ar ? 'موقّعة رقمياً بموجب ميثاق TF Unions' : 'Signed digitally under TF Unions Charter') +
+          '</span>' +
+          '<button type="button" id="copy-verify-url" class="ed-btn-secondary !min-h-[36px] !text-[12.5px]">' +
+          esc(ar ? 'نسخ رابط التحقق' : 'Copy verification URL') +
+          '</button></div></div>';
+
+        var copyBtn = document.getElementById('copy-verify-url');
+        if (copyBtn && navigator.clipboard) {
+          copyBtn.addEventListener('click', function () {
+            navigator.clipboard.writeText(shareUrl).then(function () {
+              copyBtn.textContent = isAr() ? 'تم نسخ الرابط' : 'Copied URL';
+              setTimeout(function () {
+                copyBtn.textContent = isAr() ? 'نسخ رابط التحقق' : 'Copy verification URL';
+              }, 1500);
+            });
+          });
+        }
+      }
+
       async function verifySerial(code) {
-        const clean = String(code || '').trim().toUpperCase();
-        const isAr = currentLang === 'ar';
+        var clean = String(code || '').trim().toUpperCase();
+        var ar = isAr();
 
         if (!/^TFU-\d{4}-[A-Z0-9]{4,12}$/.test(clean)) {
-          resultBox.innerHTML = `<div class="p-7"><p class="text-[14.5px] text-tf-danger font-medium">${isAr ? 'أدخل رقماً تسلسلياً صحيحاً (مثال: TFU-2026-000142).' : 'Enter a valid serial code (e.g. TFU-2026-000142).'}</p></div>`;
+          viewState = { kind: 'error', data: null, serial: clean, errKey: 'invalid' };
+          renderError('invalid', clean);
           return;
         }
 
-        resultBox.innerHTML = `<div class="p-7"><p class="text-[14.5px] text-tf-muted">${isAr ? 'جارٍ البحث في سجل شهادات TF Unions...' : 'Querying TF Unions Credential Registry...'}</p></div>`;
+        resultBox.innerHTML =
+          '<div class="p-8 sm:p-10 text-center"><p class="text-[14.5px] text-tf-muted m-0">' +
+          esc(ar ? 'جارٍ البحث في سجل شهادات TF Unions...' : 'Querying TF Unions Credential Registry...') +
+          '</p></div>';
 
         try {
-          const res = await fetch(`https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/certificates/${encodeURIComponent(clean)}`, { cache: 'no-store' });
-          if (!res.ok) throw new Error(isAr ? 'لا توجد شهادة نشطة تطابق هذا الرقم التسلسلي.' : 'No active credential matches this serial code.');
-          const doc = await res.json();
-          const f = doc.fields || {};
-          const data = {};
-          Object.keys(f).forEach((k) => { data[k] = decodeFsVal(f[k]); });
+          var res = await fetch(
+            'https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/certificates/' +
+              encodeURIComponent(clean),
+            { cache: 'no-store' }
+          );
+          if (!res.ok) {
+            viewState = { kind: 'error', data: null, serial: clean, errKey: 'not_found' };
+            renderError('not_found', clean);
+            return;
+          }
+          var doc = await res.json();
+          var f = doc.fields || {};
+          var data = {};
+          Object.keys(f).forEach(function (k) {
+            data[k] = decodeFsVal(f[k]);
+          });
           if (data.status === 'revoked') {
-            throw new Error(isAr ? `تم إلغاء الشهادة ${clean}.` : `Credential ${clean} has been revoked.`);
+            viewState = { kind: 'error', data: null, serial: clean, errKey: 'revoked' };
+            renderError('revoked', clean);
+            return;
           }
-          if (res.ok && data.recipientName) {
+          if (data.recipientName) {
             window.tfTrack?.('certificate_verify', { valid: true });
-            const serial = data.serialCode || clean;
-            const shareUrl = `https://verify.tfunions.com/?code=${encodeURIComponent(serial)}`;
-            resultBox.innerHTML = `
-              <div class="px-6 py-3.5 bg-tf-accent-soft border-b border-tf-accent-border flex flex-wrap items-center justify-between gap-3">
-                <span class="tf-stamp">${isAr ? 'شهادة موثّقة وصحيحة' : 'Verified Authentic Credential'}</span>
-                <span class="tf-serial-chip">№ ${esc(serial)}</span>
-              </div>
-              <div class="p-6 sm:p-8">
-                <div class="text-[12px] font-medium text-tf-subtle">${isAr ? 'صادرة إلى' : 'Issued to recipient'}</div>
-                <h2 class="font-display mt-1 text-[28px] font-bold tracking-[-0.02em] text-tf-ink">${esc(data.recipientName)}</h2>
-                <p class="mt-1 text-[15px] font-medium text-tf-brand">${esc(data.roleTitle || 'Contributor')}</p>
-
-                <div class="mt-6 pt-6 border-t border-tf-border grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px]">
-                  <div class="p-3.5 rounded-lg bg-tf-canvas border border-tf-border">
-                    <div class="text-tf-subtle text-[11.5px] font-medium">${isAr ? 'نوع الشهادة' : 'Credential type'}</div>
-                    <div class="font-semibold text-tf-ink mt-1">${esc(data.credentialType || 'Volunteer')}</div>
-                  </div>
-                  <div class="p-3.5 rounded-lg bg-tf-canvas border border-tf-border">
-                    <div class="text-tf-subtle text-[11.5px] font-medium">${isAr ? 'ساعات التطوع' : 'Service hours'}</div>
-                    <div class="font-mono font-semibold text-tf-ink mt-1">${Number(data.hoursCredited || 0)} hrs</div>
-                  </div>
-                  <div class="p-3.5 rounded-lg bg-tf-canvas border border-tf-border">
-                    <div class="text-tf-subtle text-[11.5px] font-medium">${isAr ? 'تاريخ الإصدار' : 'Issue date'}</div>
-                    <div class="font-mono font-semibold text-tf-ink mt-1">${esc(data.issueDate || '2026')}</div>
-                  </div>
-                </div>
-
-                <div class="mt-6 pt-5 border-t border-tf-border flex flex-wrap items-center justify-between gap-3">
-                  <span class="text-[12px] text-tf-subtle">${isAr ? 'موقّعة رقمياً بموجب المادة الثالثة من ميثاق TF Unions' : 'Signed digitally under TF Unions Charter Article III'}</span>
-                  <button type="button" id="copy-verify-url" class="h-9 px-4 rounded-lg bg-tf-canvas hover:bg-tf-sunken border border-tf-border text-[12.5px] font-medium text-tf-ink transition cursor-pointer">
-                    ${isAr ? 'نسخ رابط التحقق' : 'Copy verification URL'}
-                  </button>
-                </div>
-              </div>
-            `;
-            const copyBtn = document.getElementById('copy-verify-url');
-            if (copyBtn && navigator.clipboard) {
-              copyBtn.addEventListener('click', () => {
-                navigator.clipboard.writeText(shareUrl).then(() => {
-                  copyBtn.textContent = isAr ? 'تم نسخ الرابط' : 'Copied URL';
-                  setTimeout(() => { copyBtn.textContent = isAr ? 'نسخ رابط التحقق' : 'Copy verification URL'; }, 1500);
-                });
-              });
-            }
+            var serial = data.serialCode || clean;
+            viewState = { kind: 'record', data: data, serial: serial, errKey: '' };
+            renderRecord(data, serial);
           } else {
-            throw new Error(isAr ? 'لا توجد شهادة نشطة تطابق هذا الرقم.' : 'No active credential matches this serial code.');
+            viewState = { kind: 'error', data: null, serial: clean, errKey: 'not_found' };
+            renderError('not_found', clean);
           }
-        } catch (err) {
-          resultBox.innerHTML = `<div class="p-7"><p class="text-[14.5px] text-tf-danger font-medium">${esc(err.message || 'Certificate not found.')}</p></div>`;
+        } catch (_) {
+          viewState = { kind: 'error', data: null, serial: clean, errKey: 'not_found' };
+          renderError('not_found', clean);
         }
       }
 
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        verifySerial(input.value);
+      document.addEventListener('keydown', function (e) {
+        var tag = document.activeElement && document.activeElement.tagName;
+        if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+          e.preventDefault();
+          if (input) input.focus();
+        }
       });
 
-      const urlCode = new URLSearchParams(window.location.search).get('code');
-      if (urlCode) {
+      document.addEventListener('tf:langchange', function () {
+        if (viewState.kind === 'record' && viewState.data) {
+          renderRecord(viewState.data, viewState.serial);
+        } else if (viewState.kind === 'error') {
+          renderError(viewState.errKey, viewState.serial);
+        } else {
+          renderAwaiting();
+        }
+      });
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          verifySerial(input.value);
+        });
+      }
+
+      var urlCode = new URLSearchParams(window.location.search).get('code');
+      if (urlCode && input) {
         input.value = urlCode.toUpperCase();
         verifySerial(urlCode);
       }
-    </script>
-  </body>
-</html>
+    })();
+  </script>
+</VerifyLayout>

@@ -1,11 +1,11 @@
 ---
-import '../styles/tf-tokens.css';
-import '../styles/tf-ui.css';
+import '../styles/editorial-press.css';
 
 export interface Props {
   title: string;
   description?: string;
   backLabel?: string;
+  backLabelAr?: string;
   backHref?: string;
   lang?: 'en' | 'ar';
   altPath?: string;
@@ -15,8 +15,9 @@ export interface Props {
 
 const {
   title,
-  description = 'TF Unions — Egyptian Student Academic & STEM Union. Verified scholarships, research roadmaps, 27-governorate study chapters, and open financial ledger.',
+  description = 'TF Unions — Egyptian Student Academic & STEM Union. Verified scholarships, 158 field-tested guides, 27-governorate study chapters, and an open financial ledger.',
   backLabel,
+  backLabelAr,
   backHref = '/',
   lang = 'en',
   altPath,
@@ -25,6 +26,7 @@ const {
 } = Astro.props;
 
 const isAr = lang === 'ar';
+const hasAltRoute = Boolean(altPath);
 const langToggleHref = isAr
   ? (altPath || '/')
   : (altPath ? (altPath === '/' ? '/ar/' : `/ar${altPath}`) : '/ar/');
@@ -35,70 +37,57 @@ const orgJsonLd = JSON.stringify({
   name: 'TF Unions',
   url: 'https://www.tfunions.com',
   logo: 'https://www.tfunions.com/og-card.svg',
-  description: 'Independent non-profit Egyptian student academic and scientific union serving all students across Egypt\'s 27 governorates.',
+  description: "Independent non-profit Egyptian student academic and scientific union serving all students across Egypt's 27 governorates.",
   areaServed: 'Egypt',
 });
 
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
-
-const primaryNav = isAr
-  ? [
-      { id: 'home', label: 'الرئيسية', href: '/ar/' },
-      { id: 'opps', label: 'الفرص', href: 'https://news.tfunions.com/ar/' },
-      { id: 'guides', label: 'الأدلة', href: 'https://guides.tfunions.com/' },
-      { id: 'chapters', label: 'الفروع', href: 'https://connect.tfunions.com/' },
-      { id: 'team', label: 'الفريق', href: '/team' },
-      { id: 'ledger', label: 'الميزانية', href: '/transparency' },
-    ]
-  : [
-      { id: 'home', label: 'Home', href: '/' },
-      { id: 'opps', label: 'Opportunities', href: 'https://news.tfunions.com/' },
-      { id: 'guides', label: 'Guides', href: 'https://guides.tfunions.com/' },
-      { id: 'chapters', label: 'Chapters', href: 'https://connect.tfunions.com/' },
-      { id: 'team', label: 'Team', href: '/team' },
-      { id: 'ledger', label: 'Ledger', href: '/transparency' },
-    ];
-
 const normPath = pathname.replace(/\/+$/, '') || '/';
-const teamRoutes = new Set(['/team', '/roster']);
-const ledgerRoutes = new Set(['/transparency', '/about', '/volunteer', '/ideas', '/support', '/charter', '/divisions', '/report-2026', '/ar/report-2026']);
+const teamRoutes = new Set(['/team']);
+const aboutRoutes = new Set(['/about']);
+const volunteerRoutes = new Set(['/volunteer']);
+const ledgerRoutes = new Set([
+  '/transparency',
+]);
 
-const drawerLinks = isAr
-  ? [
-      { label: 'الفرص والمنح', href: 'https://news.tfunions.com/ar/' },
-      { label: 'الأدلة والمسارات', href: 'https://guides.tfunions.com/' },
-      { label: 'فصول المحافظات الـ ٢٧', href: 'https://connect.tfunions.com/' },
-      { label: 'مكتب الاتحاد المباشر', href: '/desk' },
-      { label: 'السجل المالي المفتوح', href: '/transparency' },
-      { label: 'الأقسام والمنصات', href: '/divisions' },
-      { label: 'عن الاتحاد', href: '/about' },
-      { label: 'الفريق والمواسم', href: '/team' },
-      { label: 'تطوّع معنا', href: '/volunteer' },
-      { label: 'حاضنة الأفكار', href: '/ideas' },
-      { label: 'التحقق من شهادة', href: 'https://verify.tfunions.com/' },
-      { label: 'ادعم الاتحاد', href: '/support' },
-    ]
-  : [
-      { label: 'Opportunities', href: 'https://news.tfunions.com/' },
-      { label: 'Guides & Roadmaps', href: 'https://guides.tfunions.com/' },
-      { label: 'Chapters (27 Govs)', href: 'https://connect.tfunions.com/' },
-      { label: 'Live Union Desk', href: '/desk' },
-      { label: 'Open Ledger', href: '/transparency' },
-      { label: 'Divisions', href: '/divisions' },
-      { label: 'About', href: '/about' },
-      { label: 'Team & Seasons', href: '/team' },
-      { label: 'Volunteer', href: '/volunteer' },
-      { label: 'Ideas Backlog', href: '/ideas' },
-      { label: 'Verify Certificate', href: 'https://verify.tfunions.com/' },
-      { label: 'Support Mission', href: '/support' },
-    ];
+const pageBrandSubMap: Record<string, { en: string; ar: string }> = {
+  '/': { en: 'Union', ar: 'الاتحاد' },
+  '/ar': { en: 'Union', ar: 'الاتحاد' },
+  '/about': { en: 'About', ar: 'عن الاتحاد' },
+  '/team': { en: 'Team', ar: 'الفريق' },
+  '/transparency': { en: 'Ledger', ar: 'الميزانية' },
+  '/volunteer': { en: 'Volunteer', ar: 'تطوّع' },
+};
+const pageSub = pageBrandSubMap[normPath] || { en: 'Union', ar: 'الاتحاد' };
+
+const primaryNav = [
+  { id: 'home', en: 'Home', ar: 'الرئيسية', hrefEn: '/', hrefAr: '/ar/' },
+  { id: 'about', en: 'About', ar: 'عن الاتحاد', hrefEn: '/about', hrefAr: '/about' },
+  { id: 'team', en: 'Team', ar: 'الفريق', hrefEn: '/team', hrefAr: '/team' },
+  { id: 'ledger', en: 'Ledger', ar: 'الميزانية', hrefEn: '/transparency', hrefAr: '/transparency' },
+  { id: 'volunteer', en: 'Volunteer', ar: 'تطوّع', hrefEn: '/volunteer', hrefAr: '/volunteer' },
+  { id: 'zain', en: 'Zain AI', ar: 'زين AI', hrefEn: 'https://guides.tfunions.com/ask', hrefAr: 'https://guides.tfunions.com/ask' },
+  { id: 'verify', en: 'Verify', ar: 'التحقق', hrefEn: 'https://verify.tfunions.com/', hrefAr: 'https://verify.tfunions.com/' },
+];
+
+const drawerLinks = [
+  { en: 'Opportunities', ar: 'الفرص والمنح', hrefEn: 'https://news.tfunions.com/', hrefAr: 'https://news.tfunions.com/ar/' },
+  { en: 'Guides & Roadmaps', ar: 'الأدلة والمسارات', hrefEn: 'https://guides.tfunions.com/', hrefAr: 'https://guides.tfunions.com/' },
+  { en: 'Zain AI', ar: 'زين AI', hrefEn: 'https://guides.tfunions.com/ask', hrefAr: 'https://guides.tfunions.com/ask' },
+  { en: 'Chapters (27 Govs)', ar: 'فصول المحافظات الـ ٢٧', hrefEn: 'https://connect.tfunions.com/', hrefAr: 'https://connect.tfunions.com/' },
+  { en: 'Open Ledger', ar: 'السجل المالي المفتوح', hrefEn: '/transparency', hrefAr: '/transparency' },
+  { en: 'About', ar: 'عن الاتحاد', hrefEn: '/about', hrefAr: '/about' },
+  { en: 'Team & Seasons', ar: 'الفريق والمواسم', hrefEn: '/team', hrefAr: '/team' },
+  { en: 'Volunteer', ar: 'تطوّع معنا', hrefEn: '/volunteer', hrefAr: '/volunteer' },
+  { en: 'Verify Certificate', ar: 'التحقق من شهادة', hrefEn: 'https://verify.tfunions.com/', hrefAr: 'https://verify.tfunions.com/' },
+];
 
 const faviconSvg = encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1B365D"/><rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E"/><path d="M6.8 9.5h11.4v2.7h-4.2V23h-3V12.2H6.8V9.5zm10.8 0H25v2.7h-4.4v2.9h3.8v2.6h-3.8V23h-3V9.5z" fill="#FFFFFF"/></svg>`
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="2" fill="#161513"/><rect x="25" y="4" width="4" height="24" fill="#C2412D"/><path d="M6 9.5h11v2.7h-4v10.8h-3V12.2H6V9.5zm10.5 0H23v2.7h-3.8v2.9h3.4v2.6h-3.4V23h-2.7V9.5z" fill="#F4F1EA"/></svg>`
 );
 ---
 <!doctype html>
-<html lang={lang} dir={isAr ? 'rtl' : 'ltr'}>
+<html lang={lang} dir={isAr ? 'rtl' : 'ltr'} data-editorial="true" data-alt-route={hasAltRoute ? '1' : '0'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -115,248 +104,325 @@ const faviconSvg = encodeURIComponent(
     <meta property="og:image" content="https://www.tfunions.com/og-card.svg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://www.tfunions.com/og-card.svg" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#F4F1EA" />
     <link rel="icon" type="image/svg+xml" href={`data:image/svg+xml,${faviconSvg}`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Readex+Pro:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('tf-theme') || localStorage.getItem('tf_guides_theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <script is:inline>
+      (function () {
+        try {
+          if (document.documentElement.getAttribute('data-alt-route') !== '1') {
+            var savedLang = localStorage.getItem('tf-lang');
+            if (savedLang === 'ar') {
+              document.documentElement.lang = 'ar';
+              document.documentElement.dir = 'rtl';
+            }
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <script is:inline>
+      (function () {
+        try {
+          var host = String((window.location && window.location.hostname) || '').toLowerCase();
+          var forceCheck = String((window.location && window.location.search) || '').indexOf('enforce_auth=1') !== -1;
+          var isProdTf = (host === 'tfunions.com' || host.endsWith('.tfunions.com')) && host !== 'auth.tfunions.com';
+          if (!isProdTf && !forceCheck) return;
+          var hasHint = /(?:^|;\s*)tf_user_hint=/.test(document.cookie || '');
+          var hasLocal = false;
+          try {
+            hasLocal = Boolean(localStorage.getItem('tf_sso_user'));
+          } catch (_) {}
+          if (!hasHint && !hasLocal) {
+            document.documentElement.style.visibility = 'hidden';
+            window.location.replace('https://auth.tfunions.com/?redirect_to=' + encodeURIComponent(window.location.href));
+          }
+        } catch (_) {}
+      })();
+    </script>
     <script type="application/ld+json" set:html={orgJsonLd}></script>
-    <style is:global>
-      :root {
-        --tf-primary: var(--tf-brand);
-        --tf-primary-hover: var(--tf-brand-hover);
-      }
-      body {
-        font-family: var(--tf-font-body);
-        color: var(--ink-primary);
-      }
-      .font-display {
-        font-family: var(--tf-font-display);
-      }
-      .font-code {
-        font-family: var(--tf-font-mono);
-        font-variant-numeric: tabular-nums;
-      }
-    </style>
   </head>
-  <body class="min-h-screen antialiased selection:bg-[#0F294A]/15 flex flex-col">
-    <div id="scroll-progress" aria-hidden="true"></div>
-    <div class="page-bg-wrap" aria-hidden="true">
-      <img class="page-bg-img page-bg-light" src="/images/bg-window-light.jpg" alt="" />
-      <img class="page-bg-img page-bg-dark" src="/images/bg-window-dark.jpg" alt="" />
-    </div>
-    <div class="page-bg-veil" aria-hidden="true"></div>
+  <body class="min-h-screen flex flex-col antialiased">
+    <a class="skip-link" href="#main-content" data-i18n-en="Skip to content" data-i18n-ar="تخطَّ إلى المحتوى">
+      {isAr ? 'تخطَّ إلى المحتوى' : 'Skip to content'}
+    </a>
 
-    <!-- Sticky Frosted Top Chrome -->
-    <div class="tf-top-shell" role="banner">
-      <div class="tf-nav-wrap">
-        <div class="tf-nav-bar">
-          <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-            <a href={backLabel ? backHref : (isAr ? '/ar/' : '/')} class="flex items-center gap-2.5 group shrink-0">
-              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0 rounded-[8px]">
-                <rect width="32" height="32" rx="7" fill="#0F294A" />
-                <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#059669" />
-                <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
-              </svg>
-              <div class="flex flex-col">
-                {backLabel ? (
-                  <span class="font-display text-[17px] font-semibold tracking-[-0.02em] text-tf-ink group-hover:text-tf-interactive transition leading-tight">
-                    <span class="tf-arrow" aria-hidden="true">←</span> {backLabel}
-                  </span>
-                ) : (
-                  <span class="font-display text-[18px] font-bold tracking-[-0.025em] text-tf-ink leading-none">
-                    TF Unions
-                  </span>
-                )}
-              </div>
-            </a>
+    <!-- Cairo Editorial Press Sticky Hairline Masthead -->
+    <header class="masthead-bar" role="banner">
+      <div class="bar-inner">
+        <a
+          href={isAr ? '/ar/' : '/'}
+          data-href-en="/"
+          data-href-ar="/ar/"
+          class="brand shrink-0"
+          aria-label={isAr ? 'اتحاد طلاب مصر TF Unions — الرئيسية' : 'TF Unions — home'}
+        >
+          <span class="brand-mark-box" aria-hidden="true">TF</span>
+          <span class="brand-mark">TF Unions</span>
+          <span class="brand-sep hidden sm:inline-block" aria-hidden="true"></span>
+          <span
+            class="brand-sub hidden sm:inline-block"
+            data-i18n-en={pageSub.en}
+            data-i18n-ar={pageSub.ar}
+          >
+            {isAr ? pageSub.ar : pageSub.en}
+          </span>
+        </a>
 
-            <div data-tf-switcher>
-              <button type="button" data-tf-switcher-btn class="tf-switcher-btn" aria-label={isAr ? 'التبديل بين منصات الاتحاد' : 'Switch TF Unions portal'}>
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.5"/><circle cx="8" cy="3" r="1.5"/><circle cx="13" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="8" cy="13" r="1.5"/><circle cx="13" cy="13" r="1.5"/></svg>
-                <span class="hidden sm:inline">{isAr ? 'المنصات' : 'Apps'}</span>
-              </button>
-            </div>
-
-            <nav class="hidden lg:flex items-center gap-1 ms-2" aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
-              {primaryNav.map((link) => {
-                const isActive =
-                  (link.id === 'home' && (normPath === '/' || normPath === '/ar')) ||
-                  (link.id === 'team' && teamRoutes.has(normPath)) ||
-                  (link.id === 'ledger' && ledgerRoutes.has(normPath));
-                return (
-                  <a
-                    href={link.href}
-                    aria-current={isActive ? 'page' : undefined}
-                    class={`nav-toggle ${isActive ? 'is-active' : ''}`}
-                  >
-                    {link.label}
-                  </a>
-                );
-              })}
-            </nav>
-          </div>
-
-          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button
-              type="button"
-              data-tf-cmd-open
-              class="tf-cmd-trigger"
-              aria-label={isAr ? 'بحث سريع في الاتحاد' : 'Quick search across TF Unions (Ctrl+K)'}
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-              <span class="hidden md:inline">{isAr ? 'بحث' : 'Search'}</span>
-              <kbd class="hidden xl:inline-block">Ctrl K</kbd>
-            </button>
-
-            <button type="button" data-tf-theme-toggle class="tf-icon-btn" aria-label={isAr ? 'تبديل المظهر' : 'Toggle color theme'}>
-              <svg class="tf-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-              <svg class="tf-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-            </button>
-
-            <a
-              href={langToggleHref}
-              hreflang={isAr ? 'en' : 'ar'}
-              class="tf-lang-btn"
-              aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              <span>{isAr ? 'EN' : 'العربية'}</span>
-            </a>
-
-            <div id="sso-nav-slot" data-tf-sso-slot class="hidden sm:flex items-center gap-2.5">
-              <a
-                href="https://auth.tfunions.com/?redirect_to=https://www.tfunions.com"
-                class="inline-flex items-center justify-center h-9 px-3.5 rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition whitespace-nowrap"
-              >
-                {isAr ? 'تسجيل الدخول' : 'Sign in'}
-              </a>
-            </div>
-
-            <button
-              id="mobile-menu-toggle"
-              type="button"
-              aria-expanded="false"
-              aria-controls="mobile-nav-drawer"
-              aria-label={isAr ? 'فتح قائمة التنقل' : 'Toggle navigation menu'}
-              class="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-tf-surface border border-tf-border text-tf-ink hover:border-tf-interactive transition"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <line x1="4" y1="7" x2="20" y2="7" />
-                <line x1="4" y1="12" x2="20" y2="12" />
-                <line x1="4" y1="17" x2="20" y2="17" />
-              </svg>
-            </button>
-          </div>
+        <div data-tf-switcher class="shrink-0">
+          <button
+            type="button"
+            data-tf-switcher-btn
+            class="tf-switcher-btn"
+            aria-label={isAr ? 'التبديل بين منصات الاتحاد' : 'Switch TF Unions portal'}
+          >
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <circle cx="3" cy="3" r="1.4" />
+              <circle cx="8" cy="3" r="1.4" />
+              <circle cx="13" cy="3" r="1.4" />
+              <circle cx="3" cy="8" r="1.4" />
+              <circle cx="8" cy="8" r="1.4" />
+              <circle cx="13" cy="8" r="1.4" />
+              <circle cx="3" cy="13" r="1.4" />
+              <circle cx="8" cy="13" r="1.4" />
+              <circle cx="13" cy="13" r="1.4" />
+            </svg>
+            <span class="hidden md:inline" data-i18n-en="Apps" data-i18n-ar="المنصات">{isAr ? 'المنصات' : 'Apps'}</span>
+          </button>
         </div>
 
-        <!-- Unified Mobile / Tablet Navigation Drawer -->
-        <div id="mobile-nav-drawer" class="hidden lg:hidden mb-3 rounded-xl border border-tf-border bg-tf-surface p-3 space-y-2 shadow-[0_4px_12px_rgba(15,23,42,0.08)]">
-          <div class="grid grid-cols-2 gap-1">
-            {drawerLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <a
-                  href={link.href}
-                  aria-current={isActive ? 'page' : undefined}
-                  class={
-                    isActive
-                      ? 'block px-3 py-2 rounded-lg text-[13px] font-semibold text-tf-brand bg-tf-brand-soft'
-                      : 'block px-3 py-2 rounded-lg text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken/70'
-                  }
-                >
-                  {link.label}
-                </a>
-              );
-            })}
+        <nav class="main-nav hidden lg:flex" aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
+          {primaryNav.map((link) => {
+            const isActive =
+              (link.id === 'home' && (normPath === '/' || normPath === '/ar')) ||
+              (link.id === 'about' && aboutRoutes.has(normPath)) ||
+              (link.id === 'team' && teamRoutes.has(normPath)) ||
+              (link.id === 'volunteer' && volunteerRoutes.has(normPath)) ||
+              (link.id === 'ledger' && ledgerRoutes.has(normPath));
+            return (
+              <a
+                href={isAr ? link.hrefAr : link.hrefEn}
+                data-href-en={link.hrefEn}
+                data-href-ar={link.hrefAr}
+                data-i18n-en={link.en}
+                data-i18n-ar={link.ar}
+                aria-current={isActive ? 'page' : undefined}
+                class={`nav-link ${isActive ? 'is-active' : ''}`}
+              >
+                {isAr ? link.ar : link.en}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div class="bar-actions">
+          <button
+            type="button"
+            data-tf-cmd-open
+            class="tf-cmd-trigger"
+            aria-label={isAr ? 'بحث سريع في الاتحاد' : 'Quick search across TF Unions (Ctrl+K)'}
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <span class="hidden md:inline" data-i18n-en="Search" data-i18n-ar="بحث">{isAr ? 'بحث' : 'Search'}</span>
+            <kbd class="hidden xl:inline-block">/</kbd>
+          </button>
+
+          <button
+            type="button"
+            data-tf-theme-toggle
+            class="tf-icon-btn"
+            aria-label={isAr ? 'تبديل المظهر' : 'Toggle color theme'}
+          >
+            <svg class="tf-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="tf-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+          </button>
+
+          <div class="lang-toggle" role="group" aria-label={isAr ? 'اللغة' : 'Language'}>
+            {hasAltRoute ? (
+              <>
+                <a href={isAr ? normPath : langToggleHref} data-lang-link="ar" aria-current={isAr ? 'true' : undefined} lang="ar">AR</a>
+                <a href={isAr ? langToggleHref : normPath} data-lang-link="en" aria-current={isAr ? undefined : 'true'} lang="en">EN</a>
+              </>
+            ) : (
+              <>
+                <button type="button" data-lang-btn="ar" aria-current={isAr ? 'true' : undefined} lang="ar">AR</button>
+                <button type="button" data-lang-btn="en" aria-current={isAr ? undefined : 'true'} lang="en">EN</button>
+              </>
+            )}
           </div>
-          <div class="pt-2.5 border-t border-tf-border grid grid-cols-2 gap-2 text-[13px]">
-            <a href="https://auth.tfunions.com/?redirect_to=https://www.tfunions.com" class="px-3 py-2 rounded-lg bg-tf-band border border-tf-border text-center font-medium text-tf-ink">
-              {isAr ? 'تسجيل الدخول' : 'Sign in'}
-            </a>
-            <a href="https://auth.tfunions.com/?mode=register&redirect_to=https://www.tfunions.com" class="px-3 py-2 rounded-lg bg-tf-brand text-center font-medium text-white">
-              {isAr ? 'إنشاء حساب' : 'Create account'}
+
+          <div id="sso-nav-slot" data-tf-sso-slot class="hidden sm:flex items-center gap-2">
+            <a
+              href="https://auth.tfunions.com/?redirect_to=https://www.tfunions.com"
+              data-i18n-en="Sign in"
+              data-i18n-ar="دخول"
+              class="ed-btn-primary !min-h-[32px] !px-3 !text-[12.5px] whitespace-nowrap"
+            >
+              {isAr ? 'دخول' : 'Sign in'}
             </a>
           </div>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label={isAr ? 'فتح قائمة التنقل' : 'Toggle navigation menu'}
+            class="lg:hidden icon-btn"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
         </div>
       </div>
-    </div>
 
-    <main class={fullBleed ? 'flex-1 w-full tf-page-enter' : 'flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 pb-20 tf-page-enter'}>
+      <!-- Mobile / Tablet Editorial Drawer -->
+      <div
+        id="mobile-nav-drawer"
+        class="hidden lg:hidden border-t border-tf-border-strong bg-tf-surface px-4 py-3 space-y-2.5"
+      >
+        <div class="ed-wrap !px-0 grid grid-cols-2 gap-1.5">
+          {drawerLinks.map((link) => {
+            const isActive = pathname === link.hrefEn || pathname === link.hrefAr;
+            return (
+              <a
+                href={isAr ? link.hrefAr : link.hrefEn}
+                data-href-en={link.hrefEn}
+                data-href-ar={link.hrefAr}
+                data-i18n-en={link.en}
+                data-i18n-ar={link.ar}
+                aria-current={isActive ? 'page' : undefined}
+                class={
+                  isActive
+                    ? 'block px-2.5 py-2 text-[13px] font-semibold text-tf-brand bg-tf-brand-soft border border-tf-border-strong rounded-[2px]'
+                    : 'block px-2.5 py-2 text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken border border-transparent rounded-[2px]'
+                }
+              >
+                {isAr ? link.ar : link.en}
+              </a>
+            );
+          })}
+        </div>
+        <div class="pt-2.5 border-t border-tf-border grid grid-cols-2 gap-2 text-[13px]">
+          <a href="https://auth.tfunions.com/?redirect_to=https://www.tfunions.com" data-i18n-en="Sign in" data-i18n-ar="تسجيل الدخول" class="ed-btn-secondary !min-h-[36px] !text-[13px]">
+            {isAr ? 'تسجيل الدخول' : 'Sign in'}
+          </a>
+          <a href="https://auth.tfunions.com/?mode=register&redirect_to=https://www.tfunions.com" data-i18n-en="Create account" data-i18n-ar="إنشاء حساب" class="ed-btn-primary !min-h-[36px] !text-[13px]">
+            {isAr ? 'إنشاء حساب' : 'Create account'}
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1" class={fullBleed ? 'flex-1 w-full' : 'flex-1 w-full ed-wrap py-8 pb-20'}>
       <slot />
     </main>
 
-    <!-- Calm Architectural Footer -->
-    <footer class="border-t border-hairline text-muted mt-auto backdrop-blur-md" style="background-color: var(--bg-card-glass);">
-      <div class="max-w-[1160px] mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-[13px]">
-        <div>
-          <div class="flex items-center gap-2.5">
-            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="rounded-[6px]">
-              <rect width="32" height="32" rx="7" fill="#1B365D" />
-              <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E" />
-              <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
-            </svg>
-            <span class="font-display text-[16px] font-bold text-tf-ink">TF Unions</span>
+    <!-- Cairo Editorial Press Colophon Footer -->
+    <footer class="colophon">
+      <div class="ed-wrap">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-[13.5px]">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="brand-mark-box !w-6 !h-6 !text-[11px]" aria-hidden="true">TF</span>
+              <span class="font-display text-[16px] font-bold text-tf-ink">TF Unions</span>
+            </div>
+            <p
+              data-tf-copy="footer.tagline"
+              data-i18n-en="Independent non-profit Egyptian student academic union supporting students across all 27 governorates — free and ad-free."
+              data-i18n-ar="اتحاد طلابي مستقل غير هادف للربح يدعم طلاب مصر في جميع المحافظات الـ ٢٧ مجاناً وبدون إعلانات."
+              class="mt-3 text-tf-muted leading-relaxed"
+            >
+              {isAr
+                ? 'اتحاد طلابي مستقل غير هادف للربح يدعم طلاب مصر في جميع المحافظات الـ ٢٧ مجاناً وبدون إعلانات.'
+                : 'Independent non-profit Egyptian student academic union supporting students across all 27 governorates — free and ad-free.'}
+            </p>
+            <p
+              data-tf-copy="footer.founded_by"
+              data-i18n-en="Founded by Mohammed Farag & Mohammed Abdelghany."
+              data-i18n-ar="أسّسه محمد فرج ومحمد عبد الغني."
+              class="mt-3 font-mono text-[11.5px] text-tf-subtle"
+            >
+              {isAr ? 'أسّسه محمد فرج ومحمد عبد الغني.' : 'Founded by Mohammed Farag & Mohammed Abdelghany.'}
+            </p>
           </div>
-          <p data-tf-copy="footer.tagline" class="mt-3 text-tf-muted leading-[1.65]">
-            {isAr
-              ? 'اتحاد طلابي مستقل غير هادف للربح يدعم طلاب مصر في جميع المحافظات الـ ٢٧ مجاناً وبدون إعلانات.'
-              : 'Independent non-profit Egyptian student academic union supporting students across all 27 governorates — free and ad-free.'}
-          </p>
-          <p data-tf-copy="footer.founded_by" class="mt-3 text-[12px] text-tf-subtle">
-            {isAr ? 'أسّسه محمد فرج ومحمد عبد الغني.' : 'Founded by Mohammed Farag & Mohammed Abdelghany.'}
-          </p>
+
+          <div>
+            <div data-tf-copy="footer.col_platforms" data-i18n-en="Student platforms" data-i18n-ar="منصات الطلاب" class="font-mono text-[11.5px] uppercase tracking-[0.08em] font-semibold text-tf-ink border-b border-tf-border-strong pb-2">
+              {isAr ? 'منصات الطلاب' : 'Student platforms'}
+            </div>
+            <ul class="mt-3 space-y-2 text-tf-muted">
+              <li><a href={isAr ? 'https://news.tfunions.com/ar/' : 'https://news.tfunions.com'} data-href-en="https://news.tfunions.com" data-href-ar="https://news.tfunions.com/ar/" data-i18n-en="TF News & admissions" data-i18n-ar="أخبار المنح والقبول (TF News)" class="hover:text-tf-brand">{isAr ? 'أخبار المنح والقبول (TF News)' : 'TF News & admissions'}</a></li>
+              <li><a href="https://guides.tfunions.com" data-i18n-en="TF Guides (158 field playbooks)" data-i18n-ar="الأدلة والمسارات (158 دليل)" class="hover:text-tf-brand">{isAr ? 'الأدلة والمسارات (158 دليل)' : 'TF Guides (158 field playbooks)'}</a></li>
+              <li><a href="https://guides.tfunions.com/ask" data-i18n-en="Zain AI advisor" data-i18n-ar="المستشار الذكي زين AI" class="hover:text-tf-brand">{isAr ? 'المستشار الذكي زين AI' : 'Zain AI advisor'}</a></li>
+              <li><a href="https://connect.tfunions.com" data-i18n-en="TF Connect chapters" data-i18n-ar="فصول المحافظات الـ ٢٧ (TF Connect)" class="hover:text-tf-brand">{isAr ? 'فصول المحافظات الـ ٢٧ (TF Connect)' : 'TF Connect chapters'}</a></li>
+              <li><a href="https://auth.tfunions.com" data-i18n-en="TF Passport single sign-on" data-i18n-ar="جواز الدخول الموحّد (TF Passport)" class="hover:text-tf-brand">{isAr ? 'جواز الدخول الموحّد (TF Passport)' : 'TF Passport single sign-on'}</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div data-tf-copy="footer.col_foundation" data-i18n-en="Foundation" data-i18n-ar="الاتحاد" class="font-mono text-[11.5px] uppercase tracking-[0.08em] font-semibold text-tf-ink border-b border-tf-border-strong pb-2">
+              {isAr ? 'الاتحاد' : 'Foundation'}
+            </div>
+            <ul class="mt-3 space-y-2 text-tf-muted">
+              <li><a href="/about" data-i18n-en="About & mission" data-i18n-ar="عن الاتحاد والرسالة" class="hover:text-tf-brand">{isAr ? 'عن الاتحاد والرسالة' : 'About & mission'}</a></li>
+              <li><a href="/team" data-i18n-en="Team directory & seasons" data-i18n-ar="دليل الفريق والمواسم" class="hover:text-tf-brand">{isAr ? 'دليل الفريق والمواسم' : 'Team directory & seasons'}</a></li>
+              <li><a href="/volunteer" data-i18n-en="Volunteer tracks" data-i18n-ar="مسارات التطوّع" class="hover:text-tf-brand">{isAr ? 'مسارات التطوّع' : 'Volunteer tracks'}</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div data-tf-copy="footer.col_accountability" data-i18n-en="Accountability & API" data-i18n-ar="الشفافية والتوثيق" class="font-mono text-[11.5px] uppercase tracking-[0.08em] font-semibold text-tf-ink border-b border-tf-border-strong pb-2">
+              {isAr ? 'الشفافية والتوثيق' : 'Accountability & API'}
+            </div>
+            <ul class="mt-3 space-y-2 text-tf-muted">
+              <li><a href="https://verify.tfunions.com" data-i18n-en="Verify certificate serial" data-i18n-ar="التحقق من رقم شهادة" class="hover:text-tf-brand">{isAr ? 'التحقق من رقم شهادة' : 'Verify certificate serial'}</a></li>
+              <li><a href="/transparency" data-i18n-en="Open financial ledger" data-i18n-ar="السجل المالي المفتوح" class="hover:text-tf-brand">{isAr ? 'السجل المالي المفتوح' : 'Open financial ledger'}</a></li>
+              <li><a href="/about#charter" data-i18n-en="Non-profit charter" data-i18n-ar="الميثاق غير الهادف للربح" class="hover:text-tf-brand">{isAr ? 'الميثاق غير الهادف للربح' : 'Non-profit charter'}</a></li>
+              <li><a href="/about#privacy" data-i18n-en="Privacy & data policy" data-i18n-ar="سياسة الخصوصية والبيانات" class="hover:text-tf-brand">{isAr ? 'سياسة الخصوصية والبيانات' : 'Privacy & data policy'}</a></li>
+              <li><a href="https://dashboard.tfunions.com" data-i18n-en="Team Dashboard" data-i18n-ar="لوحة عمليات الفريق" class="hover:text-tf-brand">{isAr ? 'لوحة عمليات الفريق' : 'Team Dashboard'}</a></li>
+            </ul>
+          </div>
         </div>
 
-        <div>
-          <div data-tf-copy="footer.col_platforms" class="text-[12.5px] font-semibold text-tf-ink border-b border-tf-border pb-2">
-            {isAr ? 'منصات الطلاب' : 'Student platforms'}
-          </div>
-          <ul class="mt-3 space-y-2 text-tf-muted">
-            <li><a href={isAr ? 'https://news.tfunions.com/ar/' : 'https://news.tfunions.com'} class="hover:text-tf-brand transition">{isAr ? 'أخبار المنح والقبول (TF News)' : 'TF News & admissions'}</a></li>
-            <li><a href="https://guides.tfunions.com" class="hover:text-tf-brand transition">{isAr ? 'الأدلة والمسارات التفاعلية (TF Guides)' : 'TF Guides & roadmaps'}</a></li>
-            <li><a href="https://connect.tfunions.com" class="hover:text-tf-brand transition">{isAr ? 'فصول المحافظات الـ ٢٧ (TF Connect)' : 'TF Connect chapters'}</a></li>
-            <li><a href="https://auth.tfunions.com" class="hover:text-tf-brand transition">{isAr ? 'جواز الدخول الموحّد (TF Passport)' : 'TF Passport single sign-on'}</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <div data-tf-copy="footer.col_foundation" class="text-[12.5px] font-semibold text-tf-ink border-b border-tf-border pb-2">
-            {isAr ? 'الاتحاد' : 'Foundation'}
-          </div>
-          <ul class="mt-3 space-y-2 text-tf-muted">
-            <li><a href="/about" class="hover:text-tf-brand transition">{isAr ? 'عن الاتحاد والرسالة' : 'About & mission'}</a></li>
-            <li><a href="/team" class="hover:text-tf-brand transition">{isAr ? 'دليل الفريق والمواسم' : 'Team directory & timeline'}</a></li>
-            <li><a href="/volunteer" class="hover:text-tf-brand transition">{isAr ? 'مسارات التطوّع' : 'Volunteer tracks'}</a></li>
-            <li><a href="/ideas" class="hover:text-tf-brand transition">{isAr ? 'حاضنة أفكار الطلاب' : 'Student idea incubator'}</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <div data-tf-copy="footer.col_accountability" class="text-[12.5px] font-semibold text-tf-ink border-b border-tf-border pb-2">
-            {isAr ? 'الشفافية والتوثيق' : 'Accountability & API'}
-          </div>
-          <ul class="mt-3 space-y-2 text-tf-muted">
-            <li><a href="https://verify.tfunions.com" class="hover:text-tf-brand transition">{isAr ? 'التحقق من رقم شهادة' : 'Verify certificate serial'}</a></li>
-            <li><a href="/transparency" class="hover:text-tf-brand transition">{isAr ? 'السجل المالي المفتوح' : 'Open financial ledger'}</a></li>
-            <li><a href="/charter" class="hover:text-tf-brand transition">{isAr ? 'الميثاق غير الهادف للربح' : 'Non-profit charter'}</a></li>
-            <li><a href="/privacy" class="hover:text-tf-brand transition">{isAr ? 'سياسة الخصوصية والبيانات' : 'Privacy & data policy'}</a></li>
-            <li><a href="https://dashboard.tfunions.com" class="hover:text-tf-brand transition">{isAr ? 'لوحة عمليات الفريق' : 'Team Dashboard'}</a></li>
-            <li><a href="https://docs.tfunions.com" class="hover:text-tf-brand transition">{isAr ? 'التوثيق وواجهات API' : 'Documentation & API'}</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="border-t border-tf-border bg-tf-sunken">
-        <div class="max-w-[1160px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[12px] text-tf-muted">
-          <span data-tf-copy="footer.copyright">
-            {isAr ? '© 2025–2026 مؤسسة اتحاد طلاب مصر TF Unions. مجاني وبدون إعلانات للجميع.' : '© 2025–2026 TF Unions Foundation. Open access and ad-free for all students.'}
+        <div class="mt-8 pt-4 border-t border-tf-border-strong flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[12px] text-tf-muted">
+          <span
+            data-tf-copy="footer.copyright"
+            data-i18n-en="© 2025–2026 TF Unions Foundation. Open access and ad-free."
+            data-i18n-ar="© 2025–2026 مؤسسة اتحاد طلاب مصر TF Unions. مجاني وبدون إعلانات."
+            class="font-mono"
+          >
+            {isAr ? '© 2025–2026 مؤسسة اتحاد طلاب مصر TF Unions. مجاني وبدون إعلانات.' : '© 2025–2026 TF Unions Foundation. Open access and ad-free.'}
           </span>
-          <a data-tf-copy="footer.support_cta" href="/support" class="font-medium text-tf-brand hover:underline">
-            {isAr ? 'ادعم الرسالة' : 'Support the mission'} <span class="tf-arrow" aria-hidden="true">→</span>
+          <a data-tf-copy="footer.support_cta" href="https://hcb.hackclub.com/tfunions" target="_blank" rel="noopener noreferrer" class="font-semibold text-tf-brand hover:underline">
+            <span data-i18n-en="Support the mission" data-i18n-ar="ادعم الرسالة">{isAr ? 'ادعم الرسالة' : 'Support the mission'}</span> <span class="tf-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -364,39 +430,99 @@ const faviconSvg = encodeURIComponent(
 
     <!-- Unified 5-Bucket Mobile Dock -->
     <nav class="tf-mobile-dock" aria-label={isAr ? 'التنقل السريع' : 'Mobile quick navigation'}>
-      <a href={isAr ? 'https://news.tfunions.com/ar/' : 'https://news.tfunions.com/'}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
-        <span>{isAr ? 'الفرص' : 'Opps'}</span>
+      <a href={isAr ? 'https://news.tfunions.com/ar/' : 'https://news.tfunions.com/'} data-href-en="https://news.tfunions.com/" data-href-ar="https://news.tfunions.com/ar/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 9h10M7 13h6"/></svg>
+        <span data-i18n-en="Opps" data-i18n-ar="الفرص">{isAr ? 'الفرص' : 'Opps'}</span>
       </a>
       <a href="https://guides.tfunions.com/">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/></svg>
-        <span>{isAr ? 'الأدلة' : 'Guides'}</span>
+        <span data-i18n-en="Guides" data-i18n-ar="الأدلة">{isAr ? 'الأدلة' : 'Guides'}</span>
       </a>
       <a href="https://connect.tfunions.com/">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/></svg>
-        <span>{isAr ? 'الفروع' : 'Chapters'}</span>
+        <span data-i18n-en="Chapters" data-i18n-ar="الفروع">{isAr ? 'الفروع' : 'Chapters'}</span>
       </a>
-      <a href="/desk" class={pathname === '/desk' ? 'is-active' : undefined} aria-current={pathname === '/desk' ? 'page' : undefined}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-        <span>{isAr ? 'المكتب' : 'Desk'}</span>
+      <a href="https://guides.tfunions.com/ask">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span data-i18n-en="Zain" data-i18n-ar="زين">{isAr ? 'زين' : 'Zain'}</span>
       </a>
-      <a href="/transparency" class={teamRoutes.has(normPath) || ledgerRoutes.has(normPath) ? 'is-active' : undefined} aria-current={teamRoutes.has(normPath) || ledgerRoutes.has(normPath) ? 'page' : undefined}>
+      <a href="/transparency" class={teamRoutes.has(normPath) || ledgerRoutes.has(normPath) || volunteerRoutes.has(normPath) ? 'is-active' : undefined} aria-current={teamRoutes.has(normPath) || ledgerRoutes.has(normPath) || volunteerRoutes.has(normPath) ? 'page' : undefined}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
-        <span>{isAr ? 'الاتحاد' : 'Union'}</span>
+        <span data-i18n-en="Union" data-i18n-ar="الاتحاد">{isAr ? 'الاتحاد' : 'Union'}</span>
       </a>
     </nav>
 
-    <script src="/js/tf-chrome.js?v=20261203v4" defer></script>
+    <script src="/js/tf-chrome.js?v=20261206v9" defer></script>
 
     <script is:inline>
       (function () {
-        const toggleBtn = document.getElementById('mobile-menu-toggle');
-        const drawer = document.getElementById('mobile-nav-drawer');
+        var toggleBtn = document.getElementById('mobile-menu-toggle');
+        var drawer = document.getElementById('mobile-nav-drawer');
         if (toggleBtn && drawer) {
-          toggleBtn.addEventListener('click', () => {
-            const isHidden = drawer.classList.toggle('hidden');
+          toggleBtn.addEventListener('click', function () {
+            var isHidden = drawer.classList.toggle('hidden');
             toggleBtn.setAttribute('aria-expanded', String(!isHidden));
           });
+        }
+
+        function applyClientLang(targetLang) {
+          var isArabic = targetLang === 'ar';
+          document.documentElement.lang = isArabic ? 'ar' : 'en';
+          document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+          try {
+            localStorage.setItem('tf-lang', isArabic ? 'ar' : 'en');
+          } catch (_) {}
+
+          document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+            if (b.getAttribute('data-lang-btn') === (isArabic ? 'ar' : 'en')) {
+              b.setAttribute('aria-current', 'true');
+            } else {
+              b.removeAttribute('aria-current');
+            }
+          });
+
+          document.querySelectorAll('[data-i18n-en]').forEach(function (el) {
+            var val = el.getAttribute(isArabic ? 'data-i18n-ar' : 'data-i18n-en');
+            if (val !== null) el.textContent = val;
+          });
+
+          document.querySelectorAll('[data-i18n-ph-en]').forEach(function (el) {
+            var ph = el.getAttribute(isArabic ? 'data-i18n-ph-ar' : 'data-i18n-ph-en');
+            if (ph !== null) el.setAttribute('placeholder', ph);
+          });
+
+          document.querySelectorAll('[data-href-en]').forEach(function (el) {
+            var href = el.getAttribute(isArabic ? 'data-href-ar' : 'data-href-en');
+            if (href) el.setAttribute('href', href);
+          });
+
+          try {
+            document.dispatchEvent(new CustomEvent('tf:langchange', { detail: { lang: isArabic ? 'ar' : 'en' } }));
+          } catch (_) {}
+        }
+
+        window.tfApplyLang = applyClientLang;
+
+        document.querySelectorAll('[data-lang-link]').forEach(function (a) {
+          a.addEventListener('click', function () {
+            try {
+              localStorage.setItem('tf-lang', a.getAttribute('data-lang-link') || 'en');
+            } catch (_) {}
+          });
+        });
+
+        document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyClientLang(btn.getAttribute('data-lang-btn') || 'en');
+          });
+        });
+
+        if (document.documentElement.getAttribute('data-alt-route') !== '1') {
+          try {
+            if (localStorage.getItem('tf-lang') === 'ar') {
+              applyClientLang('ar');
+            }
+          } catch (_) {}
         }
       })();
     </script>

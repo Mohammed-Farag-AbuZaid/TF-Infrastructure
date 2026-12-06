@@ -10,704 +10,1164 @@ const coreLeaders = zainMember ? [...founders, zainMember] : founders;
 const alumniCount = publicMembers.filter((m) => Boolean(m.endDate) || m.status === 'alumni').length;
 const activeCoreCount = publicMembers.length - alumniCount;
 const teamCount = new Set(publicMembers.map((m) => m.team)).size;
+
+const coreRoleAr: Record<string, string> = {
+  'founder-1': 'شريك مؤسس ومهندس الأنظمة الرئيسي',
+  'founder-2': 'شريك مؤسس ورئيس العمليات',
+  'zain-ai': 'مهندس عمليات ذكاء اصطناعي ومساعد تنفيذي مستقل',
+};
+
+const coreBioAr: Record<string, string> = {
+  'founder-1':
+    'الشريك المؤسس ومهندس الأنظمة الرئيسي لاتحاد TF Unions. صمّم البنية التقنية والمنصات بالشراكة مع محمد عبد الغني في يوليو ٢٠٢٥، وقاد توسيع الموسم الأول مع ١١٨ قائداً طلابياً وبناء منظومة التشغيل الآلي في الموسم الثاني ٢٠٢٦.',
+  'founder-2':
+    'الشريك المؤسس ورئيس عمليات المنظومة. شارك في تأسيس TF Unions في يوليو ٢٠٢٥، وأدار فرق الموارد البشرية والعلاقات العامة والتسويق والعمليات المجتمعية خلال الموسم الأول (٢٠٢٥) وصولاً إلى الموسم الثاني (٢٠٢٦).',
+  'zain-ai':
+    'أول عضو ذكاء اصطناعي مستقل في فريق TF Unions (انضم في أكتوبر ٢٠٢٦). يدير مسارات بحث المنح والجامعات على مدار الساعة عبر أكثر من ١٥٠٠ مؤسسة، ومراقبة البنية التحتية، والمساعدة التنفيذيّة للمؤسسين والطلاب.',
+};
+
+const coreTenureEn: Record<string, string> = {
+  'founder-1': 'Jul 2025 – Present',
+  'founder-2': 'Jul 2025 – Present',
+  'zain-ai': 'Oct 2026 – Present',
+};
+
+const coreTenureAr: Record<string, string> = {
+  'founder-1': 'يوليو ٢٠٢٥ – الآن',
+  'founder-2': 'يوليو ٢٠٢٥ – الآن',
+  'zain-ai': 'أكتوبر ٢٠٢٦ – الآن',
+};
+
+function getInitials(name: string): string {
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'TF';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
 ---
-<BaseLayout title="Team" backLabel="TF Unions" backHref="/">
+<BaseLayout title="Team" backLabel="TF Unions" backLabelAr="اتحاد طلاب مصر" backHref="/" fullBleed={true}>
   <style is:inline>
-    @keyframes tf-flow {
-      from { stroke-dashoffset: 24; }
-      to { stroke-dashoffset: 0; }
+    :root {
+      --div-founders: #161513;
+      --div-founders-ink: #f4f1ea;
+      --div-ai: #c2412d;
+      --div-ai-ink: #ffffff;
+      --div-pr: #9a5b13;
+      --div-pr-ink: #ffffff;
+      --div-social: #b3442a;
+      --div-social-ink: #ffffff;
+      --div-content: #8d4e34;
+      --div-content-ink: #ffffff;
+      --div-academic: #134e4a;
+      --div-academic-ink: #ffffff;
+      --div-marketing: #6b4c7a;
+      --div-marketing-ink: #ffffff;
+      --div-hr: #3e5469;
+      --div-hr-ink: #ffffff;
     }
-    @keyframes tf-ai-spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+
+    [data-theme='dark'] {
+      --div-founders: #efece6;
+      --div-founders-ink: #161513;
+      --div-ai: #e06d53;
+      --div-ai-ink: #12110f;
+      --div-pr: #e0a958;
+      --div-pr-ink: #12110f;
+      --div-social: #e07b5d;
+      --div-social-ink: #12110f;
+      --div-content: #d49879;
+      --div-content-ink: #12110f;
+      --div-academic: #4fa39b;
+      --div-academic-ink: #12110f;
+      --div-marketing: #b59cc4;
+      --div-marketing-ink: #12110f;
+      --div-hr: #94aec7;
+      --div-hr-ink: #12110f;
     }
-    @keyframes tf-ai-pulse {
-      0%, 100% { opacity: 0.72; transform: scale(1); }
-      50% { opacity: 0.22; transform: scale(1.22); }
-    }
-    @keyframes tf-live-ping {
-      0% { transform: scale(0.95); opacity: 0.85; }
-      75%, 100% { transform: scale(2.05); opacity: 0; }
-    }
-    @keyframes tf-card-enter {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme='light']) {
+        --div-founders: #efece6;
+        --div-founders-ink: #161513;
+        --div-ai: #e06d53;
+        --div-ai-ink: #12110f;
+        --div-pr: #e0a958;
+        --div-pr-ink: #12110f;
+        --div-social: #e07b5d;
+        --div-social-ink: #12110f;
+        --div-content: #d49879;
+        --div-content-ink: #12110f;
+        --div-academic: #4fa39b;
+        --div-academic-ink: #12110f;
+        --div-marketing: #b59cc4;
+        --div-marketing-ink: #12110f;
+        --div-hr: #94aec7;
+        --div-hr-ink: #12110f;
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
-    .tf-edge-flow {
-      stroke-dasharray: 6 6;
-      animation: tf-flow 1.15s linear infinite;
+
+    .team-band-tinted {
+      background: var(--paper-2);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
     }
-    .tf-ai-orbit {
-      transform-origin: 0px 0px;
-      animation: tf-ai-spin 22s linear infinite;
+    .team-accent-rule {
+      width: 56px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+      margin: 12px auto 0;
     }
-    .tf-ai-pulse-ring {
-      transform-origin: 0px 0px;
-      animation: tf-ai-pulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-    }
-    .tf-live-dot {
-      position: relative;
-    }
-    .tf-live-dot::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      background-color: #0F766E;
-      animation: tf-live-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
-    }
-    .tf-card-enter {
-      animation: tf-card-enter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .tf-pill-track {
-      position: relative;
-    }
-    .tf-pill-indicator {
-      position: absolute;
-      top: 3px;
-      bottom: 3px;
-      left: 0;
+    .team-stage-card {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
       border-radius: 8px;
-      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), width 380ms cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+    .team-svg-wrap {
+      position: relative;
+      background: var(--paper-2);
+      direction: ltr;
+      overflow: hidden;
+    }
+    .team-ctrl-btn {
+      height: 32px;
+      min-width: 32px;
+      padding: 0 10px;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+    .team-ctrl-btn:hover {
+      border-color: var(--ink);
+    }
+    .team-hud-pill {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .team-tooltip {
+      position: absolute;
+      z-index: 30;
       pointer-events: none;
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      max-width: 260px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .tf-timeline-progress {
-      transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    .team-milestone-btn {
+      padding: 8px 10px;
+      border-radius: 4px;
+      text-align: start;
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+      min-width: 0;
     }
-    @media (prefers-reduced-motion: reduce) {
-      .tf-edge-flow,
-      .tf-ai-orbit,
-      .tf-ai-pulse-ring,
-      .tf-live-dot::after,
-      .tf-card-enter {
-        animation: none !important;
-      }
-      .tf-edge-flow {
-        stroke-dasharray: none;
-      }
-      .tf-pill-indicator,
-      .tf-timeline-progress {
-        transition: none !important;
-      }
+    .team-milestone-btn:hover {
+      border-color: var(--rule-strong);
+      color: var(--ink);
+    }
+    .team-milestone-btn[aria-selected='true'] {
+      background: var(--surface);
+      border-color: var(--accent);
+      color: var(--ink);
+      box-shadow: inset 0 2px 0 var(--accent);
+    }
+    .team-play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 8px 16px;
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .team-play-btn:hover {
+      background: var(--accent-ink);
+    }
+    .team-bar-row {
+      width: 100%;
+      text-align: start;
+      padding: 7px 9px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .team-bar-row:hover,
+    .team-bar-row[aria-pressed='true'] {
+      background: var(--paper-2);
+      border-color: var(--rule-strong);
+    }
+    .team-core-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: clamp(20px, 2.2vw, 28px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .team-core-card:hover {
+      border-color: var(--rule-strong);
+      transform: translateY(-2px);
+    }
+    .team-avatar-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: var(--accent-wash);
+      border: 1px solid var(--rule-strong);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+    .team-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .team-status-badge.is-active {
+      background: var(--stamp-wash);
+      color: var(--stamp);
+      border: 1px solid var(--tf-accent-border);
+    }
+    .team-status-badge.is-alumni {
+      background: var(--paper-2);
+      color: var(--muted);
+      border: 1px solid var(--rule);
+    }
+    .team-clamp-4 {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .team-status-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 4px;
+      max-width: 100%;
+    }
+    .team-status-btn {
+      padding: 7px 13px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+    .team-status-btn:hover {
+      color: var(--ink);
+    }
+    .team-status-btn[aria-pressed='true'] {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .team-div-pill {
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      cursor: pointer;
+      transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+      white-space: nowrap;
+    }
+    .team-div-pill:hover {
+      border-color: var(--rule-strong);
+      color: var(--ink);
+    }
+    .team-div-pill[aria-pressed='true'] {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .team-input,
+    .team-select {
+      height: 40px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .team-input {
+      width: 100%;
+      padding-inline: 12px 36px;
+    }
+    .team-input::placeholder {
+      color: var(--subtle);
+    }
+    .team-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .team-select {
+      padding-inline: 10px 28px;
+      cursor: pointer;
+    }
+    .team-member-card {
+      width: 100%;
+      text-align: start;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      color: inherit;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .team-member-card:hover {
+      border-color: var(--rule-strong);
+      transform: translateY(-2px);
+    }
+    .team-div-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--paper-2);
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .team-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(18, 17, 15, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .team-modal-backdrop.hidden {
+      display: none;
+    }
+    .team-modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 8px;
+      padding: clamp(20px, 3vw, 30px);
+    }
+    .team-node-g {
+      cursor: pointer;
+      transition: opacity 220ms ease;
+    }
+    .team-edge {
+      transition: opacity 220ms ease, stroke 180ms ease;
     }
   </style>
 
-  <!-- Asymmetric 12-Column Editorial Hero -->
-  <section class="pt-8 sm:pt-12 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
-    <div class="lg:col-span-7">
-      <h1
-        data-tf-copy="team.headline"
-        class="font-display font-bold text-primary leading-[1.03] tracking-[-0.03em]"
-        style="font-size: clamp(34px, 4.6vw, 54px);"
-      >
-        From Season 1 roots to an AI-augmented core.
-      </h1>
-      <p data-tf-copy="team.subtitle" class="mt-4 text-[16px] leading-[1.65] text-secondary max-w-[60ch]">
-        Two co-founders launched TF Unions in July 2025, grew Season 1 to {alumniCount} student leaders across Egypt through November 2025, welcomed Zain as our first AI teammate in October 2026, and continue leading Season 2 today.
-      </p>
-    </div>
-
-    <!-- Frosted Summary & Morphing Division Bar -->
-    <div class="lg:col-span-5 panel-grad p-5 sm:p-6">
-      <div class="flex items-start justify-between gap-4">
+  <!-- Band 1: Hero & Team Snapshot -->
+  <section id="team-hero" class="py-12 sm:py-16" aria-label="Team Overview">
+    <div class="fellows-wrap">
+      <div class="fellows-hero-grid">
         <div>
-          <div class="flex items-center gap-2 text-[12.5px] font-medium text-secondary">
-            <span class="status-dot pulse" aria-hidden="true"></span>
-            <span id="hero-milestone-name">Live Now · Season 2 (2026)</span>
-          </div>
-          <div class="mt-2 flex items-baseline gap-2.5 flex-wrap">
-            <span id="hero-active-num" class="font-display font-bold text-[46px] leading-none tracking-[-0.03em] text-primary tabular-nums">
-              {activeCoreCount}
-            </span>
-            <span id="hero-active-unit" class="text-[13.5px] text-secondary font-medium">active core</span>
-            <span id="hero-alumni-chip" class="font-mono text-[11.5px] px-2 py-0.5 rounded surface-subtle text-muted">
-              {alumniCount} S1 Alumni (2025)
-            </span>
-          </div>
-        </div>
+          <h1 class="fellows-serif fellows-h1">
+            <span data-i18n-en="Meet the TF " data-i18n-ar="فريق اتحاد ">Meet the TF </span>
+            <em data-i18n-en="Team." data-i18n-ar="TF Unions.">Team.</em>
+          </h1>
 
-        <a
-          href="/roster"
-          class="link-action text-[12.5px] shrink-0 pt-0.5"
-        >
-          Full roster <span class="dir-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <!-- Morphing Proportional Division Bar -->
-      <div id="division-bar" class="mt-4 h-2.5 w-full rounded-full overflow-hidden surface-subtle flex gap-[2px]" aria-label="Division proportions"></div>
-
-      <!-- Clickable Division Legend -->
-      <div id="division-legend" class="mt-3 flex flex-wrap gap-x-3.5 gap-y-1.5 text-[12px] text-secondary"></div>
-    </div>
-  </section>
-
-  <!-- Deep Navy Architectural Observatory Stage -->
-  <section
-    id="constellation-stage"
-    class="rounded-2xl overflow-hidden bg-[#0B1220] border border-white/10 shadow-[0_12px_36px_rgba(11,18,32,0.22)]"
-  >
-    <div class="grid grid-cols-1 lg:grid-cols-[1fr_348px]">
-      <!-- Interactive SVG Orbital Canvas -->
-      <div class="relative bg-[#0B1220] overflow-hidden">
-        <!-- Floating Top Controls Row -->
-        <div class="absolute top-3.5 left-3.5 right-3.5 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-          <div class="pointer-events-auto flex flex-wrap items-center gap-2">
-            <div id="stage-status-chip" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#142540]/95 border border-white/10 text-[11.5px] text-[#CBD5E1]">
-              <span id="data-source-dot" class="w-1.5 h-1.5 rounded-full bg-[#5EC4B8]"></span>
-              <span id="data-source-status">Live registry</span>
-            </div>
-          </div>
-
-          <div class="pointer-events-auto flex items-center gap-1 bg-[#142540]/95 p-1 rounded-lg border border-white/15">
-            <button id="btn-zoom-in" type="button" class="w-7 h-7 rounded flex items-center justify-center text-[#ECEAE4] hover:bg-white/10 transition" aria-label="Zoom in" title="Zoom in">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
-            </button>
-            <button id="btn-zoom-out" type="button" class="w-7 h-7 rounded flex items-center justify-center text-[#ECEAE4] hover:bg-white/10 transition" aria-label="Zoom out" title="Zoom out">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
-            </button>
-            <button id="btn-zoom-reset" type="button" class="px-2 h-7 rounded flex items-center justify-center text-[#CBD5E1] hover:bg-white/10 text-[11px] font-code font-medium transition" title="Fit orbital map">
-              Fit
-            </button>
-          </div>
-        </div>
-
-        <!-- Crisp Hover Tooltip -->
-        <div
-          id="node-tooltip"
-          class="hidden pointer-events-none absolute z-30 px-3 py-1.5 rounded-lg bg-[#F3F2EE] text-[#161A22] border border-[#DFDDD6] text-[12px] font-medium shadow-lg whitespace-nowrap"
-        ></div>
-
-        <div id="graph-viewport" class="w-full h-[450px] sm:h-[540px] lg:h-[640px] cursor-grab active:cursor-grabbing select-none touch-none">
-          <svg
-            id="network-svg"
-            viewBox="0 0 1080 800"
-            class="w-full h-full"
-            preserveAspectRatio="xMidYMid meet"
-            role="img"
-            aria-label="Interactive TF Unions orbital team constellation"
+          <p
+            data-i18n-en="Built by Egyptian students for Egyptian students — pairing our Season 2 founders and autonomous AI advisor with the 118 Season 1 student leaders who helped establish TF Unions across the country."
+            data-i18n-ar="بُني بأيدي طلاب مصر لطلاب مصر — يجمع بين مؤسسي الموسم الثاني ومساعدنا الذكي زين، و١١٨ قائداً ومساهماً من الموسم الأول الذين وضعوا حجر الأساس للاتحاد."
+            class="text-[16px] leading-[1.72] text-tf-muted mt-4 max-w-[58ch] mb-0"
           >
-            <defs>
-              <radialGradient id="stage-glow" cx="50%" cy="50%" r="54%">
-                <stop offset="0%" stop-color="#1B365D" stop-opacity="0.58" />
-                <stop offset="65%" stop-color="#132542" stop-opacity="0.22" />
-                <stop offset="100%" stop-color="#0F1D33" stop-opacity="0" />
-              </radialGradient>
-              <filter id="node-glow" x="-35%" y="-35%" width="170%" height="170%">
-                <feDropShadow dx="0" dy="2" stdDeviation="3.2" flood-color="#060D1A" flood-opacity="0.5" />
-              </filter>
-            </defs>
+            Built by Egyptian students for Egyptian students — pairing our Season 2 founders and autonomous AI advisor with the 118 Season 1 student leaders who helped establish TF Unions across the country.
+          </p>
 
-            <rect width="1080" height="800" fill="url(#stage-glow)" />
-
-            <g id="graph-content">
-              <!-- Architectural Orbital Rings & Dynamic Sector Axes -->
-              <g id="orbits-layer" pointer-events="none">
-                <line x1="540" y1="36" x2="540" y2="764" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
-                <line x1="140" y1="400" x2="940" y2="400" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
-                <circle cx="540" cy="400" r="96" fill="none" stroke="rgba(143,180,232,0.18)" stroke-width="1" stroke-dasharray="2 4" />
-                <circle cx="540" cy="400" r="148" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3 5" />
-                <circle cx="540" cy="400" r="214" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="3 5" />
-                <circle cx="540" cy="400" r="284" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="3 5" />
-                <circle cx="540" cy="400" r="342" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="3 5" />
-
-                <!-- Sector Labels (Muted Human Editorial Pigments) -->
-                <text data-sector-team="AI & Automation" x="540" y="54" text-anchor="middle" font-size="10.5" font-weight="600" letter-spacing="0.09em" fill="#E2B874" style="transition: opacity 320ms ease;">AI &amp; AUTOMATION</text>
-                <text data-sector-team="PR Team" x="802" y="138" text-anchor="start" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#D4A55A" style="transition: opacity 320ms ease;">PR TEAM</text>
-                <text data-sector-team="Social Media Team" x="908" y="405" text-anchor="start" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#D47B57" style="transition: opacity 320ms ease;">SOCIAL MEDIA</text>
-                <text data-sector-team="Content Production" x="772" y="692" text-anchor="start" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#C88D6E" style="transition: opacity 320ms ease;">CONTENT PROD.</text>
-                <text data-sector-team="Academic Fields" x="378" y="758" text-anchor="middle" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#74A88E" style="transition: opacity 320ms ease;">ACADEMIC FIELDS</text>
-                <text data-sector-team="Marketing Team" x="172" y="405" text-anchor="end" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#A999B3" style="transition: opacity 320ms ease;">MARKETING</text>
-                <text data-sector-team="HR Team" x="278" y="138" text-anchor="end" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#8C9EB5" style="transition: opacity 320ms ease;">HR TEAM</text>
-              </g>
-
-              <g id="edges-layer"></g>
-              <g id="nodes-layer"></g>
-            </g>
-          </svg>
-        </div>
-
-        <div class="hidden sm:flex items-center justify-between px-4 pb-2.5 text-[11px] text-[#9AA7BC]">
-          <span>Click any node to inspect lineage · Drag canvas to pan · Scroll to zoom</span>
-          <span class="font-code">/ search · ← → step · Space play</span>
-        </div>
-      </div>
-
-      <!-- Docked Right Panel: Cohort Spotlight OR Selected Member Inspector -->
-      <aside
-        id="side-panel"
-        aria-label="Member spotlight and inspector"
-        class="constellation-scroll bg-[#142540] border-t lg:border-t-0 lg:border-l border-white/10 text-[#ECEAE4] p-5 flex flex-col lg:h-[668px] overflow-y-auto"
-      >
-        <!-- Default State: Cohort Spotlight -->
-        <div id="spotlight-view" class="flex flex-col h-full">
-          <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-            <div>
-              <h2 class="font-display font-semibold text-[17px] text-[#F3F2EE]">Cohort spotlight</h2>
-              <p id="spotlight-sub" class="text-[12px] text-[#9AA7BC] mt-0.5">Select a node on the orbital map or click below</p>
-            </div>
-          </div>
-
-          <div id="spotlight-list" class="constellation-scroll mt-3 space-y-2 overflow-y-auto flex-1 pr-1"></div>
-
-          <div class="mt-4 pt-3 border-t border-white/10 text-[12px] text-[#9AA7BC] flex items-center justify-between">
-            <span>Browse all {publicMembers.length} records</span>
-            <a href="#directory-section" class="text-[#8FB4E8] font-medium hover:underline">Jump to directory ↓</a>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 sm:mt-8">
+            <a href="#team-timeline" class="fellows-cta">
+              <span data-i18n-en="Explore Timeline ↓" data-i18n-ar="استعرض الخط الزمني ↓">Explore Timeline ↓</span>
+            </a>
+            <a href="#directory" class="fellows-link">
+              <span data-i18n-en="Browse Directory ↓" data-i18n-ar="تصفّح الدليل ↓">Browse Directory ↓</span>
+            </a>
           </div>
         </div>
 
-        <!-- Selected Member State -->
-        <div id="inspector-view" class="hidden flex-col h-full">
-          <div class="flex items-start justify-between gap-3 pb-4 border-b border-white/10">
-            <div class="flex items-center gap-3 min-w-0">
-              <div id="insp-avatar" class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-[#0F1D33] text-[14px] shrink-0"></div>
-              <div class="min-w-0">
-                <h2 id="insp-name" dir="auto" class="font-display font-bold text-[18px] text-[#F3F2EE] leading-tight"></h2>
-                <div id="insp-arabic" dir="rtl" lang="ar" style="font-family: 'IBM Plex Sans Arabic', sans-serif;" class="text-[13px] text-[#C7D0DE] mt-0.5 hidden"></div>
-                <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
-                  <span id="insp-team-badge" class="inline-block px-2 py-0.5 rounded text-[11px] font-medium"></span>
-                  <span id="insp-status-badge" class="inline-block px-2 py-0.5 rounded text-[11px] font-code font-medium"></span>
-                </div>
-              </div>
+        <div class="fellows-hero-aside">
+          <dl class="divide-y divide-tf-border m-0">
+            <div class="py-3 first:pt-0 flex items-baseline justify-between gap-4">
+              <dt data-i18n-en="Season 2 Core" data-i18n-ar="الفريق الأساسي" class="text-[13.5px] font-medium text-tf-muted shrink-0">Season 2 Core</dt>
+              <dd data-i18n-en={`${activeCoreCount} (Founders & Zain AI)`} data-i18n-ar={`${activeCoreCount} (المؤسسان وزين AI)`} class="text-[14.5px] font-bold text-tf-ink text-end m-0">
+                {activeCoreCount} (Founders &amp; Zain AI)
+              </dd>
             </div>
-
-            <div class="flex items-center gap-1 shrink-0">
-              <button
-                id="copy-link-btn"
-                type="button"
-                class="h-7 px-2 rounded border border-white/15 hover:border-[#5EC4B8] text-[11px] font-medium text-[#C7D0DE] hover:text-white transition inline-flex items-center gap-1"
-                title="Copy deep link"
-              >
-                <span id="copy-link-label">Copy</span>
-              </button>
-              <button
-                id="close-inspector-btn"
-                type="button"
-                class="w-7 h-7 rounded flex items-center justify-center text-[#9AA7BC] hover:text-white hover:bg-white/10 transition"
-                aria-label="Back to cohort spotlight"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              </button>
+            <div class="py-3 flex items-baseline justify-between gap-4">
+              <dt data-i18n-en="Season 1 Alumni" data-i18n-ar="خريجو الموسم الأول" class="text-[13.5px] font-medium text-tf-muted shrink-0">Season 1 Alumni</dt>
+              <dd data-i18n-en={`${alumniCount} student contributors`} data-i18n-ar={`${alumniCount} مساهماً طلابياً`} class="text-[14.5px] font-bold text-tf-ink text-end m-0">
+                {alumniCount} student contributors
+              </dd>
             </div>
-          </div>
-
-          <div class="mt-4 space-y-2 text-[13px]">
-            <div class="flex items-baseline justify-between gap-3">
-              <span class="text-[#9AA7BC]">Role</span>
-              <strong id="insp-role" class="text-[#F3F2EE] font-medium text-right"></strong>
+            <div class="py-3 flex items-baseline justify-between gap-4">
+              <dt data-i18n-en="Divisions" data-i18n-ar="الأقسام واللجان" class="text-[13.5px] font-medium text-tf-muted shrink-0">Divisions</dt>
+              <dd data-i18n-en={`${teamCount} specialized teams`} data-i18n-ar={`${teamCount} فرق متخصصة`} class="text-[14.5px] font-bold text-tf-ink text-end m-0">
+                {teamCount} specialized teams
+              </dd>
             </div>
-            <div class="flex items-baseline justify-between gap-3">
-              <span class="text-[#9AA7BC]">School / Stack</span>
-              <span id="insp-school" class="text-[#ECEAE4] text-right"></span>
+            <div class="py-3 last:pb-0 flex items-baseline justify-between gap-4">
+              <dt data-i18n-en="Open Calls" data-i18n-ar="التطوّع" class="text-[13.5px] font-medium text-tf-muted shrink-0">Open Calls</dt>
+              <dd class="text-[14.5px] font-bold text-end m-0">
+                <a href="/volunteer" class="text-tf-brand hover:underline">
+                  <span data-i18n-en="Apply for Season 2 →" data-i18n-ar="قدّم للموسم الثاني ←">Apply for Season 2 →</span>
+                </a>
+              </dd>
             </div>
-            <div class="flex items-baseline justify-between gap-3">
-              <span class="text-[#9AA7BC]">Grade</span>
-              <span id="insp-grade" class="text-[#ECEAE4] text-right"></span>
-            </div>
-            <div class="flex items-baseline justify-between gap-3">
-              <span class="text-[#9AA7BC]">Tenure</span>
-              <span id="insp-cohort" class="font-code text-[#7DD3C8] font-medium text-right"></span>
-            </div>
-          </div>
-
-          <p id="insp-bio" dir="auto" class="mt-4 p-3.5 rounded-xl bg-[#0F1D33]/80 border border-white/10 text-[12.5px] leading-[1.6] text-[#C7D0DE]"></p>
-
-          <div id="insp-lineage" class="mt-4 pt-3 border-t border-white/10 space-y-3 hidden">
-            <div id="insp-parent-wrap" class="hidden">
-              <div class="text-[11px] font-medium text-[#9AA7BC] mb-1.5">Reports to</div>
-              <div id="insp-parent-slot" class="flex flex-wrap gap-1.5"></div>
-            </div>
-            <div id="insp-reports-wrap" class="hidden">
-              <div id="insp-reports-label" class="text-[11px] font-medium text-[#9AA7BC] mb-1.5">Direct reports</div>
-              <div id="insp-reports-slot" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
-            </div>
-            <div id="insp-replaces-wrap" class="hidden">
-              <div class="text-[11px] font-medium text-[#9AA7BC] mb-1.5">Preceded by</div>
-              <div id="insp-replaces-slot" class="flex flex-wrap gap-1.5"></div>
-            </div>
-            <div id="insp-replaced-wrap" class="hidden">
-              <div class="text-[11px] font-medium text-[#9AA7BC] mb-1.5">Succeeded by</div>
-              <div id="insp-replaced-slot" class="flex flex-wrap gap-1.5"></div>
-            </div>
-          </div>
-        </div>
-      </aside>
-    </div>
-
-    <!-- Smooth Sliding Pill Season 1 Timeline Bar -->
-    <div class="bg-[#0B1628] border-t border-white/10 px-4 sm:px-5 py-4 text-[#ECEAE4]">
-      <div class="flex flex-col lg:flex-row lg:items-center gap-4">
-        <button
-          id="play-btn"
-          type="button"
-          class="h-10 px-4 rounded-xl bg-[#F3F2EE] hover:bg-white text-[#0F1D33] text-[13px] font-semibold transition inline-flex items-center gap-2 shrink-0 w-fit shadow-xs"
-        >
-          <svg id="play-svg" width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-            <polygon points="2,1 11,6 2,11" />
-          </svg>
-          <svg id="pause-svg" width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" class="hidden">
-            <rect x="2" y="1.5" width="3" height="9" rx="0.5" />
-            <rect x="7" y="1.5" width="3" height="9" rx="0.5" />
-          </svg>
-          <span id="play-label">Play Season 1</span>
-        </button>
-
-        <div class="flex-1 min-w-0 space-y-2.5">
-          <div class="flex items-center justify-between gap-3 text-[12.5px]">
-            <span id="cohort-desc" class="text-[#F3F2EE] font-medium truncate">
-              Season 2 Live Now (2026) — Active Founders &amp; Zain AI (select 2025 tabs to replay Season 1)
-            </span>
-            <span id="active-count-badge" class="font-code text-[#7DD3C8] shrink-0">{activeCoreCount} active · {alumniCount} alumni</span>
-          </div>
-
-          <!-- Progress Rail + Fluid Sliding Pill Milestones -->
-          <div class="relative">
-            <div class="h-1 w-full rounded-full bg-white/10 overflow-hidden mb-2">
-              <div id="timeline-progress-fill" class="h-full bg-[#5EC4B8] tf-timeline-progress" style="width: 100%;"></div>
-            </div>
-            <div
-              id="milestone-pill-track"
-              class="tf-pill-track grid grid-cols-3 sm:grid-cols-6 gap-1 p-1 rounded-xl bg-[#101F38] border border-white/10"
-              role="tablist"
-              aria-label="Season 1 to Season 2 timeline toggle"
-            >
-              <div id="timeline-active-pill" class="tf-pill-indicator bg-[#1D365C] border border-[#5EC4B8]/45 shadow-sm"></div>
-            </div>
-          </div>
-
-          <!-- Keyboard-accessible range fallback kept synced cleanly -->
-          <input
-            id="timeline-slider"
-            type="range"
-            min="0"
-            max="5"
-            step="1"
-            value="5"
-            aria-label="Timeline step"
-            class="sr-only"
-          />
+          </dl>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Core Leadership & First AI Teammate Editorial Strip -->
-  <section class="pt-12 pb-6">
-    <div class="flex items-baseline justify-between gap-4 pb-4 border-b border-hairline">
-      <h2 data-tf-copy="team.founders_heading" class="font-display font-bold text-[22px] text-primary tracking-[-0.02em]">Core leadership &amp; first AI teammate</h2>
-      <span class="font-mono text-[12px] text-muted">Jul 2025 Founding · Oct 2026 AI Core</span>
-    </div>
+  <!-- Band 2: Interactive Team Timeline & Constellation -->
+  <section id="team-timeline" class="team-band-tinted py-14 sm:py-16 scroll-mt-24" aria-label="Interactive Team Timeline">
+    <div class="fellows-wrap">
+      <div class="text-center max-w-[64ch] mx-auto mb-10">
+        <span data-i18n-en="Season 1 → Season 2 · Interactive Timeline" data-i18n-ar="الموسم الأول ← الموسم الثاني · خط زمني تفاعلي" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+          Season 1 → Season 2 · Interactive Timeline
+        </span>
+        <h2 data-i18n-en="How the Team Grew" data-i18n-ar="كيف نما فريق الاتحاد" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+          How the Team Grew
+        </h2>
+        <div class="team-accent-rule" aria-hidden="true"></div>
+        <p
+          data-i18n-en="Replay TF Unions from its two-founder launch in July 2025 to 120 Season 1 student leaders and Season 2's autonomous AI operations. Click any node or division to inspect."
+          data-i18n-ar="استعرض مسيرة TF Unions من انطلاقة المؤسّسين في يوليو ٢٠٢٥ إلى ١٢٠ قائداً ومساهماً في الموسم الأول ثم انضمام زين AI في الموسم الثاني. اضغط على أي نقطة أو قسم لاستعراض التفاصيل."
+          class="text-[15px] leading-[1.65] text-tf-muted mt-4 mb-0"
+        >
+          Replay TF Unions from its two-founder launch in July 2025 to 120 Season 1 student leaders and Season 2's autonomous AI operations. Click any node or division to inspect.
+        </p>
+      </div>
 
-    <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
-      {coreLeaders.map((f) => {
-        const isAi = Boolean(f.isAI);
-        const topAccent = isAi ? '#E2B874' : 'var(--brand)';
-        return (
-          <article class="member-card flex flex-col justify-between">
-            <div class="member-accent-bar" style={`background: linear-gradient(90deg, ${topAccent}, transparent);`}></div>
-            <div class="p-6 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-start justify-between gap-3">
-                  <div>
-                    <div class="flex items-center gap-2">
-                      <h3 class="font-display font-bold text-[20px] text-primary" dir="auto">{f.name}</h3>
-                      {isAi ? (
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-primary">
-                          <span class="status-dot" style="background-color: #E2B874;" aria-hidden="true"></span>
-                          <span>AI 24/7</span>
-                        </span>
-                      ) : null}
-                    </div>
-                    <div class="text-[13px] font-medium mt-0.5 text-brand">{f.role}</div>
-                  </div>
-                  <span dir="rtl" lang="ar" style="font-family: 'IBM Plex Sans Arabic', sans-serif;" class="text-[13px] font-medium text-muted shrink-0">{f.arabicName}</span>
-                </div>
-
-                <p class="mt-3 text-[13.5px] leading-[1.62] text-secondary" dir="auto">
-                  {String(f.bio || '')
-                    .replace(/\*\*(.*?)\*\*/g, '$1')
-                    .replace(/(^|\s)__(.*?)__(\s|$)/g, '$1$2$3')
-                    .replace(/\*(.*?)\*/g, '$1')
-                    .replace(/\*/g, '')
-                    .replace(/^\s*[-•*]\s+/gm, '')
-                    .replace(/\s*->\s*/g, ' — ')
-                    .replace(/\s+/g, ' ')
-                    .trim()}
-                </p>
+      <div id="constellation-card" class="team-stage-card">
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_330px]">
+          <!-- Orbital SVG Stage -->
+          <div id="constellation-stage" class="team-svg-wrap">
+            <!-- Top HUD & Zoom Controls -->
+            <div class="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <div class="team-hud-pill pointer-events-auto">
+                <span id="timeline-hud-title">Season 2 (2026)</span>
+                <span class="text-tf-muted">·</span>
+                <span id="timeline-hud-count" class="font-mono text-tf-brand">{activeCoreCount} active</span>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-[12.5px]">
-                <span class="text-muted font-mono text-[11.5px]">{f.cohortLabel || f.school}</span>
+              <div class="flex items-center gap-1.5 pointer-events-auto">
+                <button id="zoom-in" type="button" class="team-ctrl-btn" aria-label="Zoom in">+</button>
+                <button id="zoom-out" type="button" class="team-ctrl-btn" aria-label="Zoom out">−</button>
+                <button id="zoom-fit" type="button" class="team-ctrl-btn" data-i18n-en="Fit" data-i18n-ar="ضبط">Fit</button>
+              </div>
+            </div>
+
+            <!-- Hover Tooltip -->
+            <div id="node-tooltip" class="team-tooltip hidden"></div>
+
+            <!-- SVG Viewport -->
+            <div id="graph-viewport" class="w-full h-[360px] sm:h-[460px] lg:h-[540px] cursor-grab active:cursor-grabbing select-none" style="touch-action: pan-y;">
+              <svg
+                id="network-svg"
+                viewBox="0 0 1080 800"
+                class="w-full h-full block"
+                preserveAspectRatio="xMidYMid meet"
+                role="img"
+                aria-label="Interactive TF Unions team constellation timeline"
+              >
+                <g id="graph-content">
+                  <!-- Orbital Rings & Sector Labels -->
+                  <g id="orbits-layer" pointer-events="none">
+                    <line x1="540" y1="36" x2="540" y2="764" stroke="var(--rule-strong)" stroke-opacity="0.45" stroke-width="1" />
+                    <line x1="140" y1="400" x2="940" y2="400" stroke="var(--rule-strong)" stroke-opacity="0.45" stroke-width="1" />
+                    <circle cx="540" cy="400" r="96" fill="none" stroke="var(--rule-strong)" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="2 4" />
+                    <circle cx="540" cy="400" r="148" fill="none" stroke="var(--rule-strong)" stroke-opacity="0.48" stroke-width="1" stroke-dasharray="3 5" />
+                    <circle cx="540" cy="400" r="214" fill="none" stroke="var(--rule-strong)" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 5" />
+                    <circle cx="540" cy="400" r="284" fill="none" stroke="var(--rule-strong)" stroke-opacity="0.36" stroke-width="1" stroke-dasharray="3 5" />
+                    <circle cx="540" cy="400" r="342" fill="none" stroke="var(--rule-strong)" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="3 5" />
+
+                    <text data-sector-team="AI & Automation" x="540" y="54" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.08em" fill="var(--div-ai)">AI &amp; AUTOMATION</text>
+                    <text data-sector-team="PR Team" x="802" y="138" text-anchor="start" font-size="11" font-weight="700" letter-spacing="0.08em" fill="var(--div-pr)">PR TEAM</text>
+                    <text data-sector-team="Social Media Team" x="908" y="405" text-anchor="start" font-size="11" font-weight="700" letter-spacing="0.08em" fill="var(--div-social)">SOCIAL MEDIA</text>
+                    <text data-sector-team="Content Production" x="772" y="692" text-anchor="start" font-size="11" font-weight="700" letter-spacing="0.08em" fill="var(--div-content)">CONTENT PROD.</text>
+                    <text data-sector-team="Academic Fields" x="378" y="758" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.08em" fill="var(--div-academic)">ACADEMIC FIELDS</text>
+                    <text data-sector-team="Marketing Team" x="172" y="405" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.08em" fill="var(--div-marketing)">MARKETING</text>
+                    <text data-sector-team="HR Team" x="278" y="138" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.08em" fill="var(--div-hr)">HR TEAM</text>
+                  </g>
+
+                  <g id="edges-layer"></g>
+                  <g id="nodes-layer"></g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="hidden sm:flex items-center justify-between px-4 py-2 border-t border-tf-border text-[11.5px] text-tf-muted bg-tf-surface">
+              <span data-i18n-en="Click any node to inspect · Drag to pan · Scroll to zoom" data-i18n-ar="اضغط على أي عضو للمعاينة · اسحب للتحريك · مرّر للتكبير">
+                Click any node to inspect · Drag to pan · Scroll to zoom
+              </span>
+              <span class="font-mono" data-i18n-en="← → step · Space play" data-i18n-ar="← → تنقّل · مسافة للتشغيل">
+                ← → step · Space play
+              </span>
+            </div>
+          </div>
+
+          <!-- Docked Right Inspector Panel -->
+          <aside id="side-panel" aria-label="Timeline Inspector" class="border-t lg:border-t-0 lg:border-s border-tf-border bg-tf-surface p-5 flex flex-col justify-between gap-4">
+            <!-- Overview Mode -->
+            <div id="spotlight-view" class="space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span id="sp-step-tag" class="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-tf-brand"></span>
+                  <span id="sp-step-count" class="team-status-badge is-active"></span>
+                </div>
+                <h3 id="sp-step-title" class="fellows-serif text-[20px] font-extrabold text-tf-ink mt-1.5 mb-1"></h3>
+                <p id="sp-step-desc" class="text-[13.5px] leading-[1.6] text-tf-muted m-0"></p>
+              </div>
+
+              <div class="pt-3 border-t border-tf-border">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="text-[12.5px] font-bold text-tf-ink" data-i18n-en="Active Divisions at Milestone" data-i18n-ar="الأقسام النشطة في هذه المرحلة">
+                    Active Divisions at Milestone
+                  </span>
+                  <button
+                    id="sp-clear-highlight"
+                    type="button"
+                    class="hidden text-[12px] font-semibold text-tf-brand hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                    data-i18n-en="Clear focus"
+                    data-i18n-ar="إلغاء التركيز"
+                  >
+                    Clear focus
+                  </button>
+                </div>
+                <div id="timeline-division-bars" class="space-y-1 max-h-[290px] overflow-y-auto"></div>
+              </div>
+            </div>
+
+            <!-- Selected Node Inspector Mode -->
+            <div id="inspector-view" class="hidden space-y-3.5">
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-tf-border">
+                <button
+                  id="inspector-back"
+                  type="button"
+                  class="text-[13px] font-semibold text-tf-brand hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                  data-i18n-en="← Milestone overview"
+                  data-i18n-ar="العودة للمرحلة →"
+                >
+                  ← Milestone overview
+                </button>
+                <span id="insp-status" class="team-status-badge"></span>
+              </div>
+
+              <div>
+                <span id="insp-division" class="team-div-tag mb-2"></span>
+                <h3 id="insp-name" class="fellows-serif text-[20px] font-extrabold text-tf-ink m-0 leading-snug" dir="auto"></h3>
+                <div id="insp-arabic" class="text-[13.5px] text-tf-muted mt-0.5" dir="auto"></div>
+                <div id="insp-role" class="text-[13.5px] font-semibold text-tf-brand mt-1.5"></div>
+              </div>
+
+              <div id="insp-school" class="text-[12.5px] text-tf-muted pt-2.5 border-t border-tf-border"></div>
+              <div id="insp-tenure" class="font-mono text-[12px] text-tf-muted"></div>
+              <p id="insp-bio" class="team-clamp-4 text-[13.5px] leading-[1.65] text-tf-ink m-0" dir="auto"></p>
+
+              <div class="pt-3 border-t border-tf-border flex flex-wrap items-center justify-between gap-2">
+                <button id="insp-full-bio" type="button" class="fellows-link text-[13.5px] bg-transparent border-0 p-0 cursor-pointer">
+                  <span data-i18n-en="Read full bio →" data-i18n-ar="قراءة النبذة كاملة ←">Read full bio →</span>
+                </button>
+                <a
+                  id="insp-zain-link"
+                  href="https://guides.tfunions.com/ask"
+                  class="hidden text-[13px] font-semibold text-tf-brand hover:underline"
+                  data-i18n-en="Ask Zain AI ↗"
+                  data-i18n-ar="اسأل زين AI ↗"
+                >
+                  Ask Zain AI ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-tf-border text-[12px] text-tf-muted flex items-center justify-between gap-2">
+              <span data-i18n-en="Click a circle on the map" data-i18n-ar="اضغط على أي دائرة في الخريطة">Click a circle on the map</span>
+              <a href="#directory" class="font-semibold text-tf-brand hover:underline" data-i18n-en="Full directory ↓" data-i18n-ar="الدليل الكامل ↓">Full directory ↓</a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Bottom Timeline Scrubber & Play Bar -->
+        <div class="border-t border-tf-border bg-tf-surface p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <button id="play-timeline-btn" type="button" class="team-play-btn">
+              <svg id="play-svg" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                <polygon points="2,1 11,6 2,11" />
+              </svg>
+              <svg id="pause-svg" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" class="hidden">
+                <rect x="2" y="1.5" width="3" height="9" rx="0.5" />
+                <rect x="7" y="1.5" width="3" height="9" rx="0.5" />
+              </svg>
+              <span id="play-label">Play Season 1</span>
+            </button>
+
+            <div class="flex-1 min-w-0 flex flex-wrap items-center justify-between gap-2 text-[13px]">
+              <span id="cohort-desc" class="font-medium text-tf-ink"></span>
+              <span id="active-count-badge" class="font-mono text-[12.5px] font-semibold text-tf-brand shrink-0"></span>
+            </div>
+          </div>
+
+          <!-- Progress Rail -->
+          <div class="h-1.5 w-full rounded-full overflow-hidden" style="background: var(--rule);">
+            <div id="timeline-progress-fill" class="h-full transition-all duration-300" style="width: 100%; background: var(--accent);"></div>
+          </div>
+
+          <!-- 6 Clickable Milestone Tabs -->
+          <div id="milestone-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" role="tablist" aria-label="Season 1 to Season 2 milestones"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 3: Season 2 Core & Zain AI -->
+  <section id="core-team" class="py-14 sm:py-16" aria-label="Core Leadership">
+    <div class="fellows-wrap">
+      <div class="text-center max-w-[60ch] mx-auto mb-10">
+        <span data-i18n-en="Season 2 · Active Core" data-i18n-ar="الموسم الثاني · القيادة الحالية" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+          Season 2 · Active Core
+        </span>
+        <h2 data-i18n-en="Founders & Core Leadership" data-i18n-ar="المؤسسون والقيادة الأساسية" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+          Founders &amp; Core Leadership
+        </h2>
+        <div class="team-accent-rule" aria-hidden="true"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {coreLeaders.map((member) => (
+          <article class="team-core-card">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="team-avatar-badge" aria-hidden="true">
+                  {member.isAI ? (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  ) : (
+                    getInitials(member.name)
+                  )}
+                </span>
+                <span
+                  class="team-status-badge is-active"
+                  data-i18n-en={member.isAI ? 'AI Operations · Active' : 'Season 2 · Active'}
+                  data-i18n-ar={member.isAI ? 'ذكاء اصطناعي · نشط' : 'الموسم الثاني · نشط'}
+                >
+                  {member.isAI ? 'AI Operations · Active' : 'Season 2 · Active'}
+                </span>
+              </div>
+
+              <h3 class="fellows-serif text-[20px] font-extrabold text-tf-ink m-0 leading-snug">
+                <span data-i18n-en={member.name} data-i18n-ar={member.arabicName || member.name}>
+                  {member.name}
+                </span>
+              </h3>
+              {member.arabicName && (
+                <div class="text-[13px] text-tf-muted mt-0.5" dir="auto">
+                  {member.arabicName}
+                </div>
+              )}
+
+              <div
+                class="text-[13.5px] font-semibold text-tf-brand mt-1.5"
+                data-i18n-en={member.role}
+                data-i18n-ar={coreRoleAr[member.id] || member.role}
+              >
+                {member.role}
+              </div>
+
+              <p
+                class="team-clamp-4 text-[14.5px] leading-[1.68] text-tf-muted mt-3 mb-0"
+                data-i18n-en={member.bio}
+                data-i18n-ar={coreBioAr[member.id] || member.bio}
+              >
+                {member.bio}
+              </p>
+            </div>
+
+            <div class="pt-3.5 border-t border-tf-border flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+              <span
+                class="font-mono text-tf-muted"
+                data-i18n-en={coreTenureEn[member.id] || 'Jul 2025 – Present'}
+                data-i18n-ar={coreTenureAr[member.id] || 'يوليو ٢٠٢٥ – الآن'}
+              >
+                {coreTenureEn[member.id] || 'Jul 2025 – Present'}
+              </span>
+
+              <div class="flex items-center gap-3">
+                {member.isAI && (
+                  <a
+                    href="https://guides.tfunions.com/ask"
+                    class="font-semibold text-tf-brand hover:underline"
+                    data-i18n-en="Ask Zain AI ↗"
+                    data-i18n-ar="اسأل زين AI ↗"
+                  >
+                    Ask Zain AI ↗
+                  </a>
+                )}
                 <button
                   type="button"
-                  data-highlight-founder={f.id}
-                  class="link-action text-[12.5px]"
+                  data-open-member={member.id}
+                  class="font-semibold text-tf-ink hover:text-tf-brand hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                  data-i18n-en="Full bio →"
+                  data-i18n-ar="النبذة كاملة ←"
                 >
-                  <span>{isAi ? 'Locate Zain' : 'Highlight branch'}</span>
-                  <span aria-hidden="true">↑</span>
+                  Full bio →
                 </button>
               </div>
             </div>
           </article>
-        );
-      })}
+        ))}
+      </div>
     </div>
   </section>
 
-  <!-- Synchronized Searchable Member Directory -->
-  <section id="directory-section" class="pt-8 pb-12">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-hairline">
-      <div>
-        <h2 class="font-display font-bold text-[24px] text-primary tracking-[-0.02em]">
-          Team &amp; Season 1 Alumni directory
+  <!-- Band 4: Searchable & Filterable Member Directory -->
+  <section id="directory" class="team-band-tinted py-14 sm:py-16 scroll-mt-24" aria-label="Member Directory">
+    <div class="fellows-wrap">
+      <div class="text-center max-w-[64ch] mx-auto mb-10">
+        <span data-i18n-en="Full Roster · Seasons 1 & 2" data-i18n-ar="السجل الكامل · الموسمان ١ و ٢" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-tf-brand">
+          Full Roster · Seasons 1 &amp; 2
+        </span>
+        <h2 data-i18n-en="Contributors & Season 1 Alumni" data-i18n-ar="المساهمون وخريجو الموسم الأول" class="fellows-serif text-[28px] sm:text-[34px] font-extrabold text-tf-ink mt-1.5 mb-0">
+          Contributors &amp; Season 1 Alumni
         </h2>
-        <p id="dir-subtitle" class="mt-1 text-[14.5px] text-secondary">
-          Showing contributors across TF Unions Season 1 &amp; Season 2.
+        <div class="team-accent-rule" aria-hidden="true"></div>
+        <p id="dir-count" class="text-[15px] leading-[1.65] text-tf-muted mt-4 mb-0">
+          Showing {publicMembers.length} of {publicMembers.length} contributors across Seasons 1 &amp; 2.
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
-        <div class="relative flex-1 md:w-64">
-          <input
-            id="graph-search"
-            type="search"
-            placeholder="Search name, school, track..."
-            aria-label="Search team directory"
-            class="w-full h-9 pl-3 pr-14 surface-subtle border border-hairline rounded-lg text-[13px] text-primary placeholder:text-muted focus:outline-none"
-          />
-          <span id="search-match-pill" class="hidden absolute right-7 top-1/2 -translate-y-1/2 font-mono text-[11px] text-brand"></span>
-          <button
-            id="search-clear-btn"
-            type="button"
-            aria-label="Clear search"
-            class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-muted hover:text-primary p-0.5"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
+      <!-- Controls Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 mb-4">
+        <div class="team-status-group" role="group" aria-label="Filter by season status">
+          <button type="button" data-status-filter="all" aria-pressed="true" class="team-status-btn">
+            <span data-i18n-en={`All (${publicMembers.length})`} data-i18n-ar={`الكل (${publicMembers.length})`}>All ({publicMembers.length})</span>
+          </button>
+          <button type="button" data-status-filter="active" aria-pressed="false" class="team-status-btn">
+            <span data-i18n-en={`Season 2 Core (${activeCoreCount})`} data-i18n-ar={`الموسم الثاني (${activeCoreCount})`}>Season 2 Core ({activeCoreCount})</span>
+          </button>
+          <button type="button" data-status-filter="alumni" aria-pressed="false" class="team-status-btn">
+            <span data-i18n-en={`Season 1 Alumni (${alumniCount})`} data-i18n-ar={`خريجو الموسم الأول (${alumniCount})`}>Season 1 Alumni ({alumniCount})</span>
           </button>
         </div>
 
-        <select
-          id="directory-sort"
-          aria-label="Sort directory"
-          class="h-9 px-2.5 surface-subtle border border-hairline rounded-lg text-[12.5px] text-primary focus:outline-none"
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 lg:max-w-[560px]">
+          <div class="relative flex-1 min-w-0">
+            <input
+              id="team-search"
+              type="search"
+              placeholder="Search name, school, division..."
+              data-i18n-ph-en="Search name, school, division..."
+              data-i18n-ph-ar="ابحث بالاسم، المدرسة، القسم..."
+              aria-label="Search team directory"
+              class="team-input"
+            />
+            <button
+              id="team-search-clear"
+              type="button"
+              aria-label="Clear search"
+              class="hidden absolute top-1/2 -translate-y-1/2 text-tf-muted hover:text-tf-ink p-1 bg-transparent border-0 cursor-pointer"
+              style="inset-inline-end: 6px;"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <select id="team-sort" aria-label="Sort contributors" class="team-select shrink-0">
+            <option value="tier" data-i18n-en="Sort: Leadership tier" data-i18n-ar="الترتيب: الدور القيادي">Sort: Leadership tier</option>
+            <option value="name" data-i18n-en="Sort: Name A–Z" data-i18n-ar="الترتيب: الاسم أ–ي">Sort: Name A–Z</option>
+            <option value="cohort" data-i18n-en="Sort: Joined earliest" data-i18n-ar="الترتيب: الأقدم انضماماً">Sort: Joined earliest</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Division Filter Pills -->
+      <div id="team-division-pills" class="flex flex-wrap items-center gap-2 mb-7" role="group" aria-label="Filter by division"></div>
+
+      <!-- Directory Grid -->
+      <div id="team-directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Load More -->
+      <div id="team-load-more-wrap" class="hidden mt-8 text-center">
+        <button id="team-load-more" type="button" class="fellows-cta cursor-pointer"></button>
+      </div>
+
+      <!-- Empty State -->
+      <div id="team-empty" class="hidden py-12 text-center border border-tf-border rounded-[8px] bg-tf-surface">
+        <p
+          class="text-[15.5px] font-semibold text-tf-ink mb-3"
+          data-i18n-en="No contributors match your current search or filters."
+          data-i18n-ar="لا يوجد أعضاء مطابقون لبحثك أو الفلاتر الحالية."
         >
-          <option value="tier">Sort: Leadership tier</option>
-          <option value="name">Sort: Name A–Z</option>
-          <option value="cohort">Sort: Joined oldest first</option>
-        </select>
+          No contributors match your current search or filters.
+        </p>
+        <button id="team-reset-filters" type="button" class="fellows-link bg-transparent border-0 cursor-pointer">
+          <span data-i18n-en="Reset filters" data-i18n-ar="إعادة ضبط الفلاتر">Reset filters</span>
+        </button>
       </div>
     </div>
-
-    <!-- Dynamic Team & Sliding Status Filter Pills -->
-    <div class="mt-4 flex flex-wrap items-center justify-between gap-2.5">
-      <div id="team-filter-buttons" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter directory and orbital map by team"></div>
-
-      <div id="dir-status-buttons" class="tf-pill-track inline-flex rounded-xl surface-subtle p-1 border border-hairline" role="group" aria-label="Filter directory by member tenure status">
-        <div id="dir-status-pill" class="tf-pill-indicator panel-grad"></div>
-        <button type="button" data-dstatus="milestone" class="dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-semibold text-primary transition">Milestone (<span id="cnt-d-milestone">0</span>)</button>
-        <button type="button" data-dstatus="alumni" class="dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-medium text-secondary transition">S1 Alumni (<span id="cnt-d-alumni">{alumniCount}</span>)</button>
-        <button type="button" data-dstatus="all" class="dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-medium text-secondary transition">All ({publicMembers.length})</button>
-      </div>
-    </div>
-
-    <!-- Frosted Editorial 3-Column Alumni & Team Directory -->
-    <div id="directory-grid" class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
   </section>
 
-  <!-- Member Bio Inspection Modal (Frosted Panel) -->
-  <div id="team-bio-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(11, 21, 38, 0.56); backdrop-filter: blur(6px);" role="dialog" aria-modal="true" aria-labelledby="tbm-title">
-    <div class="panel-grad w-full max-w-lg p-6 sm:p-7" style="background: var(--bg-card-solid);">
+  <!-- Member Bio Modal -->
+  <div id="team-bio-modal" class="team-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tbm-title">
+    <div class="team-modal-card">
       <div class="flex items-start justify-between gap-4">
-        <div>
-          <div id="tbm-meta" class="font-mono text-[11.5px] text-muted"></div>
-          <h3 id="tbm-title" class="font-display text-xl font-bold text-primary mt-1" dir="auto"></h3>
-          <div id="tbm-role" class="text-sm font-medium text-brand mt-0.5"></div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="tbm-division" class="team-div-tag"></span>
+            <span id="tbm-status" class="team-status-badge"></span>
+          </div>
+          <h3 id="tbm-title" class="fellows-serif text-[22px] font-extrabold text-tf-ink m-0 leading-snug" dir="auto"></h3>
+          <div id="tbm-arabic" class="text-[14px] text-tf-muted mt-0.5" dir="auto"></div>
+          <div id="tbm-role" class="text-[14px] font-semibold text-tf-brand mt-1.5"></div>
         </div>
-        <button id="tbm-close" type="button" class="ghost-btn w-8 h-8 rounded-lg flex items-center justify-center text-lg leading-none" aria-label="Close bio dialog">×</button>
+        <button
+          id="tbm-close"
+          type="button"
+          class="w-9 h-9 rounded-[4px] border border-tf-border bg-transparent text-tf-ink hover:border-tf-ink flex items-center justify-center text-xl leading-none cursor-pointer shrink-0"
+          aria-label="Close member details"
+        >
+          ×
+        </button>
       </div>
-      <p id="tbm-bio" class="mt-4 text-sm text-secondary leading-relaxed" dir="auto"></p>
-      <div id="tbm-footer" class="mt-5 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-        <span id="tbm-tenure" class="font-mono"></span>
-        <button id="tbm-locate" type="button" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-medium">Locate on Constellation ↑</button>
+
+      <div id="tbm-school" class="mt-4 pt-3.5 border-t border-tf-border text-[13px] text-tf-muted"></div>
+      <p id="tbm-bio" class="mt-3 text-[14.5px] leading-[1.72] text-tf-ink whitespace-pre-line m-0" dir="auto"></p>
+
+      <div class="mt-5 pt-4 border-t border-tf-border flex flex-wrap items-center justify-between gap-3 text-[12.5px]">
+        <span id="tbm-tenure" class="font-mono text-tf-muted"></span>
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            id="tbm-zain-link"
+            href="https://guides.tfunions.com/ask"
+            class="hidden font-semibold text-tf-brand hover:underline"
+            data-i18n-en="Open Zain AI Advisor ↗"
+            data-i18n-ar="افتح مستشار زين AI ↗"
+          >
+            Open Zain AI Advisor ↗
+          </a>
+          <button
+            id="tbm-locate"
+            type="button"
+            class="font-semibold text-tf-brand hover:underline bg-transparent border-0 p-0 cursor-pointer"
+            data-i18n-en="Locate on timeline ↑"
+            data-i18n-ar="تحديد على الخط الزمني ↑"
+          >
+            Locate on timeline ↑
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
   <script is:inline define:vars={{ initialMembers: publicMembers }}>
     (function () {
-      var BASE_STEPS = [
-        { key: '2025-07-15', short: 'Jul 2025', title: 'Founding Month', desc: 'July 2025 — Mohammed Farag & Mohammed Abdelghany launch TF Unions alone' },
-        { key: '2025-08-05', short: 'Early Aug 25', title: 'Track Heads', desc: 'Early August 2025 — 21 Track & Division Heads appointed across Season 1' },
-        { key: '2025-08-20', short: 'Mid Aug 25', title: 'Full S1 Teams', desc: 'Mid August 2025 — Vice Heads & full student teams join ~2 weeks later' },
-        { key: '2025-11-15', short: 'Nov 2025', title: 'S1 Concludes', desc: 'November 2025 — Season 1 cohort completes its journey; Founders carry TF Unions forward' },
-        { key: '2026-10-15', short: 'Oct 2026', title: 'Zain AI Joins', desc: 'October 2026 — Zain joins in Season 2 as the first Autonomous AI teammate & assistant' },
-        { key: 'present', short: 'Live Now', title: 'Season 2 (2026)', desc: 'Season 2 Live Now (2026) — Active Founders & Zain AI (scrub back to 2025 to view Season 1)' },
-      ];
-      var STEPS = BASE_STEPS.slice();
-
-      var DIV_META = {
-        Founders: { label: 'Founders', nodeFill: '#F2F5FA', nodeInk: '#0F1D33', ring: '#8FB4E8', barColor: '#F2F5FA', badgeBg: '#E8EEF5', badgeText: '#0F294A' },
-        'AI & Automation': { label: 'AI · Zain', nodeFill: '#E2B874', nodeInk: '#0B1526', ring: '#E2B874', barColor: '#E2B874', badgeBg: '#FDF6EB', badgeText: '#92621A' },
-        'PR Team': { label: 'PR', nodeFill: '#D4A55A', nodeInk: '#0B1526', ring: '#D4A55A', barColor: '#D4A55A', badgeBg: '#FAF3E7', badgeText: '#8A5F1D' },
-        'Social Media Team': { label: 'Social Media', nodeFill: '#D47B57', nodeInk: '#0B1526', ring: '#D47B57', barColor: '#D47B57', badgeBg: '#F9EEE9', badgeText: '#934326' },
-        'Content Production': { label: 'Content Prod.', nodeFill: '#C88D6E', nodeInk: '#0B1526', ring: '#C88D6E', barColor: '#C88D6E', badgeBg: '#F8F0EC', badgeText: '#875135' },
-        'Academic Fields': { label: 'Academic Fields', nodeFill: '#74A88E', nodeInk: '#0B1526', ring: '#74A88E', barColor: '#74A88E', badgeBg: '#EEF5F1', badgeText: '#2F654B' },
-        'Marketing Team': { label: 'Marketing', nodeFill: '#A999B3', nodeInk: '#0B1526', ring: '#A999B3', barColor: '#A999B3', badgeBg: '#F4F1F6', badgeText: '#5A4A66' },
-        'HR Team': { label: 'HR', nodeFill: '#8C9EB5', nodeInk: '#0B1526', ring: '#8C9EB5', barColor: '#8C9EB5', badgeBg: '#EFF2F6', badgeText: '#3E5066' },
-        'IT Team': { label: 'IT & Systems', nodeFill: '#8FB4E8', nodeInk: '#0B1526', ring: '#8FB4E8', barColor: '#8FB4E8', badgeBg: '#EFF6FF', badgeText: '#1E40AF' },
-        'Research & Guides': { label: 'Research & Guides', nodeFill: '#74A88E', nodeInk: '#0B1526', ring: '#74A88E', barColor: '#74A88E', badgeBg: '#EEF5F1', badgeText: '#2F654B' },
-        'Chapters & Connect': { label: 'Chapters', nodeFill: '#C88D6E', nodeInk: '#0B1526', ring: '#C88D6E', barColor: '#C88D6E', badgeBg: '#F8F0EC', badgeText: '#875135' },
-        'Finance & Operations': { label: 'Finance & Ops', nodeFill: '#A999B3', nodeInk: '#0B1526', ring: '#A999B3', barColor: '#A999B3', badgeBg: '#F4F1F6', badgeText: '#5A4A66' },
-      };
-
-      var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      function normDate(d) {
-        var s = String(d || '').trim();
-        if (/^\d{4}-\d{2}$/.test(s)) return s + '-01';
-        return s;
-      }
-      function fmtMonth(ym) {
-        var s = String(ym || '').trim();
-        var parts = s.split('-');
-        if (parts.length >= 2) {
-          var mo = Number(parts[1]);
-          if (mo >= 1 && mo <= 12) {
-            var day = Number(parts[2] || 0);
-            var pre = day >= 13 && day <= 18 ? 'Mid ' : '';
-            return pre + MONTHS[mo - 1] + ' ' + parts[0];
-          }
-        }
-        return s || 'Present';
-      }
-      function fmtTenure(m) {
-        var start = m.startDate || m.cohortDate || '2025-07-01';
-        var end = m.endDate || '';
-        return fmtMonth(start) + ' – ' + (end ? fmtMonth(end) : 'Present');
-      }
-
-      var FALLBACK_META = DIV_META.Founders;
-      var prefersReducedMotion =
-        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      var ALL_MEMBERS = [];
-      var BY_ID = new Map();
-      var POS = new Map();
-      var REPORTS_BY_ID = new Map();
-      var NODE_ANIM = new Map();
-      var NODE_ELS = new Map();
-      var EDGE_ELS = new Map();
-
-      var state = {
-        stepIdx: 5,
-        dirStatus: 'milestone',
-        team: 'All',
-        search: '',
-        sort: 'tier',
-        selectedId: null,
-        hoveredId: null,
-        isPlaying: false,
-        playTimer: null,
-        displayedHeroCount: 3,
-      };
-
-      var cam = { x: 0, y: 0, zoom: 1, tx: 0, ty: 0, tzoom: 1 };
-      var dragging = false;
-      var dragStart = { x: 0, y: 0, camX: 0, camY: 0 };
-      var rafId = null;
-
+      var members = Array.isArray(initialMembers) ? initialMembers : [];
+      var DEFAULT_LIMIT = 24;
       var SVG_NS = 'http://www.w3.org/2000/svg';
       var CX = 540;
       var CY = 400;
+
+      var STEPS = [
+        {
+          key: '2025-07-15',
+          shortEn: 'Jul 2025',
+          shortAr: 'يوليو ٢٠٢٥',
+          titleEn: 'Founding Month',
+          titleAr: 'شهر التأسيس',
+          descEn: 'July 2025 — Mohammed Farag & Mohammed Abdelghany launch TF Unions.',
+          descAr: 'يوليو ٢٠٢٥ — إطلاق اتحاد TF Unions على يد محمد فرج ومحمد عبد الغني.',
+        },
+        {
+          key: '2025-08-05',
+          shortEn: 'Early Aug 25',
+          shortAr: 'أوائل أغسطس ٢٥',
+          titleEn: 'Track Heads',
+          titleAr: 'رؤساء المسارات',
+          descEn: 'Early August 2025 — 21 Track & Division Heads join across Season 1.',
+          descAr: 'أوائل أغسطس ٢٠٢٥ — انضمام ٢١ رئيس مسار ولجنة لإطلاق الموسم الأول.',
+        },
+        {
+          key: '2025-08-20',
+          shortEn: 'Mid Aug 25',
+          shortAr: 'منتصف أغسطس ٢٥',
+          titleEn: 'Full S1 Teams',
+          titleAr: 'الفرق الكاملة',
+          descEn: 'Mid August 2025 — Vice Heads and full Season 1 student teams scale to 120 contributors.',
+          descAr: 'منتصف أغسطس ٢٠٢٥ — اكتمال نواب الرؤساء والفرق الطلابية بـ ١٢٠ مساهماً.',
+        },
+        {
+          key: '2025-11-15',
+          shortEn: 'Nov 2025',
+          shortAr: 'نوفمبر ٢٠٢٥',
+          titleEn: 'S1 Concludes',
+          titleAr: 'ختام الموسم ١',
+          descEn: 'November 2025 — Season 1 concludes its term; Founders transition TF Unions to Season 2.',
+          descAr: 'نوفمبر ٢٠٢٥ — اختتام الموسم الأول واستمرار المؤسّسَين في بناء المرحلة الثانية.',
+        },
+        {
+          key: '2026-10-15',
+          shortEn: 'Oct 2026',
+          shortAr: 'أكتوبر ٢٠٢٦',
+          titleEn: 'Zain AI Joins',
+          titleAr: 'انضمام زين AI',
+          descEn: 'October 2026 — Zain AI joins as autonomous teammate supporting 1,500+ institutions.',
+          descAr: 'أكتوبر ٢٠٢٦ — انضمام زين AI كعضو تقني مستقل لدعم الأبحاث والبنية التحتية.',
+        },
+        {
+          key: 'present',
+          shortEn: 'Live Now',
+          shortAr: 'الآن',
+          titleEn: 'Season 2 (2026)',
+          titleAr: 'الموسم الثاني (٢٠٢٦)',
+          descEn: 'Season 2 Live Now (2026) — Founders & Zain AI active (select 2025 tabs to replay Season 1).',
+          descAr: 'الموسم الثاني الآن (٢٠٢٦) — المؤسسان وزين AI نشطون حالياً (اختر مراحل ٢٠٢٥ لإعادة العرض).',
+        },
+      ];
+
+      var DIV_META = {
+        Founders: { ar: 'المؤسسون', fill: 'var(--div-founders)', ink: 'var(--div-founders-ink)' },
+        'AI & Automation': { ar: 'الذكاء الاصطناعي', fill: 'var(--div-ai)', ink: 'var(--div-ai-ink)' },
+        'PR Team': { ar: 'العلاقات العامة', fill: 'var(--div-pr)', ink: 'var(--div-pr-ink)' },
+        'Social Media Team': { ar: 'التواصل الاجتماعي', fill: 'var(--div-social)', ink: 'var(--div-social-ink)' },
+        'Content Production': { ar: 'إنتاج المحتوى', fill: 'var(--div-content)', ink: 'var(--div-content-ink)' },
+        'Academic Fields': { ar: 'المجالات الأكاديمية', fill: 'var(--div-academic)', ink: 'var(--div-academic-ink)' },
+        'Marketing Team': { ar: 'التسويق', fill: 'var(--div-marketing)', ink: 'var(--div-marketing-ink)' },
+        'HR Team': { ar: 'الموارد البشرية', fill: 'var(--div-hr)', ink: 'var(--div-hr-ink)' },
+      };
+
+      var DIV_SECTOR_EN = {
+        'AI & Automation': 'AI & AUTOMATION',
+        'PR Team': 'PR TEAM',
+        'Social Media Team': 'SOCIAL MEDIA',
+        'Content Production': 'CONTENT PROD.',
+        'Academic Fields': 'ACADEMIC FIELDS',
+        'Marketing Team': 'MARKETING',
+        'HR Team': 'HR TEAM',
+      };
+
+      var DIV_ORDER = [
+        'Founders',
+        'AI & Automation',
+        'Academic Fields',
+        'Content Production',
+        'HR Team',
+        'Marketing Team',
+        'PR Team',
+        'Social Media Team',
+      ];
+
+      var state = {
+        stepIdx: 5,
+        isPlaying: false,
+        playTimer: null,
+        selectedNodeId: null,
+        highlightTeam: null,
+        status: 'all',
+        division: 'all',
+        query: '',
+        sort: 'tier',
+        showAll: false,
+      };
+
+      var cam = { x: 0, y: 0, zoom: 1 };
+      var POS = new Map();
+      var NODE_ELS = new Map();
+      var EDGE_ELS = new Map();
+      var activeModalMemberId = null;
+      var lastFocused = null;
+
+      /* Timeline & Constellation DOM */
       var stageEl = document.getElementById('constellation-stage');
-      var heroMilestoneEl = document.getElementById('hero-milestone-name');
-      var heroActiveNumEl = document.getElementById('hero-active-num');
-      var heroActiveUnitEl = document.getElementById('hero-active-unit');
-      var heroAlumniChipEl = document.getElementById('hero-alumni-chip');
-      var divBarEl = document.getElementById('division-bar');
-      var divLegendEl = document.getElementById('division-legend');
-      var milestoneTrackEl = document.getElementById('milestone-pill-track');
-      var timelinePillEl = document.getElementById('timeline-active-pill');
-      var timelineProgressEl = document.getElementById('timeline-progress-fill');
-      var teamFiltersEl = document.getElementById('team-filter-buttons');
-      var dirStatusTrackEl = document.getElementById('dir-status-buttons');
-      var dirStatusPillEl = document.getElementById('dir-status-pill');
-      var sliderEl = document.getElementById('timeline-slider');
-      var cohortDescEl = document.getElementById('cohort-desc');
-      var activeBadgeEl = document.getElementById('active-count-badge');
-      var sourceStatusEl = document.getElementById('data-source-status');
-      var dirSubtitleEl = document.getElementById('dir-subtitle');
-      var searchInput = document.getElementById('graph-search');
-      var searchMatchPill = document.getElementById('search-match-pill');
-      var searchClearBtn = document.getElementById('search-clear-btn');
-      var sortSelect = document.getElementById('directory-sort');
-      var directoryGrid = document.getElementById('directory-grid');
-      var spotlightView = document.getElementById('spotlight-view');
-      var spotlightList = document.getElementById('spotlight-list');
-      var spotlightSub = document.getElementById('spotlight-sub');
-      var inspectorView = document.getElementById('inspector-view');
-      var playBtn = document.getElementById('play-btn');
-      var playSvg = document.getElementById('play-svg');
-      var pauseSvg = document.getElementById('pause-svg');
-      var playLabel = document.getElementById('play-label');
-      var svgEl = document.getElementById('network-svg');
       var viewportEl = document.getElementById('graph-viewport');
+      var svgEl = document.getElementById('network-svg');
       var graphContent = document.getElementById('graph-content');
       var edgesLayer = document.getElementById('edges-layer');
       var nodesLayer = document.getElementById('nodes-layer');
       var tooltipEl = document.getElementById('node-tooltip');
+      var hudTitleEl = document.getElementById('timeline-hud-title');
+      var hudCountEl = document.getElementById('timeline-hud-count');
+      var zoomInBtn = document.getElementById('zoom-in');
+      var zoomOutBtn = document.getElementById('zoom-out');
+      var zoomFitBtn = document.getElementById('zoom-fit');
+      var playBtn = document.getElementById('play-timeline-btn');
+      var playSvg = document.getElementById('play-svg');
+      var pauseSvg = document.getElementById('pause-svg');
+      var playLabelEl = document.getElementById('play-label');
+      var cohortDescEl = document.getElementById('cohort-desc');
+      var activeBadgeEl = document.getElementById('active-count-badge');
+      var progressFillEl = document.getElementById('timeline-progress-fill');
+      var milestoneTabsEl = document.getElementById('milestone-tabs');
+      var spotlightView = document.getElementById('spotlight-view');
+      var inspectorView = document.getElementById('inspector-view');
+      var spStepTag = document.getElementById('sp-step-tag');
+      var spStepCount = document.getElementById('sp-step-count');
+      var spStepTitle = document.getElementById('sp-step-title');
+      var spStepDesc = document.getElementById('sp-step-desc');
+      var spBarsEl = document.getElementById('timeline-division-bars');
+      var spClearHighlight = document.getElementById('sp-clear-highlight');
+      var inspBackBtn = document.getElementById('inspector-back');
+      var inspStatus = document.getElementById('insp-status');
+      var inspDivision = document.getElementById('insp-division');
+      var inspName = document.getElementById('insp-name');
+      var inspArabic = document.getElementById('insp-arabic');
+      var inspRole = document.getElementById('insp-role');
+      var inspSchool = document.getElementById('insp-school');
+      var inspTenure = document.getElementById('insp-tenure');
+      var inspBio = document.getElementById('insp-bio');
+      var inspFullBioBtn = document.getElementById('insp-full-bio');
+      var inspZainLink = document.getElementById('insp-zain-link');
+
+      /* Directory & Modal DOM */
+      var searchEl = document.getElementById('team-search');
+      var clearBtn = document.getElementById('team-search-clear');
+      var sortEl = document.getElementById('team-sort');
+      var divPillsEl = document.getElementById('team-division-pills');
+      var gridEl = document.getElementById('team-directory-grid');
+      var countEl = document.getElementById('dir-count');
+      var loadMoreWrap = document.getElementById('team-load-more-wrap');
+      var loadMoreBtn = document.getElementById('team-load-more');
+      var emptyEl = document.getElementById('team-empty');
+      var resetBtn = document.getElementById('team-reset-filters');
+      var modalEl = document.getElementById('team-bio-modal');
+      var modalClose = document.getElementById('tbm-close');
+      var modalDiv = document.getElementById('tbm-division');
+      var modalStatus = document.getElementById('tbm-status');
+      var modalTitle = document.getElementById('tbm-title');
+      var modalArabic = document.getElementById('tbm-arabic');
+      var modalRole = document.getElementById('tbm-role');
+      var modalSchool = document.getElementById('tbm-school');
+      var modalBio = document.getElementById('tbm-bio');
+      var modalTenure = document.getElementById('tbm-tenure');
+      var modalZainLink = document.getElementById('tbm-zain-link');
+      var modalLocateBtn = document.getElementById('tbm-locate');
+
+      function isAr() {
+        return document.documentElement.lang === 'ar';
+      }
+
+      function metaFor(team) {
+        return DIV_META[team] || { ar: team, fill: 'var(--muted)', ink: 'var(--surface)' };
+      }
+
+      function divLabel(team) {
+        if (!isAr()) return team;
+        return (DIV_META[team] && DIV_META[team].ar) || team;
+      }
 
       function esc(str) {
         return String(str == null ? '' : str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function metaFor(team) {
-        return DIV_META[team] || FALLBACK_META;
+          .replace(/"/g, '&quot;');
       }
 
       function initialsOf(name) {
-        return String(name || '')
-          .trim()
-          .split(/\s+/)
-          .slice(0, 2)
-          .map(function (p) { return p[0] || ''; })
-          .join('')
-          .toUpperCase();
+        var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return 'TF';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
       }
 
-      function shortLabel(m) {
-        var parts = String(m.name || '').trim().split(/\s+/);
-        if (m.tier === 0 && parts.length > 1) {
-          return parts[0].charAt(0) + '. ' + parts[1];
-        }
-        return parts[0] || '';
+      function formatMonth(ym, arabic) {
+        if (!ym) return arabic ? 'الآن' : 'Present';
+        var parts = String(ym).split('-');
+        var year = parts[0] || '';
+        var monthIdx = Math.max(0, Math.min(11, parseInt(parts[1] || '1', 10) - 1));
+        var enMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        var arMonths = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+        return (arabic ? arMonths[monthIdx] : enMonths[monthIdx]) + ' ' + year;
+      }
+
+      function formatTenure(m) {
+        var ar = isAr();
+        var start = formatMonth(m.startDate, ar);
+        var end = m.endDate ? formatMonth(m.endDate, ar) : ar ? 'الآن' : 'Present';
+        return start + ' – ' + end;
       }
 
       function isActiveAtStep(m, idx) {
         var step = STEPS[idx] || STEPS[STEPS.length - 1];
-        var start = normDate(m.startDate || m.cohortDate || '2025-07-01');
-        var end = m.endDate ? normDate(m.endDate) : '';
+        var start = String(m.startDate || m.cohortDate || '2025-07-01');
+        var end = m.endDate ? String(m.endDate) : '';
         if (step.key === 'present') {
           return !end && m.status !== 'alumni';
         }
@@ -715,47 +1175,19 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
       }
 
       function bestStepForMember(m) {
-        var idxPresent = STEPS.length - 1;
-        if (isActiveAtStep(m, idxPresent)) return idxPresent;
-        // Find the peak step where this Season 1 member was actively serving
-        for (var i = STEPS.length - 2; i >= 0; i--) {
+        var lastIdx = STEPS.length - 1;
+        if (isActiveAtStep(m, lastIdx)) return lastIdx;
+        for (var i = lastIdx - 1; i >= 0; i--) {
           if (isActiveAtStep(m, i)) return i;
         }
-        return idxPresent;
+        return 2;
       }
 
-      function matchesFilter(m) {
-        var teamOk = state.team === 'All' || m.team === state.team;
-        var q = state.search.toLowerCase().trim();
-        if (!q) return teamOk;
-        var hay = [m.name, m.arabicName, m.role, m.school, m.team, m.subTrack, m.bio]
-          .filter(Boolean)
-          .join(' ')
-          .toLowerCase();
-        return teamOk && hay.includes(q);
-      }
-
-      function getLineageSet(memberId) {
-        var set = new Set();
-        if (!memberId) return set;
-        var cur = BY_ID.get(memberId);
-        var hops = 0;
-        while (cur && !set.has(cur.id) && hops < 12) {
-          set.add(cur.id);
-          cur = cur.parent ? BY_ID.get(cur.parent) : null;
-          hops++;
-        }
-        var children = REPORTS_BY_ID.get(memberId) || [];
-        children.forEach(function (c) { set.add(c.id); });
-        return set;
-      }
-
-      // Balanced 360-deg Multi-Sector Orbital Coordinates for up to 130+ nodes with Zain AI north apex
-      function computeOrbitalLayout(members) {
+      /* Compute Radial Orbital Positions */
+      function computePositions() {
         POS.clear();
-
         var foundersList = members.filter(function (m) {
-          return m.team === 'Founders' || m.tier === 0;
+          return m.tier === 0;
         });
         if (foundersList.length === 1) {
           POS.set(foundersList[0].id, { x: CX, y: CY + 10, r: 24 });
@@ -769,7 +1201,6 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
           });
         }
 
-        // Pin AI & Automation (Zain) at clean north pedestal above Founders
         var aiNodes = members.filter(function (m) {
           return m.isAI || m.team === 'AI & Automation';
         });
@@ -778,7 +1209,6 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
           POS.set(ai.id, { x: CX + offset, y: CY - 92, r: 19.5 });
         });
 
-        // Clean angular sectors (radians; -PI/2 is straight north reserved for AI)
         var D = Math.PI / 180;
         var SECTORS = {
           'PR Team': [-72 * D, -26 * D],
@@ -787,12 +1217,7 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
           'Academic Fields': [84 * D, 166 * D],
           'Marketing Team': [174 * D, 204 * D],
           'HR Team': [212 * D, 256 * D],
-          'IT Team': [-104 * D, -96 * D],
-          'Research & Guides': [79 * D, 83 * D],
-          'Chapters & Connect': [168 * D, 172 * D],
-          'Finance & Operations': [205 * D, 211 * D],
         };
-
         var TIER_RINGS = {
           1: { baseR: 148, spread: 10, nodeR: 15.5 },
           2: { baseR: 214, spread: 16, nodeR: 12.5 },
@@ -800,8 +1225,11 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
           4: { baseR: 340, spread: 24, nodeR: 8.6 },
         };
 
-        var teams = [...new Set(members.map(function (m) { return m.team; }))].filter(function (t) {
-          return t !== 'Founders' && t !== 'AI & Automation';
+        var teams = [];
+        members.forEach(function (m) {
+          if (m.team !== 'Founders' && m.team !== 'AI & Automation' && teams.indexOf(m.team) === -1) {
+            teams.push(m.team);
+          }
         });
         var fallbackSectors = Object.values(SECTORS);
 
@@ -812,12 +1240,16 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
 
           for (var tier = 1; tier <= 4; tier++) {
             var bucket = members
-              .filter(function (m) { return !m.isAI && m.team === teamName && m.tier === tier; })
+              .filter(function (m) {
+                return !m.isAI && m.team === teamName && m.tier === tier;
+              })
               .slice()
               .sort(function (a, b) {
-                return String(a.subTrack || '').localeCompare(String(b.subTrack || '')) ||
+                return (
+                  String(a.subTrack || '').localeCompare(String(b.subTrack || '')) ||
                   String(a.parent || '').localeCompare(String(b.parent || '')) ||
-                  a.name.localeCompare(b.name);
+                  a.name.localeCompare(b.name)
+                );
               });
 
             if (bucket.length === 0) continue;
@@ -858,1269 +1290,848 @@ const teamCount = new Set(publicMembers.map((m) => m.team)).size;
         });
       }
 
-      function curvePath(x1, y1, x2, y2) {
-        var mx = (x1 + x2) / 2;
-        var my = (y1 + y2) / 2;
-        var cx = mx + (CX - mx) * 0.16;
-        var cy = my + (CY - my) * 0.16;
-        return 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
-      }
-
-      function indexMembers(members) {
-        ALL_MEMBERS = members;
-        BY_ID.clear();
-        REPORTS_BY_ID.clear();
-        members.forEach(function (m) { BY_ID.set(m.id, m); });
-        members.forEach(function (m) {
-          if (m.parent && m.parent !== m.id) {
-            if (!REPORTS_BY_ID.has(m.parent)) REPORTS_BY_ID.set(m.parent, []);
-            REPORTS_BY_ID.get(m.parent).push(m);
-          }
-        });
-        computeOrbitalLayout(members);
-        syncSvgDom();
-      }
-
-      function syncSvgDom() {
-        edgesLayer.replaceChildren();
-        nodesLayer.replaceChildren();
-        NODE_ELS.clear();
+      function buildConstellationSvg() {
+        if (!edgesLayer || !nodesLayer) return;
+        edgesLayer.innerHTML = '';
+        nodesLayer.innerHTML = '';
         EDGE_ELS.clear();
+        NODE_ELS.clear();
 
-        ALL_MEMBERS.forEach(function (m) {
-          var pos = POS.get(m.id) || { x: m.x, y: m.y, r: m.r };
-          var pPos = m.parent ? POS.get(m.parent) : null;
-          var active = isActiveAtStep(m, state.stepIdx);
-          var initOpacity = active ? 1 : 0;
-          var initScale = active ? 1 : 0.2;
+        /* Edges */
+        members.forEach(function (m) {
+          var pId = m.parent || (m.tier > 0 ? 'founder-1' : null);
+          if (!pId || pId === m.id) return;
+          var p1 = POS.get(m.id);
+          var p2 = POS.get(pId);
+          if (!p1 || !p2) return;
+          var line = document.createElementNS(SVG_NS, 'line');
+          line.setAttribute('x1', String(p1.x));
+          line.setAttribute('y1', String(p1.y));
+          line.setAttribute('x2', String(p2.x));
+          line.setAttribute('y2', String(p2.y));
+          line.setAttribute('stroke', 'var(--rule-strong)');
+          line.setAttribute('stroke-width', m.tier <= 1 ? '1.6' : '1');
+          line.setAttribute('class', 'team-edge');
+          edgesLayer.appendChild(line);
+          EDGE_ELS.set(m.id, { line: line, member: m, parentId: pId });
+        });
 
-          if (!NODE_ANIM.has(m.id)) {
-            NODE_ANIM.set(m.id, {
-              x: active ? pos.x : pPos ? pPos.x : pos.x,
-              y: active ? pos.y : pPos ? pPos.y : pos.y,
-              vx: 0,
-              vy: 0,
-              scale: initScale,
-              vscale: 0,
-              opacity: initOpacity,
-              tx: pos.x,
-              ty: pos.y,
-              tscale: initScale,
-              topacity: initOpacity,
-              delayUntil: 0,
-              r: pos.r,
-            });
-          } else {
-            NODE_ANIM.get(m.id).r = pos.r;
-          }
-
-          if (m.parent && BY_ID.has(m.parent)) {
-            var path = document.createElementNS(SVG_NS, 'path');
-            path.setAttribute('fill', 'none');
-            path.setAttribute('stroke-linecap', 'round');
-            edgesLayer.appendChild(path);
-            EDGE_ELS.set(m.id, path);
-          }
-
+        /* Nodes */
+        members.forEach(function (m) {
+          var pos = POS.get(m.id);
+          if (!pos) return;
           var meta = metaFor(m.team);
-          var isFounder = m.tier === 0;
-          var isAi = Boolean(m.isAI);
           var g = document.createElementNS(SVG_NS, 'g');
-          g.setAttribute('class', 'node-group cursor-pointer');
-          g.setAttribute('tabindex', '0');
-          g.setAttribute('role', 'button');
-          g.setAttribute('aria-label', m.name + ' — ' + m.role);
-          g.dataset.id = m.id;
+          g.setAttribute('class', 'team-node-g');
+          g.setAttribute('data-node-id', m.id);
+          g.setAttribute('transform', 'translate(' + pos.x + ' ' + pos.y + ')');
 
-          if (isAi) {
-            var pulseRing = document.createElementNS(SVG_NS, 'circle');
-            pulseRing.setAttribute('r', String(pos.r + 9));
-            pulseRing.setAttribute('fill', 'none');
-            pulseRing.setAttribute('stroke', '#5EC4B8');
-            pulseRing.setAttribute('stroke-width', '1.4');
-            pulseRing.setAttribute('class', 'tf-ai-pulse-ring');
-            g.appendChild(pulseRing);
-
-            var orbitDash = document.createElementNS(SVG_NS, 'circle');
-            orbitDash.setAttribute('r', String(pos.r + 5));
-            orbitDash.setAttribute('fill', 'none');
-            orbitDash.setAttribute('stroke', '#7DD3C8');
-            orbitDash.setAttribute('stroke-width', '1.6');
-            orbitDash.setAttribute('stroke-dasharray', '5 4');
-            orbitDash.setAttribute('class', 'tf-ai-orbit');
-            g.appendChild(orbitDash);
-          }
-
-          var halo = document.createElementNS(SVG_NS, 'circle');
-          halo.setAttribute('fill', 'none');
-          halo.setAttribute('stroke', meta.ring);
-          halo.setAttribute('stroke-width', '2.2');
-          halo.setAttribute('opacity', '0');
+          var ring = document.createElementNS(SVG_NS, 'circle');
+          ring.setAttribute('r', String(pos.r + 4));
+          ring.setAttribute('fill', 'none');
+          ring.setAttribute('stroke', 'var(--accent)');
+          ring.setAttribute('stroke-width', '2');
+          ring.setAttribute('opacity', '0');
 
           var circle = document.createElementNS(SVG_NS, 'circle');
           circle.setAttribute('r', String(pos.r));
-          circle.setAttribute('fill', meta.nodeFill);
-          circle.setAttribute('stroke', isAi ? '#7DD3C8' : '#0F1D33');
-          circle.setAttribute('stroke-width', isFounder || isAi ? '2.4' : '1.5');
-          circle.setAttribute('filter', 'url(#node-glow)');
+          circle.setAttribute('fill', meta.fill);
+          circle.setAttribute('stroke', 'var(--surface)');
+          circle.setAttribute('stroke-width', m.tier === 0 ? '2.5' : '1.6');
 
-          var abbr = document.createElementNS(SVG_NS, 'text');
-          abbr.setAttribute('text-anchor', 'middle');
-          abbr.setAttribute('dominant-baseline', 'central');
-          abbr.setAttribute('fill', meta.nodeInk);
-          abbr.setAttribute('font-size', isAi ? '10' : pos.r > 18 ? '11' : pos.r > 12 ? '8.5' : '7');
-          abbr.setAttribute('font-weight', '700');
-          abbr.setAttribute('pointer-events', 'none');
-          abbr.textContent = isAi ? 'AI' : initialsOf(m.name);
-
-          var label = document.createElementNS(SVG_NS, 'text');
-          label.setAttribute('text-anchor', 'middle');
-          label.setAttribute('y', String(pos.r + (isAi ? 16 : 13)));
-          label.setAttribute('fill', isAi ? '#7DD3C8' : '#F3F2EE');
-          label.setAttribute('font-size', isFounder || isAi ? '11.5' : '10');
-          label.setAttribute('font-weight', isFounder || isAi ? '600' : '500');
-          label.setAttribute('pointer-events', 'none');
-          label.setAttribute('class', 'select-none');
-          label.textContent = isAi ? 'Zain · AI' : shortLabel(m);
-
-          g.appendChild(halo);
+          g.appendChild(ring);
           g.appendChild(circle);
-          g.appendChild(abbr);
-          g.appendChild(label);
+
+          if (m.tier === 0 || m.isAI) {
+            var lbl = document.createElementNS(SVG_NS, 'text');
+            lbl.setAttribute('y', String(pos.r + 14));
+            lbl.setAttribute('text-anchor', 'middle');
+            lbl.setAttribute('font-size', '11');
+            lbl.setAttribute('font-weight', '700');
+            lbl.setAttribute('fill', 'var(--ink)');
+            lbl.textContent = m.isAI ? 'Zain AI' : m.name;
+            g.appendChild(lbl);
+
+            var initText = document.createElementNS(SVG_NS, 'text');
+            initText.setAttribute('y', '4');
+            initText.setAttribute('text-anchor', 'middle');
+            initText.setAttribute('font-size', '10.5');
+            initText.setAttribute('font-weight', '800');
+            initText.setAttribute('fill', meta.ink);
+            initText.textContent = m.isAI ? 'AI' : initialsOf(m.name);
+            g.appendChild(initText);
+          }
 
           g.addEventListener('click', function (e) {
             e.stopPropagation();
-            selectMember(m.id, true);
+            state.selectedNodeId = m.id;
+            updateTimelineUI();
           });
-          g.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              selectMember(m.id, true);
-            }
+
+          g.addEventListener('pointerenter', function (e) {
+            showTooltip(m, e);
           });
-          g.addEventListener('mouseenter', function () {
-            state.hoveredId = m.id;
-            showTooltip(m);
-            refreshVisualStyles();
+          g.addEventListener('pointermove', function (e) {
+            showTooltip(m, e);
           });
-          g.addEventListener('mouseleave', function () {
-            if (state.hoveredId === m.id) state.hoveredId = null;
+          g.addEventListener('pointerleave', function () {
             hideTooltip();
-            refreshVisualStyles();
           });
 
           nodesLayer.appendChild(g);
-          NODE_ELS.set(m.id, { g: g, halo: halo, label: label, pos: pos });
+          NODE_ELS.set(m.id, { g: g, ring: ring, circle: circle, member: m });
         });
       }
 
-      function showTooltip(m) {
-        var anim = NODE_ANIM.get(m.id);
-        if (!anim) return;
-        var svgRect = svgEl.getBoundingClientRect();
-        var vpRect = viewportEl.getBoundingClientRect();
-        var scale = Math.min(svgRect.width / 1080, svgRect.height / 800);
-        var ox = (svgRect.width - 1080 * scale) / 2;
-        var oy = (svgRect.height - 800 * scale) / 2;
-        var sx = ox + (anim.x * cam.zoom + cam.x) * scale;
-        var sy = oy + (anim.y * cam.zoom + cam.y) * scale;
-
-        var suffix = m.isAI ? ' · AI Core' : '';
-        tooltipEl.textContent = m.name + ' · ' + m.role + suffix;
-        tooltipEl.style.left = Math.min(Math.max(12, sx + 14), vpRect.width - 250) + 'px';
-        tooltipEl.style.top = Math.max(12, sy - 34) + 'px';
+      function showTooltip(m, e) {
+        if (!tooltipEl || !stageEl) return;
+        var rect = stageEl.getBoundingClientRect();
+        var x = Math.min(rect.width - 180, Math.max(12, e.clientX - rect.left + 12));
+        var y = Math.min(rect.height - 44, Math.max(48, e.clientY - rect.top - 34));
+        tooltipEl.textContent = m.name + ' · ' + m.role;
+        tooltipEl.style.left = x + 'px';
+        tooltipEl.style.top = y + 'px';
         tooltipEl.classList.remove('hidden');
       }
 
       function hideTooltip() {
-        tooltipEl.classList.add('hidden');
+        if (tooltipEl) tooltipEl.classList.add('hidden');
       }
 
-      function updateTargets() {
-        var now = performance.now();
-        ALL_MEMBERS.forEach(function (m, idx) {
-          var a = NODE_ANIM.get(m.id);
-          var pos = POS.get(m.id) || { x: m.x, y: m.y, r: m.r };
-          var pPos = m.parent ? POS.get(m.parent) : null;
-          if (!a) return;
+      function applyCamera() {
+        if (!graphContent) return;
+        var tx = CX + cam.x - CX * cam.zoom;
+        var ty = CY + cam.y - CY * cam.zoom;
+        graphContent.setAttribute('transform', 'translate(' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ') scale(' + cam.zoom.toFixed(3) + ')');
+        if (viewportEl) {
+          viewportEl.style.touchAction = cam.zoom > 1.02 ? 'none' : 'pan-y';
+        }
+      }
 
+      function setupPanZoom() {
+        if (!viewportEl || !svgEl) return;
+        var dragging = false;
+        var startPt = { x: 0, y: 0, cx: 0, cy: 0 };
+
+        viewportEl.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('[data-node-id]')) return;
+          if (e.pointerType !== 'mouse' && cam.zoom <= 1.02) return;
+          dragging = true;
+          startPt = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y };
+        });
+
+        window.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          var rect = viewportEl.getBoundingClientRect();
+          var scaleX = 1080 / Math.max(1, rect.width);
+          var scaleY = 800 / Math.max(1, rect.height);
+          cam.x = Math.max(-320, Math.min(320, startPt.cx + (e.clientX - startPt.x) * scaleX));
+          cam.y = Math.max(-240, Math.min(240, startPt.cy + (e.clientY - startPt.y) * scaleY));
+          applyCamera();
+        });
+
+        window.addEventListener('pointerup', function () {
+          dragging = false;
+        });
+
+        viewportEl.addEventListener(
+          'wheel',
+          function (e) {
+            if (!e.ctrlKey && Math.abs(e.deltaY) < 4) return;
+            e.preventDefault();
+            var factor = e.deltaY < 0 ? 1.12 : 0.9;
+            cam.zoom = Math.max(0.75, Math.min(2.3, cam.zoom * factor));
+            applyCamera();
+          },
+          { passive: false }
+        );
+
+        svgEl.addEventListener('click', function (e) {
+          if (!e.target.closest('[data-node-id]')) {
+            if (state.selectedNodeId) {
+              state.selectedNodeId = null;
+              updateTimelineUI();
+            }
+          }
+        });
+
+        if (zoomInBtn) {
+          zoomInBtn.addEventListener('click', function () {
+            cam.zoom = Math.min(2.3, cam.zoom * 1.2);
+            applyCamera();
+          });
+        }
+        if (zoomOutBtn) {
+          zoomOutBtn.addEventListener('click', function () {
+            cam.zoom = Math.max(0.75, cam.zoom / 1.2);
+            applyCamera();
+          });
+        }
+        if (zoomFitBtn) {
+          zoomFitBtn.addEventListener('click', function () {
+            cam.x = 0;
+            cam.y = 0;
+            cam.zoom = 1;
+            applyCamera();
+          });
+        }
+      }
+
+      function renderMilestoneTabs() {
+        if (!milestoneTabsEl) return;
+        var ar = isAr();
+        milestoneTabsEl.innerHTML = STEPS.map(function (st, idx) {
+          var selected = idx === state.stepIdx;
+          return (
+            '<button type="button" role="tab" aria-selected="' +
+            (selected ? 'true' : 'false') +
+            '" data-step-idx="' +
+            idx +
+            '" class="team-milestone-btn">' +
+            '<div class="font-mono text-[11px] opacity-80 truncate">' +
+            esc(ar ? st.shortAr : st.shortEn) +
+            '</div>' +
+            '<div class="text-[12.5px] font-bold truncate mt-0.5">' +
+            esc(ar ? st.titleAr : st.titleEn) +
+            '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function updateTimelineUI() {
+        var ar = isAr();
+        var step = STEPS[state.stepIdx] || STEPS[STEPS.length - 1];
+        var activeMembers = [];
+        var divCounts = {};
+
+        members.forEach(function (m) {
           var active = isActiveAtStep(m, state.stepIdx);
           if (active) {
-            var wasHidden = a.topacity === 0;
-            if (wasHidden && pPos && m.parent && !prefersReducedMotion) {
-              a.x = pPos.x;
-              a.y = pPos.y;
-              a.vx = 0;
-              a.vy = 0;
-            }
-            a.delayUntil = (wasHidden && !prefersReducedMotion) ? now + Math.min(260, m.tier * 38 + (idx % 12) * 14) : 0;
-            a.tx = pos.x;
-            a.ty = pos.y;
-            a.tscale = 1;
-            a.topacity = 1;
-          } else {
-            a.delayUntil = 0;
-            a.tx = pPos ? pPos.x : CX;
-            a.ty = pPos ? pPos.y : CY;
-            a.tscale = 0.2;
-            a.topacity = 0;
-          }
-        });
-        startAnimation();
-      }
-
-      function startAnimation() {
-        if (rafId != null) return;
-        rafId = requestAnimationFrame(tickAnimation);
-      }
-
-      function tickAnimation(now) {
-        rafId = null;
-        var camEase = prefersReducedMotion ? 1 : 0.2;
-        var stiffness = prefersReducedMotion ? 1 : 0.14;
-        var damping = 0.72;
-        var moving = false;
-
-        if (Math.abs(cam.tx - cam.x) > 0.25 || Math.abs(cam.ty - cam.y) > 0.25 || Math.abs(cam.tzoom - cam.zoom) > 0.002) {
-          cam.x += (cam.tx - cam.x) * camEase;
-          cam.y += (cam.ty - cam.y) * camEase;
-          cam.zoom += (cam.tzoom - cam.zoom) * camEase;
-          moving = true;
-        } else {
-          cam.x = cam.tx;
-          cam.y = cam.ty;
-          cam.zoom = cam.tzoom;
-        }
-        graphContent.setAttribute('transform', 'translate(' + cam.x.toFixed(2) + ', ' + cam.y.toFixed(2) + ') scale(' + cam.zoom.toFixed(4) + ')');
-
-        ALL_MEMBERS.forEach(function (m) {
-          var a = NODE_ANIM.get(m.id);
-          if (!a) return;
-          if (a.delayUntil && now < a.delayUntil) {
-            moving = true;
-            return;
-          }
-
-          if (prefersReducedMotion) {
-            a.x = a.tx;
-            a.y = a.ty;
-            a.scale = a.tscale;
-            a.opacity = a.topacity;
-            return;
-          }
-
-          a.vx = (a.vx + (a.tx - a.x) * stiffness) * damping;
-          a.vy = (a.vy + (a.ty - a.y) * stiffness) * damping;
-          a.vscale = (a.vscale + (a.tscale - a.scale) * stiffness) * damping;
-
-          a.x += a.vx;
-          a.y += a.vy;
-          a.scale += a.vscale;
-          a.opacity += (a.topacity - a.opacity) * 0.18;
-
-          if (
-            Math.abs(a.tx - a.x) > 0.25 ||
-            Math.abs(a.ty - a.y) > 0.25 ||
-            Math.abs(a.vx) > 0.12 ||
-            Math.abs(a.vy) > 0.12 ||
-            Math.abs(a.tscale - a.scale) > 0.005 ||
-            Math.abs(a.topacity - a.opacity) > 0.01
-          ) {
-            moving = true;
-          } else {
-            a.x = a.tx;
-            a.y = a.ty;
-            a.vx = 0;
-            a.vy = 0;
-            a.scale = a.tscale;
-            a.vscale = 0;
-            a.opacity = a.topacity;
+            activeMembers.push(m);
+            divCounts[m.team] = (divCounts[m.team] || 0) + 1;
           }
         });
 
-        refreshVisualStyles();
-        if (moving) startAnimation();
-      }
-
-      function refreshVisualStyles() {
-        var focusId = state.hoveredId || state.selectedId;
-        var lineage = getLineageSet(focusId);
-        var hasSearch = state.search.trim().length > 0;
-        var hasTeam = state.team !== 'All';
-        var activeTeams = new Set();
-
-        ALL_MEMBERS.forEach(function (m) {
-          if (isActiveAtStep(m, state.stepIdx) && matchesFilter(m)) {
-            activeTeams.add(m.team);
-          }
-          var a = NODE_ANIM.get(m.id);
-          var els = NODE_ELS.get(m.id);
-          if (!a || !els) return;
-
-          var isHidden = a.opacity < 0.02;
-          els.g.style.display = isHidden ? 'none' : '';
-          if (isHidden) {
-            var hiddenEdge = EDGE_ELS.get(m.id);
-            if (hiddenEdge) hiddenEdge.style.display = 'none';
-            return;
-          }
-
-          var active = isActiveAtStep(m, state.stepIdx);
-          var matched = matchesFilter(m);
-          var inLineage = !focusId || lineage.has(m.id);
-          var filterMul = matched ? (inLineage ? 1 : 0.24) : 0.12;
-          var isSelected = state.selectedId === m.id;
-          var isHovered = state.hoveredId === m.id;
-
-          var baseAlpha = isSelected || isHovered || (focusId && inLineage) ? 1 : a.opacity;
-          var finalOpacity = Math.min(1, baseAlpha * filterMul);
-
-          els.g.setAttribute('transform', 'translate(' + a.x.toFixed(2) + ', ' + a.y.toFixed(2) + ') scale(' + a.scale.toFixed(3) + ')');
-          els.g.setAttribute('opacity', finalOpacity.toFixed(3));
-          els.g.style.pointerEvents = a.topacity === 0 ? 'none' : 'auto';
-
-          els.halo.setAttribute('r', String(els.pos.r + (isSelected ? 6 : 4)));
-          els.halo.setAttribute('opacity', isSelected || isHovered || (m.tier === 0 && active) ? '1' : '0');
-
-          var showLabel =
-            m.tier === 0 ||
-            m.isAI ||
-            (active && m.tier <= 1) ||
-            isSelected ||
-            isHovered ||
-            (focusId && inLineage) ||
-            (hasSearch && matched) ||
-            (hasTeam && matched && m.tier <= 2) ||
-            cam.zoom >= 1.32;
-          els.label.style.opacity = showLabel ? '1' : '0';
-
-          var edge = EDGE_ELS.get(m.id);
-          if (edge && m.parent) {
-            var pa = NODE_ANIM.get(m.parent);
-            if (!pa || pa.opacity < 0.02) {
-              edge.style.display = 'none';
-            } else {
-              edge.style.display = '';
-              edge.setAttribute('d', curvePath(a.x, a.y, pa.x, pa.y));
-
-              var isFounderLink = m.id === 'founder-1' && m.parent === 'founder-2';
-              var isAiLink = Boolean(m.isAI);
-              var highlightEdge = focusId && lineage.has(m.id) && lineage.has(m.parent);
-              edge.setAttribute('stroke', highlightEdge || isAiLink ? '#5EC4B8' : isFounderLink ? '#8FB1E0' : 'rgba(255,255,255,0.16)');
-              edge.setAttribute('stroke-width', isFounderLink || isAiLink ? '2.2' : highlightEdge ? '2' : '1');
-              edge.setAttribute('stroke-opacity', String(Math.min(baseAlpha, pa.opacity) * (highlightEdge || isAiLink ? 1 : (hasTeam || hasSearch) && !matched ? 0.22 : 0.78)));
-              edge.classList.toggle('tf-edge-flow', Boolean(highlightEdge || isAiLink));
-            }
-          }
-        });
-
-        document.querySelectorAll('[data-sector-team]').forEach(function (lbl) {
-          var tname = lbl.getAttribute('data-sector-team');
-          lbl.style.opacity = activeTeams.has(tname) ? '1' : '0.14';
-        });
-      }
-
-      function fitStepCamera() {
-        if (state.team !== 'All' || state.selectedId) return;
-        var active = ALL_MEMBERS.filter(function (m) { return isActiveAtStep(m, state.stepIdx); });
-        if (active.length <= 5 && active.length > 0) {
-          var hasAi = active.some(function (m) { return m.isAI; });
-          var zoom = 1.24;
-          var focusY = hasAi ? CY - 26 : CY + 8;
-          cam.tzoom = zoom;
-          cam.tx = CX - CX * zoom;
-          cam.ty = CY - focusY * zoom;
-        } else {
-          cam.tx = 0;
-          cam.ty = 0;
-          cam.tzoom = 1;
-        }
-        startAnimation();
-      }
-
-      function fitTeamCamera(team) {
-        if (team === 'All') {
-          fitStepCamera();
-          return;
-        }
-        var coords = ALL_MEMBERS
-          .filter(function (m) { return m.team === team && isActiveAtStep(m, state.stepIdx); })
-          .map(function (m) { return POS.get(m.id); })
-          .filter(Boolean);
-        if (coords.length === 0) return;
-
-        var minX = Math.min.apply(null, coords.map(function (c) { return c.x; }));
-        var maxX = Math.max.apply(null, coords.map(function (c) { return c.x; }));
-        var minY = Math.min.apply(null, coords.map(function (c) { return c.y; }));
-        var maxY = Math.max.apply(null, coords.map(function (c) { return c.y; }));
-        var w = Math.max(180, maxX - minX + 200);
-        var h = Math.max(180, maxY - minY + 200);
-        var zoom = Math.min(1.65, Math.max(0.95, Math.min(1080 / w, 800 / h)));
-        var cx = (minX + maxX) / 2;
-        var cy = (minY + maxY) / 2;
-        cam.tzoom = zoom;
-        cam.tx = CX - cx * zoom;
-        cam.ty = CY - cy * zoom;
-        startAnimation();
-      }
-
-      function animateHeroCounter(target) {
-        if (prefersReducedMotion) {
-          state.displayedHeroCount = target;
-          heroActiveNumEl.textContent = String(target);
-          return;
-        }
-        var start = state.displayedHeroCount;
-        var diff = target - start;
-        if (diff === 0) {
-          heroActiveNumEl.textContent = String(target);
-          return;
-        }
-        var startTime = performance.now();
-        var duration = 360;
-        function step(now) {
-          var p = Math.min(1, (now - startTime) / duration);
-          var eased = 1 - Math.pow(1 - p, 3);
-          state.displayedHeroCount = Math.round(start + diff * eased);
-          heroActiveNumEl.textContent = String(state.displayedHeroCount);
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      }
-
-      function selectMember(id, flyTo) {
-        var m = BY_ID.get(id);
-        if (!m) return;
-
-        if (!isActiveAtStep(m, state.stepIdx)) {
-          var targetIdx = bestStepForMember(m);
-          if (targetIdx !== -1) setStep(targetIdx, true);
-        }
-
-        state.selectedId = id;
-        if (window.location.hash !== '#member=' + encodeURIComponent(id)) {
-          history.replaceState(null, '', '#member=' + encodeURIComponent(id));
-        }
-
-        renderInspector(m);
-        if (flyTo) {
-          var pos = POS.get(m.id) || { x: m.x, y: m.y };
-          cam.tzoom = Math.max(cam.tzoom, 1.38);
-          cam.tx = CX - pos.x * cam.tzoom;
-          cam.ty = CY - pos.y * cam.tzoom;
-          startAnimation();
-        } else {
-          refreshVisualStyles();
-        }
-      }
-
-      function closeInspector() {
-        state.selectedId = null;
-        inspectorView.classList.add('hidden');
-        inspectorView.classList.remove('flex');
-        spotlightView.classList.remove('hidden');
-        if (window.location.hash.startsWith('#member=')) {
-          history.replaceState(null, '', window.location.pathname + window.location.search);
-        }
-        refreshVisualStyles();
-      }
-
-      function makeDarkChip(member) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'px-2.5 py-1 rounded bg-[#1D3253] border border-white/15 hover:border-[#5EC4B8] text-[12px] font-medium text-[#ECEAE4] transition text-left';
-        btn.textContent = member.name + (member.isAI ? ' (AI)' : '');
-        btn.addEventListener('click', function () { selectMember(member.id, true); });
-        return btn;
-      }
-
-      function sanitizeBioClient(text) {
-        return String(text || '')
-          .replace(/\*\*(.*?)\*\*/g, '$1')
-          .replace(/(^|\s)__(.*?)__(\s|$)/g, '$1$2$3')
-          .replace(/\*(.*?)\*/g, '$1')
-          .replace(/\*/g, '')
-          .replace(/^\s*[-•*]\s+/gm, '')
-          .replace(/\s*->\s*/g, ' — ')
-          .replace(/\s+/g, ' ')
-          .trim();
-      }
-
-      function renderInspector(m) {
-        var meta = metaFor(m.team);
-        var avatarEl = document.getElementById('insp-avatar');
-        avatarEl.textContent = m.isAI ? 'AI' : initialsOf(m.name);
-        avatarEl.style.backgroundColor = meta.nodeFill;
-        avatarEl.style.color = meta.nodeInk;
-
-        document.getElementById('insp-name').textContent = m.name;
-        var arabicEl = document.getElementById('insp-arabic');
-        if (m.arabicName && m.arabicName.trim() && m.arabicName.trim() !== m.name.trim()) {
-          arabicEl.textContent = m.arabicName;
-          arabicEl.classList.remove('hidden');
-        } else {
-          arabicEl.classList.add('hidden');
-        }
-
-        var teamBadge = document.getElementById('insp-team-badge');
-        teamBadge.textContent = m.team;
-        teamBadge.style.backgroundColor = meta.badgeBg;
-        teamBadge.style.color = meta.badgeText;
-
-        var isAlum = Boolean(m.endDate) || m.status === 'alumni';
-        var stBadge = document.getElementById('insp-status-badge');
-        stBadge.textContent = m.isAI ? 'AI Active' : isAlum ? 'S1 Alumni' : 'Active';
-        stBadge.className = isAlum
-          ? 'inline-block px-2 py-0.5 rounded text-[11px] font-code font-medium bg-white/10 text-[#CBD5E1]'
-          : 'inline-block px-2 py-0.5 rounded text-[11px] font-code font-medium bg-[#0F766E]/35 text-[#7DD3C8]';
-
-        document.getElementById('insp-role').textContent = m.role;
-        document.getElementById('insp-school').textContent = m.school || 'TF Unions';
-        document.getElementById('insp-grade').textContent = m.grade || (isAlum ? 'Season 1' : 'Core');
-        document.getElementById('insp-cohort').textContent = fmtTenure(m);
-        document.getElementById('insp-bio').textContent = sanitizeBioClient(m.bio || 'Contributor in ' + m.team + '.');
-
-        var parent = m.parent ? BY_ID.get(m.parent) : null;
-        var reports = REPORTS_BY_ID.get(m.id) || [];
-        var prevMember = m.replaces ? BY_ID.get(m.replaces) : null;
-        var nextMember = m.replacedBy ? BY_ID.get(m.replacedBy) : null;
-
-        var lineageBox = document.getElementById('insp-lineage');
-        var parentWrap = document.getElementById('insp-parent-wrap');
-        var parentSlot = document.getElementById('insp-parent-slot');
-        var reportsWrap = document.getElementById('insp-reports-wrap');
-        var reportsLabel = document.getElementById('insp-reports-label');
-        var reportsSlot = document.getElementById('insp-reports-slot');
-        var replacesWrap = document.getElementById('insp-replaces-wrap');
-        var replacesSlot = document.getElementById('insp-replaces-slot');
-        var replacedWrap = document.getElementById('insp-replaced-wrap');
-        var replacedSlot = document.getElementById('insp-replaced-slot');
-
-        parentSlot.replaceChildren();
-        reportsSlot.replaceChildren();
-        replacesSlot.replaceChildren();
-        replacedSlot.replaceChildren();
-
-        if (parent) {
-          parentSlot.appendChild(makeDarkChip(parent));
-          parentWrap.classList.remove('hidden');
-        } else {
-          parentWrap.classList.add('hidden');
-        }
-
-        if (reports.length > 0) {
-          reportsLabel.textContent = 'Direct reports (' + reports.length + ')';
-          reports.slice(0, 12).forEach(function (r) { reportsSlot.appendChild(makeDarkChip(r)); });
-          reportsWrap.classList.remove('hidden');
-        } else {
-          reportsWrap.classList.add('hidden');
-        }
-
-        if (prevMember) {
-          replacesSlot.appendChild(makeDarkChip(prevMember));
-          replacesWrap.classList.remove('hidden');
-        } else {
-          replacesWrap.classList.add('hidden');
-        }
-
-        if (nextMember) {
-          replacedSlot.appendChild(makeDarkChip(nextMember));
-          replacedWrap.classList.remove('hidden');
-        } else {
-          replacedWrap.classList.add('hidden');
-        }
-
-        lineageBox.classList.toggle('hidden', !parent && reports.length === 0 && !prevMember && !nextMember);
-        spotlightView.classList.add('hidden');
-        inspectorView.classList.remove('hidden');
-        inspectorView.classList.add('flex');
-      }
-
-      function renderSpotlight(activeMembers) {
-        var list = activeMembers
-          .filter(function (m) {
-            return (m.tier <= 1 || m.isAI) && (state.team === 'All' || m.team === state.team);
+        var activeIds = new Set(
+          activeMembers.map(function (m) {
+            return m.id;
           })
-          .slice(0, 12);
+        );
 
-        spotlightSub.textContent = list.length + ' key leads active at ' + STEPS[state.stepIdx].short;
-        spotlightList.replaceChildren();
-
-        list.forEach(function (m) {
-          var meta = metaFor(m.team);
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'w-full text-left p-2.5 rounded-lg bg-[#0F1D33]/65 hover:bg-[#1D3253] border border-white/10 hover:border-[#8FB4E8]/60 flex items-center justify-between gap-3 transition group';
-
-          var left = document.createElement('div');
-          left.className = 'flex items-center gap-2.5 min-w-0';
-
-          var dot = document.createElement('span');
-          dot.className = 'w-8 h-8 rounded-lg flex items-center justify-center font-bold text-[11px] shrink-0';
-          dot.style.backgroundColor = meta.nodeFill;
-          dot.style.color = meta.nodeInk;
-          dot.textContent = m.isAI ? 'AI' : initialsOf(m.name);
-
-          var info = document.createElement('div');
-          info.className = 'min-w-0';
-          info.innerHTML =
-            '<div class="text-[13px] font-semibold text-[#F3F2EE] truncate group-hover:text-white">' +
-            esc(m.name) +
-            '</div><div class="text-[11.5px] text-[#9AA7BC] truncate">' +
-            esc(m.role + ' · ' + m.team.replace(' Team', '')) +
-            '</div>';
-
-          left.appendChild(dot);
-          left.appendChild(info);
-
-          var arrow = document.createElement('span');
-          arrow.className = 'text-[#8FB4E8] text-[12px] shrink-0 dir-arrow';
-          arrow.textContent = '→';
-
-          btn.appendChild(left);
-          btn.appendChild(arrow);
-          btn.addEventListener('click', function () { selectMember(m.id, true); });
-          spotlightList.appendChild(btn);
-        });
-      }
-
-      function positionSlidingPill(container, pill, activeBtn) {
-        if (!container || !pill || !activeBtn) return;
-        var cr = container.getBoundingClientRect();
-        var br = activeBtn.getBoundingClientRect();
-        if (cr.width === 0 || br.width === 0) return;
-        pill.style.width = br.width.toFixed(1) + 'px';
-        pill.style.transform = 'translateX(' + (br.left - cr.left).toFixed(1) + 'px)';
-      }
-
-      function renderControls() {
-        var active = ALL_MEMBERS.filter(function (m) { return isActiveAtStep(m, state.stepIdx); });
-        var departedByNow = ALL_MEMBERS.filter(function (m) {
-          var end = m.endDate ? normDate(m.endDate) : '';
-          var step = STEPS[state.stepIdx] || STEPS[STEPS.length - 1];
-          if (step.key === 'present') return isMemberAlumni(m);
-          return Boolean(end) && end <= step.key;
+        /* Sector labels translation + dim when division highlighted */
+        document.querySelectorAll('[data-sector-team]').forEach(function (el) {
+          var team = el.getAttribute('data-sector-team') || '';
+          el.textContent = ar ? divLabel(team) : DIV_SECTOR_EN[team] || team.toUpperCase();
+          var hasMembers = (divCounts[team] || 0) > 0;
+          var dimByFocus = state.highlightTeam && state.highlightTeam !== team;
+          el.setAttribute('opacity', !hasMembers ? '0.25' : dimByFocus ? '0.3' : '0.92');
         });
 
-        heroMilestoneEl.textContent = STEPS[state.stepIdx].short + ' · ' + STEPS[state.stepIdx].title;
-        animateHeroCounter(active.length);
-        heroActiveUnitEl.textContent = active.length <= 3 ? 'active core' : 'active contributors';
+        /* Update SVG Nodes */
+        NODE_ELS.forEach(function (entry, id) {
+          var isAct = activeIds.has(id);
+          var isSel = state.selectedNodeId === id;
+          var focusDim = state.highlightTeam && entry.member.team !== state.highlightTeam;
+          var opacity = !isAct ? '0.09' : focusDim ? '0.2' : '1';
+          entry.g.setAttribute('opacity', opacity);
+          entry.g.style.pointerEvents = isAct ? 'auto' : 'none';
+          entry.ring.setAttribute('opacity', isSel ? '1' : '0');
+        });
 
-        if (departedByNow.length > 0) {
-          heroAlumniChipEl.textContent = departedByNow.length + ' S1 Alumni (2025)';
-          heroAlumniChipEl.classList.remove('hidden');
-        } else {
-          heroAlumniChipEl.classList.add('hidden');
+        /* Update SVG Edges */
+        EDGE_ELS.forEach(function (entry, id) {
+          var bothActive = activeIds.has(id) && activeIds.has(entry.parentId);
+          var highlightEdge =
+            bothActive && (state.selectedNodeId === id || state.selectedNodeId === entry.parentId);
+          var focusDim = state.highlightTeam && entry.member.team !== state.highlightTeam;
+          entry.line.setAttribute('opacity', !bothActive ? '0.05' : focusDim ? '0.12' : highlightEdge ? '0.95' : '0.45');
+          entry.line.setAttribute('stroke', highlightEdge ? 'var(--accent)' : 'var(--rule-strong)');
+        });
+
+        /* HUD, Bottom Scrubber & Progress */
+        if (hudTitleEl) hudTitleEl.textContent = ar ? step.titleAr : step.titleEn;
+        if (hudCountEl) {
+          hudCountEl.textContent = ar
+            ? activeMembers.length + ' نشط'
+            : activeMembers.length + ' active';
+        }
+        if (cohortDescEl) cohortDescEl.textContent = ar ? step.descAr : step.descEn;
+        if (activeBadgeEl) {
+          var exitedCount = Math.max(0, members.length - activeMembers.length);
+          activeBadgeEl.textContent = ar
+            ? activeMembers.length + ' نشط · ' + exitedCount + ' مساهم/خريج'
+            : activeMembers.length + ' active · ' + exitedCount + ' alumni';
+        }
+        if (progressFillEl) {
+          progressFillEl.style.width = (state.stepIdx / Math.max(1, STEPS.length - 1)) * 100 + '%';
+        }
+        if (playLabelEl) {
+          playLabelEl.textContent = state.isPlaying
+            ? ar
+              ? 'إيقاف مؤقت'
+              : 'Pause'
+            : ar
+              ? 'تشغيل الموسم ١'
+              : 'Play Season 1';
+        }
+        if (playSvg && pauseSvg) {
+          playSvg.classList.toggle('hidden', state.isPlaying);
+          pauseSvg.classList.toggle('hidden', !state.isPlaying);
         }
 
-        activeBadgeEl.textContent =
-          departedByNow.length > 0
-            ? active.length + ' active · ' + departedByNow.length + ' alumni'
-            : active.length + ' active';
-        cohortDescEl.textContent = STEPS[state.stepIdx].desc;
+        renderMilestoneTabs();
 
-        // Proportional division bar + interactive legend strictly reflect currently active members
-        var teamOrder = [...new Set(ALL_MEMBERS.map(function (m) { return m.team; }))];
-        divBarEl.replaceChildren();
-        divLegendEl.replaceChildren();
+        /* Side Panel: Inspector OR Milestone Overview */
+        var selectedM = state.selectedNodeId
+          ? members.find(function (m) {
+              return m.id === state.selectedNodeId;
+            })
+          : null;
 
-        teamOrder.forEach(function (teamName) {
-          var count = active.filter(function (m) { return m.team === teamName; }).length;
-          if (count === 0) return;
-          var meta = metaFor(teamName);
-          var pct = (count / Math.max(1, active.length)) * 100;
+        if (selectedM && spotlightView && inspectorView) {
+          spotlightView.classList.add('hidden');
+          inspectorView.classList.remove('hidden');
 
-          var seg = document.createElement('div');
-          seg.className = 'h-full transition-all duration-500';
-          seg.style.width = pct.toFixed(2) + '%';
-          seg.style.backgroundColor = meta.barColor;
-          seg.title = meta.label + ': ' + count;
-          divBarEl.appendChild(seg);
-
-          var chip = document.createElement('button');
-          chip.type = 'button';
-          var isSelected = state.team === teamName;
-          chip.className = 'inline-flex items-center gap-1.5 hover:text-primary transition ' + (isSelected ? 'text-brand font-semibold underline' : '');
-          chip.innerHTML =
-            '<span class="w-2 h-2 rounded-full inline-block" style="background-color:' +
-            meta.barColor +
-            ';"></span><span>' +
-            esc(meta.label) +
-            ' <strong class="font-mono text-primary">' +
-            count +
-            '</strong></span>';
-          chip.addEventListener('click', function () {
-            state.team = isSelected ? 'All' : teamName;
-            renderControls();
-            renderDirectory();
-            fitTeamCamera(state.team);
-            refreshVisualStyles();
-          });
-          divLegendEl.appendChild(chip);
-        });
-
-        // Search UI badge
-        var dirActivePool = ALL_MEMBERS.filter(function (m) { return isActiveAtStep(m, state.stepIdx); });
-        var cntMilEl = document.getElementById('cnt-d-milestone');
-        var cntAluEl = document.getElementById('cnt-d-alumni');
-        if (cntMilEl) cntMilEl.textContent = String(dirActivePool.length);
-        if (cntAluEl) cntAluEl.textContent = String(ALL_MEMBERS.filter(isMemberAlumni).length);
-
-        var matchedNow = ALL_MEMBERS.filter(matchesFilter);
-        if (state.search.trim()) {
-          searchMatchPill.textContent = matchedNow.length + ' match' + (matchedNow.length === 1 ? '' : 'es');
-          searchMatchPill.classList.remove('hidden');
-          searchClearBtn.classList.remove('hidden');
-        } else {
-          searchMatchPill.classList.add('hidden');
-          searchClearBtn.classList.add('hidden');
-        }
-
-        // Smooth sliding milestone pill track
-        timelineProgressEl.style.width = ((state.stepIdx / Math.max(1, STEPS.length - 1)) * 100).toFixed(1) + '%';
-        Array.from(milestoneTrackEl.querySelectorAll('.ms-pill-btn')).forEach(function (el) { el.remove(); });
-        var activeStepBtn = null;
-
-        STEPS.forEach(function (step, idx) {
-          var count = ALL_MEMBERS.filter(function (m) { return isActiveAtStep(m, idx); }).length;
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.setAttribute('role', 'tab');
-          var isCur = idx === state.stepIdx;
-          btn.setAttribute('aria-selected', isCur ? 'true' : 'false');
-          btn.className = 'ms-pill-btn relative z-10 px-2 py-1.5 rounded-lg text-center transition ' + (isCur ? 'text-white' : 'text-[#9AA7BC] hover:text-[#ECEAE4]');
-          btn.innerHTML =
-            '<span class="font-code text-[10.5px] block ' +
-            (isCur ? 'text-[#7DD3C8]' : 'text-[#9AA7BC]') +
-            '">' +
-            esc(step.short) +
-            ' (' +
-            count +
-            ')</span><strong class="block text-[11.5px] font-semibold truncate">' +
-            esc(step.title) +
-            '</strong>';
-          btn.addEventListener('click', function () { setStep(idx, false); });
-          milestoneTrackEl.appendChild(btn);
-          if (isCur) activeStepBtn = btn;
-        });
-
-        requestAnimationFrame(function () {
-          positionSlidingPill(milestoneTrackEl, timelinePillEl, activeStepBtn);
-        });
-
-        // Directory filter pills
-        var poolForPills = state.dirStatus === 'all' ? ALL_MEMBERS : state.dirStatus === 'alumni' ? ALL_MEMBERS.filter(isMemberAlumni) : active;
-        var filterOrder = ['All'].concat(teamOrder);
-        teamFiltersEl.replaceChildren();
-        filterOrder.forEach(function (teamName) {
-          var count = teamName === 'All' ? poolForPills.length : poolForPills.filter(function (m) { return m.team === teamName; }).length;
-          if (teamName !== 'All' && count === 0) return;
-
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          var isSel = state.team === teamName;
-          btn.className = 'tab-pill px-3 py-1.5 rounded-lg text-[12.5px] ' + (isSel ? 'active' : '');
-          btn.textContent = (teamName === 'All' ? 'All teams' : metaFor(teamName).label) + ' (' + count + ')';
-          btn.addEventListener('click', function () {
-            state.team = teamName;
-            renderControls();
-            renderDirectory();
-            fitTeamCamera(teamName);
-            refreshVisualStyles();
-          });
-          teamFiltersEl.appendChild(btn);
-        });
-
-        renderSpotlight(active);
-      }
-
-      function isMemberAlumni(m) {
-        return Boolean(m.endDate) || m.status === 'alumni';
-      }
-
-      function syncDirStatusButtons() {
-        var activeBtn = null;
-        document.querySelectorAll('#dir-status-buttons .dst-btn').forEach(function (b) {
-          var act = b.getAttribute('data-dstatus') === state.dirStatus;
-          b.className = act
-            ? 'dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-semibold text-primary transition'
-            : 'dst-btn relative z-10 px-3 py-1 rounded-lg text-[12px] font-medium text-secondary hover:text-primary transition';
-          if (act) activeBtn = b;
-        });
-        requestAnimationFrame(function () {
-          positionSlidingPill(dirStatusTrackEl, dirStatusPillEl, activeBtn);
-        });
-      }
-
-      document.querySelectorAll('#dir-status-buttons .dst-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          state.dirStatus = btn.getAttribute('data-dstatus') || 'all';
-          syncDirStatusButtons();
-          renderControls();
-          renderDirectory();
-        });
-      });
-
-      function renderDirectory() {
-        var pool = ALL_MEMBERS.filter(function (m) {
-          if (state.dirStatus === 'alumni') return isMemberAlumni(m);
-          if (state.dirStatus === 'all') return true;
-          return isActiveAtStep(m, state.stepIdx);
-        });
-        var active = pool.filter(matchesFilter);
-
-        var alumniTotal = ALL_MEMBERS.filter(isMemberAlumni).length;
-        if (state.dirStatus === 'alumni') {
-          dirSubtitleEl.textContent = 'Showing ' + active.length + ' Season 1 Alumni pioneers (' + alumniTotal + ' total recorded).';
-        } else if (state.dirStatus === 'all') {
-          dirSubtitleEl.textContent = 'Showing ' + active.length + ' of ' + ALL_MEMBERS.length + ' contributors across Season 1 Archive & Season 2 Core.';
-        } else {
-          dirSubtitleEl.textContent = 'Showing ' + active.length + ' contributors active at ' + STEPS[state.stepIdx].short + '.';
-        }
-
-        var sorted = active.slice().sort(function (a, b) {
-          if (state.sort === 'name') return a.name.localeCompare(b.name);
-          if (state.sort === 'cohort') {
-            return normDate(a.startDate || a.cohortDate || '').localeCompare(normDate(b.startDate || b.cohortDate || '')) || a.tier - b.tier || a.name.localeCompare(b.name);
+          var isAlumni = Boolean(selectedM.endDate) || selectedM.status === 'alumni';
+          if (inspStatus) {
+            inspStatus.textContent = isAlumni ? (ar ? 'خريج الموسم ١' : 'S1 Alumni') : ar ? 'نشط · الموسم ٢' : 'S2 Active';
+            inspStatus.className = 'team-status-badge ' + (isAlumni ? 'is-alumni' : 'is-active');
           }
-          // Pin Active + AI near top of tier sort
-          var aAlum = isMemberAlumni(a) ? 1 : 0;
-          var bAlum = isMemberAlumni(b) ? 1 : 0;
-          if (aAlum !== bAlum) return aAlum - bAlum;
-          return a.tier - b.tier || a.team.localeCompare(b.team) || a.name.localeCompare(b.name);
-        });
-
-        directoryGrid.replaceChildren();
-        var bioModal = document.getElementById('team-bio-modal');
-        var bioCloseBtn = document.getElementById('tbm-close');
-        var bioLocateBtn = document.getElementById('tbm-locate');
-        var activeBioMemberId = null;
-
-        function openBioModal(member) {
-          if (!bioModal || !member) return;
-          if (bioModal.parentElement !== document.body) document.body.appendChild(bioModal);
-          activeBioMemberId = member.id;
-          var metaM = metaFor(member.team);
-          document.getElementById('tbm-meta').textContent = metaM.label + ' · ' + (isMemberAlumni(member) ? 'Season 1 Alumni' : 'Active Core');
-          var tbmTitleEl = document.getElementById('tbm-title');
-          tbmTitleEl.dir = 'auto';
-          tbmTitleEl.textContent = member.name + (member.arabicName ? ' · ' + member.arabicName : '');
-          document.getElementById('tbm-role').textContent = member.role || '';
-          var tbmBioEl = document.getElementById('tbm-bio');
-          tbmBioEl.dir = 'auto';
-          tbmBioEl.textContent = sanitizeBioClient(member.bio || member.school || 'TF Unions contributor');
-          document.getElementById('tbm-tenure').textContent = fmtTenure(member) + (member.school ? ' · ' + member.school : '');
-          bioModal.classList.remove('hidden');
-        }
-        function closeBioModal() {
-          if (bioModal) bioModal.classList.add('hidden');
-        }
-        if (bioCloseBtn && !bioCloseBtn.dataset.bound) {
-          bioCloseBtn.dataset.bound = '1';
-          bioCloseBtn.addEventListener('click', closeBioModal);
-        }
-        if (bioModal && !bioModal.dataset.bound) {
-          bioModal.dataset.bound = '1';
-          bioModal.addEventListener('click', function (e) { if (e.target === bioModal) closeBioModal(); });
-          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBioModal(); });
-        }
-        if (bioLocateBtn && !bioLocateBtn.dataset.bound) {
-          bioLocateBtn.dataset.bound = '1';
-          bioLocateBtn.addEventListener('click', function () {
-            var idToFocus = activeBioMemberId;
-            closeBioModal();
-            if (idToFocus) {
-              stageEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-              selectMember(idToFocus, true);
-            }
-          });
-        }
-
-        if (sorted.length === 0) {
-          var empty = document.createElement('div');
-          empty.className = 'sm:col-span-2 lg:col-span-3 panel-grad p-10 text-center text-[14px] text-muted';
-          empty.textContent = state.dirStatus === 'alumni' ? 'No alumni contributors recorded yet.' : 'No contributors match your filter at this milestone.';
-          directoryGrid.appendChild(empty);
-          return;
-        }
-
-        sorted.forEach(function (m, idx) {
-          var meta = metaFor(m.team);
-          var isAlum = isMemberAlumni(m);
-          var accent = meta.barColor === '#F2F5FA' ? 'var(--brand)' : meta.barColor;
-          var card = document.createElement('article');
-          card.className = 'member-card flex flex-col justify-between tf-card-enter';
-          if (!prefersReducedMotion) {
-            card.style.animationDelay = Math.min(idx * 16, 280) + 'ms';
+          if (inspDivision) inspDivision.textContent = divLabel(selectedM.team);
+          if (inspName) inspName.textContent = selectedM.name;
+          if (inspArabic) {
+            inspArabic.textContent = selectedM.arabicName || '';
+            inspArabic.classList.toggle('hidden', !selectedM.arabicName);
           }
+          if (inspRole) inspRole.textContent = selectedM.role + (selectedM.subTrack ? ' · ' + selectedM.subTrack : '');
+          if (inspSchool) {
+            inspSchool.textContent =
+              (ar ? 'المدرسة / المسار: ' : 'School / Track: ') +
+              (selectedM.school || 'TF Unions') +
+              (selectedM.grade ? ' (' + selectedM.grade + ')' : '');
+          }
+          if (inspTenure) inspTenure.textContent = (ar ? 'الفترة: ' : 'Tenure: ') + formatTenure(selectedM);
+          if (inspBio) {
+            inspBio.textContent =
+              selectedM.bio ||
+              (ar
+                ? 'ساهم في بناء مجتمع وفرق TF Unions خلال رحلة الاتحاد.'
+                : 'Contributed to building TF Unions programs and student community initiatives.');
+          }
+          if (inspZainLink) inspZainLink.classList.toggle('hidden', !selectedM.isAI);
+        } else if (spotlightView && inspectorView) {
+          inspectorView.classList.add('hidden');
+          spotlightView.classList.remove('hidden');
 
-          var successor = m.replacedBy ? BY_ID.get(m.replacedBy) : null;
-          var predecessor = m.replaces ? BY_ID.get(m.replaces) : null;
-          var handoverLine = successor
-            ? 'Succeeded by ' + successor.name
-            : predecessor
-              ? 'Preceded by ' + predecessor.name
-              : '';
+          if (spStepTag) spStepTag.textContent = ar ? step.shortAr : step.shortEn;
+          if (spStepCount) {
+            spStepCount.textContent = ar ? activeMembers.length + ' عضو نشط' : activeMembers.length + ' active';
+          }
+          if (spStepTitle) spStepTitle.textContent = ar ? step.titleAr : step.titleEn;
+          if (spStepDesc) spStepDesc.textContent = ar ? step.descAr : step.descEn;
+          if (spClearHighlight) spClearHighlight.classList.toggle('hidden', !state.highlightTeam);
 
-          var statusHtml = m.isAI
-            ? '<span class="inline-flex items-center gap-1.5 text-primary font-medium"><span class="status-dot" style="background-color:#E2B874;" aria-hidden="true"></span><span>AI 24/7</span></span>'
-            : isAlum
-              ? '<span class="text-muted">S1 Alumni</span>'
-              : '<span class="inline-flex items-center gap-1.5 text-primary font-medium"><span class="status-dot" style="background-color:#059669;" aria-hidden="true"></span><span>Active</span></span>';
-
-          card.innerHTML =
-            '<div class="member-accent-bar" style="background: linear-gradient(90deg, ' + accent + ', transparent);"></div>' +
-            '<div class="p-6 flex-1 flex flex-col justify-between">' +
-              '<div>' +
-                '<div class="flex items-center justify-between gap-2 text-[11px] font-mono text-muted mb-4">' +
-                  '<span class="inline-flex items-center gap-1.5">' +
-                    '<span class="w-2 h-2 rounded-full" style="background:' + accent + ';"></span>' +
-                    '<span>' + esc(meta.label) + '</span>' +
+          if (spBarsEl) {
+            var sortedDivs = Object.keys(divCounts).sort(function (a, b) {
+              return divCounts[b] - divCounts[a];
+            });
+            var maxCount = sortedDivs.length ? divCounts[sortedDivs[0]] : 1;
+            spBarsEl.innerHTML = sortedDivs
+              .map(function (team) {
+                var count = divCounts[team];
+                var pct = Math.max(8, Math.round((count / Math.max(1, maxCount)) * 100));
+                var meta = metaFor(team);
+                var pressed = state.highlightTeam === team;
+                return (
+                  '<button type="button" class="team-bar-row" data-bar-team="' +
+                  esc(team) +
+                  '" aria-pressed="' +
+                  (pressed ? 'true' : 'false') +
+                  '">' +
+                  '<div class="flex items-center justify-between gap-2 text-[12.5px]">' +
+                  '<span class="font-semibold text-tf-ink truncate">' +
+                  esc(divLabel(team)) +
                   '</span>' +
-                  statusHtml +
-                '</div>' +
-                '<div class="flex items-center gap-3.5">' +
-                  '<div class="w-11 h-11 rounded-xl flex items-center justify-center text-xs font-bold shrink-0" style="background: color-mix(in srgb, ' + accent + ' 18%, transparent); color: var(--ink-primary); border: 1px solid color-mix(in srgb, ' + accent + ' 45%, transparent);">' +
-                    esc(m.isAI ? 'AI' : initialsOf(m.name)) +
+                  '<span class="font-mono font-semibold text-tf-muted shrink-0">' +
+                  count +
+                  '</span>' +
                   '</div>' +
-                  '<div class="min-w-0">' +
-                    '<h3 class="font-display text-[15.5px] font-semibold text-primary leading-snug" dir="auto">' + esc(m.name) + '</h3>' +
-                    '<p class="text-xs text-brand font-medium mt-0.5 truncate" dir="auto">' + esc(m.role) + '</p>' +
+                  '<div class="mt-1.5 h-1.5 w-full rounded-full overflow-hidden" style="background: var(--rule);">' +
+                  '<div class="h-full rounded-full" style="width:' +
+                  pct +
+                  '%; background:' +
+                  meta.fill +
+                  ';"></div>' +
                   '</div>' +
-                '</div>' +
-                '<p class="member-bio mt-4 text-xs sm:text-[13px] text-secondary leading-relaxed" dir="auto">' + esc(sanitizeBioClient(m.bio || m.school || 'TF Unions contributor')) + '</p>' +
-                (handoverLine ? '<div class="mt-2 font-mono text-[11px] text-muted">' + esc(handoverLine) + '</div>' : '') +
-              '</div>' +
-              '<div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between gap-2 text-[11px]">' +
-                '<div class="min-w-0">' +
-                  '<div class="text-primary font-medium truncate">' + esc(m.school || 'TF Unions') + '</div>' +
-                  '<div class="text-muted font-mono mt-0.5">' + esc(fmtTenure(m)) + '</div>' +
-                '</div>' +
-                '<div class="flex items-center gap-1.5 shrink-0">' +
-                  '<button type="button" class="read-bio-btn ghost-btn px-2.5 py-1.5 rounded-lg text-xs font-medium">Bio</button>' +
-                  '<button type="button" class="locate-node-btn tab-pill px-2.5 py-1.5 rounded-lg text-xs font-medium" style="border: 1px solid var(--border-strong-hairline);">Locate ↑</button>' +
-                '</div>' +
-              '</div>' +
-            '</div>';
-
-          card.querySelector('.read-bio-btn').addEventListener('click', function () {
-            openBioModal(m);
-          });
-          card.querySelector('.locate-node-btn').addEventListener('click', function () {
-            stageEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-            selectMember(m.id, true);
-          });
-          directoryGrid.appendChild(card);
-        });
-      }
-
-      function setStep(idx, skipCameraFit) {
-        state.stepIdx = Math.max(0, Math.min(STEPS.length - 1, Number(idx)));
-        sliderEl.value = String(state.stepIdx);
-        updateTargets();
-        renderControls();
-        renderDirectory();
-        if (!skipCameraFit) {
-          fitTeamCamera(state.team);
+                  '</button>'
+                );
+              })
+              .join('');
+          }
         }
       }
 
-      function togglePlay() {
-        if (state.isPlaying) {
+      function stopPlayback() {
+        state.isPlaying = false;
+        if (state.playTimer) {
           clearInterval(state.playTimer);
           state.playTimer = null;
-          state.isPlaying = false;
-          playSvg.classList.remove('hidden');
-          pauseSvg.classList.add('hidden');
-          playLabel.textContent = 'Play Season 1';
-        } else {
-          state.isPlaying = true;
-          playSvg.classList.add('hidden');
-          pauseSvg.classList.remove('hidden');
-          playLabel.textContent = 'Pause story';
-          if (state.stepIdx === STEPS.length - 1) setStep(0, false);
-          state.playTimer = setInterval(function () {
-            if (state.stepIdx >= STEPS.length - 1) {
-              togglePlay();
-            } else {
-              setStep(state.stepIdx + 1, false);
-            }
-          }, 1650);
+        }
+        updateTimelineUI();
+      }
+
+      function togglePlayback() {
+        if (state.isPlaying) {
+          stopPlayback();
+          return;
+        }
+        state.isPlaying = true;
+        if (state.stepIdx >= STEPS.length - 1) {
+          state.stepIdx = 0;
+        }
+        updateTimelineUI();
+        state.playTimer = setInterval(function () {
+          if (state.stepIdx >= STEPS.length - 1) {
+            stopPlayback();
+            return;
+          }
+          state.stepIdx += 1;
+          updateTimelineUI();
+        }, 1700);
+      }
+
+      /* Directory Filtering & Rendering */
+      function getFilteredMembers() {
+        var q = state.query.trim().toLowerCase();
+        var list = members.filter(function (m) {
+          var isAlumni = Boolean(m.endDate) || m.status === 'alumni';
+          if (state.status === 'active' && isAlumni) return false;
+          if (state.status === 'alumni' && !isAlumni) return false;
+          if (state.division !== 'all' && m.team !== state.division) return false;
+          if (q) {
+            var hay = [m.name, m.arabicName, m.role, m.team, divLabel(m.team), m.subTrack, m.school]
+              .filter(Boolean)
+              .join(' ')
+              .toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        list.sort(function (a, b) {
+          if (state.sort === 'name') {
+            return String(a.name).localeCompare(String(b.name));
+          }
+          if (state.sort === 'cohort') {
+            var cCmp = String(a.startDate || '').localeCompare(String(b.startDate || ''));
+            if (cCmp !== 0) return cCmp;
+            return (a.tier || 0) - (b.tier || 0);
+          }
+          var tCmp = (a.tier || 0) - (b.tier || 0);
+          if (tCmp !== 0) return tCmp;
+          return String(a.name).localeCompare(String(b.name));
+        });
+
+        return list;
+      }
+
+      function renderDivisionPills() {
+        if (!divPillsEl) return;
+        var ar = isAr();
+        var counts = {};
+        var totalInStatus = 0;
+
+        members.forEach(function (m) {
+          var isAlumni = Boolean(m.endDate) || m.status === 'alumni';
+          if (state.status === 'active' && isAlumni) return;
+          if (state.status === 'alumni' && !isAlumni) return;
+          totalInStatus += 1;
+          counts[m.team] = (counts[m.team] || 0) + 1;
+        });
+
+        var teams = Object.keys(counts).sort(function (a, b) {
+          var ia = DIV_ORDER.indexOf(a);
+          var ib = DIV_ORDER.indexOf(b);
+          if (ia !== -1 && ib !== -1) return ia - ib;
+          if (ia !== -1) return -1;
+          if (ib !== -1) return 1;
+          return a.localeCompare(b);
+        });
+
+        var html =
+          '<button type="button" class="team-div-pill" data-div="all" aria-pressed="' +
+          (state.division === 'all' ? 'true' : 'false') +
+          '">' +
+          esc((ar ? 'كل الأقسام' : 'All Divisions') + ' (' + totalInStatus + ')') +
+          '</button>';
+
+        teams.forEach(function (team) {
+          html +=
+            '<button type="button" class="team-div-pill" data-div="' +
+            esc(team) +
+            '" aria-pressed="' +
+            (state.division === team ? 'true' : 'false') +
+            '">' +
+            esc(divLabel(team) + ' (' + counts[team] + ')') +
+            '</button>';
+        });
+
+        divPillsEl.innerHTML = html;
+      }
+
+      function renderGrid() {
+        if (!gridEl) return;
+        var ar = isAr();
+        var filtered = getFilteredMembers();
+        var isFiltering = state.status !== 'all' || state.division !== 'all' || state.query.trim().length > 0;
+        var limit = state.showAll || isFiltering ? filtered.length : Math.min(DEFAULT_LIMIT, filtered.length);
+        var visible = filtered.slice(0, limit);
+
+        if (countEl) {
+          if (ar) {
+            countEl.textContent =
+              'عرض ' +
+              visible.length +
+              (visible.length !== filtered.length ? ' (من ' + filtered.length + ' مطابق)' : '') +
+              ' من أصل ' +
+              members.length +
+              ' مساهماً عبر الموسمين الأول والثاني.';
+          } else {
+            countEl.textContent =
+              'Showing ' +
+              visible.length +
+              (visible.length !== filtered.length ? ' of ' + filtered.length + ' matching' : ' of ' + members.length) +
+              ' contributors across Seasons 1 & 2.';
+          }
+        }
+
+        if (filtered.length === 0) {
+          gridEl.innerHTML = '';
+          if (emptyEl) emptyEl.classList.remove('hidden');
+          if (loadMoreWrap) loadMoreWrap.classList.add('hidden');
+          return;
+        }
+
+        if (emptyEl) emptyEl.classList.add('hidden');
+
+        gridEl.innerHTML = visible
+          .map(function (m) {
+            var isAlumni = Boolean(m.endDate) || m.status === 'alumni';
+            var statusLabel = isAlumni ? (ar ? 'خريج الموسم ١' : 'S1 Alumni') : ar ? 'نشط · الموسم ٢' : 'S2 Active';
+            var schoolText = m.school || 'TF Unions';
+            var metaRight = m.grade ? schoolText + ' · ' + m.grade : schoolText;
+            var viewLabel = ar ? 'عرض النبذة ←' : 'View bio →';
+
+            return (
+              '<button type="button" class="team-member-card" data-open-member="' +
+              esc(m.id) +
+              '">' +
+              '<div class="flex items-center justify-between gap-2 w-full">' +
+              '<span class="team-div-tag">' +
+              esc(divLabel(m.team)) +
+              '</span>' +
+              '<span class="team-status-badge ' +
+              (isAlumni ? 'is-alumni' : 'is-active') +
+              '">' +
+              esc(statusLabel) +
+              '</span>' +
+              '</div>' +
+              '<div class="min-w-0 w-full">' +
+              '<div class="fellows-serif text-[16.5px] font-bold text-tf-ink leading-snug" dir="auto">' +
+              esc(m.name) +
+              '</div>' +
+              (m.arabicName
+                ? '<div class="text-[13px] text-tf-muted mt-0.5" dir="auto">' + esc(m.arabicName) + '</div>'
+                : '') +
+              '<div class="text-[13.5px] font-semibold text-tf-brand mt-1.5">' +
+              esc(m.role) +
+              '</div>' +
+              '</div>' +
+              '<div class="pt-2.5 mt-auto border-t border-tf-border flex items-center justify-between gap-2 w-full text-[12px] text-tf-muted">' +
+              '<span class="truncate">' +
+              esc(metaRight) +
+              '</span>' +
+              '<span class="font-semibold text-tf-ink shrink-0">' +
+              esc(viewLabel) +
+              '</span>' +
+              '</div>' +
+              '</button>'
+            );
+          })
+          .join('');
+
+        if (loadMoreWrap && loadMoreBtn) {
+          var remaining = filtered.length - visible.length;
+          if (remaining > 0) {
+            loadMoreWrap.classList.remove('hidden');
+            loadMoreBtn.textContent = ar
+              ? 'عرض جميع الأعضاء المتبقين (' + remaining + ')'
+              : 'Show all remaining (' + remaining + ')';
+          } else {
+            loadMoreWrap.classList.add('hidden');
+          }
         }
       }
 
-      // Wire events
-      sliderEl.addEventListener('input', function (e) { setStep(e.target.value, false); });
-      playBtn.addEventListener('click', togglePlay);
-      searchInput.addEventListener('input', function (e) {
-        state.search = e.target.value;
-        renderControls();
-        renderDirectory();
-        refreshVisualStyles();
-      });
-      searchInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && state.search.trim()) {
-          var first = ALL_MEMBERS.find(function (m) {
-            return isActiveAtStep(m, state.stepIdx) && matchesFilter(m);
+      function populateModal(m) {
+        var ar = isAr();
+        var isAlumni = Boolean(m.endDate) || m.status === 'alumni';
+        if (modalDiv) modalDiv.textContent = divLabel(m.team);
+        if (modalStatus) {
+          modalStatus.textContent = isAlumni
+            ? ar
+              ? 'خريج الموسم الأول'
+              : 'Season 1 Alumni'
+            : ar
+              ? 'نشط · الموسم الثاني'
+              : 'Season 2 Active';
+          modalStatus.className = 'team-status-badge ' + (isAlumni ? 'is-alumni' : 'is-active');
+        }
+        if (modalTitle) modalTitle.textContent = m.name;
+        if (modalArabic) {
+          modalArabic.textContent = m.arabicName || '';
+          modalArabic.classList.toggle('hidden', !m.arabicName);
+        }
+        if (modalRole) modalRole.textContent = m.role + (m.subTrack ? ' · ' + m.subTrack : '');
+        if (modalSchool) {
+          var schoolLabel = ar ? 'المدرسة / المسار: ' : 'School / Track: ';
+          modalSchool.textContent = schoolLabel + (m.school || 'TF Unions') + (m.grade ? ' (' + m.grade + ')' : '');
+        }
+        if (modalBio) {
+          modalBio.textContent =
+            m.bio ||
+            (ar
+              ? 'ساهم في بناء مجتمع وفرق TF Unions خلال رحلة الاتحاد.'
+              : 'Contributed to building TF Unions programs and student community initiatives.');
+        }
+        if (modalTenure) {
+          modalTenure.textContent = (ar ? 'الفترة: ' : 'Tenure: ') + formatTenure(m);
+        }
+        if (modalZainLink) {
+          modalZainLink.classList.toggle('hidden', !m.isAI);
+        }
+      }
+
+      function openMemberModal(id) {
+        var m = members.find(function (item) {
+          return item.id === id;
+        });
+        if (!m || !modalEl) return;
+        activeModalMemberId = id;
+        lastFocused = document.activeElement;
+        populateModal(m);
+        modalEl.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (modalClose) modalClose.focus();
+      }
+
+      function closeMemberModal() {
+        if (!modalEl || modalEl.classList.contains('hidden')) return;
+        modalEl.classList.add('hidden');
+        activeModalMemberId = null;
+        document.body.style.overflow = '';
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+      }
+
+      function syncStatusButtons() {
+        document.querySelectorAll('[data-status-filter]').forEach(function (btn) {
+          var val = btn.getAttribute('data-status-filter');
+          btn.setAttribute('aria-pressed', val === state.status ? 'true' : 'false');
+        });
+      }
+
+      function renderAll() {
+        updateTimelineUI();
+        syncStatusButtons();
+        renderDivisionPills();
+        renderGrid();
+        if (activeModalMemberId) {
+          var activeM = members.find(function (item) {
+            return item.id === activeModalMemberId;
           });
-          if (first) {
-            stageEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-            selectMember(first.id, true);
-          }
+          if (activeM) populateModal(activeM);
         }
-      });
-      searchClearBtn.addEventListener('click', function () {
-        state.search = '';
-        searchInput.value = '';
-        renderControls();
-        renderDirectory();
-        refreshVisualStyles();
-        searchInput.focus();
-      });
-      sortSelect.addEventListener('change', function (e) {
-        state.sort = e.target.value;
-        renderDirectory();
-      });
+      }
 
-      window.addEventListener('resize', function () {
-        var activeTab = milestoneTrackEl.querySelector('[aria-selected="true"]');
-        positionSlidingPill(milestoneTrackEl, timelinePillEl, activeTab);
-        syncDirStatusButtons();
-      });
+      /* Event Bindings */
+      if (playBtn) {
+        playBtn.addEventListener('click', togglePlayback);
+      }
 
-      document.getElementById('close-inspector-btn').addEventListener('click', closeInspector);
-      document.getElementById('copy-link-btn').addEventListener('click', function () {
-        if (!state.selectedId) return;
-        var url = window.location.origin + '/team#member=' + encodeURIComponent(state.selectedId);
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).catch(function () {});
-        }
-        var lbl = document.getElementById('copy-link-label');
-        lbl.textContent = 'Copied';
-        setTimeout(function () { lbl.textContent = 'Copy'; }, 1500);
-      });
+      if (milestoneTabsEl) {
+        milestoneTabsEl.addEventListener('click', function (e) {
+          var tab = e.target.closest('[data-step-idx]');
+          if (!tab) return;
+          stopPlayback();
+          state.stepIdx = Math.max(0, Math.min(STEPS.length - 1, parseInt(tab.getAttribute('data-step-idx') || '5', 10)));
+          state.selectedNodeId = null;
+          updateTimelineUI();
+        });
+      }
 
-      document.querySelectorAll('[data-highlight-founder]').forEach(function (btn) {
+      if (spBarsEl) {
+        spBarsEl.addEventListener('click', function (e) {
+          var row = e.target.closest('[data-bar-team]');
+          if (!row) return;
+          var t = row.getAttribute('data-bar-team');
+          state.highlightTeam = state.highlightTeam === t ? null : t;
+          updateTimelineUI();
+        });
+      }
+
+      if (spClearHighlight) {
+        spClearHighlight.addEventListener('click', function () {
+          state.highlightTeam = null;
+          updateTimelineUI();
+        });
+      }
+
+      if (inspBackBtn) {
+        inspBackBtn.addEventListener('click', function () {
+          state.selectedNodeId = null;
+          updateTimelineUI();
+        });
+      }
+
+      if (inspFullBioBtn) {
+        inspFullBioBtn.addEventListener('click', function () {
+          if (state.selectedNodeId) openMemberModal(state.selectedNodeId);
+        });
+      }
+
+      if (modalLocateBtn) {
+        modalLocateBtn.addEventListener('click', function () {
+          if (!activeModalMemberId) return;
+          var targetM = members.find(function (m) {
+            return m.id === activeModalMemberId;
+          });
+          if (!targetM) return;
+          closeMemberModal();
+          stopPlayback();
+          state.stepIdx = bestStepForMember(targetM);
+          state.highlightTeam = null;
+          state.selectedNodeId = targetM.id;
+          updateTimelineUI();
+          var tlSec = document.getElementById('team-timeline');
+          if (tlSec) tlSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      document.querySelectorAll('[data-status-filter]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var fid = btn.getAttribute('data-highlight-founder');
-          stageEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-          if (fid) selectMember(fid, true);
+          state.status = btn.getAttribute('data-status-filter') || 'all';
+          state.division = 'all';
+          state.showAll = false;
+          renderAll();
         });
       });
 
-      document.getElementById('btn-zoom-in').addEventListener('click', function () {
-        var nextZoom = Math.min(2.5, cam.tzoom * 1.22);
-        var ratio = nextZoom / cam.tzoom;
-        cam.tx = CX - (CX - cam.tx) * ratio;
-        cam.ty = CY - (CY - cam.ty) * ratio;
-        cam.tzoom = nextZoom;
-        startAnimation();
-      });
-      document.getElementById('btn-zoom-out').addEventListener('click', function () {
-        var nextZoom = Math.max(0.7, cam.tzoom / 1.22);
-        var ratio = nextZoom / cam.tzoom;
-        cam.tx = CX - (CX - cam.tx) * ratio;
-        cam.ty = CY - (CY - cam.ty) * ratio;
-        cam.tzoom = nextZoom;
-        startAnimation();
-      });
-      document.getElementById('btn-zoom-reset').addEventListener('click', function () {
-        if (state.team === 'All' && !state.selectedId) {
-          fitStepCamera();
-        } else {
-          cam.tx = 0;
-          cam.ty = 0;
-          cam.tzoom = 1;
-          startAnimation();
-        }
+      if (divPillsEl) {
+        divPillsEl.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-div]');
+          if (!btn) return;
+          state.division = btn.getAttribute('data-div') || 'all';
+          state.showAll = false;
+          renderAll();
+        });
+      }
+
+      if (searchEl) {
+        searchEl.addEventListener('input', function () {
+          state.query = searchEl.value || '';
+          state.showAll = false;
+          if (clearBtn) clearBtn.classList.toggle('hidden', state.query.length === 0);
+          renderGrid();
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          state.query = '';
+          if (searchEl) {
+            searchEl.value = '';
+            searchEl.focus();
+          }
+          clearBtn.classList.add('hidden');
+          renderGrid();
+        });
+      }
+
+      if (sortEl) {
+        sortEl.addEventListener('change', function () {
+          state.sort = sortEl.value || 'tier';
+          renderGrid();
+        });
+      }
+
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', function () {
+          state.showAll = true;
+          renderGrid();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          state.status = 'all';
+          state.division = 'all';
+          state.query = '';
+          state.showAll = false;
+          if (searchEl) searchEl.value = '';
+          if (clearBtn) clearBtn.classList.add('hidden');
+          renderAll();
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        var trigger = e.target.closest('[data-open-member]');
+        if (!trigger) return;
+        openMemberModal(trigger.getAttribute('data-open-member'));
       });
 
-      viewportEl.addEventListener('wheel', function (e) {
-        e.preventDefault();
-        var rect = svgEl.getBoundingClientRect();
-        var scale = Math.min(rect.width / 1080, rect.height / 800) || 1;
-        var ox = (rect.width - 1080 * scale) / 2;
-        var oy = (rect.height - 800 * scale) / 2;
-        var px = (e.clientX - rect.left - ox) / scale;
-        var py = (e.clientY - rect.top - oy) / scale;
+      if (modalClose) {
+        modalClose.addEventListener('click', closeMemberModal);
+      }
 
-        var factor = e.deltaY < 0 ? 1.12 : 0.89;
-        var nextZoom = Math.min(2.5, Math.max(0.7, cam.tzoom * factor));
-        var ratio = nextZoom / cam.tzoom;
-        cam.x = cam.tx = px - (px - cam.tx) * ratio;
-        cam.y = cam.ty = py - (py - cam.ty) * ratio;
-        cam.zoom = cam.tzoom = nextZoom;
-        graphContent.setAttribute('transform', 'translate(' + cam.x.toFixed(2) + ', ' + cam.y.toFixed(2) + ') scale(' + cam.zoom.toFixed(4) + ')');
-        refreshVisualStyles();
-      }, { passive: false });
-
-      viewportEl.addEventListener('pointerdown', function (e) {
-        if (e.target.closest('.node-group')) return;
-        dragging = true;
-        dragStart = { x: e.clientX, y: e.clientY, camX: cam.x, camY: cam.y };
-        viewportEl.setPointerCapture(e.pointerId);
-      });
-      viewportEl.addEventListener('pointermove', function (e) {
-        if (!dragging) return;
-        var rect = svgEl.getBoundingClientRect();
-        var scale = Math.min(rect.width / 1080, rect.height / 800) || 1;
-        cam.x = cam.tx = dragStart.camX + (e.clientX - dragStart.x) / scale;
-        cam.y = cam.ty = dragStart.camY + (e.clientY - dragStart.y) / scale;
-        graphContent.setAttribute('transform', 'translate(' + cam.x.toFixed(2) + ', ' + cam.y.toFixed(2) + ') scale(' + cam.zoom.toFixed(4) + ')');
-      });
-      viewportEl.addEventListener('pointerup', function () { dragging = false; });
-      viewportEl.addEventListener('pointercancel', function () { dragging = false; });
-      viewportEl.addEventListener('click', function (e) {
-        if (!e.target.closest('.node-group') && Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y) < 5) {
-          closeInspector();
-        }
-      });
+      if (modalEl) {
+        modalEl.addEventListener('click', function (e) {
+          if (e.target === modalEl) closeMemberModal();
+        });
+      }
 
       document.addEventListener('keydown', function (e) {
-        var tag = document.activeElement && document.activeElement.tagName;
-        var inInput = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-        if (e.key === '/' && !inInput) {
-          e.preventDefault();
-          searchInput.focus();
-          return;
-        }
         if (e.key === 'Escape') {
-          if (state.selectedId) closeInspector();
-          if (document.activeElement === searchInput) searchInput.blur();
+          closeMemberModal();
           return;
         }
-        if (inInput) return;
+        var tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
         if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          setStep(state.stepIdx + 1, false);
+          stopPlayback();
+          state.stepIdx = Math.min(STEPS.length - 1, state.stepIdx + 1);
+          updateTimelineUI();
         } else if (e.key === 'ArrowLeft') {
+          stopPlayback();
+          state.stepIdx = Math.max(0, state.stepIdx - 1);
+          updateTimelineUI();
+        } else if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'A') {
           e.preventDefault();
-          setStep(state.stepIdx - 1, false);
-        } else if (e.key === ' ') {
-          e.preventDefault();
-          togglePlay();
+          togglePlayback();
         }
       });
 
-      // Boot immediately from sanitized snapshot
-      indexMembers(initialMembers);
-      updateTargets();
-      syncDirStatusButtons();
-      renderControls();
-      renderDirectory();
-      fitStepCamera();
+      document.addEventListener('tf:langchange', function () {
+        renderAll();
+      });
 
-      var params = new URLSearchParams(window.location.search);
-      if (params.get('team')) {
-        state.team = params.get('team');
-        renderControls();
-        renderDirectory();
-        fitTeamCamera(state.team);
-      }
-      if (window.location.hash.startsWith('#member=')) {
-        var targetId = decodeURIComponent(window.location.hash.slice('#member='.length));
-        if (BY_ID.has(targetId)) selectMember(targetId, true);
-      }
-
-      function decodeFsValue(v) {
-        if (!v || typeof v !== 'object') return undefined;
-        if ('stringValue' in v) return v.stringValue;
-        if ('booleanValue' in v) return v.booleanValue;
-        if ('integerValue' in v) return Number(v.integerValue);
-        if ('doubleValue' in v) return Number(v.doubleValue);
-        if ('nullValue' in v) return null;
-        if ('timestampValue' in v) return v.timestampValue;
-        if ('arrayValue' in v) return (v.arrayValue.values || []).map(decodeFsValue);
-        if ('mapValue' in v) {
-          var o = {};
-          var f = v.mapValue.fields || {};
-          Object.keys(f).forEach(function (k) { o[k] = decodeFsValue(f[k]); });
-          return o;
-        }
-        return undefined;
-      }
-
-      async function fetchFsTeamMembers() {
-        var res = await fetch(
-          'https://firestore.googleapis.com/v1/projects/tf-unions/databases/(default)/documents/teamMembers?pageSize=250',
-          { cache: 'no-store' }
-        );
-        if (!res.ok) return [];
-        var data = await res.json();
-        return (data.documents || []).map(function (doc) {
-          var o = { id: doc.name.split('/').pop() };
-          var fields = doc.fields || {};
-          Object.keys(fields).forEach(function (k) { o[k] = decodeFsValue(fields[k]); });
-          return {
-            id: o.id,
-            name: o.name || '',
-            arabicName: o.arabicName || '',
-            role: o.role || '',
-            team: o.team || 'HR Team',
-            subTrack: o.subTrack || '',
-            tier: typeof o.tier === 'number' ? o.tier : 4,
-            isAI: Boolean(o.isAI),
-            school: o.school || 'TF Unions',
-            grade: o.grade || '',
-            cohortDate: o.startDate || o.cohortDate || '2025-07-01',
-            startDate: o.startDate || o.cohortDate || '2025-07-01',
-            endDate: o.endDate || '',
-            status: o.endDate ? 'alumni' : (o.status || 'active'),
-            replacedBy: o.replacedBy || '',
-            replaces: o.replaces || '',
-            cohortLabel: o.cohortLabel || '',
-            bio: o.bio || '',
-            x: typeof o.x === 'number' ? o.x : 540,
-            y: typeof o.y === 'number' ? o.y : 400,
-            r: typeof o.r === 'number' ? o.r : 11,
-            parent: o.parent || null,
-            hub: o.hub || o.team || 'HR Team',
-            archived: Boolean(o.archived),
-          };
-        });
-      }
-
-      async function refreshDynamicMembers() {
-        var baseList = initialMembers.slice();
-        try {
-          var ctrl = new AbortController();
-          var timer = setTimeout(function () { ctrl.abort(); }, 2500);
-          var res = await fetch('/team.json', { signal: ctrl.signal, cache: 'no-store' });
-          clearTimeout(timer);
-          if (res.ok) {
-            var payload = await res.json();
-            var list = Array.isArray(payload) ? payload : payload && Array.isArray(payload.members) ? payload.members : null;
-            if (list && list.length > 0) baseList = list;
-          }
-        } catch (_) {}
-
-        try {
-          var overrides = await fetchFsTeamMembers();
-          var map = new Map(baseList.map(function (m) { return [m.id, m]; }));
-          overrides.forEach(function (ov) {
-            var prev = map.get(ov.id) || {};
-            map.set(ov.id, Object.assign({}, prev, ov, { id: ov.id }));
-          });
-          var merged = Array.from(map.values()).filter(function (m) { return !m.archived && m.name; });
-          if (merged.length > 0) {
-            indexMembers(merged);
-            updateTargets();
-            renderControls();
-            renderDirectory();
-            if (state.selectedId && BY_ID.has(state.selectedId)) {
-              renderInspector(BY_ID.get(state.selectedId));
-            }
-            sourceStatusEl.textContent = overrides.length > 0 ? 'Live Studio synced' : 'Live registry synced';
-          }
-        } catch (_) {
-          indexMembers(baseList);
-          updateTargets();
-          renderControls();
-          renderDirectory();
-          sourceStatusEl.textContent = 'Live registry synced';
-        }
-      }
-      refreshDynamicMembers();
+      computePositions();
+      buildConstellationSvg();
+      setupPanZoom();
+      applyCamera();
+      renderAll();
     })();
   </script>
 </BaseLayout>
