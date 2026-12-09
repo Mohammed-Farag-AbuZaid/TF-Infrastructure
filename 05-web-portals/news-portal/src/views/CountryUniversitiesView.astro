@@ -1,6 +1,6 @@
 ---
 import NewsLayout from '../layouts/NewsLayout.astro';
-import { qsLabel, type CountrySummary } from '../lib/data';
+import { qsLabel, uniMonogram, type CountrySummary } from '../lib/data';
 import { getUniversityWindowStatus } from '../lib/liveWindows';
 import { findUniversityOnlyGuide, findCountryGuide } from '../lib/guidesLink';
 import countryMediaRaw from '../data/country-media.json';
@@ -211,13 +211,17 @@ const soonCount = rows.filter((r) => r.win.status === 'opening_soon').length;
                 decoding="async"
                 referrerpolicy="no-referrer"
                 class={`max-h-16 max-w-[155px] w-auto h-auto object-contain ${!isDarkBackdrop ? 'tf-logo-img' : ''}`}
-                onerror="this.style.display='none'"
+                onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
               />
+              <span style="display:none" class="w-12 h-12 rounded-[10px] border border-tf-border-strong bg-tf-surface items-center justify-center font-display font-bold text-[14px] tracking-tight text-tf-ink">{uniMonogram(u.name)}</span>
             ) : u.logo_url ? (
               <span class={`w-12 h-12 rounded-[10px] border border-tf-border-strong p-1.5 shadow-sm flex items-center justify-center ${isDarkBackdrop ? 'tf-logo-badge-dark' : 'tf-logo-badge'}`}>
-                <img src={u.logo_url} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-9 h-9 object-contain" onerror="this.parentElement.style.display='none'" />
+                <img src={u.logo_url} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-9 h-9 object-contain" onerror="this.parentElement.style.display='none'; if(this.parentElement.nextElementSibling) this.parentElement.nextElementSibling.style.display='flex';" />
               </span>
-            ) : null}
+              <span style="display:none" class="w-12 h-12 rounded-[10px] border border-tf-border-strong bg-tf-surface items-center justify-center font-display font-bold text-[14px] tracking-tight text-tf-ink">{uniMonogram(u.name)}</span>
+            ) : (
+              <span class="w-12 h-12 rounded-[10px] border border-tf-border-strong bg-tf-surface flex items-center justify-center font-display font-bold text-[14px] tracking-tight text-tf-ink">{uniMonogram(u.name)}</span>
+            )}
           </a>
 
           <a href={detailUrl} class="flex-1 min-w-0 p-4 sm:px-5 sm:py-4 flex flex-col justify-center gap-1.5 group">

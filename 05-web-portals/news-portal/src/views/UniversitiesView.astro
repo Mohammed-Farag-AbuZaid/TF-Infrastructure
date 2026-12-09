@@ -1,7 +1,7 @@
 ---
 import NewsLayout from '../layouts/NewsLayout.astro';
 import PageHead from '../components/PageHead.astro';
-import { universities, regionOf, REGION_ORDER, qsLabel, countriesList } from '../lib/data';
+import { universities, regionOf, REGION_ORDER, qsLabel, uniMonogram, countriesList } from '../lib/data';
 import { getUniversityWindowStatus } from '../lib/liveWindows';
 import { findGuideForUniversity } from '../lib/guidesLink';
 import { t, href, type Lang } from '../lib/i18n';
@@ -159,8 +159,9 @@ const pk = `news_uni${isAr ? '_ar' : ''}`;
                     decoding="async"
                     referrerpolicy="no-referrer"
                     class={`max-h-16 max-w-[165px] w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform duration-200 ${!isDarkBackdrop ? 'tf-logo-img' : ''}`}
-                    onerror="this.style.display='none'"
+                    onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
                   />
+                  <span style="display:none" class="w-12 h-12 rounded-[10px] border border-tf-border-strong bg-tf-surface items-center justify-center font-display font-bold text-[14px] tracking-tight text-tf-ink">{uniMonogram(u.name)}</span>
                 ) : u.logo_url ? (
                   <span class={`w-14 h-14 rounded-[10px] border border-tf-border-strong p-2 shadow-sm flex items-center justify-center ${isDarkBackdrop ? 'tf-logo-badge-dark' : 'tf-logo-badge'}`}>
                     <img
@@ -170,11 +171,14 @@ const pk = `news_uni${isAr ? '_ar' : ''}`;
                       decoding="async"
                       referrerpolicy="no-referrer"
                       class="w-10 h-10 object-contain"
-                      onload="var u=(this.currentSrc||this.src||'').toLowerCase(); if(!u.includes('.svg') && this.naturalWidth>0 && this.naturalWidth<48) this.parentElement.style.display='none';"
-                      onerror="this.parentElement.style.display='none';"
+                      onload="var u=(this.currentSrc||this.src||'').toLowerCase(); if(!u.includes('.svg') && this.naturalWidth>0 && this.naturalWidth<48) { this.parentElement.style.display='none'; if(this.parentElement.nextElementSibling) this.parentElement.nextElementSibling.style.display='flex'; }"
+                      onerror="this.parentElement.style.display='none'; if(this.parentElement.nextElementSibling) this.parentElement.nextElementSibling.style.display='flex';"
                     />
                   </span>
-                ) : null}
+                  <span style="display:none" class="w-12 h-12 rounded-[10px] border border-tf-border-strong bg-tf-surface items-center justify-center font-display font-bold text-[14px] tracking-tight text-tf-ink">{uniMonogram(u.name)}</span>
+                ) : (
+                  <span class="w-12 h-12 rounded-[10px] border border-tf-border-strong bg-tf-surface flex items-center justify-center font-display font-bold text-[14px] tracking-tight text-tf-ink">{uniMonogram(u.name)}</span>
+                )}
               </a>
 
               <a href={detailUrl} class="flex-1 min-w-0 p-4 sm:px-5 sm:py-4 flex flex-col justify-center gap-1.5 group">

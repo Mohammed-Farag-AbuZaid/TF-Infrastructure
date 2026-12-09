@@ -466,6 +466,17 @@ export const programByKey = new Map(programs.map((p) => [p.key, p]));
 
 export const qsLabel = (u: University) => (u.qsRankText ? `QS ${u.qsRankText}` : u.uni_type || 'University');
 
+export function uniMonogram(name: string): string {
+  const words = String(name || '')
+    .replace(/\([^)]*\)/g, ' ')
+    .split(/[\s\-–—/&]+/)
+    .map((w) => w.replace(/[^A-Za-z0-9]/g, ''))
+    .filter((w) => w && !/^(the|of|and|for|in|at|on|to|de|la|el|al)$/i.test(w));
+  if (words.length >= 2) return words.slice(0, 3).map((w) => w[0].toUpperCase()).join('');
+  if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
+  return 'UNI';
+}
+
 export interface CountrySummary {
   name: string;
   slug: string;
