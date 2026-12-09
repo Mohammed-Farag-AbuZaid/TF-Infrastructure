@@ -307,6 +307,12 @@ service cloud.firestore {
       allow write: if isAdmin() || hasPermission('manage_certificates');
     }
 
+    // 10. TF News CMS Overrides (public read for live news.tfunions.com sync; admin/editor write)
+    match /newsCms/{collectionName}/items/{itemId} {
+      allow read: if true;
+      allow write: if isAdmin() || hasPermission('edit_news_cms');
+    }
+
     // Default deny for any undeclared collections
     match /{document=**} {
       allow read, write: if false;

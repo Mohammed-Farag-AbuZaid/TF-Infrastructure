@@ -122,6 +122,7 @@ const isLinkActive = (item: (typeof newsNav)[number]) => {
       })();
     </script>
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script defer src="/js/news-cms-live.js"></script>
   </head>
   <body class="min-h-screen antialiased flex flex-col">
     <div id="scroll-progress" aria-hidden="true"></div>

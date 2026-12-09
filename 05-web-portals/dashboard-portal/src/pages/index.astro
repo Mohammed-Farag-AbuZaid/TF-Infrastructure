@@ -804,6 +804,59 @@ const faviconSvg = encodeURIComponent(
               <div id="audit-list" class="divide-y divide-[#EAE8E1] max-h-[480px] overflow-y-auto"></div>
             </div>
           </section>
+
+          <!-- ================= WORKSPACE 6: TF NEWS CMS ================= -->
+          <section id="view-news" class="dash-view hidden space-y-5">
+            <div class="bg-white border border-[#DFDDD6] rounded-xl p-5 space-y-4">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div>
+                  <h2 class="font-display font-bold text-[18px] text-[#161A22]">TF News Full Database CMS</h2>
+                  <p class="text-[13px] text-[#525866] mt-0.5">
+                    Add, edit, or delete every university, scholarship way, admissions profile, extracurricular activity, open opportunity, and country page on <a href="https://news.tfunions.com" target="_blank" class="text-[#1B365D] underline">news.tfunions.com</a>.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <button id="news-add-btn" type="button" class="h-9 px-3.5 rounded-lg bg-[#1B365D] hover:bg-[#132847] text-white text-[13px] font-medium transition">+ New Entry</button>
+                  <button id="news-export-btn" type="button" class="h-9 px-3.5 rounded-lg border border-[#DFDDD6] hover:border-[#1B365D] bg-white text-[13px] font-medium text-[#161A22] transition">Download JSON</button>
+                </div>
+              </div>
+
+              <div id="news-col-tabs" class="flex flex-wrap gap-1.5 pt-2 border-t border-[#EAE8E1]"></div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <input id="news-search" type="search" placeholder="Search by name, ID, country, provider, category..." class="h-9 px-3 rounded-lg bg-[#F3F2EE] border border-[#DFDDD6] text-[13px] flex-1 min-w-[220px] focus:bg-white focus:border-[#1B365D] focus:outline-none" />
+                <select id="news-filter-extra" class="h-9 px-3 rounded-lg bg-[#F3F2EE] border border-[#DFDDD6] text-[13px]"></select>
+              </div>
+              <div id="news-stats" class="font-code text-[12px] text-[#525866]"></div>
+            </div>
+
+            <!-- Editor Drawer / Card -->
+            <div id="news-editor-panel" class="hidden bg-white border-2 border-[#1B365D] rounded-xl p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#EAE8E1]">
+                <h3 id="news-editor-title" class="font-display font-bold text-[16px] text-[#161A22]">Edit Entry</h3>
+                <div class="flex items-center gap-2">
+                  <button id="news-mode-form" type="button">Form Fields</button>
+                  <button id="news-mode-json" type="button">Raw JSON</button>
+                </div>
+              </div>
+
+              <div id="news-editor-form-wrap"></div>
+              <div id="news-editor-json-wrap" class="hidden">
+                <textarea id="news-editor-json" rows="16" class="w-full p-3 rounded-lg bg-[#F3F2EE] border border-[#DFDDD6] font-code text-[12px] leading-relaxed"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[#EAE8E1]">
+                <button id="news-save-btn" type="button" class="h-9 px-4 rounded-lg bg-[#1B365D] hover:bg-[#132847] text-white text-[13px] font-medium transition">Save Changes Live</button>
+                <button id="news-cancel-btn" type="button" class="h-9 px-3 rounded-lg border border-[#DFDDD6] text-[13px] text-[#525866]">Cancel</button>
+              </div>
+            </div>
+
+            <!-- Entries List & Pagination -->
+            <div class="bg-white border border-[#DFDDD6] rounded-xl overflow-hidden">
+              <div id="news-list" class="divide-y divide-[#EAE8E1]"></div>
+            </div>
+            <div id="news-pager" class="flex items-center justify-between"></div>
+          </section>
         </div>
       </main>
     </div>
@@ -1083,6 +1136,7 @@ const faviconSvg = encodeURIComponent(
         { key: 'edit_chapters', label: 'Manage Connect Chapters', desc: 'Create and edit school chapters & project guilds on TF Connect.' },
         { key: 'edit_guides', label: 'Manage Research Guides', desc: 'Publish and edit research & olympiad workbooks on TF Guides.' },
         { key: 'edit_opportunities', label: 'Manage News Opportunities', desc: 'Publish and update live scholarships & deadlines on TF News.' },
+        { key: 'edit_news_cms', label: 'Manage Full TF News CMS', desc: 'Add, edit, or delete all universities, ways, admissions, ECs & country pages.' },
         { key: 'manage_certificates', label: 'Issue & Revoke Certificates', desc: 'Mint and manage verifiable serial credentials on TF Verify.' },
         { key: 'edit_team', label: 'Manage Team & HR Roster', desc: 'Edit public team members and view applicant/member profiles.' },
         { key: 'manage_tasks', label: 'Create & Assign Tasks / Awards', desc: 'Create tasks across teams and grant Top Achiever awards.' },
@@ -1256,6 +1310,7 @@ const faviconSvg = encodeURIComponent(
       function getVisibleWorkspaces() {
         const items = [{ id: 'home', label: 'Home' }];
         if (can('edit_site_copy')) items.push({ id: 'copy', label: 'Website Editor' });
+        if (can('edit_news_cms') || can('edit_opportunities')) items.push({ id: 'news', label: 'TF News CMS' });
         if (CONTENT_TABS.some((t) => canTab(t))) items.push({ id: 'content', label: 'Content & Data' });
         items.push({ id: 'teamwork', label: 'Team & Tasks' });
         if (can('manage_access')) items.push({ id: 'access', label: 'Access & Activity' });
@@ -1299,9 +1354,25 @@ const faviconSvg = encodeURIComponent(
         document.getElementById('view-' + id)?.classList.remove('hidden');
         if (id === 'home') loadHome();
         else if (id === 'copy') loadWebsiteEditor();
+        else if (id === 'news') loadNewsCms();
         else if (id === 'content') initContentWorkspace();
         else if (id === 'teamwork') loadTeamworkPane(activeTeamTab);
         else if (id === 'access') loadAccessAndAudit();
+      }
+
+      async function loadNewsCms() {
+        try {
+          const mod = await import('/js/news-cms.js');
+          mod.initNewsCmsWorkspace({
+            db,
+            firestore: { collection, doc, getDocs, setDoc, deleteDoc, serverTimestamp },
+            getActorEmail: () => (currentUser?.email || '').toLowerCase(),
+            showToast,
+            writeAudit,
+          });
+        } catch (err) {
+          showToast('Failed to load TF News CMS: ' + (err?.message || err));
+        }
       }
 
       document.getElementById('btn-go-tasks').addEventListener('click', () => {
