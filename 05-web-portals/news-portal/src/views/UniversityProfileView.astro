@@ -243,9 +243,9 @@ const ld = {
       )}
 
       <div class="p-6 sm:p-8 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-6">
           <div
-            class={`w-full sm:w-52 h-28 rounded-[8px] border border-tf-border overflow-hidden shrink-0 flex items-center justify-center px-5 py-3 ${
+            class={`w-full sm:w-56 h-36 sm:h-40 rounded-[8px] border border-tf-border overflow-hidden shrink-0 flex items-center justify-center p-5 ${
               uni.logo_url ? (isDarkBackdrop ? 'tf-logo-stage-dark' : 'tf-logo-stage') : 'bg-tf-sunken'
             }`}
           >
@@ -256,7 +256,7 @@ const ld = {
                   alt={uni.name}
                   decoding="async"
                   referrerpolicy="no-referrer"
-                  class={`max-h-18 max-w-[165px] w-auto h-auto object-contain ${!isDarkBackdrop ? 'tf-logo-img' : ''}`}
+                  class={`max-h-28 max-w-[176px] w-auto h-auto object-contain ${!isDarkBackdrop ? 'tf-logo-img' : ''}`}
                   onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
                 />
                 <span style="display:none" class="w-14 h-14 rounded-[10px] border border-tf-border-strong bg-tf-surface items-center justify-center font-display font-bold text-[18px] tracking-tight text-tf-ink">{uniMonogram(uni.name)}</span>
