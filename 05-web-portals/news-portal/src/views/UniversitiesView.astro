@@ -128,7 +128,6 @@ const pk = `news_uni${isAr ? '_ar' : ''}`;
     <div class="mt-6 flex flex-col gap-3.5">
       {rows.map(({ u, region, win, guide }) => {
         const detailUrl = href(lang, `/admissions/university/${u.uniId}`);
-        const isFaviconUrl = Boolean(u.logo_url && u.logo_url.includes('google.com/s2/favicons'));
         const isDarkBackdrop = u.logo_bg === 'dark' || Boolean(u.logo_url && /light|white|inverse|reverse|neg/i.test(u.logo_url));
         return (
           <div
@@ -146,36 +145,25 @@ const pk = `news_uni${isAr ? '_ar' : ''}`;
                 aria-hidden="true"
                 tabindex="-1"
                 class={`w-full sm:w-44 md:w-52 h-24 sm:h-auto sm:min-h-[104px] shrink-0 border-b sm:border-b-0 sm:border-e border-tf-border flex items-center justify-center px-5 py-3 group ${
-                  u.logo_url && !isFaviconUrl
+                  u.logo_url
                     ? (isDarkBackdrop ? 'tf-logo-stage-dark' : 'tf-logo-stage')
                     : 'bg-tf-sunken'
                 }`}
               >
-                {u.logo_url && !isFaviconUrl ? (
-                  <img
-                    src={u.logo_url}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    referrerpolicy="no-referrer"
-                    class={`max-h-16 max-w-[165px] w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform duration-200 ${!isDarkBackdrop ? 'tf-logo-img' : ''}`}
-                    onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
-                  />
-                  <span style="display:none" class="w-12 h-12 rounded-[10px] border border-tf-border-strong bg-tf-surface items-center justify-center font-display font-bold text-[14px] tracking-tight text-tf-ink">{uniMonogram(u.name)}</span>
-                ) : u.logo_url ? (
-                  <span class={`w-14 h-14 rounded-[10px] border border-tf-border-strong p-2 shadow-sm flex items-center justify-center ${isDarkBackdrop ? 'tf-logo-badge-dark' : 'tf-logo-badge'}`}>
+                {u.logo_url ? (
+                  <>
                     <img
                       src={u.logo_url}
                       alt=""
                       loading="lazy"
                       decoding="async"
                       referrerpolicy="no-referrer"
-                      class="w-10 h-10 object-contain"
-                      onload="var u=(this.currentSrc||this.src||'').toLowerCase(); if(!u.includes('.svg') && this.naturalWidth>0 && this.naturalWidth<48) { this.parentElement.style.display='none'; if(this.parentElement.nextElementSibling) this.parentElement.nextElementSibling.style.display='flex'; }"
-                      onerror="this.parentElement.style.display='none'; if(this.parentElement.nextElementSibling) this.parentElement.nextElementSibling.style.display='flex';"
+                      class={`max-h-16 max-w-[165px] w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform duration-200 ${!isDarkBackdrop ? 'tf-logo-img' : ''}`}
+                      onload="var u=(this.currentSrc||this.src||'').toLowerCase(); if(!u.includes('.svg') && this.naturalWidth>0 && this.naturalWidth<24) { this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex'; }"
+                      onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
                     />
-                  </span>
-                  <span style="display:none" class="w-12 h-12 rounded-[10px] border border-tf-border-strong bg-tf-surface items-center justify-center font-display font-bold text-[14px] tracking-tight text-tf-ink">{uniMonogram(u.name)}</span>
+                    <span style="display:none" class="w-12 h-12 rounded-[10px] border border-tf-border-strong bg-tf-surface items-center justify-center font-display font-bold text-[14px] tracking-tight text-tf-ink">{uniMonogram(u.name)}</span>
+                  </>
                 ) : (
                   <span class="w-12 h-12 rounded-[10px] border border-tf-border-strong bg-tf-surface flex items-center justify-center font-display font-bold text-[14px] tracking-tight text-tf-ink">{uniMonogram(u.name)}</span>
                 )}

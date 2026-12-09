@@ -183,7 +183,6 @@ const soonCount = rows.filter((r) => r.win.status === 'opening_soon').length;
   <div id="country-list" class="flex flex-col gap-3.5">
     {rows.map(({ u, win, guide }) => {
       const detailUrl = href(lang, `/admissions/university/${u.uniId}`);
-      const isFaviconUrl = Boolean(u.logo_url && u.logo_url.includes('google.com/s2/favicons'));
       const isDarkBackdrop = u.logo_bg === 'dark' || Boolean(u.logo_url && /light|white|inverse|reverse|neg/i.test(u.logo_url));
       return (
         <article
@@ -198,27 +197,25 @@ const soonCount = rows.filter((r) => r.win.status === 'opening_soon').length;
             aria-hidden="true"
             tabindex="-1"
             class={`w-full sm:w-44 h-24 sm:h-auto sm:min-h-[104px] shrink-0 border-b sm:border-b-0 sm:border-e border-tf-border flex items-center justify-center px-5 py-3 ${
-              u.logo_url && !isFaviconUrl
+              u.logo_url
                 ? (isDarkBackdrop ? 'tf-logo-stage-dark' : 'tf-logo-stage')
                 : 'bg-tf-sunken'
             }`}
           >
-            {u.logo_url && !isFaviconUrl ? (
-              <img
-                src={u.logo_url}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                referrerpolicy="no-referrer"
-                class={`max-h-16 max-w-[155px] w-auto h-auto object-contain ${!isDarkBackdrop ? 'tf-logo-img' : ''}`}
-                onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
-              />
-              <span style="display:none" class="w-12 h-12 rounded-[10px] border border-tf-border-strong bg-tf-surface items-center justify-center font-display font-bold text-[14px] tracking-tight text-tf-ink">{uniMonogram(u.name)}</span>
-            ) : u.logo_url ? (
-              <span class={`w-12 h-12 rounded-[10px] border border-tf-border-strong p-1.5 shadow-sm flex items-center justify-center ${isDarkBackdrop ? 'tf-logo-badge-dark' : 'tf-logo-badge'}`}>
-                <img src={u.logo_url} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-9 h-9 object-contain" onerror="this.parentElement.style.display='none'; if(this.parentElement.nextElementSibling) this.parentElement.nextElementSibling.style.display='flex';" />
-              </span>
-              <span style="display:none" class="w-12 h-12 rounded-[10px] border border-tf-border-strong bg-tf-surface items-center justify-center font-display font-bold text-[14px] tracking-tight text-tf-ink">{uniMonogram(u.name)}</span>
+            {u.logo_url ? (
+              <>
+                <img
+                  src={u.logo_url}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  class={`max-h-16 max-w-[155px] w-auto h-auto object-contain ${!isDarkBackdrop ? 'tf-logo-img' : ''}`}
+                  onload="var u=(this.currentSrc||this.src||'').toLowerCase(); if(!u.includes('.svg') && this.naturalWidth>0 && this.naturalWidth<24) { this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex'; }"
+                  onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+                />
+                <span style="display:none" class="w-12 h-12 rounded-[10px] border border-tf-border-strong bg-tf-surface items-center justify-center font-display font-bold text-[14px] tracking-tight text-tf-ink">{uniMonogram(u.name)}</span>
+              </>
             ) : (
               <span class="w-12 h-12 rounded-[10px] border border-tf-border-strong bg-tf-surface flex items-center justify-center font-display font-bold text-[14px] tracking-tight text-tf-ink">{uniMonogram(u.name)}</span>
             )}

@@ -10,6 +10,7 @@ import {
   isExternal,
   regionOf,
   qsLabel,
+  uniMonogram,
   slugify,
   websiteHost,
   type University,
@@ -17,6 +18,7 @@ import {
   type DegreeLevel,
   type DegreeAdmissionsProfile,
 } from '../lib/data';
+import countryMediaRaw from '../data/country-media.json';
 import { renderMarkdown } from '../lib/markdown';
 import { getUniversityWindowStatus } from '../lib/liveWindows';
 import { findGuideForUniversity } from '../lib/guidesLink';
@@ -45,7 +47,9 @@ const guide = findGuideForUniversity(uni.name, uni.country, lang);
 const applyPortalUrl = adm?.admissions_portal_url || uni.website || '';
 const hasDistinctWebsite = Boolean(uni.website && applyPortalUrl && uni.website !== applyPortalUrl);
 
-const isFaviconUrl = Boolean(uni.logo_url && uni.logo_url.includes('google.com/s2/favicons'));
+const countryMedia = (countryMediaRaw as Record<string, { bannerUrl?: string }>)[uni.country];
+const fallbackBannerUrl = countryMedia?.bannerUrl || '';
+const heroBannerUrl = uni.banner_url || fallbackBannerUrl;
 const isDarkBackdrop =
   uni.logo_bg === 'dark' || Boolean(uni.logo_url && /light|white|inverse|reverse|neg/i.test(uni.logo_url));
 
@@ -219,16 +223,17 @@ const ld = {
   <article class="max-w-[960px] mx-auto space-y-8">
     <!-- Hero Panel with Campus Banner -->
     <section class="panel-grad overflow-hidden">
-      {uni.banner_url && (
+      {heroBannerUrl && (
         <div class="relative w-full h-48 sm:h-64 bg-tf-sunken border-b border-tf-border overflow-hidden">
           <img
-            src={uni.banner_url}
+            src={heroBannerUrl}
             alt={`${uni.name} campus`}
             loading="eager"
             decoding="async"
             referrerpolicy="no-referrer"
+            data-fallback={fallbackBannerUrl}
             class="w-full h-full object-cover"
-            onerror="this.parentElement.style.display='none'"
+            onerror="var fb=this.getAttribute('data-fallback'); if(fb && this.src!==fb && !this.dataset.triedFb){ this.dataset.triedFb='1'; this.src=fb; } else { this.parentElement.style.display='none'; }"
           />
           <div
             class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent pointer-events-none"
@@ -239,39 +244,27 @@ const ld = {
 
       <div class="p-6 sm:p-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-start gap-5">
-          {uni.logo_url && (
-            <div
-              class={`w-full sm:w-52 h-28 rounded-[8px] border border-tf-border overflow-hidden shrink-0 flex items-center justify-center px-5 py-3 ${
-                !isFaviconUrl ? (isDarkBackdrop ? 'tf-logo-stage-dark' : 'tf-logo-stage') : 'bg-tf-sunken'
-              }`}
-            >
-              {!isFaviconUrl ? (
+          <div
+            class={`w-full sm:w-52 h-28 rounded-[8px] border border-tf-border overflow-hidden shrink-0 flex items-center justify-center px-5 py-3 ${
+              uni.logo_url ? (isDarkBackdrop ? 'tf-logo-stage-dark' : 'tf-logo-stage') : 'bg-tf-sunken'
+            }`}
+          >
+            {uni.logo_url ? (
+              <>
                 <img
                   src={uni.logo_url}
                   alt={uni.name}
                   decoding="async"
                   referrerpolicy="no-referrer"
                   class={`max-h-18 max-w-[165px] w-auto h-auto object-contain ${!isDarkBackdrop ? 'tf-logo-img' : ''}`}
-                  onerror="this.parentElement.style.display='none'"
+                  onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
                 />
-              ) : (
-                <span
-                  class={`w-14 h-14 rounded-[10px] border border-tf-border-strong p-2 shadow-sm flex items-center justify-center ${
-                    isDarkBackdrop ? 'tf-logo-badge-dark' : 'tf-logo-badge'
-                  }`}
-                >
-                  <img
-                    src={uni.logo_url}
-                    alt={uni.name}
-                    decoding="async"
-                    referrerpolicy="no-referrer"
-                    class="w-10 h-10 object-contain"
-                    onerror="this.parentElement.parentElement.style.display='none'"
-                  />
-                </span>
-              )}
-            </div>
-          )}
+                <span style="display:none" class="w-14 h-14 rounded-[10px] border border-tf-border-strong bg-tf-surface items-center justify-center font-display font-bold text-[18px] tracking-tight text-tf-ink">{uniMonogram(uni.name)}</span>
+              </>
+            ) : (
+              <span class="w-14 h-14 rounded-[10px] border border-tf-border-strong bg-tf-surface flex items-center justify-center font-display font-bold text-[18px] tracking-tight text-tf-ink">{uniMonogram(uni.name)}</span>
+            )}
+          </div>
 
           <div class="min-w-0 flex-1 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-[12.5px] font-mono text-tf-muted">
