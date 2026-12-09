@@ -24,9 +24,7 @@ export const GET: APIRoute = () => {
   const lastmod = new Date(dataMeta.fetchedAt).toISOString().slice(0, 10);
   const paths = [
     ...CORE,
-    ...CORE.map((p) => (p === '/' ? '/ar/' : `/ar${p}`)),
     ...annualExtracurriculars.map((ec) => `/activities/${ec.id}`),
-    ...annualExtracurriculars.map((ec) => `/ar/activities/${ec.id}`),
     ...opportunities.map((o) => `/opportunity/${o.id}`),
     ...programs.map((p) => `/admissions/program/${p.key}`),
     ...universities.map((u) => `/admissions/university/${u.uniId}`),
