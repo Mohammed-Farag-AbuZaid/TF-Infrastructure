@@ -1,0 +1,298 @@
+---
+import { href, type Lang } from '../lib/i18n';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isAr = lang === 'ar';
+
+interface Pillar {
+  num: string;
+  title: string;
+  source: string;
+  desc: string;
+  linkLabel: string;
+  linkHref: string;
+  groups?: Array<{ heading: string; items: string[] }>;
+  items?: string[];
+}
+
+const pillars: Pillar[] = isAr
+  ? [
+      {
+        num: '01',
+        title: 'الأنشطة اللامنهجية',
+        source: 'Common App',
+        desc: 'أنشطة ومهارات خارج المنهج الدراسي لبناء الملف الأكاديمي والقيادي.',
+        linkLabel: 'تصفح الأنشطة',
+        linkHref: href(lang, '/activities'),
+        items: [
+          'العلوم والرياضيات (Science/Math)',
+          'البحث العلمي (Research)',
+          'البرمجة والتقنية (Computer/Tech)',
+          'الروبوتات (Robotics)',
+          'المناظرات والخطابة (Debate/Speech)',
+          'التطوع والخدمة المجتمعية',
+          'القيادة والعمل الطلابي',
+          'الصحافة والنشر',
+          'الفنون والموسيقى',
+          'أنشطة مهنية وتبادل ثقافي',
+        ],
+      },
+      {
+        num: '02',
+        title: 'البرامج التحضيرية والتدريب',
+        source: 'UC Application',
+        desc: 'برامج منظمة ومحددة المدة للتأهيل الأكاديمي أو التبادل أو التدريب العملي.',
+        linkLabel: 'تصفح البرامج',
+        linkHref: href(lang, '/programs'),
+        items: [
+          'برامج الإعداد الصيفية وما قبل الجامعة',
+          'برامج التبادل الثقافي الدولية',
+          'الزمالات وبرامج القيادة (Fellowships)',
+          'التدريب العملي والوظائف المدفوعة',
+          'دورات وورش عمل تخصصية',
+        ],
+      },
+      {
+        num: '03',
+        title: 'التقديم للجامعات',
+        source: 'Degree Admissions',
+        desc: 'التقديم المباشر لبرامج الدرجات الجامعية حسب كل دولة وفترة القبول.',
+        linkLabel: 'تصفح الجامعات',
+        linkHref: href(lang, '/study/universities'),
+        items: [
+          'تقديم البكالوريوس (Undergraduate)',
+          'تقديم الماجستير والدكتوراه (Postgraduate)',
+          'مفتوح الآن حسب الدولة',
+          'يفتح قريباً (استعد بدري)',
+        ],
+      },
+      {
+        num: '04',
+        title: 'المنح والمساعدات المالية',
+        source: 'NACAC · College Board · FSA',
+        desc: 'مصادر تمويل الدراسة وتنقسم رسمياً حسب جهة التمويل ومعيار الأهلية.',
+        linkLabel: 'تصفح المنح',
+        linkHref: href(lang, '/study/programs'),
+        groups: [
+          {
+            heading: 'حسب مصدر التمويل',
+            items: [
+              'منح الجامعات (Institutional)',
+              'منح حكومية (Government)',
+              'منح المؤسسات والقطاع الخاص (Private)',
+            ],
+          },
+          {
+            heading: 'حسب معيار القبول',
+            items: [
+              'الجدارة والتفوق (Merit-Based)',
+              'الحاجة المالية (Need-Based)',
+              'مخصصة لفئة أو جنسية (Student-Specific)',
+              'مخصصة لتخصص دراسي (Major-Based)',
+            ],
+          },
+        ],
+      },
+    ]
+  : [
+      {
+        num: '01',
+        title: 'Extracurricular Activities',
+        source: 'Common App',
+        desc: 'Out-of-class initiatives that build academic depth, leadership, and community impact.',
+        linkLabel: 'Browse activities',
+        linkHref: href(lang, '/activities'),
+        items: [
+          'Science / Math & Academic',
+          'Research',
+          'Computer / Technology',
+          'Robotics',
+          'Debate / Speech',
+          'Community Service (Volunteer)',
+          'Student Govt. & Social Justice',
+          'Journalism / Publication',
+          'Art, Music & Theater',
+          'Career-Oriented & Foreign Exchange',
+        ],
+      },
+      {
+        num: '02',
+        title: 'Educational Prep & Work',
+        source: 'UC Application',
+        desc: 'Structured, time-bound enrichment programs, fellowships, and real work placements.',
+        linkLabel: 'Browse programs',
+        linkHref: href(lang, '/programs'),
+        items: [
+          'Educational Prep / Summer Programs',
+          'Exchange & Cultural Programs',
+          'Fellowships & Leadership Cohorts',
+          'Work Experience & Paid Internships',
+          'Other Coursework & Bootcamps',
+        ],
+      },
+      {
+        num: '03',
+        title: 'University Admissions',
+        source: 'Degree Admissions',
+        desc: 'Direct degree applications organized by destination country and live intake windows.',
+        linkLabel: 'Browse universities',
+        linkHref: href(lang, '/study/universities'),
+        items: [
+          "Undergraduate (Bachelor's)",
+          'Postgraduate (Master’s & PhD)',
+          'Open Now by Country',
+          'Opening Soon (Early Prep)',
+        ],
+      },
+      {
+        num: '04',
+        title: 'Scholarships & Financial Aid',
+        source: 'NACAC · College Board · FSA',
+        desc: 'Gift aid funding tuition or living costs, organized across two official classification axes.',
+        linkLabel: 'Browse scholarships',
+        linkHref: href(lang, '/study/programs'),
+        groups: [
+          {
+            heading: 'By Funding Source',
+            items: [
+              'Institutional (University)',
+              'Government Scholarships',
+              'Private / Outside Foundations',
+            ],
+          },
+          {
+            heading: 'By Eligibility Criteria',
+            items: [
+              'Merit-Based',
+              'Need-Based',
+              'Student-Specific',
+              'Major-Based / Career-Specific',
+            ],
+          },
+        ],
+      },
+    ];
+---
+
+<section
+  class="tf-band-white py-12 sm:py-14"
+  aria-label={isAr ? 'خريطة تصنيف الفرص الطلابية' : 'Official Opportunity Classification Map'}
+>
+  <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+    <!-- Section Title -->
+    <div class="max-w-[740px]">
+      <p class="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-tf-brand m-0">
+        {isAr ? 'خريطة التصنيف الرسمية' : 'OFFICIAL CLASSIFICATION MAP'}
+      </p>
+      <h2 class="font-display mt-2 text-[clamp(1.55rem,3vw,2.15rem)] font-bold leading-[1.16] tracking-[-0.02em] text-tf-ink m-0">
+        {isAr ? 'كيف تُصنَّف الفرص على TF News' : 'How Opportunities Are Classified'}
+      </h2>
+      <p class="mt-2.5 text-[14.5px] leading-[1.65] text-tf-muted m-0">
+        {isAr
+          ? 'هيكل تصنيف موحّد مبني على المعايير الرسمية لكل من UC Application و Common App و NACAC / College Board لفصل الأنشطة عن البرامج والجامعات والمنح.'
+          : 'Structured directly from UC Application, Common App, and NACAC / College Board standards so every activity, program, university, and scholarship has one clear home.'}
+      </p>
+    </div>
+
+    <!-- Root Node -->
+    <div class="mt-8 flex flex-col items-center">
+      <div class="px-5 py-2.5 rounded-[6px] bg-tf-surface border border-tf-border-strong text-center">
+        <div class="font-mono text-[10.5px] uppercase tracking-wider text-tf-brand font-semibold">
+          TF News · {isAr ? 'الهيكل الرسمي' : '4-Pillar Taxonomy'}
+        </div>
+        <div class="font-display text-[15px] font-bold text-tf-ink mt-0.5">
+          {isAr ? 'كل الفرص الطلابية' : 'All Student Opportunities'}
+        </div>
+      </div>
+      <!-- Vertical Stem to Horizontal Rail (Desktop) -->
+      <div class="hidden lg:block w-px h-6 bg-tf-border-strong" aria-hidden="true"></div>
+    </div>
+
+    <!-- 4 Connected Pillar Columns -->
+    <div class="mt-4 lg:mt-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+      {pillars.map((pillar, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === pillars.length - 1;
+        const railClass = isFirst
+          ? 'hidden lg:block absolute top-0 start-1/2 -end-2 h-px bg-tf-border-strong'
+          : isLast
+            ? 'hidden lg:block absolute top-0 -start-2 end-1/2 h-px bg-tf-border-strong'
+            : 'hidden lg:block absolute top-0 -start-2 -end-2 h-px bg-tf-border-strong';
+
+        return (
+          <div class="relative flex flex-col pt-0 lg:pt-5 min-w-0">
+            <div class={railClass} aria-hidden="true"></div>
+            <div class="hidden lg:block absolute top-0 start-1/2 w-px h-5 bg-tf-border-strong" aria-hidden="true"></div>
+
+            <article class="panel-grad h-full p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-3 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] font-bold text-tf-brand">
+                    {pillar.num}
+                  </span>
+                  <span class="px-2 py-0.5 rounded bg-tf-sunken border border-tf-border font-mono text-[10.5px] font-medium text-tf-muted whitespace-nowrap">
+                    {pillar.source}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 class="font-display text-[17px] font-bold leading-snug text-tf-ink m-0">
+                    {pillar.title}
+                  </h3>
+                  <p class="mt-1.5 text-[12.5px] leading-[1.55] text-tf-muted m-0">
+                    {pillar.desc}
+                  </p>
+                </div>
+
+                {pillar.items && (
+                  <ul class="pt-2 border-t border-tf-border space-y-1.5 text-[12px] text-tf-ink m-0 ps-0 list-none">
+                    {pillar.items.map((item) => (
+                      <li class="flex items-start gap-2 leading-snug">
+                        <span class="mt-[6px] w-1.5 h-1.5 rounded-full bg-tf-brand shrink-0" aria-hidden="true"></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {pillar.groups && (
+                  <div class="pt-2 border-t border-tf-border space-y-3">
+                    {pillar.groups.map((g) => (
+                      <div class="space-y-1.5">
+                        <div class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-tf-accent-text">
+                          {g.heading}
+                        </div>
+                        <ul class="space-y-1 text-[12px] text-tf-ink m-0 ps-0 list-none">
+                          {g.items.map((item) => (
+                            <li class="flex items-start gap-2 leading-snug">
+                              <span class="mt-[6px] w-1.5 h-1.5 rounded-full bg-[#1F6F5F] shrink-0" aria-hidden="true"></span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div class="pt-3 border-t border-tf-border">
+                <a
+                  href={pillar.linkHref}
+                  class="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-tf-brand hover:underline"
+                >
+                  <span>{pillar.linkLabel}</span>
+                  <span class="dir-arrow" aria-hidden="true">{isAr ? '←' : '→'}</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

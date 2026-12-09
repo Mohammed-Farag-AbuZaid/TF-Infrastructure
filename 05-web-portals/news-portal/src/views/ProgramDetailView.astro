@@ -1,0 +1,97 @@
+---
+import NewsLayout from '../layouts/NewsLayout.astro';
+import { qsLabel, type Program } from '../lib/data';
+import { href, type Lang } from '../lib/i18n';
+
+export interface Props {
+  program: Program;
+  lang: Lang;
+}
+
+const { program, lang } = Astro.props;
+const isAr = lang === 'ar';
+const covLabel =
+  program.coverage === 'full'
+    ? isAr ? 'تمويل كامل' : 'Full funding'
+    : program.coverage === 'partial'
+      ? isAr ? 'تمويل جزئي' : 'Partial funding'
+      : isAr ? 'منحة' : 'Funding';
+const covCls =
+  program.coverage === 'full' ? 'tf-status-open' : program.coverage === 'partial' ? 'tf-status-soon' : 'tf-status-muted';
+---
+<NewsLayout
+  title={isAr ? `${program.name} — برنامج تمويل` : `${program.name} — Funding Program`}
+  description={
+    isAr
+      ? `${program.name} يشمل ${program.entries.length} جامعة.`
+      : `${program.name} covers ${program.entries.length} universities across ${program.countries.slice(0, 5).join(', ')}.`
+  }
+  lang={lang}
+  altPath={`/admissions/program/${program.key}`}
+  active="browse"
+  backHref={href(lang, '/study/programs')}
+  backLabel={isAr ? 'برامج المنح' : 'Programs'}
+>
+  <article class="max-w-[900px] mx-auto space-y-8">
+    <section class="panel-grad p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-center gap-3 text-[12.5px] font-mono">
+        <span class={covCls}>{covLabel}</span>
+        <span class="text-tf-muted">
+          · {program.entries.length} {isAr ? 'جامعة' : program.entries.length === 1 ? 'university' : 'universities'}
+        </span>
+      </div>
+
+      <h1 class="font-display text-[clamp(1.85rem,3.4vw,2.6rem)] font-bold leading-[1.12] tracking-[-0.025em] text-tf-ink">
+        {program.name}
+      </h1>
+
+      <div class="pt-5 border-t border-tf-border grid grid-cols-1 sm:grid-cols-3 gap-4 text-[14px]">
+        <div>
+          <div class="text-[12px] text-tf-muted">{isAr ? 'الدرجات العلمية' : 'Degree levels'}</div>
+          <div class="font-semibold text-tf-ink mt-1">
+            {program.levels.length ? program.levels.join(', ') : isAr ? 'راجع صفحات الجامعات' : 'See university pages'}
+          </div>
+        </div>
+        <div>
+          <div class="text-[12px] text-tf-muted">{isAr ? 'التخصصات' : 'Fields'}</div>
+          <div class="font-semibold text-tf-ink mt-1">
+            {program.fields.length ? program.fields.join(', ') : isAr ? 'جميع التخصصات المتاحة' : 'All eligible fields'}
+          </div>
+        </div>
+        <div>
+          <div class="text-[12px] text-tf-muted">{isAr ? 'الأقاليم المغطاة' : 'Regions covered'}</div>
+          <div class="font-semibold text-tf-ink mt-1">
+            {program.regions.join(', ') || (isAr ? 'عالمي' : 'Global')}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="font-display text-[22px] font-bold text-tf-ink">
+        {isAr ? 'الجامعات المشاركة في هذا البرنامج' : 'Universities accepting this program'}
+      </h2>
+      <div class="bg-tf-surface border border-tf-border rounded-tf-card divide-y divide-tf-border">
+        {program.entries.map(({ uni, way }) => (
+          <a
+            href={href(lang, `/admissions/university/${uni.uniId}#way-${way.wayNo}`)}
+            class="flex items-center justify-between gap-4 p-4 sm:p-5 hover:bg-tf-canvas/50 transition"
+          >
+            <div class="min-w-0">
+              <div class="text-[12px] font-mono text-tf-muted">{qsLabel(uni)} · {uni.country}</div>
+              <div class="font-display text-[17px] font-semibold text-tf-ink mt-0.5 truncate">{uni.name}</div>
+              <div class="text-[13px] text-tf-muted mt-0.5 truncate">{way.title}</div>
+            </div>
+            <span class="font-mono text-[12.5px] font-semibold text-tf-brand shrink-0">
+              {way.coverage === 'full'
+                ? isAr ? 'كامل' : 'Full'
+                : way.coverage === 'partial'
+                  ? isAr ? 'جزئي' : 'Partial'
+                  : isAr ? 'عرض' : 'View'} <span class="dir-arrow">→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </article>
+</NewsLayout>

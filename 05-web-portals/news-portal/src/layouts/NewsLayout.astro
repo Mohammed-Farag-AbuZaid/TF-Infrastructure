@@ -2,7 +2,6 @@
 import '../styles/tf-tokens.css';
 import '../styles/tf-ui.css';
 import { t, dirOf, href, type Lang } from '../lib/i18n';
-import { dataMeta } from '../lib/data';
 
 export interface Props {
   title: string;
@@ -34,37 +33,58 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const site = 'https://news.tfunions.com';
 const canonical = new URL(Astro.url.pathname, site).href;
 const faviconSvg = encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1B365D"/><rect x="22" y="5" width="5" height="5" rx="1.5" fill="#0F766E"/><path d="M6.8 9.5h11.4v2.7h-4.2V23h-3V12.2H6.8V9.5zm10.8 0H25v2.7h-4.4v2.9h3.8v2.6h-3.8V23h-3V9.5z" fill="#FFFFFF"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="2" fill="#161513"/><rect x="25" y="4" width="4" height="24" fill="#C2412D"/><path d="M6 9.5h11v2.7h-4v10.8h-3V12.2H6V9.5zm10.5 0H23v2.7h-3.8v2.9h3.4v2.6h-3.4V23h-2.7V9.5z" fill="#F4F1EA"/></svg>`,
 );
 const other: Lang = lang === 'en' ? 'ar' : 'en';
 
-const primaryNav = isAr
-  ? [
-      { id: 'home', label: 'الرئيسية', href: 'https://www.tfunions.com/ar/' },
-      { id: 'opps', label: 'الفرص', href: '/ar/', active: true },
-      { id: 'guides', label: 'الأدلة', href: 'https://guides.tfunions.com/' },
-      { id: 'chapters', label: 'الفروع', href: 'https://connect.tfunions.com/' },
-      { id: 'team', label: 'الفريق', href: 'https://www.tfunions.com/team' },
-      { id: 'ledger', label: 'الميزانية', href: 'https://www.tfunions.com/ledger' },
-    ]
-  : [
-      { id: 'home', label: 'Home', href: 'https://www.tfunions.com/' },
-      { id: 'opps', label: 'Opportunities', href: '/', active: true },
-      { id: 'guides', label: 'Guides', href: 'https://guides.tfunions.com/' },
-      { id: 'chapters', label: 'Chapters', href: 'https://connect.tfunions.com/' },
-      { id: 'team', label: 'Team', href: 'https://www.tfunions.com/team' },
-      { id: 'ledger', label: 'Ledger', href: 'https://www.tfunions.com/ledger' },
-    ];
-
-const subNav = [
-  { label: isAr ? 'الكل' : 'All Opportunities', href: href(lang, '/'), match: isAr ? '/ar' : '/' },
-  { label: isAr ? 'الأنشطة اللامنهجية' : 'Extracurriculars', href: href(lang, '/activities'), match: href(lang, '/activities'), prefix: true },
-  { label: isAr ? 'التقويم' : 'Prep Calendar', href: href(lang, '/calendar'), match: href(lang, '/calendar') },
-  { label: isAr ? 'الأدلة والشعب' : 'Directories', href: href(lang, '/directories'), match: href(lang, '/directories') },
-  { label: isAr ? 'النشرات' : 'Bulletins', href: href(lang, '/bulletins'), match: href(lang, '/bulletins') },
-  { label: isAr ? 'الجامعات' : 'Universities', href: href(lang, '/study/universities'), match: href(lang, '/study/universities') },
-  { label: isAr ? 'المستشار الذكي' : 'Ask AI', href: 'https://guides.tfunions.com/ask', match: '' },
+const newsNav = [
+  {
+    id: 'opps',
+    label: isAr ? 'مفتوح الآن' : 'Open Now',
+    href: href(lang, '/'),
+    match: isAr ? '/ar' : '/',
+    exact: true,
+  },
+  {
+    id: 'activities',
+    label: isAr ? 'الأنشطة' : 'Activities',
+    href: href(lang, '/activities'),
+    match: href(lang, '/activities'),
+  },
+  {
+    id: 'universities',
+    label: isAr ? 'الجامعات' : 'Universities',
+    href: href(lang, '/study/universities'),
+    match: href(lang, '/study/universities'),
+  },
+  {
+    id: 'calendar',
+    label: isAr ? 'التقويم' : 'Calendar',
+    href: href(lang, '/calendar'),
+    match: href(lang, '/calendar'),
+  },
 ];
+
+const isLinkActive = (item: (typeof newsNav)[number]) => {
+  const target = item.match.replace(/\/$/, '') || '/';
+  if (item.exact) {
+    return (
+      pathname === target ||
+      pathname.startsWith('/opportunity/') ||
+      pathname.startsWith('/ar/opportunity/') ||
+      pathname === href(lang, '/directories') ||
+      pathname === href(lang, '/internships') ||
+      pathname === href(lang, '/programs') ||
+      pathname === href(lang, '/study')
+    );
+  }
+  return (
+    pathname === target ||
+    pathname.startsWith(target + '/') ||
+    (item.id === 'universities' &&
+      (pathname.startsWith(href(lang, '/study/country/')) || pathname.startsWith(href(lang, '/admissions/'))))
+  );
+};
 ---
 <!doctype html>
 <html lang={lang} dir={dirOf(lang)}>
@@ -86,60 +106,73 @@ const subNav = [
     <meta property="og:image" content={`${site}/og-card.svg`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={`${site}/og-card.svg`} />
-    <meta name="theme-color" content="#F3F2EE" />
+    <meta name="theme-color" content="#F4F1EA" />
     <link rel="icon" type="image/svg+xml" href={`data:image/svg+xml,${faviconSvg}`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Readex+Pro:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('tf-theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.setAttribute('data-theme', saved);
+          } else {
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+          }
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class="min-h-screen antialiased flex flex-col">
     <div id="scroll-progress" aria-hidden="true"></div>
-    <div class="page-bg-wrap" aria-hidden="true">
-      <img class="page-bg-img page-bg-light" src="/images/bg-window-light.jpg" alt="" />
-      <img class="page-bg-img page-bg-dark" src="/images/bg-window-dark.jpg" alt="" />
-    </div>
-    <div class="page-bg-veil" aria-hidden="true"></div>
 
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[70] focus:bg-tf-surface focus:text-tf-brand focus:px-3 focus:py-2 focus:rounded-tf-input focus:border focus:border-tf-brand">
       {isAr ? 'انتقل إلى المحتوى' : 'Skip to content'}
     </a>
 
+    <!-- Independent Single-Row Editorial Masthead for TF News -->
     <div class="tf-top-shell" role="banner">
       <div class="tf-nav-wrap">
         <div class="tf-nav-bar">
-          <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-            <a href={backHref ?? href(lang, '/')} class="flex items-center gap-2.5 min-w-0 shrink-0 group">
-              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="rounded-[8px] shrink-0">
-                <rect width="32" height="32" rx="7" fill="#0F294A" />
-                <rect x="22" y="5" width="5" height="5" rx="1.5" fill="#059669" />
-                <path d="M6.8 9.5H18.2V12.2H14V23H11V12.2H6.8V9.5ZM17.6 9.5H25V12.2H20.6V15.1H24.4V17.7H20.6V23H17.6V9.5Z" fill="#FFFFFF" />
-              </svg>
-              <span class="font-display text-[18px] font-bold leading-none block truncate group-hover:text-tf-interactive transition">
-                {backLabel ? (<><span class="tf-arrow" aria-hidden="true">←</span> {backLabel}</>) : 'TF News'}
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 overflow-hidden">
+            <a href={href(lang, '/')} class="flex items-center gap-2.5 shrink-0 group">
+              <span class="w-7 h-7 rounded-[2px] bg-[#161513] text-[#F4F1EA] font-mono text-[11px] font-bold inline-flex items-center justify-center relative shrink-0" aria-hidden="true">
+                TF
+                <span class="absolute top-0 end-0 w-[3px] h-full bg-[#C2412D]"></span>
+              </span>
+              <span class="font-display text-[17px] font-bold leading-none block whitespace-nowrap group-hover:text-tf-brand transition">
+                {isAr ? 'أخبار TF' : 'TF News'}
               </span>
             </a>
 
-            <div data-tf-switcher>
+            <div data-tf-switcher class="shrink-0">
               <button type="button" data-tf-switcher-btn class="tf-switcher-btn" aria-label={isAr ? 'التبديل بين منصات الاتحاد' : 'Switch TF Unions portal'}>
                 <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.5"/><circle cx="8" cy="3" r="1.5"/><circle cx="13" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="8" cy="13" r="1.5"/><circle cx="13" cy="13" r="1.5"/></svg>
-                <span class="hidden sm:inline">{isAr ? 'المنصات' : 'Apps'}</span>
+                <span class="hidden xl:inline">{isAr ? 'المنصات' : 'Apps'}</span>
               </button>
             </div>
 
-            <nav class="hidden lg:flex items-center gap-1 ms-2" aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
-              {primaryNav.map((link) => (
-                <a
-                  href={link.href}
-                  aria-current={link.active ? 'page' : undefined}
-                  class={`nav-toggle ${link.active ? 'is-active' : ''}`}
-                >
-                  {link.label}
-                </a>
-              ))}
+            <nav class="hidden lg:flex items-center gap-0.5 ms-1 min-w-0 overflow-x-auto no-scrollbar" aria-label={isAr ? 'التنقل في أخبار TF' : 'TF News navigation'}>
+              {newsNav.map((link) => {
+                const active = isLinkActive(link);
+                return (
+                  <a
+                    href={link.href}
+                    aria-current={active ? 'page' : undefined}
+                    class={`nav-toggle whitespace-nowrap shrink-0 ${active ? 'is-active' : ''}`}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
             </nav>
           </div>
 
@@ -148,11 +181,11 @@ const subNav = [
               type="button"
               data-tf-cmd-open
               class="tf-cmd-trigger"
-              aria-label={isAr ? 'بحث سريع في الاتحاد' : 'Quick search across TF Unions (Ctrl+K)'}
+              aria-label={isAr ? 'بحث في الفرص (Ctrl+K)' : 'Search TF News (Ctrl+K)'}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
               <span class="hidden md:inline">{isAr ? 'بحث' : 'Search'}</span>
-              <kbd class="hidden xl:inline-block">Ctrl K</kbd>
+              <kbd class="hidden xl:inline-block">/</kbd>
             </button>
 
             <button type="button" data-tf-theme-toggle class="tf-icon-btn" aria-label={isAr ? 'تبديل المظهر' : 'Toggle color theme'}>
@@ -171,29 +204,62 @@ const subNav = [
               <span>{isAr ? 'EN' : 'العربية'}</span>
             </a>
 
-            <div data-tf-sso-slot class="hidden sm:flex items-center gap-2.5">
+            <div data-tf-sso-slot class="hidden sm:flex items-center gap-2">
               <a
                 href="https://auth.tfunions.com/?redirect_to=https://news.tfunions.com"
-                class="h-9 px-3.5 inline-flex items-center rounded-lg bg-tf-brand hover:bg-tf-brand-hover text-white text-[13px] font-medium transition whitespace-nowrap"
+                class="h-8 px-3 inline-flex items-center rounded bg-tf-brand hover:bg-tf-brand-hover text-white text-[12.5px] font-semibold transition whitespace-nowrap"
               >{t(lang, 'nav.signin')}</a>
             </div>
+
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mobile-nav-drawer"
+              aria-label={isAr ? 'فتح قائمة التنقل' : 'Toggle navigation menu'}
+              class="lg:!hidden tf-icon-btn"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+            </button>
           </div>
         </div>
 
-        <nav class="tf-subnav-strip" aria-label={isAr ? 'أقسام أخبار الاتحاد' : 'News sections'}>
-          {subNav.map((item) => {
-            const target = item.match ? item.match.replace(/\/$/, '') : '';
-            const on = Boolean(
-              item.match &&
-              (pathname === item.match || pathname === target || (item.prefix && pathname.startsWith(target + '/'))),
-            );
-            return (
-              <a href={item.href} class={`tf-subnav-link ${on ? 'is-active' : ''}`}>
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
+        <!-- Mobile Drawer -->
+        <div
+          id="mobile-nav-drawer"
+          class="hidden lg:hidden border-t border-tf-border-strong bg-tf-surface px-1 py-3 space-y-2"
+        >
+          <div class="grid grid-cols-2 gap-1.5">
+            {newsNav.map((link) => {
+              const active = isLinkActive(link);
+              return (
+                <a
+                  href={link.href}
+                  aria-current={active ? 'page' : undefined}
+                  class={
+                    active
+                      ? 'block px-2.5 py-2 text-[13px] font-semibold text-tf-brand bg-tf-brand-soft border border-tf-border-strong rounded-[4px]'
+                      : 'block px-2.5 py-2 text-[13px] font-medium text-tf-muted hover:text-tf-ink hover:bg-tf-sunken rounded-[4px]'
+                  }
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </div>
+          <div class="pt-2 border-t border-tf-border flex items-center gap-2 text-[13px]">
+            <a
+              href="https://auth.tfunions.com/?redirect_to=https://news.tfunions.com"
+              class="flex-1 h-9 inline-flex items-center justify-center rounded bg-tf-brand text-white font-semibold"
+            >
+              {t(lang, 'nav.signin')}
+            </a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -201,49 +267,238 @@ const subNav = [
       <slot />
     </main>
 
-    <footer class="tf-eco-footer backdrop-blur-md" style="background-color: var(--bg-card-glass);">
+    <footer class="tf-eco-footer bg-tf-surface">
       <div class="max-w-[1160px] mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
-        <span data-tf-copy={`news_footer${isAr ? '_ar' : ''}.note`}>{t(lang, 'footer.note')}</span>
+        <div class="flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-[2px] bg-[#161513] text-[#F4F1EA] font-mono text-[10px] font-bold inline-flex items-center justify-center relative" aria-hidden="true">
+            TF
+            <span class="absolute top-0 end-0 w-[2.5px] h-full bg-[#C2412D]"></span>
+          </span>
+          <span data-tf-copy={`news_footer${isAr ? '_ar' : ''}.note`}>{t(lang, 'footer.note')}</span>
+        </div>
         <div class="flex flex-wrap items-center gap-5">
+          <a href={href(lang, '/')}>{isAr ? 'مفتوح الآن' : 'Open Now'}</a>
+          <a href={href(lang, '/activities')}>{isAr ? 'الأنشطة' : 'Activities'}</a>
+          <a href={href(lang, '/study/universities')}>{isAr ? 'الجامعات' : 'Universities'}</a>
           <a href={href(lang, '/calendar')}>{isAr ? 'التقويم' : 'Calendar'}</a>
-          <a href="https://guides.tfunions.com/ask">{isAr ? 'المستشار الذكي' : 'Ask Advisor'}</a>
-          <a href="https://www.tfunions.com">Foundation</a>
-          <a href="https://guides.tfunions.com">Guides</a>
-          <a href="https://connect.tfunions.com">Connect</a>
-          <a href="https://www.tfunions.com/desk">Live Desk</a>
-          <a href="https://www.tfunions.com/ledger">Ledger</a>
-          <a href="https://verify.tfunions.com">Verify</a>
+          <a href={isAr ? 'https://guides.tfunions.com' : 'https://guides.tfunions.com/en'} target="_blank" rel="noopener noreferrer">
+            {isAr ? 'أدلة TF ↗' : 'TF Guides ↗'}
+          </a>
         </div>
       </div>
     </footer>
 
-    <!-- Unified 5-Bucket Mobile Dock -->
-    <nav class="tf-mobile-dock" aria-label={isAr ? 'التنقل السريع' : 'Mobile quick navigation'}>
-      <a href={href(lang, '/')} class="is-active" aria-current="page">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
-        <span>{isAr ? 'الفرص' : 'Opps'}</span>
-      </a>
-      <a href="https://guides.tfunions.com/">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/></svg>
-        <span>{isAr ? 'الأدلة' : 'Guides'}</span>
-      </a>
-      <a href="https://connect.tfunions.com/">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/></svg>
-        <span>{isAr ? 'الفروع' : 'Chapters'}</span>
-      </a>
-      <a href="https://www.tfunions.com/desk">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-        <span>{isAr ? 'المكتب' : 'Desk'}</span>
-      </a>
-      <a href="https://www.tfunions.com/ledger">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
-        <span>{isAr ? 'الاتحاد' : 'Union'}</span>
-      </a>
-    </nav>
+    <div id="tf-toast" role="status" aria-live="polite" class="fixed bottom-8 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-[80] hidden px-4 py-2.5 rounded-tf-card bg-tf-ink text-tf-canvas text-[13px] font-medium shadow-lg"></div>
 
-    <div id="tf-toast" role="status" aria-live="polite" class="fixed bottom-24 md:bottom-8 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-[80] hidden px-4 py-2.5 rounded-tf-card bg-tf-ink text-tf-canvas text-[13px] font-medium shadow-lg"></div>
+    <script is:inline>
+      (function () {
+        var toggleBtn = document.getElementById('mobile-menu-toggle');
+        var drawer = document.getElementById('mobile-nav-drawer');
+        if (toggleBtn && drawer) {
+          toggleBtn.addEventListener('click', function () {
+            var isHidden = drawer.classList.toggle('hidden');
+            toggleBtn.setAttribute('aria-expanded', String(!isHidden));
+          });
+        }
+      })();
+    </script>
 
     <script src="/js/tf-chrome.js?v=20261203v4" is:inline defer></script>
+    {isAr && (
+      <script is:inline>
+        (function () {
+          var CACHE_KEY = 'tf_ar_cache_v1';
+          var cache = {};
+          try {
+            cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {};
+          } catch (e) {}
+
+          var SKIP_RE = /^(?:https?:\/\/|TOEFL|IELTS|PTE|DET|SAT|ACT|GRE|GMAT|GPA|CDM|UK|US|USA|MIT|UCL|KCL|UAE|AUC|STEM|PDF|FAQ|IB|GCSE|IGCSE|A-Levels|Master|PhD|\d+[\d\s.,:%\/–-]*)$/i;
+          var running = false;
+
+          function collectTextNodes(root) {
+            var nodes = [];
+            var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+            var n;
+            while ((n = w.nextNode())) {
+              var p = n.parentElement;
+              if (!p) continue;
+              var tag = p.tagName;
+              if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE') continue;
+              if (p.closest('[hidden]') || p.closest('a[href^="http"]') && /^https?:\/\//i.test((n.nodeValue || '').trim())) continue;
+              var raw = n.nodeValue || '';
+              var trimmed = raw.trim();
+              if (!trimmed || !/[A-Za-z]{3,}/.test(trimmed) || SKIP_RE.test(trimmed)) continue;
+              nodes.push({ node: n, raw: raw, trimmed: trimmed });
+            }
+            return nodes;
+          }
+
+          async function translateBatch(items) {
+            var sep = '\n§§§\n';
+            var joined = items.map(function (x) { return x.trimmed; }).join(sep);
+            var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=' + encodeURIComponent(joined);
+            try {
+              var r = await fetch(url);
+              if (!r.ok) return;
+              var data = await r.json();
+              var full = (data && data[0] ? data[0].map(function (c) { return c[0] || ''; }).join('') : '');
+              var parts = full.split(/\s*§§§\s*/);
+              if (parts.length === items.length) {
+                for (var i = 0; i < items.length; i++) {
+                  var ar = (parts[i] || '').trim();
+                  if (ar) {
+                    cache[items[i].trimmed] = ar;
+                    applyText(items[i], ar);
+                  }
+                }
+                try { localStorage.setItem(CACHE_KEY, JSON.stringify(cache)); } catch (e) {}
+                return;
+              }
+            } catch (e) {}
+            for (var j = 0; j < items.length; j++) {
+              try {
+                var u1 = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=' + encodeURIComponent(items[j].trimmed);
+                var r1 = await fetch(u1);
+                if (!r1.ok) continue;
+                var d1 = await r1.json();
+                var ar1 = (d1 && d1[0] ? d1[0].map(function (c) { return c[0] || ''; }).join('') : '').trim();
+                if (ar1) {
+                  cache[items[j].trimmed] = ar1;
+                  applyText(items[j], ar1);
+                }
+              } catch (e2) {}
+            }
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify(cache)); } catch (e) {}
+          }
+
+          function applyText(item, ar) {
+            var lead = (/^\s*/.exec(item.raw) || [''])[0];
+            var trail = (/\s*$/.exec(item.raw) || [''])[0];
+            item.node.nodeValue = lead + ar + trail;
+          }
+
+          async function runAutoAr() {
+            if (running) return;
+            running = true;
+            try {
+              var roots = Array.from(document.querySelectorAll('[data-ar-auto]')).filter(function (el) {
+                return !el.closest('[hidden]');
+              });
+              var pending = [];
+              roots.forEach(function (root) {
+                var list = collectTextNodes(root);
+                list.forEach(function (it) {
+                  if (cache[it.trimmed]) {
+                    applyText(it, cache[it.trimmed]);
+                  } else {
+                    pending.push(it);
+                  }
+                });
+              });
+
+              var chunks = [];
+              var cur = [];
+              var curLen = 0;
+              pending.forEach(function (it) {
+                if (cur.length >= 12 || curLen + it.trimmed.length > 1000) {
+                  if (cur.length) chunks.push(cur);
+                  cur = [];
+                  curLen = 0;
+                }
+                cur.push(it);
+                curLen += it.trimmed.length + 6;
+              });
+              if (cur.length) chunks.push(cur);
+
+              for (var i = 0; i < chunks.length; i += 3) {
+                await Promise.all(chunks.slice(i, i + 3).map(translateBatch));
+              }
+            } finally {
+              running = false;
+            }
+          }
+
+          window.addEventListener('tf:ar-translate', runAutoAr);
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', runAutoAr);
+          } else {
+            runAutoAr();
+          }
+        })();
+      </script>
+    )}
+    <div id="tf-tip-popover" role="tooltip" hidden class="fixed z-[90] max-w-[min(300px,calc(100vw-24px))] px-3.5 py-2.5 rounded-[10px] bg-tf-surface border border-tf-border-strong shadow-lg text-[12.5px] leading-[1.5] text-tf-ink pointer-events-auto">
+      <div id="tf-tip-body"></div>
+    </div>
+
+    <script is:inline>
+      (function () {
+        var pop = document.getElementById('tf-tip-popover');
+        var body = document.getElementById('tf-tip-body');
+        if (!pop || !body) return;
+        var activeBtn = null;
+
+        function closeTip() {
+          pop.hidden = true;
+          if (activeBtn) {
+            activeBtn.setAttribute('aria-expanded', 'false');
+            activeBtn = null;
+          }
+        }
+
+        function openTip(btn) {
+          var txt = btn.getAttribute('data-tip-text') || '';
+          if (!txt) return;
+          if (activeBtn === btn && !pop.hidden) {
+            closeTip();
+            return;
+          }
+          if (activeBtn) activeBtn.setAttribute('aria-expanded', 'false');
+          activeBtn = btn;
+          btn.setAttribute('aria-expanded', 'true');
+          body.textContent = txt;
+          pop.style.left = '12px';
+          pop.style.top = '12px';
+          pop.hidden = false;
+
+          var rect = btn.getBoundingClientRect();
+          var pw = pop.offsetWidth || 260;
+          var ph = pop.offsetHeight || 72;
+          var vw = window.innerWidth;
+          var vh = window.innerHeight;
+
+          var left = rect.left + rect.width / 2 - pw / 2;
+          left = Math.max(12, Math.min(left, vw - pw - 12));
+          var top = rect.bottom + 8;
+          if (top + ph > vh - 12 && rect.top - ph - 8 > 12) {
+            top = rect.top - ph - 8;
+          }
+          pop.style.left = Math.round(left) + 'px';
+          pop.style.top = Math.round(top) + 'px';
+        }
+
+        document.addEventListener('click', function (e) {
+          var target = e.target && e.target.closest ? e.target.closest('[data-tip-text]') : null;
+          if (target) {
+            e.preventDefault();
+            e.stopPropagation();
+            openTip(target);
+            return;
+          }
+          if (!pop.hidden && !(e.target && e.target.closest && e.target.closest('#tf-tip-popover'))) {
+            closeTip();
+          }
+        }, true);
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeTip();
+        });
+        window.addEventListener('scroll', closeTip, { passive: true });
+        window.addEventListener('resize', closeTip, { passive: true });
+      })();
+    </script>
+
     <script>
       import '../scripts/live';
       import '../scripts/star';

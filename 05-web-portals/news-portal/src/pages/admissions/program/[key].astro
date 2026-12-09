@@ -1,7 +1,6 @@
 ---
-import NewsLayout from '../../../layouts/NewsLayout.astro';
-import { programs, qsLabel, type Program } from '../../../lib/data';
-import peerInsightsRaw from '../../../data/peer-insights.json';
+import ProgramDetailView from '../../../views/ProgramDetailView.astro';
+import { programs, type Program } from '../../../lib/data';
 
 export function getStaticPaths() {
   return programs.map((program) => ({
@@ -15,87 +14,5 @@ interface Props {
 }
 
 const { program } = Astro.props;
-const covLabel =
-  program.coverage === 'full' ? 'Full funding' : program.coverage === 'partial' ? 'Partial funding' : 'Funding';
-const piMap = (peerInsightsRaw as any)?.by_target_id || {};
-const progLow = program.name.toLowerCase();
-const peerInsight =
-  piMap[`prog:${program.key}`] ||
-  Object.values(piMap).find((x: any) => {
-    const tid = String(x?.target_id || '');
-    if (!tid.startsWith('prog:')) return false;
-    const slugWord = tid.replace('prog:', '').split('-')[0];
-    return slugWord.length >= 3 && (program.key.includes(slugWord) || progLow.includes(slugWord));
-  });
 ---
-<NewsLayout
-  title={`${program.name} — Funding Program`}
-  description={`${program.name} covers ${program.entries.length} universities across ${program.countries.slice(0, 5).join(', ')}.`}
-  lang="en"
-  active="browse"
-  backHref="/study/programs"
-  backLabel="Programs"
->
-  <article class="max-w-[900px]">
-    <span class="tf-serial-chip">{covLabel} · {program.entries.length} {program.entries.length === 1 ? 'university' : 'universities'}</span>
-    <h1 class="font-display mt-3 text-[clamp(1.85rem,3.4vw,2.6rem)] font-bold leading-[1.12] tracking-[-0.025em] text-tf-ink">
-      {program.name}
-    </h1>
-
-    <div class="mt-6 py-5 border-y border-tf-border grid grid-cols-1 sm:grid-cols-3 gap-4 text-[14px]">
-      <div>
-        <div class="text-[12px] text-tf-muted">Degree levels</div>
-        <div class="font-semibold text-tf-ink mt-1">{program.levels.length ? program.levels.join(', ') : 'See university pages'}</div>
-      </div>
-      <div>
-        <div class="text-[12px] text-tf-muted">Fields</div>
-        <div class="font-semibold text-tf-ink mt-1">{program.fields.length ? program.fields.join(', ') : 'All eligible fields'}</div>
-      </div>
-      <div>
-        <div class="text-[12px] text-tf-muted">Regions covered</div>
-        <div class="font-semibold text-tf-ink mt-1">{program.regions.join(', ') || 'Global'}</div>
-      </div>
-    </div>
-
-    <section class="mt-10">
-      <h2 class="font-display text-[22px] font-bold text-tf-ink">Universities accepting this program</h2>
-      <div class="mt-4 bg-tf-surface border border-tf-border rounded-tf-card divide-y divide-tf-border">
-        {program.entries.map(({ uni, way }) => (
-          <a
-            href={`/admissions/university/${uni.uniId}/way/${way.wayNo}`}
-            class="flex items-center justify-between gap-4 p-4 sm:p-5 hover:bg-tf-canvas/50 transition"
-          >
-            <div class="min-w-0">
-              <div class="text-[12px] font-mono text-tf-muted">{qsLabel(uni)} · {uni.country}</div>
-              <div class="font-display text-[17px] font-semibold text-tf-ink mt-0.5 truncate">{uni.name}</div>
-              <div class="text-[13px] text-tf-muted mt-0.5 truncate">{way.title}</div>
-            </div>
-            <span class="tf-serial-chip shrink-0">{way.coverage === 'full' ? 'Full' : way.coverage === 'partial' ? 'Partial' : 'View'} →</span>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    {peerInsight && (
-      <section class="mt-8 bg-tf-surface border border-tf-border rounded-tf-card p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-tf-border">
-          <h2 class="font-display text-[19px] font-bold text-tf-ink">Egyptian Student Peer Reality</h2>
-          <span class="tf-serial-chip">Community Wisdom · Egypt</span>
-        </div>
-        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-5 text-[13.5px]">
-          <ul class="space-y-2 text-tf-ink list-disc ps-4">
-            {(peerInsight.tips_en || []).map((tip: string) => <li>{tip}</li>)}
-          </ul>
-          <ul dir="rtl" class="space-y-2 text-tf-ink list-disc ps-4">
-            {(peerInsight.tips_ar || []).map((tip: string) => <li>{tip}</li>)}
-          </ul>
-        </div>
-        {peerInsight.egypt_quirks_ar && (
-          <div dir="rtl" class="mt-4 p-3.5 rounded-tf-input bg-tf-signal-soft/75 border border-tf-signal/25 text-[13px] text-tf-ink">
-            <strong>ملاحظة خاصة بالطلاب المصريين:</strong> {peerInsight.egypt_quirks_ar}
-          </div>
-        )}
-      </section>
-    )}
-  </article>
-</NewsLayout>
+<ProgramDetailView program={program} lang="en" />

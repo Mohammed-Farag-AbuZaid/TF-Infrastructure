@@ -2,6 +2,7 @@
 import oppsRaw from '../data/generated/opportunities.json';
 import unisRaw from '../data/generated/universities.json';
 import waysRaw from '../data/generated/ways.json';
+import uniAdmissionsRaw from '../data/generated/university-admissions.json';
 import metaRaw from '../data/generated/meta.json';
 
 // ---------------------------------------------------------------------------
@@ -29,6 +30,8 @@ export interface Opportunity {
 export interface University {
   uniId: number;
   name: string;
+  name_ar?: string;
+  uni_type?: string;
   country: string;
   region: string;
   qsRank: number | null;
@@ -36,6 +39,18 @@ export interface University {
   website: string;
   researched: boolean;
   waysFound: number;
+  wayCount?: number;
+  logo_url?: string;
+  logo_bg?: 'dark' | null;
+  banner_url?: string | null;
+  tf_partner?: boolean;
+  acceptance_rate_paid?: string;
+  acceptance_rate_scholarship?: string;
+  acceptance_rate_scholarship_estimated?: boolean;
+  acceptance_rate_notes?: string;
+  distinctive_pitch?: string;
+  distinctive_highlights?: string[];
+  source_url?: string;
 }
 
 export interface Way {
@@ -49,9 +64,52 @@ export interface Way {
   sourceUrls: string[];
 }
 
+export type DegreeLevel = 'bachelor' | 'master' | 'phd';
+
+export interface DegreeAdmissionsProfile {
+  portal_url: string | null;
+  window_months: string[];
+  open_date: string | null;
+  deadline_date: string | null;
+  tuition_estimate: string | null;
+  english_requirements_md: string | null;
+  standardized_tests_md: string | null;
+  gpa_and_academics_md: string | null;
+  deadlines_md: string | null;
+  required_documents_md: string | null;
+}
+
+export interface UniversityAdmissionsProfile {
+  uniId: number;
+  admissions_portal_url: string | null;
+  admissions_portal_name: string | null;
+  ug_months: string[];
+  pg_months: string[];
+  ug_status: string | null;
+  pg_status: string | null;
+  ug_open_date: string | null;
+  ug_deadline_date: string | null;
+  pg_open_date: string | null;
+  pg_deadline_date: string | null;
+  tuition_estimate: string | null;
+  english_requirements_md: string | null;
+  standardized_tests_md: string | null;
+  gpa_and_academics_md: string | null;
+  deadlines_md: string | null;
+  required_documents_md: string | null;
+  egypt_credential_notes: string | null;
+  verified_source: 'extracted_from_ways' | 'window_only' | 'batch_verified';
+  levels?: {
+    bachelor: DegreeAdmissionsProfile;
+    master: DegreeAdmissionsProfile;
+    phd: DegreeAdmissionsProfile;
+  };
+}
+
 export const opportunities = oppsRaw as Opportunity[];
 export const universities = unisRaw as University[];
 export const ways = waysRaw as Way[];
+export const uniAdmissionsMap = uniAdmissionsRaw as Record<string, UniversityAdmissionsProfile>;
 export const dataMeta = metaRaw as { fetchedAt: string; opportunities: number; universities: number; ways: number };
 
 export const isExternal = (w: Way) => w.scope === 'external_program';
@@ -79,6 +137,42 @@ export function sortWays(list: Way[]): Way[] {
 
 export function waysFor(uniId: number): Way[] {
   return sortWays(waysByUni.get(uniId) ?? []);
+}
+
+export function admissionsFor(uniId: number): UniversityAdmissionsProfile | undefined {
+  return uniAdmissionsMap[String(uniId)];
+}
+
+export function wayDegreeLevels(w: Way): DegreeLevel[] {
+  const m = /\*\*Level & Coverage\*\*\s*\|\s*`([^`]+)`/i.exec(w.markdown || '');
+  const lv = (m?.[1] || '').toLowerCase().trim();
+  const titleLower = (w.title || '').toLowerCase();
+
+  if (lv === 'all') return ['bachelor', 'master', 'phd'];
+
+  const set = new Set<DegreeLevel>();
+  if (/\b(undergraduate|bachelor|ug)\b/.test(lv)) set.add('bachelor');
+  if (/\b(master|mba|msc)\b/.test(lv)) set.add('master');
+  if (/\b(phd|doctoral|doctorate)\b/.test(lv)) set.add('phd');
+
+  if (/\b(graduate|postgraduate)\b/.test(lv)) {
+    const onlyMasterTitle = /\bmaster'?s\b|\bmba\b|\bmsc\b/i.test(titleLower) && !/\bphd\b|\bdoctoral\b|\bdoctorate\b/i.test(titleLower);
+    const onlyPhdTitle = /\bphd\b|\bdoctoral\b|\bdoctorate\b/i.test(titleLower) && !/\bmaster'?s\b|\bmba\b|\bmsc\b/i.test(titleLower);
+    if (onlyMasterTitle) set.add('master');
+    else if (onlyPhdTitle) set.add('phd');
+    else {
+      set.add('master');
+      set.add('phd');
+    }
+  }
+
+  if (set.size === 0) {
+    if (/\bundergraduate\b|\bbachelor\b/i.test(titleLower)) set.add('bachelor');
+    if (/\bmaster'?s\b|\bmba\b|\bgraduate\b|\bpostgraduate\b/i.test(titleLower)) set.add('master');
+    if (/\bphd\b|\bdoctoral\b|\bdoctorate\b|\bgraduate\b|\bpostgraduate\b/i.test(titleLower)) set.add('phd');
+  }
+
+  return set.size > 0 ? [...set] : ['bachelor', 'master', 'phd'];
 }
 
 // ---------------------------------------------------------------------------
@@ -165,6 +259,9 @@ export interface ParsedWay {
   intro: string;
   sections: Array<[string, string]>;
   applyUrl: string | null;
+  egyptEligibility: string | null;
+  selectivity: string | null;
+  levelCoverage: string | null;
 }
 
 export function parseWayMarkdown(md: string): ParsedWay {
@@ -181,10 +278,26 @@ export function parseWayMarkdown(md: string): ParsedWay {
     if (current === null) intro.push(line);
     else current.push(line);
   }
+  const introStr = intro.join('\n').trim();
   const out: Array<[string, string]> = sections.map(([k, v]) => [k, v.join('\n').trim()]);
-  const apply = out.find(([k]) => k === 'Apply link')?.[1];
-  const m = apply ? /https?:\/\/[^\s)>\]]+/.exec(apply) : null;
-  return { intro: intro.join('\n').trim(), sections: out, applyUrl: m ? m[0] : null };
+
+  const portalMatch = /\*\*Apply Portal\*\*\s*\|\s*(https?:\/\/[^\s|<>)\]]+)/i.exec(introStr);
+  const apply = out.find(([k]) => /^apply link$/i.test(k))?.[1];
+  const applyMatch = apply ? /https?:\/\/[^\s)>\]]+/.exec(apply) : null;
+  const applyUrl = portalMatch?.[1]?.replace(/[.,;]+$/, '') || applyMatch?.[0] || null;
+
+  const eligMatch = /\*\*Egypt Eligibility\*\*\s*\|\s*`([^`]+)`/i.exec(introStr);
+  const selMatch = /\*\*Selectivity\*\*\s*\|\s*([^\n|]+)/i.exec(introStr);
+  const lvMatch = /\*\*Level & Coverage\*\*\s*\|\s*([^\n|]+)/i.exec(introStr);
+
+  return {
+    intro: introStr,
+    sections: out,
+    applyUrl,
+    egyptEligibility: eligMatch ? eligMatch[1].trim() : null,
+    selectivity: selMatch ? selMatch[1].trim() : null,
+    levelCoverage: lvMatch ? lvMatch[1].replace(/`/g, '').trim() : null,
+  };
 }
 
 export interface RenderedWay {
@@ -206,6 +319,7 @@ export function buildWayView(way: Way): RenderedWay {
   const sourceRx = /^Source:\s*(https?:\/\/\S+)\s*$/;
 
   for (const [title, body] of parsed.sections) {
+    if (/^sources$/i.test(title.trim()) && way.sourceUrls.length > 0) continue;
     const passages: Array<{ quote: string; url: string | null }> = [];
     let buf: string[] = [];
     const flush = (url: string | null) => {
@@ -350,4 +464,51 @@ export const programByKey = new Map(programs.map((p) => [p.key, p]));
 // Open-count helper used at build time (client refreshes live)
 // ---------------------------------------------------------------------------
 
-export const qsLabel = (u: University) => (u.qsRankText ? `QS ${u.qsRankText}` : 'Unranked');
+export const qsLabel = (u: University) => (u.qsRankText ? `QS ${u.qsRankText}` : u.uni_type || 'University');
+
+export interface CountrySummary {
+  name: string;
+  slug: string;
+  region: string;
+  universities: University[];
+  totalWays: number;
+  fullWays: number;
+}
+
+function buildCountries(): CountrySummary[] {
+  const byCountry = new Map<string, University[]>();
+  for (const u of universities) {
+    const c = (u.country || '').trim();
+    if (!c) continue;
+    let list = byCountry.get(c);
+    if (!list) byCountry.set(c, (list = []));
+    list.push(u);
+  }
+  const out: CountrySummary[] = [];
+  for (const [name, list] of byCountry) {
+    list.sort((a, b) => (a.qsRank ?? 99999) - (b.qsRank ?? 99999) || b.waysFound - a.waysFound || a.name.localeCompare(b.name));
+    let totalWays = 0;
+    let fullWays = 0;
+    for (const u of list) {
+      const ws = waysFor(u.uniId);
+      totalWays += ws.length;
+      fullWays += ws.filter((w) => w.coverage === 'full').length;
+    }
+    out.push({
+      name,
+      slug: slugify(name),
+      region: regionOf(list[0]),
+      universities: list,
+      totalWays,
+      fullWays,
+    });
+  }
+  return out.sort((a, b) => {
+    if (a.name.toLowerCase() === 'egypt') return -1;
+    if (b.name.toLowerCase() === 'egypt') return 1;
+    return b.universities.length - a.universities.length || a.name.localeCompare(b.name);
+  });
+}
+
+export const countriesList: CountrySummary[] = buildCountries();
+export const countryBySlug = new Map(countriesList.map((c) => [c.slug, c]));

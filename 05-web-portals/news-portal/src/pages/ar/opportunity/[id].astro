@@ -1,0 +1,39 @@
+---
+import OpportunityDetailView from '../../../views/OpportunityDetailView.astro';
+import { opportunities, type Opportunity } from '../../../lib/data';
+import oneOffActiveRaw from '../../../data/one-off-active-opportunities.json';
+
+export function getStaticPaths() {
+  const seen = new Set(opportunities.map((o) => o.id));
+  const extra: Opportunity[] = (oneOffActiveRaw as any[])
+    .filter((o) => !seen.has(o.raw_id || o.id))
+    .map((o) => ({
+      id: o.raw_id || o.id,
+      section: o.section || 'activities',
+      title: o.title_en,
+      shortDescription: o.summary_en || '',
+      aboutMarkdown: o.summary_en ? `- ${o.summary_en}` : '',
+      requirementsMarkdown: '',
+      benefitsMarkdown: '',
+      guidelinesMarkdown: o.verification_notes ? `- ${o.verification_notes}` : '',
+      startDate: o.open_date ? `${o.open_date}T12:00:00Z` : null,
+      deadline: o.deadline_date ? `${o.deadline_date}T12:00:00Z` : null,
+      category: o.uc_category || 'Volunteering',
+      topic: o.common_app_type || '',
+      link: o.verified_url || '',
+      ratingCount: 0,
+      mustKnow: false,
+    }));
+  return [...opportunities, ...extra].map((o) => ({
+    params: { id: o.id },
+    props: { o },
+  }));
+}
+
+interface Props {
+  o: Opportunity;
+}
+
+const { o } = Astro.props;
+---
+<OpportunityDetailView o={o} lang="ar" />

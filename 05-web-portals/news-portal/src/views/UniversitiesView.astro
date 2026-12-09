@@ -1,12 +1,26 @@
 ---
 import NewsLayout from '../layouts/NewsLayout.astro';
 import PageHead from '../components/PageHead.astro';
-import { universities, regionOf, REGION_ORDER, qsLabel } from '../lib/data';
+import { universities, regionOf, REGION_ORDER, qsLabel, countriesList } from '../lib/data';
+import { getUniversityWindowStatus } from '../lib/liveWindows';
+import { findGuideForUniversity } from '../lib/guidesLink';
 import { t, href, type Lang } from '../lib/i18n';
 
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
-const rows = universities.map((u) => ({ u, region: regionOf(u) }));
+const isAr = lang === 'ar';
+const now = new Date();
+
+const rows = universities.map((u) => ({
+  u,
+  region: regionOf(u),
+  win: getUniversityWindowStatus(u.country, now, u.uniId),
+  guide: findGuideForUniversity(u.name, u.country, lang),
+}));
+
+const openCount = rows.filter((r) => r.win.status === 'open_now').length;
+const soonCount = rows.filter((r) => r.win.status === 'opening_soon').length;
+
 const regions = [...new Set(rows.map((r) => r.region))].sort((a, b) => {
   const ia = REGION_ORDER.indexOf(a);
   const ib = REGION_ORDER.indexOf(b);
@@ -14,62 +28,238 @@ const regions = [...new Set(rows.map((r) => r.region))].sort((a, b) => {
 });
 const countries = [...new Set(universities.map((u) => u.country))].filter(Boolean).sort((a, b) => a.localeCompare(b));
 const field = 'h-10 px-3 rounded-tf-input bg-tf-surface border border-tf-border text-[14px] focus:border-tf-brand focus:outline-none';
-const pk = `news_uni${lang === 'ar' ? '_ar' : ''}`;
+const pk = `news_uni${isAr ? '_ar' : ''}`;
 ---
 <NewsLayout title={`${t(lang, 'uni.title')} — TF News`} description={t(lang, 'uni.subtitle')} lang={lang} altPath="/study/universities" active="browse" backHref={href(lang, '/study')} backLabel={t(lang, 'home.card.study')}>
-  <PageHead title={t(lang, 'uni.title')} subtitle={t(lang, 'uni.subtitle')} kicker="UNIVERSITIES" copyPrefix={pk} />
+  <PageHead
+    title={isAr ? 'الجامعات ومواعيد التقديم المفتوحة الآن' : 'Universities & Live Admissions Windows'}
+    subtitle={isAr
+      ? 'اعرض الجامعات الفاتحة لباب التقديم في هذا التوقيت أو التي تفتح قريباً حسب الدولة — مع رابط دليل الجامعة على TF Guides.'
+      : 'See which universities are accepting applications right now or opening soon by country, with direct links to TF Guides.'}
+    kicker={isAr ? 'نوافذ التقديم الجامعي' : 'ADMISSIONS WINDOWS'}
+    copyPrefix={pk}
+  />
 
-  <div data-dir data-page-size="80">
-    <div class="flex flex-wrap items-center gap-3">
-      <label class="sr-only" for="u-q">{t(lang, 'uni.search')}</label>
-      <input id="u-q" data-tf-copy={`${pk}.search_placeholder`} data-f="q" type="search" placeholder={t(lang, 'uni.search')} class={`${field} flex-1 min-w-[220px]`} />
-      <label class="sr-only" for="u-region">{t(lang, 'uni.region')}</label>
-      <select id="u-region" data-f="region" class={field}>
-        <option value="">{t(lang, 'uni.region')}</option>
-        {regions.map((r) => <option value={r}>{r}</option>)}
-      </select>
-      <label class="sr-only" for="u-country">{t(lang, 'uni.country')}</label>
-      <select id="u-country" data-f="country" data-mode="eq" class={field}>
-        <option value="">{t(lang, 'uni.country')}</option>
-        {countries.map((c) => <option value={c}>{c}</option>)}
-      </select>
-      <label class="inline-flex items-center gap-2 text-[13.5px] text-tf-muted cursor-pointer">
-        <input data-f="ways" type="checkbox" class="w-4 h-4 accent-[#0F766E]" /> {t(lang, 'uni.withways')}
-      </label>
+  <div data-dir data-page-size="48">
+    <!-- Browse by Country Strip -->
+    <section class="mb-4 p-4 rounded-tf-card bg-tf-surface border border-tf-border space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-tf-brand">
+          {isAr ? `تصفح حسب الدولة (${countriesList.length} دولة)` : `BROWSE BY COUNTRY (${countriesList.length} COUNTRIES)`}
+        </span>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        {countriesList.slice(0, 14).map((c) => (
+          <a
+            href={href(lang, `/study/country/${c.slug}`)}
+            class="px-2.5 py-1 rounded-tf-pill bg-tf-sunken border border-tf-border hover:border-tf-brand text-[12.5px] font-medium text-tf-ink hover:text-tf-brand transition inline-flex items-center gap-1.5"
+          >
+            <span>{c.name}</span>
+            <span class="font-mono text-[11px] text-tf-muted">{c.universities.length}</span>
+          </a>
+        ))}
+      </div>
+      {countriesList.length > 14 && (
+        <details class="pt-1">
+          <summary class="cursor-pointer text-[12.5px] font-medium text-tf-brand hover:underline">
+            {isAr ? `عرض كل الدول (${countriesList.length})` : `Show all ${countriesList.length} countries`}
+          </summary>
+          <div class="mt-2.5 flex flex-wrap gap-1.5">
+            {countriesList.slice(14).map((c) => (
+              <a
+                href={href(lang, `/study/country/${c.slug}`)}
+                class="px-2.5 py-1 rounded-tf-pill bg-tf-sunken border border-tf-border hover:border-tf-brand text-[12px] text-tf-ink hover:text-tf-brand transition inline-flex items-center gap-1.5"
+              >
+                <span>{c.name}</span>
+                <span class="font-mono text-[11px] text-tf-muted">{c.universities.length}</span>
+              </a>
+            ))}
+          </div>
+        </details>
+      )}
+    </section>
+
+    <!-- Unified Filter & Admissions Window Bar -->
+    <div class="p-4 sm:p-5 rounded-tf-card bg-tf-surface border border-tf-border-strong space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex flex-wrap gap-1.5" role="group" aria-label={isAr ? 'حالة التقديم' : 'Admissions window'}>
+          <button type="button" data-uni-win="open_now" aria-pressed="true" class="tab-pill active px-3.5 py-1.5 rounded-md text-[13px] font-semibold">
+            {isAr ? `مفتوح للتقديم الآن (${openCount})` : `Open Now (${openCount})`}
+          </button>
+          <button type="button" data-uni-win="opening_soon" aria-pressed="false" class="tab-pill px-3.5 py-1.5 rounded-md text-[13px] font-medium">
+            {isAr ? `يفتح قريباً (${soonCount})` : `Opening Soon (${soonCount})`}
+          </button>
+          <button type="button" data-uni-win="" aria-pressed="false" class="tab-pill px-3.5 py-1.5 rounded-md text-[13px] font-medium">
+            {isAr ? `كل الجامعات (${universities.length})` : `All Universities (${universities.length})`}
+          </button>
+        </div>
+
+        <select id="u-status-select" data-f="status" data-mode="eq" class="sr-only" aria-label="Admissions status filter">
+          <option value="open_now" selected>Open Now</option>
+          <option value="opening_soon">Opening Soon</option>
+          <option value="">All</option>
+        </select>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="sr-only" for="u-q">{t(lang, 'uni.search')}</label>
+        <input id="u-q" data-tf-copy={`${pk}.search_placeholder`} data-f="q" type="search" placeholder={t(lang, 'uni.search')} class={`${field} flex-1 min-w-[220px]`} />
+        <label class="sr-only" for="u-region">{t(lang, 'uni.region')}</label>
+        <select id="u-region" data-f="region" class={field}>
+          <option value="">{t(lang, 'uni.region')}</option>
+          {regions.map((r) => <option value={r}>{r}</option>)}
+        </select>
+        <label class="sr-only" for="u-country">{t(lang, 'uni.country')}</label>
+        <select id="u-country" data-f="country" data-mode="eq" class={field}>
+          <option value="">{t(lang, 'uni.country')}</option>
+          {countries.map((c) => <option value={c}>{c}</option>)}
+        </select>
+        <label class="inline-flex items-center gap-2 text-[13.5px] text-tf-muted cursor-pointer whitespace-nowrap">
+          <input data-f="ways" type="checkbox" class="w-4 h-4 accent-[#C2412D]" /> {t(lang, 'uni.withways')}
+        </label>
+      </div>
+
+      <div class="pt-2.5 border-t border-tf-border flex items-center justify-between gap-2 text-[12.5px] font-mono text-tf-muted">
+        <span><span data-count>{openCount}</span> / {universities.length}</span>
+        <button type="button" data-reset class="text-[12.5px] font-sans font-medium text-tf-brand hover:underline">{t(lang, 'section.reset')}</button>
+      </div>
     </div>
 
-    <div class="mt-6 bg-tf-surface border border-tf-border rounded-tf-card">
-      <div class="px-5 py-3 bg-tf-sunken border-b border-tf-border rounded-t-tf-card text-[12.5px] text-tf-muted font-mono">
-        <span data-count>{universities.length}</span> / {universities.length}
-      </div>
-      <ul class="px-5">
-        {rows.map(({ u, region }) => (
-          <li
+    <div class="mt-6 flex flex-col gap-3.5">
+      {rows.map(({ u, region, win, guide }) => {
+        const detailUrl = href(lang, `/admissions/university/${u.uniId}`);
+        const isFaviconUrl = Boolean(u.logo_url && u.logo_url.includes('google.com/s2/favicons'));
+        const isDarkBackdrop = u.logo_bg === 'dark' || Boolean(u.logo_url && /light|white|inverse|reverse|neg/i.test(u.logo_url));
+        return (
+          <div
             data-row
             hidden
-            data-text={`${u.name} ${u.country} ${region}`.toLowerCase()}
+            data-text={`${u.name} ${u.country} ${region} ${win.intakeEn} ${win.intakeAr}`.toLowerCase()}
             data-region={`|${region}|`}
             data-country={u.country}
+            data-status={win.status}
             data-ways={u.waysFound > 0 ? '1' : '0'}
-            class="border-b border-tf-border last:border-b-0"
           >
-            <a href={`/admissions/university/${u.uniId}`} class="flex items-center justify-between gap-4 py-4 group">
-              <div class="min-w-0">
-                <div class="text-[12.5px] text-tf-muted">{qsLabel(u)} · {u.country} · {region}</div>
-                <h2 class="font-display text-[18px] font-semibold mt-0.5 group-hover:text-tf-brand transition truncate">{u.name}</h2>
+            <article class="panel-grad p-0 overflow-hidden flex flex-col sm:flex-row sm:items-stretch hover:border-tf-brand/60 transition">
+              <a
+                href={detailUrl}
+                aria-hidden="true"
+                tabindex="-1"
+                class={`w-full sm:w-44 md:w-52 h-24 sm:h-auto sm:min-h-[104px] shrink-0 border-b sm:border-b-0 sm:border-e border-tf-border flex items-center justify-center px-5 py-3 group ${
+                  u.logo_url && !isFaviconUrl
+                    ? (isDarkBackdrop ? 'tf-logo-stage-dark' : 'tf-logo-stage')
+                    : 'bg-tf-sunken'
+                }`}
+              >
+                {u.logo_url && !isFaviconUrl ? (
+                  <img
+                    src={u.logo_url}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    class={`max-h-16 max-w-[165px] w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform duration-200 ${!isDarkBackdrop ? 'tf-logo-img' : ''}`}
+                    onerror="this.style.display='none'"
+                  />
+                ) : u.logo_url ? (
+                  <span class={`w-14 h-14 rounded-[10px] border border-tf-border-strong p-2 shadow-sm flex items-center justify-center ${isDarkBackdrop ? 'tf-logo-badge-dark' : 'tf-logo-badge'}`}>
+                    <img
+                      src={u.logo_url}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                      class="w-10 h-10 object-contain"
+                      onload="var u=(this.currentSrc||this.src||'').toLowerCase(); if(!u.includes('.svg') && this.naturalWidth>0 && this.naturalWidth<48) this.parentElement.style.display='none';"
+                      onerror="this.parentElement.style.display='none';"
+                    />
+                  </span>
+                ) : null}
+              </a>
+
+              <a href={detailUrl} class="flex-1 min-w-0 p-4 sm:px-5 sm:py-4 flex flex-col justify-center gap-1.5 group">
+                <div class="flex flex-wrap items-center gap-2 text-[12px] font-mono">
+                  <span class={
+                    win.status === 'open_now'
+                      ? 'tf-status-open'
+                      : win.status === 'opening_soon'
+                        ? 'tf-status-soon'
+                        : 'tf-status-muted'
+                  }>
+                    {isAr ? win.badgeAr : win.badgeEn}
+                  </span>
+                  <span class="text-tf-border-strong" aria-hidden="true">·</span>
+                  <span class="font-semibold text-tf-ink">{qsLabel(u)}</span>
+                  <span class="text-tf-border-strong" aria-hidden="true">·</span>
+                  <span class="text-tf-muted">{u.country}</span>
+                </div>
+
+                <h2 class="font-display text-[18px] sm:text-[19px] font-bold text-tf-ink group-hover:text-tf-brand transition leading-snug truncate">
+                  {isAr && u.name_ar ? `${u.name_ar} — ${u.name}` : u.name}
+                </h2>
+
+                {u.distinctive_pitch && (
+                  <p class="text-[12.5px] text-tf-muted line-clamp-1">
+                    {u.distinctive_pitch}
+                  </p>
+                )}
+
+                <p class="text-[12px] font-mono text-tf-muted truncate">
+                  {isAr ? win.intakeAr : win.intakeEn}
+                  {u.acceptance_rate_paid ? ` · ${isAr ? 'القبول العام:' : 'Paid:'} ${u.acceptance_rate_paid}` : ''}
+                </p>
+              </a>
+
+              <div class="px-4 pb-4 sm:py-4 sm:px-5 sm:border-s border-tf-border/60 flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 shrink-0 text-[12px] font-mono">
+                {u.waysFound > 0 && <span class="tf-serial-chip">{u.waysFound} {t(lang, 'uni.ways')}</span>}
+                <div class="flex items-center gap-2.5 shrink-0">
+                  {guide && (
+                    <a
+                      href={guide.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-2.5 py-1.5 rounded bg-tf-sunken border border-tf-border-strong hover:border-tf-brand font-semibold text-tf-brand whitespace-nowrap"
+                    >
+                      {isAr ? guide.labelAr : guide.labelEn} ↗
+                    </a>
+                  )}
+                  <a href={detailUrl} class="font-semibold text-tf-muted hover:text-tf-brand whitespace-nowrap">
+                    {isAr ? 'التفاصيل ←' : 'Details →'}
+                  </a>
+                </div>
               </div>
-              {u.waysFound > 0 && <span class="tf-serial-chip shrink-0">{u.waysFound} {t(lang, 'uni.ways')}</span>}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p data-empty hidden class="p-10 text-center text-tf-muted">
-        {t(lang, 'section.empty')}
-        <button type="button" data-reset class="ms-2 text-[13px] font-medium text-tf-brand hover:underline">{t(lang, 'section.reset')}</button>
-      </p>
-      <div class="p-4 text-center border-t border-tf-border">
-        <button type="button" data-more class="h-10 px-5 rounded-tf-card bg-tf-canvas border border-tf-border hover:border-tf-brand text-[13.5px] font-medium transition">{t(lang, 'uni.more')}</button>
-      </div>
+            </article>
+          </div>
+        );
+      })}
+    </div>
+
+    <p data-empty hidden class="mt-6 p-10 rounded-tf-card bg-tf-surface border border-tf-border text-center text-tf-muted">
+      {t(lang, 'section.empty')}
+      <button type="button" data-reset class="ms-2 text-[13px] font-medium text-tf-brand hover:underline">{t(lang, 'section.reset')}</button>
+    </p>
+    <div class="mt-6 text-center">
+      <button type="button" data-more class="h-10 px-6 rounded-tf-card bg-tf-surface border border-tf-border-strong hover:border-tf-brand text-[13.5px] font-medium transition">{t(lang, 'uni.more')}</button>
     </div>
   </div>
+
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('[data-uni-win]');
+      var sel = document.getElementById('u-status-select');
+      if (!btns.length || !sel) return;
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var v = btn.getAttribute('data-uni-win') || '';
+          sel.value = v;
+          btns.forEach(function (b) {
+            var on = b === btn;
+            b.setAttribute('aria-pressed', String(on));
+            b.classList.toggle('active', on);
+          });
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      });
+    })();
+  </script>
 </NewsLayout>

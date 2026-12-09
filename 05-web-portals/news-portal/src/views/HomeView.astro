@@ -1,31 +1,302 @@
 ---
 import NewsLayout from '../layouts/NewsLayout.astro';
-import { opportunities, universities, programs, SECTIONS } from '../lib/data';
-import { isOpenAt, deadlineKey } from '../lib/dates';
-import { t, href, SECTION_TITLES_AR, type Lang } from '../lib/i18n';
+import InteractiveMindMapHero from '../components/InteractiveMindMapHero.astro';
+import { universities } from '../lib/data';
+import {
+  annualExtracurriculars,
+  ecTitle,
+  ecSummary,
+  ecCatLabel,
+  type AnnualExtracurricular,
+} from '../lib/extracurriculars';
+import oneOffActiveRaw from '../data/one-off-active-opportunities.json';
+import { getEcWindowStatus, getUniversityWindowStatus } from '../lib/liveWindows';
+import { formatDate, parseDate } from '../lib/dates';
+import { findGuideForText, findGuideForUniversity } from '../lib/guidesLink';
+import { t, href, type Lang } from '../lib/i18n';
 
-export interface Props { lang: Lang }
+export interface Props {
+  lang: Lang;
+}
+
 const { lang } = Astro.props;
 const isAr = lang === 'ar';
 const now = new Date();
-const openBy: Record<string, number> = {};
-for (const o of opportunities) if (isOpenAt(o, now)) openBy[o.section] = (openBy[o.section] ?? 0) + 1;
-const dates = JSON.stringify(opportunities.map((o) => ({ s: o.section, st: o.startDate, dl: o.deadline })));
 
-const urgentSpotlight = opportunities
-  .filter((o) => o && o.title && !/\?\?/.test(o.title) && isOpenAt(o, now))
-  .sort((a, b) => deadlineKey(a) - deadlineKey(b))
-  .slice(0, 3);
+interface MindMapItem {
+  id: string;
+  pillar: 'ec' | 'prep' | 'uni' | 'schol';
+  sub: string;
+  status: 'open_now' | 'opening_soon';
+  badge: string;
+  title: string;
+  meta: string;
+  subText: string;
+  actionUrl: string;
+  detailUrl?: string;
+  actionLabel: string;
+  externalAction: boolean;
+  guideUrl?: string;
+  guideLabel?: string;
+  imageUrl?: string;
+  imageKind?: 'og' | 'logo';
+  imageBg?: 'dark' | null;
+  imageLockup?: boolean;
+}
 
-const cards = [
-  { n: '01', path: '/study', title: t(lang, 'home.card.study'), d: t(lang, 'home.card.study.d'), section: 'study', tone: 'blue' },
-  { n: '02', path: '/directories', title: t(lang, 'home.card.dir'), d: t(lang, 'home.card.dir.d'), section: '', tone: 'emerald' },
-  { n: '03', path: '/bulletins', title: t(lang, 'home.card.bull'), d: t(lang, 'home.card.bull.d'), section: '', tone: 'amber' },
-  { n: '04', path: '/study/universities', title: t(lang, 'home.card.uni'), d: t(lang, 'home.card.uni.d'), section: '', tone: 'blue' },
-];
+interface OneOffItem {
+  id: string;
+  title_en: string;
+  title_ar: string;
+  summary_en: string;
+  verified_url: string;
+  url_ok: boolean;
+  current_status: 'open_now' | 'opening_soon' | 'closed';
+  uc_category: string | null;
+  common_app_type: string | null;
+  scholarship_funding_source: string | null;
+  raw_id: string;
+  image_url?: string | null;
+  image_kind?: 'og' | 'logo';
+  image_bg?: 'dark' | null;
+  image_lockup?: boolean;
+}
 
-const totalOpen = Object.values(openBy).reduce((a, b) => a + b, 0);
-const pk = `news_home${isAr ? '_ar' : ''}`;
+function faviconForUrl(u: string | undefined): string {
+  try {
+    const h = u ? new URL(u).hostname : '';
+    if (!h || /docs\.google\.com|forms\.gle|drive\.google\.com/i.test(h)) return '';
+    return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=256`;
+  } catch {
+    return '';
+  }
+}
+
+const oneOffItemsRaw = oneOffActiveRaw as OneOffItem[];
+
+function mapFundingSourceSub(src: string | null | undefined): string {
+  const s = (src || '').toLowerCase();
+  if (s.includes('gov')) return 'gov';
+  if (s.includes('inst')) return 'inst';
+  return 'private';
+}
+
+function mapCommonAppSub(ca: string | null | undefined, hay: string, category: string): string {
+  const c = (ca || '').toLowerCase();
+  if (c.includes('science') || category === 'Math & Science Olympiads') return 'science-math';
+  if (c.includes('research') || category === 'Science & Research') return 'research';
+  if (c.includes('computer') || c.includes('technology') || category === 'Coding & Cybersecurity') return 'tech';
+  if (c.includes('robot') || category === 'Robotics & Hardware') return 'robotics';
+  if (c.includes('community service') || c.includes('volunteer') || category === 'Volunteering & Community Service') return 'volunteering';
+  if (c.includes('career') || /entrepreneur|pitch|startup|business/.test(hay) || category === 'Entrepreneurship & Pitch') return 'entrepreneurship';
+  if (c.includes('journalism') || c.includes('art') || c.includes('music') || c.includes('theater') || category === 'Essays, Writing & Humanities') return 'writing';
+  if (c.includes('debate') || c.includes('student govt') || c.includes('social justice') || category.includes('Leadership')) return 'leadership';
+  if (/research|science/.test(hay)) return 'research';
+  if (/coding|cyber|ai|tech|programming/.test(hay)) return 'tech';
+  if (/volunteer|charity|community/.test(hay)) return 'volunteering';
+  return 'leadership';
+}
+
+function mapVerifiedEcPillarSub(ec: AnnualExtracurricular): { pillar: 'ec' | 'prep' | 'schol'; sub: string } {
+  const hay = `${ec.name_en} ${ec.category} ${(ec.sub_tags || []).join(' ')}`.toLowerCase();
+
+  if (ec.category === 'Summer & Pre-College Programs') {
+    if (/exchange|cultural|afs|techgirls|ugrad|flex|yes\b|susi/.test(hay)) return { pillar: 'prep', sub: 'exchange' };
+    if (/research|vsrp|rsi|srsi|ssrp|rmp|rip|epfl|utrip|cern|summer student/.test(hay)) return { pillar: 'prep', sub: 'summer-research' };
+    if (/fellowship|intern|aspire|non-trivial|leaders|gsoc|outreachy|mlh/.test(hay)) return { pillar: 'prep', sub: 'fellowship' };
+    return { pillar: 'prep', sub: 'pre-college' };
+  }
+  return { pillar: 'ec', sub: mapCommonAppSub(ec.common_app_type, hay, ec.category) };
+}
+
+function mapOneOffPillarSub(o: OneOffItem): { pillar: 'ec' | 'prep' | 'schol'; sub: string } {
+  const hay = `${o.title_en} ${o.summary_en}`.toLowerCase();
+  const uc = (o.uc_category || '').toLowerCase();
+  if (uc === 'scholarship') return { pillar: 'schol', sub: mapFundingSourceSub(o.scholarship_funding_source) };
+  if (uc === 'work experience') return { pillar: 'prep', sub: 'fellowship' };
+  if (uc === 'educational preparation program') {
+    if (/fellowship|intern/.test(hay)) return { pillar: 'prep', sub: 'fellowship' };
+    if (/exchange|cultural/.test(hay)) return { pillar: 'prep', sub: 'exchange' };
+    if (/research/.test(hay)) return { pillar: 'prep', sub: 'summer-research' };
+    return { pillar: 'prep', sub: 'pre-college' };
+  }
+  return { pillar: 'ec', sub: mapCommonAppSub(o.common_app_type, hay, '') };
+}
+
+function mapUniSub(country: string, region: string): string {
+  const c = (country || '').toLowerCase();
+  if (c.includes('united states') || c === 'canada') return 'us-ca';
+  if (
+    region === 'Europe' ||
+    c.includes('united kingdom') ||
+    c.includes('germany') ||
+    c.includes('france') ||
+    c.includes('italy') ||
+    c.includes('spain') ||
+    c.includes('hungary') ||
+    c.includes('russia') ||
+    c.includes('netherlands') ||
+    c.includes('switzerland')
+  ) {
+    return 'uk-eu';
+  }
+  if (
+    region === 'Asia' ||
+    c.includes('egypt') ||
+    c.includes('saudi') ||
+    c.includes('emirates') ||
+    c.includes('qatar') ||
+    c.includes('jordan') ||
+    c.includes('türkiye') ||
+    c.includes('turkey')
+  ) {
+    return 'asia-me';
+  }
+  return 'other-regions';
+}
+
+const ecItems: MindMapItem[] = annualExtracurriculars
+  .map((ec) => ({ ec, win: getEcWindowStatus(ec, now) }))
+  .filter(({ win }) => win.status === 'open_now' || win.status === 'opening_soon')
+  .sort((a, b) => b.ec.community_mentions_total - a.ec.community_mentions_total)
+  .map(({ ec, win }) => {
+    const mapped = mapVerifiedEcPillarSub(ec);
+    const guide = findGuideForText(`${ec.name_en} ${ec.short_name} ${ec.organizer}`, lang);
+    const applyUrl = ec.official_apply_or_dates_url || ec.official_website || href(lang, `/activities/${ec.id}`);
+    const hasExt = Boolean(ec.official_apply_or_dates_url || ec.official_website);
+    return {
+      id: `ec-${ec.id}`,
+      pillar: mapped.pillar,
+      sub: mapped.sub,
+      status: win.status as 'open_now' | 'opening_soon',
+      badge: isAr ? win.badgeAr : win.badgeEn,
+      title: ecTitle(ec, lang),
+      meta: `${ecCatLabel(ec.category, lang)} · ${isAr ? win.windowAr : win.windowEn}`,
+      subText: ecSummary(ec, lang),
+      actionUrl: applyUrl,
+      detailUrl: href(lang, `/activities/${ec.id}`),
+      actionLabel: hasExt
+        ? (isAr ? 'رابط التقديم الرسمي' : 'Official Apply')
+        : (isAr ? 'التفاصيل' : 'Details'),
+      externalAction: hasExt,
+      guideUrl: guide?.url,
+      guideLabel: guide ? (isAr ? guide.labelAr : guide.labelEn) : undefined,
+      imageUrl: ec.image_url || faviconForUrl(ec.official_website || applyUrl),
+      imageKind: ec.image_kind || 'logo',
+      imageBg: ec.image_bg || null,
+      imageLockup: Boolean(ec.image_lockup),
+    };
+  });
+
+const oneOffItems: MindMapItem[] = oneOffItemsRaw
+  .filter((o) => o.current_status === 'open_now' || o.current_status === 'opening_soon')
+  .map((o) => {
+    const mapped = mapOneOffPillarSub(o);
+    const guide = findGuideForText(o.title_en, lang);
+    const od = parseDate(o.open_date);
+    const dd = parseDate(o.deadline_date);
+    const windowStr =
+      od && dd
+        ? `${formatDate(od)} → ${formatDate(dd)}`
+        : dd
+          ? `${isAr ? 'ينتهي' : 'Deadline'} ${formatDate(dd)}`
+          : isAr ? 'دورة نشطة' : 'Active Cycle';
+    const friendlyCat = mapped.pillar === 'schol'
+      ? (isAr ? 'منح دراسية' : 'Scholarship')
+      : mapped.pillar === 'prep'
+        ? (isAr ? 'برنامج صيفي / تدريب' : 'Prep / Fellowship')
+        : (isAr ? 'نشاط / مسابقة' : 'Extracurricular');
+    const resolvedDetailUrl = href(lang, `/opportunity/${o.raw_id || o.id}`);
+    return {
+      id: `oneoff-${o.id}`,
+      pillar: mapped.pillar,
+      sub: mapped.sub,
+      status: o.current_status as 'open_now' | 'opening_soon',
+      badge: o.current_status === 'open_now'
+        ? (isAr ? 'مفتوح الآن' : 'Open Now')
+        : (isAr ? 'يفتح قريباً' : 'Opening Soon'),
+      title: isAr && o.title_ar ? o.title_ar : o.title_en,
+      meta: `${friendlyCat} · ${windowStr}`,
+      subText: o.summary_en,
+      actionUrl: o.verified_url || resolvedDetailUrl || '#',
+      detailUrl: resolvedDetailUrl,
+      actionLabel: o.verified_url
+        ? (isAr ? 'رابط التقديم الرسمي' : 'Official Apply')
+        : (isAr ? 'التفاصيل والتقديم' : 'Apply & details'),
+      externalAction: Boolean(o.verified_url),
+      guideUrl: guide?.url,
+      guideLabel: guide ? (isAr ? guide.labelAr : guide.labelEn) : undefined,
+      imageUrl: o.image_url === null ? undefined : (o.image_url || faviconForUrl(o.verified_url)),
+      imageKind: o.image_kind || 'logo',
+      imageBg: o.image_bg || null,
+      imageLockup: Boolean(o.image_lockup),
+    };
+  });
+
+// Top ranked universities per region using Colab-verified 1,501 admissions windows
+const uniItems: MindMapItem[] = [];
+const regionBuckets: Record<string, number> = {};
+const sortedUnis = [...universities].sort((a, b) => (a.qsRank || 9999) - (b.qsRank || 9999));
+
+const realCounts: Record<'open_now' | 'opening_soon', { total: number; pillars: Record<string, number>; subs: Record<string, number> }> = {
+  open_now: { total: 0, pillars: {}, subs: {} },
+  opening_soon: { total: 0, pillars: {}, subs: {} },
+};
+
+function addCount(st: 'open_now' | 'opening_soon', pillar: string, sub: string) {
+  const b = realCounts[st];
+  b.total += 1;
+  b.pillars[pillar] = (b.pillars[pillar] || 0) + 1;
+  const sk = `${pillar}:${sub}`;
+  b.subs[sk] = (b.subs[sk] || 0) + 1;
+}
+
+for (const x of [...oneOffItems, ...ecItems]) {
+  addCount(x.status, x.pillar, x.sub);
+}
+
+for (const u of sortedUnis) {
+  const win = getUniversityWindowStatus(u.country, now, u.uniId);
+  if (win.status !== 'open_now' && win.status !== 'opening_soon') continue;
+  const sub = mapUniSub(u.country, u.region);
+  addCount(win.status, 'uni', sub);
+
+  const key = `${win.status}:${sub}`;
+  if ((regionBuckets[key] || 0) >= 12) continue;
+  regionBuckets[key] = (regionBuckets[key] || 0) + 1;
+
+  const guide = findGuideForUniversity(u.name, u.country, lang);
+  uniItems.push({
+    id: `uni-${u.uniId}`,
+    pillar: 'uni',
+    sub,
+    status: win.status,
+    badge: isAr ? win.badgeAr : win.badgeEn,
+    title: u.name,
+    meta: `${u.country} · ${isAr ? win.intakeAr : win.intakeEn}`,
+    subText: u.waysFound > 0
+      ? (isAr ? `${u.waysFound} مسار منحة وتمويل متاح` : `${u.waysFound} funding & admissions tracks listed`)
+      : (isAr ? 'مراجعة شروط القبول والمواعيد الموثّقة' : 'Check verified admissions deadlines & portal requirements'),
+    actionUrl: href(lang, `/admissions/university/${u.uniId}`),
+    detailUrl: href(lang, `/admissions/university/${u.uniId}`),
+    actionLabel: isAr ? 'مسارات الجامعة' : 'Admissions details',
+    externalAction: false,
+    guideUrl: guide?.url,
+    guideLabel: guide ? (isAr ? guide.labelAr : guide.labelEn) : undefined,
+    imageUrl: u.logo_url || faviconForUrl(u.website),
+    imageKind: 'logo',
+    imageBg: u.logo_bg || null,
+  });
+}
+
+const mindMapItems: MindMapItem[] = [...oneOffItems, ...ecItems, ...uniItems];
+const counts = {
+  openTotal: realCounts.open_now.total,
+  soonTotal: realCounts.opening_soon.total,
+};
+
+const itemsJson = JSON.stringify(mindMapItems).replace(/</g, '\\u003c');
+const realCountsJson = JSON.stringify(realCounts);
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -39,155 +310,15 @@ const ld = {
   },
 };
 ---
-<NewsLayout title={`TF News — ${t(lang, 'home.title')}`} description={t(lang, 'home.subtitle')} lang={lang} altPath="/" active="home" fullBleed={true} jsonLd={ld}>
-  <!-- BAND 1 (#FFFFFF): Search Hero + Category Links -->
-  <section class="tf-band-white py-12 sm:py-16">
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
-      <div class="max-w-[780px]">
-        <p class="font-mono text-[12px] text-tf-muted">
-          TF News · {isAr ? 'رادار المنح والقبول الجامعي' : 'Verified Admissions & Deadlines'}
-        </p>
 
-        <h1 data-tf-copy={`${pk}.headline`} class="font-display mt-3 text-[clamp(2rem,4.4vw,3.35rem)] font-bold leading-[1.08] tracking-[-0.03em] text-tf-ink">
-          {t(lang, 'home.title')}
-        </h1>
-        <p data-tf-copy={`${pk}.subtitle`} class="mt-4 text-[16.5px] leading-[1.68] text-tf-muted max-w-[62ch]">
-          {t(lang, 'home.subtitle')}
-        </p>
-
-        <form action={href(lang, '/search')} method="get" role="search" class="mt-6 flex gap-2">
-          <label for="home-q" class="sr-only">{t(lang, 'home.search')}</label>
-          <input
-            id="home-q"
-            data-tf-copy={`${pk}.search_placeholder`}
-            name="q"
-            type="search"
-            placeholder={t(lang, 'home.search')}
-            class="flex-1 min-w-0 h-12 px-4 rounded-xl bg-tf-band border border-tf-border-strong text-[15.5px] text-tf-ink placeholder-tf-subtle focus:bg-tf-surface focus:border-tf-brand focus:outline-none"
-          />
-          <button data-tf-copy={`${pk}.search_btn`} type="submit" class="h-12 px-6 rounded-xl bg-tf-brand hover:bg-tf-brand-hover text-white text-[14px] font-semibold transition cursor-pointer shrink-0">
-            {t(lang, 'search.title')}
-          </button>
-        </form>
-
-        <div data-open-wrap class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px]">
-          <span class="font-mono text-[12px] text-tf-muted inline-flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-tf-accent" aria-hidden="true"></span>
-            <span data-open-count="__all" class="font-semibold text-tf-ink">{totalOpen}</span> {t(lang, 'home.open')}
-          </span>
-          {SECTIONS.map((s) => (
-            <a href={href(lang, s.route)} class="font-medium text-tf-muted hover:text-tf-brand transition">
-              {isAr ? SECTION_TITLES_AR[s.id].title : s.title}
-            </a>
-          ))}
-          <a href={href(lang, '/must-know')} class="font-semibold text-tf-brand hover:underline transition">
-            {t(lang, 'must.title')}
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BAND 2 (Dark #0B1220): Closing Soon & Prep Spotlight -->
-  <section class="tf-band-dark py-12 sm:py-14" aria-label={isAr ? 'أقرب المواعيد النهائية' : 'Closing Soon Spotlight'}>
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-6">
-      <div class="flex flex-wrap items-end justify-between gap-3 pb-5 border-b border-white/10">
-        <div>
-          <p class="font-mono text-[11.5px] uppercase tracking-wider text-slate-400">
-            {isAr ? 'أولوية التقديم السريع' : 'PRIORITY DEADLINE SPOTLIGHT'}
-          </p>
-          <h2 class="font-display text-[22px] sm:text-[26px] font-bold text-white mt-1">
-            {isAr ? 'أقرب الفرص المفتوحة للإغلاق' : 'Nearest open deadlines & rolling windows'}
-          </h2>
-        </div>
-        <a href={href(lang, '/calendar')} class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#93C5FD] hover:text-white transition">
-          <span>{isAr ? 'تقويم الاستعداد ١٢ شهراً' : '12-Month Prep Calendar (40 programs)'}</span>
-          <span class="tf-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {urgentSpotlight.map((o) => (
-          <a href={`/opportunity/${o.id}`} class="tf-dark-card p-6 flex flex-col justify-between gap-4 group">
-            <div>
-              <div class="flex items-center justify-between gap-2 text-[11.5px] font-mono text-slate-400">
-                <span>{o.category}</span>
-                <span class="inline-flex items-center gap-1.5 text-slate-200">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" aria-hidden="true"></span>
-                  {o.deadline ? o.deadline.slice(0, 10) : (isAr ? 'مفتوح' : 'Rolling')}
-                </span>
-              </div>
-              <h3 class="font-display text-[17.5px] font-bold text-white mt-2.5 group-hover:text-[#93C5FD] transition leading-snug">
-                {o.title}
-              </h3>
-            </div>
-            <div class="text-[13px] font-semibold text-[#93C5FD]">
-              {isAr ? 'تفاصيل وشروط التقديم' : 'Inspect eligibility'} <span class="tf-arrow" aria-hidden="true">→</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- BAND 3 (#F7F8FA): Spacious 2-Col Directory Cards (Strictly 1-Level) -->
-  <section class="tf-band-tinted py-12 sm:py-16">
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-6" aria-label="Core Intelligence Tools">
-      {cards.map((c, idx) => (
-        <a href={href(lang, c.path)} class="panel-grad p-7 sm:p-8 flex flex-col justify-between gap-5 group">
-          <div>
-            <div class="flex items-center justify-between gap-2 text-[12px] font-mono text-tf-subtle">
-              <span>№ {c.n}</span>
-              {c.section && (
-                <span data-open-wrap class="text-tf-muted"><span data-open-count={c.section} class="font-semibold text-tf-ink">{openBy[c.section] ?? 0}</span> {t(lang, 'home.open')}</span>
-              )}
-            </div>
-            <h2 data-tf-copy={`${pk}.card_${idx}_title`} class="font-display text-[21px] font-bold mt-2.5 leading-snug text-tf-ink group-hover:text-tf-brand transition">{c.title}</h2>
-            <p data-tf-copy={`${pk}.card_${idx}_desc`} class="mt-2 text-[14px] leading-[1.65] text-tf-muted">{c.d}</p>
-          </div>
-          <span class="text-[13.5px] font-semibold text-tf-brand">
-            {isAr ? 'افتح القسم' : 'Explore directory'} <span class="tf-arrow" aria-hidden="true">→</span>
-          </span>
-        </a>
-      ))}
-
-      <a href={href(lang, '/calendar')} class="panel-grad p-7 sm:p-8 flex flex-col justify-between gap-5 group">
-        <div>
-          <div class="flex items-center justify-between gap-2 text-[12px] font-mono text-tf-subtle">
-            <span>№ 05</span>
-            <span>40 PROGRAMS</span>
-          </div>
-          <h2 class="font-display text-[21px] font-bold mt-2.5 leading-snug text-tf-ink group-hover:text-tf-brand transition">
-            {isAr ? 'التقويم التنبؤي للاستعداد للمنح' : 'Predictive 12-Month Prep Calendar'}
-          </h2>
-          <p class="mt-2 text-[14px] leading-[1.65] text-tf-muted">
-            {isAr
-              ? 'اعرف متى تبدأ تجهيز الأيلتس والمقالات قبل فتح باب التقديم الرسمي بـ 40 برنامجاً سنوياً.'
-              : 'Track when preparation triggers (IELTS, essays, MOFA attestations) versus when annual scholarships peak.'}
-          </p>
-        </div>
-        <span class="text-[13.5px] font-semibold text-tf-brand">{isAr ? 'عرض التقويم' : 'Open calendar'} <span class="tf-arrow" aria-hidden="true">→</span></span>
-      </a>
-
-      <a href="https://guides.tfunions.com/ask" class="panel-grad p-7 sm:p-8 flex flex-col justify-between gap-5 group">
-        <div>
-          <div class="flex items-center justify-between gap-2 text-[12px] font-mono text-tf-subtle">
-            <span>№ 06</span>
-            <span>118,432 CHUNKS</span>
-          </div>
-          <h2 class="font-display text-[21px] font-bold mt-2.5 leading-snug text-tf-ink group-hover:text-tf-brand transition">
-            {isAr ? 'المستشار الذكي باللغتين ونقاط العمى للمصريين' : 'Bilingual AI Advisor & Blind Spots'}
-          </h2>
-          <p class="mt-2 text-[14px] leading-[1.65] text-tf-muted">
-            {isAr
-              ? 'ابحث في 118,432 رسالة مجتمعية وأدلة رسمية وتجنب أكثر الأخطاء شيوعاً للطلاب المصريين.'
-              : 'Query 118,432 community posts and official pages with grounded 4-tier citations and hidden blocker warnings.'}
-          </p>
-        </div>
-        <span class="text-[13.5px] font-semibold text-tf-brand">{isAr ? 'اسأل الآن' : 'Ask Advisor'} <span class="tf-arrow" aria-hidden="true">→</span></span>
-      </a>
-    </div>
-  </section>
-
-  <script type="application/json" id="opp-dates" set:html={dates}></script>
+<NewsLayout
+  title={`TF News — ${isAr ? 'خريطة الفرص المفتوحة الآن' : 'Interactive Open Opportunities Map'}`}
+  description={t(lang, 'home.subtitle')}
+  lang={lang}
+  altPath="/"
+  active="home"
+  fullBleed={true}
+  jsonLd={ld}
+>
+  <InteractiveMindMapHero lang={lang} itemsJson={itemsJson} realCountsJson={realCountsJson} counts={counts} />
 </NewsLayout>

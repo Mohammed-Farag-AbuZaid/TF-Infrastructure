@@ -1,0 +1,14 @@
+---
+import CountryUniversitiesView from '../../../views/CountryUniversitiesView.astro';
+import { countriesList, type CountrySummary } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return countriesList.map((c) => ({
+    params: { slug: c.slug },
+    props: { countryData: c },
+  }));
+}
+
+const { countryData } = Astro.props as { countryData: CountrySummary };
+---
+<CountryUniversitiesView countryData={countryData} lang="en" />

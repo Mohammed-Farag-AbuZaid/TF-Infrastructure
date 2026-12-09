@@ -1,5 +1,6 @@
 ---
 import NewsLayout from '../layouts/NewsLayout.astro';
+import InfoTip from '../components/InfoTip.astro';
 import { href, type Lang } from '../lib/i18n';
 import {
   type AnnualExtracurricular,
@@ -18,6 +19,9 @@ import {
   ecMonthsList,
   ecRelated,
 } from '../lib/extracurriculars';
+import { getEcWindowStatus } from '../lib/liveWindows';
+import { formatDate, parseDate } from '../lib/dates';
+import { findGuideForText } from '../lib/guidesLink';
 
 export interface Props {
   ec: AnnualExtracurricular;
@@ -26,6 +30,8 @@ export interface Props {
 
 const { ec, lang } = Astro.props;
 const isAr = lang === 'ar';
+const winStatus = getEcWindowStatus(ec, new Date());
+const guideLink = findGuideForText(`${ec.name_en} ${ec.short_name} ${ec.organizer}`, lang);
 
 const title = ecTitle(ec, lang);
 const altTitle = ecAltTitle(ec, lang);
@@ -48,9 +54,27 @@ const peakMonthIdx = (ec.month_histogram || []).reduce(
 const peakMonth = EC_MONTHS[peakMonthIdx];
 const totalMentions = ec.community_mentions_total || 0;
 
-const hasApplyUrl =
-  ec.official_apply_or_dates_url &&
-  ec.official_apply_or_dates_url !== ec.official_website;
+const primaryApplyUrl = ec.official_apply_or_dates_url || ec.official_website;
+const hasDistinctWebsite =
+  Boolean(ec.official_website && primaryApplyUrl && ec.official_website !== primaryApplyUrl);
+
+const parsedOpen = parseDate(ec.open_date);
+const parsedDeadline = parseDate(ec.deadline_date);
+const openDisplay = parsedOpen
+  ? formatDate(parsedOpen)
+  : ec.is_rolling
+    ? isAr ? 'تقديم مستمر (Rolling)' : 'Rolling admissions'
+    : isAr ? 'يُعلن قريباً' : 'To be announced';
+const deadlineDisplay = parsedDeadline
+  ? formatDate(parsedDeadline)
+  : ec.is_rolling
+    ? isAr ? 'مفتوح طوال العام' : 'Rolling / Ongoing'
+    : isAr ? 'يُعلن قريباً' : 'To be announced';
+const dateNoteLabel = ec.date_estimated
+  ? isAr ? 'تقدير من الدورة السابقة' : 'Est. from last cycle'
+  : ec.is_rolling
+    ? isAr ? 'تقديم متواصل' : 'Rolling cycle'
+    : '';
 
 const backLabel = isAr ? 'الأنشطة اللامنهجية' : 'Extracurriculars';
 
@@ -95,20 +119,49 @@ const ld = {
           </span>
         </div>
 
-        <div>
-          <h1 class="font-display text-[clamp(1.7rem,3.4vw,2.5rem)] font-bold leading-[1.12] tracking-[-0.025em] text-primary">
-            {title}
-          </h1>
-          {altTitle && altTitle !== title && (
-            <p
-              dir={isAr ? 'ltr' : 'rtl'}
-              lang={isAr ? 'en' : 'ar'}
-              style={isAr ? undefined : 'font-family: var(--tf-font-arabic-body);'}
-              class="mt-1.5 text-[15px] font-medium text-muted"
-            >
-              {altTitle}
-            </p>
+        <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+          {ec.image_url && (
+            <div class={`w-full sm:w-64 h-40 rounded-[8px] border border-tf-border overflow-hidden shrink-0 flex items-center justify-center ${
+              ec.image_bg === 'dark' || /light|white|inverse|reverse|neg/i.test(ec.image_url)
+                ? 'tf-logo-stage-dark p-4'
+                : ec.image_kind === 'og'
+                  ? 'bg-tf-sunken'
+                  : 'tf-logo-stage p-4'
+            }`}>
+              <img
+                src={ec.image_url}
+                alt={title}
+                decoding="async"
+                referrerpolicy="no-referrer"
+                class={
+                  ec.image_kind === 'og'
+                    ? 'w-full h-full object-cover'
+                    : `max-h-24 max-w-[200px] w-auto h-auto object-contain ${
+                        !(ec.image_bg === 'dark' || /light|white|inverse|reverse|neg/i.test(ec.image_url))
+                          ? 'tf-logo-img'
+                          : ''
+                      }`
+                }
+                onload="if(this.naturalWidth>0 && this.naturalWidth<48){this.parentElement.style.display='none';}"
+                onerror="this.parentElement.style.display='none'"
+              />
+            </div>
           )}
+          <div class="min-w-0">
+            <h1 class="font-display text-[clamp(1.7rem,3.4vw,2.5rem)] font-bold leading-[1.12] tracking-[-0.025em] text-primary">
+              {title}
+            </h1>
+            {altTitle && altTitle !== title && (
+              <p
+                dir={isAr ? 'ltr' : 'rtl'}
+                lang={isAr ? 'en' : 'ar'}
+                style={isAr ? undefined : 'font-family: var(--tf-font-arabic-body);'}
+                class="mt-1.5 text-[15px] font-medium text-muted"
+              >
+                {altTitle}
+              </p>
+            )}
+          </div>
         </div>
 
         <p class="text-[13.5px] font-medium text-secondary">
@@ -122,6 +175,24 @@ const ld = {
 
       <!-- Hairline Fact Grid -->
       <div class="py-5 border-y border-hairline grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4">
+        <div>
+          <div class="text-[12px] text-muted">{isAr ? 'تاريخ الفتح' : 'Opens'}</div>
+          <div class="mt-0.5 font-mono text-[14px] font-semibold text-primary tabular-nums">
+            {openDisplay}
+          </div>
+          {dateNoteLabel && parsedOpen && (
+            <div class="text-[11px] text-muted mt-0.5">{dateNoteLabel}</div>
+          )}
+        </div>
+        <div>
+          <div class="text-[12px] text-muted">{isAr ? 'آخر موعد للتقديم' : 'Deadline'}</div>
+          <div class="mt-0.5 font-mono text-[14px] font-semibold text-primary tabular-nums">
+            {deadlineDisplay}
+          </div>
+          {dateNoteLabel && parsedDeadline && (
+            <div class="text-[11px] text-muted mt-0.5">{dateNoteLabel}</div>
+          )}
+        </div>
         <div>
           <div class="text-[12px] text-muted">{isAr ? 'الفئة والعمر' : 'Audience & Age / Grade'}</div>
           <div class="mt-0.5 text-[14px] font-semibold text-primary">
@@ -163,27 +234,47 @@ const ld = {
         </div>
       </div>
 
-      <!-- Action Buttons -->
+      <!-- Live Status + Action Buttons -->
       <div class="flex flex-wrap items-center gap-3">
-        {ec.official_website && (
+        <span class={`text-[12.5px] ${
+          winStatus.status === 'open_now'
+            ? 'tf-status-open'
+            : winStatus.status === 'opening_soon'
+              ? 'tf-status-soon'
+              : 'tf-status-muted'
+        }`}>
+          {isAr ? `${winStatus.badgeAr} · ${winStatus.windowAr}` : `${winStatus.badgeEn} · ${winStatus.windowEn}`}
+        </span>
+        {primaryApplyUrl && (
+          <a
+            href={primaryApplyUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="btn-primary px-5 py-2.5 rounded-xl text-[13.5px] font-semibold inline-flex items-center gap-2"
+          >
+            <span>{isAr ? 'قدّم الآن' : 'Apply Now'}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        {hasDistinctWebsite && (
           <a
             href={ec.official_website}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            class="btn-primary px-5 py-2.5 rounded-xl text-[13.5px] font-semibold inline-flex items-center gap-2"
+            class="btn-secondary px-4 py-2.5 rounded-xl text-[13.5px] font-semibold inline-flex items-center gap-1.5"
           >
             <span>{isAr ? 'الموقع الرسمي' : 'Official website'}</span>
             <span aria-hidden="true">↗</span>
           </a>
         )}
-        {hasApplyUrl && (
+        {guideLink && (
           <a
-            href={ec.official_apply_or_dates_url}
+            href={guideLink.url}
             target="_blank"
-            rel="noopener noreferrer nofollow"
-            class="btn-secondary px-4 py-2.5 rounded-xl text-[13.5px] font-semibold inline-flex items-center gap-1.5"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl bg-tf-sunken border border-tf-border-strong hover:border-tf-brand text-[13.5px] font-semibold text-tf-brand inline-flex items-center gap-1.5 transition"
           >
-            <span>{isAr ? 'رابط التقديم والمواعيد' : 'Apply / cycle dates'}</span>
+            <span>{isAr ? guideLink.labelAr : guideLink.labelEn}</span>
             <span aria-hidden="true">↗</span>
           </a>
         )}
@@ -210,24 +301,132 @@ const ld = {
 
     <!-- Live TF News Match Banner (when verified) -->
     {ec.existing_tf_news_match && (
-      <section class="panel-grad-dark p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section class="panel-grad p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-tf-brand/40">
         <div class="space-y-1 min-w-0">
-          <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-300">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-tf-brand">
             <span class="status-dot pulse" aria-hidden="true"></span>
             <span>{isAr ? 'إعلان تقديم مفتوح مرتبط' : 'LINKED LIVE BULLETIN'}</span>
           </div>
-          <div class="font-display text-[17px] font-bold text-white">
+          <div class="font-display text-[17px] font-bold text-tf-ink">
             {ec.existing_tf_news_match.title}
             {ec.existing_tf_news_match.deadline ? ` · ${isAr ? 'الموعد النهائي' : 'Deadline'} ${ec.existing_tf_news_match.deadline.slice(0, 10)}` : ''}
           </div>
         </div>
         <a
-          href={`/opportunity/${ec.existing_tf_news_match.id}`}
-          class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-[#0F172A] text-[13px] font-semibold inline-flex items-center gap-1.5 shrink-0 transition"
+          href={href(lang, `/opportunity/${ec.existing_tf_news_match.id}`)}
+          class="btn-primary px-4 py-2 rounded-xl text-[13px] font-semibold inline-flex items-center gap-1.5 shrink-0 transition"
         >
           <span>{isAr ? 'عرض إعلان التقديم' : 'Open live bulletin'}</span>
           <span class="dir-arrow" aria-hidden="true">→</span>
         </a>
+      </section>
+    )}
+
+    <!-- Critical Evaluation, Acceptance & Key Requirements -->
+    {(ec.rating_score !== undefined || ec.acceptance_rate || ec.duration || ec.benefits || ec.requirements) && (
+      <section class="panel-grad p-6 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-display text-[19px] font-bold text-primary">
+            {isAr ? 'التقييم النقدي ونسب القبول والمتطلبات' : 'Critical Evaluation, Selectivity & Requirements'}
+          </h2>
+          {ec.rating_score !== undefined && (
+            <div class="flex flex-wrap items-center gap-2 text-[12px] font-mono">
+              <span class="px-2.5 py-1 rounded bg-tf-sunken border border-tf-border-strong font-semibold text-tf-brand inline-flex items-center gap-1.5">
+                <span>{isAr ? `التقييم: ${ec.rating_score}/5` : `ROI Rating: ${ec.rating_score}/5.0`}</span>
+                <InfoTip
+                  text={isAr ? 'تقييم العائد الإجمالي للطالب المصري من 5 (40% قوة التميّز بالقبول + 25% عدالة التكلفة والدعم المالي + 20% عمق الخبرة العملية + 15% وضوح الشروط).' : 'Overall ROI score out of 5.0 for an Egyptian student: 40% admissions impact + 25% cost & financial accessibility + 20% hands-on portfolio depth + 15% reliability.'}
+                  size="xs"
+                />
+              </span>
+              {ec.importance_score !== undefined && (
+                <span class="px-2.5 py-1 rounded bg-tf-sunken border border-tf-border text-tf-ink inline-flex items-center gap-1.5">
+                  <span>{isAr ? `الأهمية: ${ec.importance_score}/10` : `Impact: ${ec.importance_score}/10`}</span>
+                  <InfoTip
+                    text={isAr ? 'وزن النشاط في ملفات القبول الجامعي والمسار المهني: 10 لبرامج النخبة العالمية (<2% قبول مثل IMO/RSI)، و4–5 للأنشطة المفتوحة أو مدفوعة الرسوم دون دعم.' : 'Admissions & career prestige weight: 10 = global flagships (<2% acceptance like IMO/RSI/ISEF), 8–9 = Tier-1 selective, 4–5 = open-entry or high-fee programs.'}
+                    size="xs"
+                  />
+                </span>
+              )}
+              {ec.popularity_score !== undefined && (
+                <span class="px-2.5 py-1 rounded bg-tf-sunken border border-tf-border text-tf-muted inline-flex items-center gap-1.5">
+                  <span>{isAr ? `الشهرة: ${ec.popularity_score}/10` : `Popularity: ${ec.popularity_score}/10`}</span>
+                  <InfoTip
+                    text={isAr ? 'مدى شهرة النشاط عالمياً وفي مصر؛ الأنشطة ذات التقييم المرتفع والشهرة المنخفضة غالباً فرص ذهبية غير مزدحمة.' : 'Awareness scale globally & in Egypt. Programs with high Impact/ROI and low Popularity (1–4) are often underrated hidden gems.'}
+                    size="xs"
+                  />
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+
+        {ec.evaluation_rationale && (
+          <p class="text-[13.5px] leading-[1.6] text-secondary bg-tf-sunken p-3.5 rounded-xl border border-tf-border">
+            {ec.evaluation_rationale}
+          </p>
+        )}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[13.5px]">
+          {ec.duration && (
+            <div class="p-3.5 rounded-xl bg-tf-sunken border border-tf-border">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-muted">{isAr ? 'المدة الزمنية' : 'Duration'}</div>
+              <div class="mt-1 font-medium text-primary">{ec.duration}</div>
+            </div>
+          )}
+          {ec.acceptance_rate && (
+            <div class="p-3.5 rounded-xl bg-tf-sunken border border-tf-border">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-muted">
+                {isAr ? 'نسبة القبول العامة' : 'Acceptance / Selectivity'}
+              </div>
+              <div class="mt-1 font-medium text-primary">{ec.acceptance_rate}</div>
+            </div>
+          )}
+          {ec.acceptance_rate_paid && (
+            <div class="p-3.5 rounded-xl bg-tf-sunken border border-tf-border">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-muted">
+                {isAr ? 'القبول بالتمويل الذاتي' : 'Paid Admissions Rate'}
+              </div>
+              <div class="mt-1 font-medium text-primary">{ec.acceptance_rate_paid}</div>
+            </div>
+          )}
+          {ec.acceptance_rate_funded && (
+            <div class="p-3.5 rounded-xl bg-tf-sunken border border-tf-border">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-muted flex items-center gap-1.5">
+                <span>{isAr ? 'القبول بالتمويل الكامل / المنحة' : 'Full Financial Aid Rate'}</span>
+                <InfoTip
+                  text={isAr ? 'نسبة قبول المتقدمين الذين يحتاجون منحة كاملة للرسوم والسفر؛ في البرامج غير العمياء مالياً (Need-Aware) تكون أقل كثيراً من القبول العام.' : 'Acceptance rate specifically for international applicants needing a full scholarship or 100% financial aid, which is often tighter than paid admissions.'}
+                  size="xs"
+                />
+              </div>
+              <div class="mt-1 font-medium text-tf-accent-text">{ec.acceptance_rate_funded}</div>
+            </div>
+          )}
+        </div>
+
+        {ec.financial_aid_notes && (
+          <p class="text-[13px] text-muted leading-relaxed">{ec.financial_aid_notes}</p>
+        )}
+
+        {(ec.benefits || ec.requirements) && (
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-hairline text-[13.5px]">
+            {ec.benefits && (
+              <div>
+                <h3 class="font-display text-[15.5px] font-bold text-primary mb-1">
+                  {isAr ? 'المزايا والفوائد' : 'Benefits & Funding'}
+                </h3>
+                <p class="leading-[1.6] text-secondary">{ec.benefits}</p>
+              </div>
+            )}
+            {ec.requirements && (
+              <div>
+                <h3 class="font-display text-[15.5px] font-bold text-primary mb-1">
+                  {isAr ? 'شروط ومتطلبات التقديم' : 'Eligibility & Requirements'}
+                </h3>
+                <p class="leading-[1.6] text-secondary">{ec.requirements}</p>
+              </div>
+            )}
+          </div>
+        )}
       </section>
     )}
 
@@ -354,83 +553,6 @@ const ld = {
         )}
       </section>
     </div>
-
-    <!-- Interactive Preparation Checklist -->
-    {checklist.length > 0 && (
-      <section class="panel-grad p-6 sm:p-7 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="font-display text-[19px] font-bold text-primary">
-              {isAr ? 'قائمة التحضير خطوة بخطوة' : 'Step-by-step preparation checklist'}
-            </h2>
-            <p class="text-[13px] text-muted mt-0.5">
-              {isAr ? 'يُحفظ تقدمك محلياً على جهازك.' : 'Progress saves locally in your browser.'}
-            </p>
-          </div>
-          <span id="ec-prep-count" class="font-mono text-[13px] font-semibold text-tf-accent-text">
-            0 / {checklist.length}
-          </span>
-        </div>
-
-        <div class="h-1.5 rounded-full surface-subtle overflow-hidden">
-          <div id="ec-prep-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--status-dot);"></div>
-        </div>
-
-        <div class="divide-y divide-[var(--border-hairline)]">
-          {checklist.map((step, i) => (
-            <button
-              type="button"
-              data-ec-step={i}
-              aria-pressed="false"
-              class="ec-step-btn step-row w-full py-3.5 px-2 rounded-lg flex items-start gap-3 text-start cursor-pointer hover:bg-tf-band/50 transition"
-            >
-              <span class="ec-step-check w-5 h-5 mt-0.5 rounded-full border border-hairline text-muted flex items-center justify-center shrink-0 text-[11px] font-mono transition">
-                {i + 1}
-              </span>
-              <span class="ec-step-txt text-[14px] leading-[1.58] text-primary">{step}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-    )}
-
-    <!-- Egyptian Student Tips & Verification Status -->
-    <section class="panel-grad p-6 sm:p-7 space-y-5">
-      {tips.length > 0 && (
-        <div class="space-y-3">
-          <h2 class="font-display text-[19px] font-bold text-primary">
-            {isAr ? 'نصائح من تجربة الطلاب المصريين' : 'Egyptian student tips'}
-          </h2>
-          <ul class="space-y-2.5 text-[14px] leading-[1.65] text-secondary">
-            {tips.map((tip) => (
-              <li class="flex items-start gap-2.5">
-                <span class="status-dot mt-2" aria-hidden="true"></span>
-                <span>{tip}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {(statusEvidence || ec.sub_tags.length > 0) && (
-        <div class={tips.length > 0 ? 'pt-4 border-t border-hairline space-y-3' : 'space-y-3'}>
-          {statusEvidence && (
-            <p class="text-[12.5px] leading-[1.6] text-muted">
-              <strong class="text-secondary">{isAr ? 'التحقق:' : 'Verification note:'}</strong> {statusEvidence}
-            </p>
-          )}
-          {ec.sub_tags.length > 0 && (
-            <div class="flex flex-wrap gap-1.5">
-              {ec.sub_tags.map((tag) => (
-                <span class="px-2.5 py-1 rounded-lg surface-subtle border border-hairline font-mono text-[11.5px] text-secondary">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-    </section>
 
     <!-- Related Activities in Same Track -->
     {related.length > 0 && (

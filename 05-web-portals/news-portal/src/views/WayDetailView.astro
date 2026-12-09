@@ -1,0 +1,327 @@
+---
+import NewsLayout from '../layouts/NewsLayout.astro';
+import {
+  waysFor,
+  universityById,
+  parseWayMarkdown,
+  buildWayView,
+  wayDegreeLevels,
+  isExternal,
+  qsLabel,
+  type Way,
+  type DegreeLevel,
+} from '../lib/data';
+import { renderMarkdown } from '../lib/markdown';
+import { href, translateHeadingAr, localizeWayMarkdownAr, translateEligibilityAr, type Lang } from '../lib/i18n';
+
+export interface Props {
+  way: Way;
+  lang: Lang;
+}
+
+const { way, lang } = Astro.props;
+const isAr = lang === 'ar';
+const uni = universityById.get(way.uniId);
+const uniWays = waysFor(way.uniId);
+const idx = uniWays.findIndex((w) => w.wayNo === way.wayNo);
+const prev = idx > 0 ? uniWays[idx - 1] : null;
+const next = idx >= 0 && idx + 1 < uniWays.length ? uniWays[idx + 1] : null;
+
+const parsed = parseWayMarkdown(way.markdown);
+const view = buildWayView(way);
+const applyUrl = parsed.applyUrl ?? (way.sourceUrls[0] || uni?.website || '');
+const renderedSections = view.sections
+  .filter((s) => !/^sources$/i.test(s.title.trim()))
+  .map((s, i) => ({
+    id: `sec-${i}`,
+    title: isAr ? translateHeadingAr(s.title) : s.title,
+    isEgypt: /egypt/i.test(s.title),
+    html: renderMarkdown(isAr ? localizeWayMarkdownAr(s.markdown) : s.markdown),
+  }));
+
+const covLabel =
+  way.coverage === 'full'
+    ? isAr ? 'تمويل كامل' : 'Full funding'
+    : way.coverage === 'partial'
+      ? isAr ? 'تمويل جزئي' : 'Partial funding'
+      : isAr ? 'منحة' : 'Funding';
+const covStatusCls =
+  way.coverage === 'full' ? 'tf-status-open' : way.coverage === 'partial' ? 'tf-status-soon' : 'tf-status-muted';
+
+const levels = wayDegreeLevels(way);
+const levelNames: Record<DegreeLevel, string> = isAr
+  ? { bachelor: 'بكالوريوس', master: 'ماجستير', phd: 'دكتوراه' }
+  : { bachelor: 'Bachelor', master: "Master's", phd: 'PhD' };
+const levelsLabel =
+  levels.length === 3
+    ? isAr ? 'بكالوريوس، ماجستير ودكتوراه' : 'Bachelor, Master’s & PhD'
+    : levels.map((l) => levelNames[l]).join(' · ');
+
+const eligText = isAr
+  ? translateEligibilityAr(parsed.egyptEligibility)
+  : parsed.egyptEligibility
+    ? parsed.egyptEligibility.replace(/^\w/, (c) => c.toUpperCase())
+    : 'Check official criteria';
+
+const isDarkBackdrop = Boolean(
+  uni && (uni.logo_bg === 'dark' || (uni.logo_url && /light|white|inverse|reverse|neg/i.test(uni.logo_url))),
+);
+
+const mdProseClass =
+  'text-[14.5px] leading-[1.7] text-tf-ink space-y-3 [&_h3]:font-display [&_h3]:text-[17.5px] [&_h3]:font-bold [&_h3]:text-tf-ink [&_h3]:pt-2 [&_h4]:font-display [&_h4]:text-[15.5px] [&_h4]:font-semibold [&_h4]:text-tf-ink [&_h4]:pt-1 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_a]:text-tf-brand [&_a]:underline [&_strong]:font-semibold [&_blockquote]:bg-tf-sunken [&_blockquote]:p-4 [&_blockquote]:rounded-tf-card [&_hr]:border-tf-border [&_table]:w-full [&_table]:text-start [&_table]:border-collapse [&_th]:py-2 [&_th]:px-3 [&_th]:font-mono [&_th]:text-[12px] [&_th]:text-tf-muted [&_th]:border-b [&_th]:border-tf-border-strong [&_td]:py-2 [&_td]:px-3 [&_td]:text-[13.5px] [&_td]:border-b [&_td]:border-tf-border [&_code]:font-mono [&_code]:text-[12.5px] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:bg-tf-sunken';
+---
+<NewsLayout
+  title={`${way.title} — ${uni?.name || 'TF News'}`}
+  description={`${covLabel} route at ${uni?.name || 'University'}${way.provider ? ` by ${way.provider}` : ''}.`}
+  lang={lang}
+  altPath={`/admissions/university/${way.uniId}/way/${way.wayNo}`}
+  active="browse"
+  backHref={uni ? href(lang, `/admissions/university/${uni.uniId}`) : href(lang, '/study/universities')}
+  backLabel={uni ? uni.name : isAr ? 'الجامعات' : 'Universities'}
+>
+  <article class="max-w-[920px] mx-auto space-y-7">
+    <!-- Hero Panel -->
+    <section class="panel-grad p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        {uni ? (
+          <a
+            href={href(lang, `/admissions/university/${uni.uniId}`)}
+            class="inline-flex items-center gap-2.5 text-[13px] font-medium text-tf-muted hover:text-tf-brand transition"
+          >
+            {uni.logo_url && (
+              <span
+                class={`w-7 h-7 rounded-[6px] border border-tf-border p-1 shrink-0 flex items-center justify-center ${
+                  isDarkBackdrop ? 'tf-logo-badge-dark' : 'tf-logo-badge'
+                }`}
+              >
+                <img
+                  src={uni.logo_url}
+                  alt=""
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-contain"
+                  onerror="this.parentElement.style.display='none'"
+                />
+              </span>
+            )}
+            <span class="truncate">
+              {uni.name} · {qsLabel(uni)} · {uni.country}
+            </span>
+          </a>
+        ) : (
+          <span class="text-[13px] font-mono text-tf-muted">{isAr ? 'مسار منحة' : 'Scholarship Pathway'}</span>
+        )}
+
+        <div class="flex flex-wrap items-center gap-2.5 text-[12px] font-mono">
+          <span class={covStatusCls}>{covLabel}</span>
+          <span class="text-tf-muted">
+            · {isExternal(way) ? (isAr ? 'متعددة الجامعات' : 'Multi-university external') : (isAr ? 'خاصة بالجامعة' : 'University-only')}
+          </span>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <h1 data-ar-auto={isAr ? '1' : undefined} class="font-display text-[clamp(1.75rem,3.3vw,2.5rem)] font-bold leading-[1.14] tracking-[-0.025em] text-tf-ink">
+          {way.title}
+        </h1>
+        {way.provider && (
+          <p class="text-[15px] text-tf-muted">
+            {isAr ? 'مقدمة من:' : 'Provided by'} <span class="font-medium text-tf-ink">{way.provider}</span>
+          </p>
+        )}
+      </div>
+
+      <!-- Hairline Metadata Grid -->
+      <div class="py-5 border-y border-tf-border grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4">
+        <div>
+          <div class="text-[12px] text-tf-muted">{isAr ? 'التغطية المالية' : 'Coverage'}</div>
+          <div class="mt-0.5 text-[14px] font-semibold text-tf-ink">{covLabel}</div>
+        </div>
+        <div>
+          <div class="text-[12px] text-tf-muted">{isAr ? 'الدرجة العلمية' : 'Degree Level'}</div>
+          <div class="mt-0.5 text-[14px] font-semibold text-tf-ink">{levelsLabel}</div>
+        </div>
+        <div>
+          <div class="text-[12px] text-tf-muted">{isAr ? 'أهلية الطلاب المصريين' : 'Egypt Eligibility'}</div>
+          <div class="mt-0.5 text-[14px] font-semibold text-tf-accent-text">{eligText}</div>
+        </div>
+        <div>
+          <div class="text-[12px] text-tf-muted">{isAr ? 'نطاق المنحة' : 'Pathway Scope'}</div>
+          <div class="mt-0.5 text-[14px] font-semibold text-tf-ink">
+            {isExternal(way)
+              ? isAr ? 'تشمل عدة جامعات' : 'Multiple universities'
+              : isAr ? 'خاصة بهذه الجامعة فقط' : 'Exclusive to this university'}
+          </div>
+        </div>
+      </div>
+
+      {parsed.selectivity && (
+        <div class="rounded-tf-card bg-tf-sunken/60 border border-tf-border px-4 py-3 text-[13px] text-tf-muted leading-relaxed">
+          <strong class="text-tf-ink font-semibold">{isAr ? 'التنافسية والسياق:' : 'Selectivity & Context:'}</strong>{' '}
+          <span data-ar-auto={isAr ? '1' : undefined}>{parsed.selectivity}</span>
+        </div>
+      )}
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3">
+        {applyUrl && (
+          <a
+            href={applyUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="btn-primary px-5 py-2.5 rounded-xl text-[13.5px] font-semibold inline-flex items-center gap-2"
+          >
+            <span>{isAr ? 'التقديم / البوابة الرسمية' : 'Apply / Official Portal'}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        {uni && (
+          <a
+            href={href(lang, `/admissions/university/${uni.uniId}`)}
+            class="btn-secondary px-4 py-2.5 rounded-xl text-[13.5px] font-semibold inline-flex items-center gap-1.5"
+          >
+            <span class="dir-arrow" aria-hidden="true">←</span>
+            <span>{isAr ? `جميع مسارات ${uni.name}` : `All ${uni.name} routes`}</span>
+          </a>
+        )}
+        <button
+          type="button"
+          id="copy-way-link"
+          data-copied={isAr ? 'تم نسخ الرابط' : 'Copied link'}
+          data-copy={isAr ? 'نسخ الرابط' : 'Copy link'}
+          class="px-4 py-2.5 rounded-xl bg-tf-sunken border border-tf-border hover:border-tf-brand text-[13px] font-semibold text-tf-ink transition"
+        >
+          {isAr ? 'نسخ الرابط' : 'Copy link'}
+        </button>
+      </div>
+    </section>
+
+    <!-- Quick Jump Bar -->
+    {renderedSections.length > 2 && (
+      <nav class="flex flex-wrap items-center gap-2" aria-label={isAr ? 'الانتقال للأقسام' : 'Jump to section'}>
+        <span class="font-mono text-[11.5px] uppercase tracking-wider text-tf-muted me-1">
+          {isAr ? 'الأقسام:' : 'Sections:'}
+        </span>
+        {renderedSections.map((sec) => (
+          <a
+            href={`#${sec.id}`}
+            class="px-3 py-1.5 rounded-tf-pill bg-tf-surface border border-tf-border hover:border-tf-brand text-[12.5px] font-medium text-tf-ink transition"
+          >
+            {sec.title}
+          </a>
+        ))}
+        {view.sources.length > 0 && (
+          <a
+            href="#sec-sources"
+            class="px-3 py-1.5 rounded-tf-pill bg-tf-surface border border-tf-border hover:border-tf-brand text-[12.5px] font-medium text-tf-muted transition"
+          >
+            {isAr ? 'المصادر' : 'Sources'} ({view.sources.length})
+          </a>
+        )}
+      </nav>
+    )}
+
+    <!-- Structured Editorial Cards -->
+    {renderedSections.length === 0 ? (
+      <div class="panel-grad p-6">
+        <p class="text-[15px] text-tf-muted">
+          {isAr
+            ? 'لا تتوفر تفاصيل إضافية بعد. استخدم زر البوابة الرسمية أعلاه لأحدث الشروط والمواعيد.'
+            : 'No detailed breakdown available yet. Use the official portal button above for the latest requirements and deadlines.'}
+        </p>
+      </div>
+    ) : (
+      <div class="space-y-5">
+        {renderedSections.map((sec, idxSec) => (
+          <section
+            id={sec.id}
+            class={`panel-grad p-6 sm:p-7 space-y-3 scroll-mt-24 ${sec.isEgypt ? 'border-tf-brand/40' : ''}`}
+          >
+            <div class="flex items-baseline gap-2.5">
+              <span class="font-mono text-[11.5px] font-semibold text-tf-brand">
+                {String(idxSec + 1).padStart(2, '0')}
+              </span>
+              <h2 class="font-display text-[21px] font-bold text-tf-ink">{sec.title}</h2>
+            </div>
+            <div
+              dir={isAr ? 'rtl' : 'ltr'}
+              data-ar-auto={isAr ? '1' : undefined}
+              class={`overflow-x-auto text-start ${mdProseClass}`}
+              set:html={sec.html}
+            />
+          </section>
+        ))}
+      </div>
+    )}
+
+    <!-- Official Sources -->
+    {view.sources.length > 0 && (
+      <section id="sec-sources" class="panel-grad p-6 sm:p-7 space-y-3 scroll-mt-24">
+        <h2 class="font-display text-[19px] font-bold text-tf-ink">
+          {isAr ? 'المصادر الرسمية' : 'Official Sources'} ({view.sources.length})
+        </h2>
+        <p class="text-[13px] text-tf-muted">
+          {isAr
+            ? 'تأكد دائماً من أحدث مواعيد الفتح والغلق مباشرة عبر الروابط الرسمية أدناه.'
+            : 'Always verify latest cycle openings and deadlines directly on the official pages below.'}
+        </p>
+        <ol class="space-y-2 text-[13.5px] list-decimal ps-5">
+          {view.sources.map((s) => (
+            <li>
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                class="text-tf-brand hover:underline break-all"
+              >
+                {s.host} — {s.url}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <!-- Previous / Next Navigation -->
+    {(prev || next) && uni && (
+      <nav class="grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label={isAr ? 'منح متجاورة' : 'Adjacent scholarships'}>
+        {prev ? (
+          <a
+            href={href(lang, `/admissions/university/${uni.uniId}/way/${prev.wayNo}`)}
+            class="panel-grad p-5 hover:border-tf-brand transition"
+          >
+            <div class="font-mono text-[11.5px] text-tf-muted">{isAr ? '← المسار السابق' : '← Previous route'}</div>
+            <div class="font-display text-[16px] font-semibold text-tf-ink mt-1 leading-snug">{prev.title}</div>
+          </a>
+        ) : (
+          <div />
+        )}
+        {next ? (
+          <a
+            href={href(lang, `/admissions/university/${uni.uniId}/way/${next.wayNo}`)}
+            class="panel-grad p-5 hover:border-tf-brand transition sm:text-end"
+          >
+            <div class="font-mono text-[11.5px] text-tf-muted">{isAr ? 'المسار التالي →' : 'Next route →'}</div>
+            <div class="font-display text-[16px] font-semibold text-tf-ink mt-1 leading-snug">{next.title}</div>
+          </a>
+        ) : (
+          <div />
+        )}
+      </nav>
+    )}
+  </article>
+
+  <script is:inline>
+    const copyWayBtn = document.getElementById('copy-way-link');
+    copyWayBtn?.addEventListener('click', () => {
+      if (navigator.clipboard) {
+        const copyLabel = copyWayBtn.getAttribute('data-copy') || 'Copy link';
+        const copiedLabel = copyWayBtn.getAttribute('data-copied') || 'Copied link';
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          copyWayBtn.textContent = copiedLabel;
+          setTimeout(() => { copyWayBtn.textContent = copyLabel; }, 1600);
+        });
+      }
+    });
+  </script>
+</NewsLayout>

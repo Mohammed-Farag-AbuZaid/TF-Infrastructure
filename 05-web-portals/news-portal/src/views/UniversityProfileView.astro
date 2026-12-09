@@ -1,0 +1,1054 @@
+---
+import NewsLayout from '../layouts/NewsLayout.astro';
+import InfoTip from '../components/InfoTip.astro';
+import {
+  admissionsFor,
+  wayDegreeLevels,
+  waysFor,
+  parseWayMarkdown,
+  buildWayView,
+  isExternal,
+  regionOf,
+  qsLabel,
+  slugify,
+  websiteHost,
+  type University,
+  type Way,
+  type DegreeLevel,
+  type DegreeAdmissionsProfile,
+} from '../lib/data';
+import { renderMarkdown } from '../lib/markdown';
+import { getUniversityWindowStatus } from '../lib/liveWindows';
+import { findGuideForUniversity } from '../lib/guidesLink';
+import { formatDate, parseDate } from '../lib/dates';
+import { href, localizeWayMarkdownAr, translateHeadingAr, translateEligibilityAr, type Lang } from '../lib/i18n';
+
+export interface Props {
+  uni: University;
+  lang: Lang;
+}
+
+const { uni, lang } = Astro.props;
+const isAr = lang === 'ar';
+const now = new Date();
+const ways = waysFor(uni.uniId);
+const ownWays = ways.filter((w) => !isExternal(w));
+const externalWays = ways.filter((w) => isExternal(w));
+const fullCount = ways.filter((w) => w.coverage === 'full').length;
+const region = regionOf(uni);
+const host = websiteHost(uni);
+
+const adm = admissionsFor(uni.uniId);
+const win = getUniversityWindowStatus(uni.country, now, uni.uniId);
+const guide = findGuideForUniversity(uni.name, uni.country, lang);
+
+const applyPortalUrl = adm?.admissions_portal_url || uni.website || '';
+const hasDistinctWebsite = Boolean(uni.website && applyPortalUrl && uni.website !== applyPortalUrl);
+
+const isFaviconUrl = Boolean(uni.logo_url && uni.logo_url.includes('google.com/s2/favicons'));
+const isDarkBackdrop =
+  uni.logo_bg === 'dark' || Boolean(uni.logo_url && /light|white|inverse|reverse|neg/i.test(uni.logo_url));
+
+const getWayDetails = (w: Way) => {
+  const parsed = parseWayMarkdown(w.markdown);
+  const view = buildWayView(w);
+  const applyUrl = parsed.applyUrl ?? (w.sourceUrls[0] || uni.website || '');
+  const eligText = isAr
+    ? translateEligibilityAr(parsed.egyptEligibility)
+    : parsed.egyptEligibility
+      ? parsed.egyptEligibility.replace(/^\w/, (c) => c.toUpperCase())
+      : '';
+  const sections = view.sections
+    .filter((s) => !/^sources$/i.test(s.title.trim()))
+    .map((s) => ({
+      title: isAr ? translateHeadingAr(s.title) : s.title,
+      html: renderMarkdown(isAr ? localizeWayMarkdownAr(s.markdown) : s.markdown),
+    }));
+  return { applyUrl, eligText, sections };
+};
+
+const formatMaybeDate = (iso: string | null | undefined) => {
+  const d = parseDate(iso);
+  return d ? formatDate(d) : '';
+};
+
+const formatDegreeWindow = (
+  openDate: string | null | undefined,
+  deadDate: string | null | undefined,
+  months: string[] | undefined,
+  fallbackText: string,
+) => {
+  if (openDate || deadDate) {
+    return [
+      formatMaybeDate(openDate) && `${isAr ? 'يفتح' : 'Opens'} ${formatMaybeDate(openDate)}`,
+      formatMaybeDate(deadDate) && `${isAr ? 'يغلق' : 'Closes'} ${formatMaybeDate(deadDate)}`,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+  }
+  return months && months.length ? months.join(', ') : fallbackText;
+};
+
+const ugWindowText = formatDegreeWindow(
+  adm?.ug_open_date,
+  adm?.ug_deadline_date,
+  adm?.ug_months,
+  isAr ? win.intakeAr : win.intakeEn,
+);
+const pgWindowText = formatDegreeWindow(
+  adm?.pg_open_date,
+  adm?.pg_deadline_date,
+  adm?.pg_months,
+  isAr ? 'راجع تقويم القسم الأكاديمي للدراسات العليا' : 'Check departmental graduate calendar',
+);
+
+function buildViewBlocks(
+  key: 'all' | DegreeLevel,
+  label: string,
+  portalUrl: string,
+  windowText: string,
+  tuitionText: string | null | undefined,
+  englishMd: string | null | undefined,
+  testsMd: string | null | undefined,
+  gpaMd: string | null | undefined,
+  deadlinesMd: string | null | undefined,
+  docsMd: string | null | undefined,
+) {
+  const gpaCombined = [
+    gpaMd || '',
+    adm?.egypt_credential_notes ? `\n\n- **Egyptian Credentials:** ${adm.egypt_credential_notes}` : '',
+  ]
+    .join('')
+    .trim();
+
+  const englishHtml = englishMd ? renderMarkdown(isAr ? localizeWayMarkdownAr(englishMd) : englishMd) : '';
+  const testsHtml = testsMd ? renderMarkdown(isAr ? localizeWayMarkdownAr(testsMd) : testsMd) : '';
+  const gpaHtml = gpaCombined ? renderMarkdown(isAr ? localizeWayMarkdownAr(gpaCombined) : gpaCombined) : '';
+  const deadlinesHtml = deadlinesMd ? renderMarkdown(isAr ? localizeWayMarkdownAr(deadlinesMd) : deadlinesMd) : '';
+  const docsHtml = docsMd ? renderMarkdown(isAr ? localizeWayMarkdownAr(docsMd) : docsMd) : '';
+
+  return {
+    key,
+    label,
+    portalUrl: portalUrl || applyPortalUrl,
+    windowText,
+    tuitionText: tuitionText || null,
+    englishHtml,
+    testsHtml,
+    gpaHtml,
+    deadlinesHtml,
+    docsHtml,
+    hasDetails: Boolean(englishHtml || testsHtml || gpaHtml || deadlinesHtml || docsHtml),
+  };
+}
+
+const makeDegreeView = (
+  key: DegreeLevel,
+  label: string,
+  dp: DegreeAdmissionsProfile | undefined,
+  defaultWindow: string,
+) =>
+  buildViewBlocks(
+    key,
+    label,
+    dp?.portal_url || applyPortalUrl,
+    formatDegreeWindow(dp?.open_date, dp?.deadline_date, dp?.window_months, defaultWindow),
+    dp?.tuition_estimate ?? adm?.tuition_estimate,
+    dp?.english_requirements_md ?? adm?.english_requirements_md,
+    dp?.standardized_tests_md ?? adm?.standardized_tests_md,
+    dp?.gpa_and_academics_md ?? adm?.gpa_and_academics_md,
+    dp?.deadlines_md ?? adm?.deadlines_md,
+    dp?.required_documents_md ?? adm?.required_documents_md,
+  );
+
+const admissionViews = [
+  buildViewBlocks(
+    'all',
+    isAr ? 'جميع الدرجات (بكالوريوس، ماجستير ودكتوراه)' : 'All Degrees (Bachelor, Master’s & PhD)',
+    applyPortalUrl,
+    isAr ? `بكالوريوس: ${ugWindowText} · دراسات عليا: ${pgWindowText}` : `UG: ${ugWindowText} · PG: ${pgWindowText}`,
+    adm?.tuition_estimate,
+    adm?.english_requirements_md,
+    adm?.standardized_tests_md,
+    adm?.gpa_and_academics_md,
+    adm?.deadlines_md,
+    adm?.required_documents_md,
+  ),
+  makeDegreeView('bachelor', isAr ? 'بكالوريوس (المرحلة الجامعية)' : 'Bachelor (Undergraduate)', adm?.levels?.bachelor, ugWindowText),
+  makeDegreeView('master', isAr ? 'ماجستير (الدراسات العليا)' : "Master's (Graduate)", adm?.levels?.master, pgWindowText),
+  makeDegreeView('phd', isAr ? 'دكتوراه (PhD)' : 'PhD / Doctoral', adm?.levels?.phd, pgWindowText),
+];
+
+function formatWayLevelsLabel(levels: DegreeLevel[]): string {
+  if (levels.length === 3) return isAr ? 'كل الدرجات' : 'All degrees';
+  const names: Record<DegreeLevel, string> = isAr
+    ? { bachelor: 'بكالوريوس', master: 'ماجستير', phd: 'دكتوراه' }
+    : { bachelor: 'Bachelor', master: "Master's", phd: 'PhD' };
+  return levels.map((l) => names[l]).join(' · ');
+}
+
+const mdProseClass =
+  'text-[14px] leading-[1.68] text-tf-ink space-y-2.5 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_a]:text-tf-brand [&_a]:underline [&_strong]:font-semibold [&_table]:w-full [&_table]:text-start [&_table]:border-collapse [&_th]:py-2 [&_th]:px-3 [&_th]:font-mono [&_th]:text-[12px] [&_th]:text-tf-muted [&_th]:border-b [&_th]:border-tf-border-strong [&_td]:py-2 [&_td]:px-3 [&_td]:text-[13.5px] [&_td]:border-b [&_td]:border-tf-border [&_code]:font-mono [&_code]:text-[12.5px] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:bg-tf-sunken';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollegeOrUniversity',
+  name: uni.name,
+  url: uni.website || undefined,
+  image: uni.banner_url || uni.logo_url || undefined,
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: uni.country,
+  },
+};
+---
+<NewsLayout
+  title={isAr ? `${uni.name} — القبول والمنح` : `${uni.name} — Admissions & Scholarships`}
+  description={
+    isAr
+      ? `شروط القبول العام (بدون منحة)، والمنح الخاصة بالجامعة، والمنح الدولية لجامعة ${uni.name} (${uni.country}).`
+      : `General admission requirements (self-funded), university-only scholarships, and multi-university funding routes for ${uni.name} (${uni.country}).`
+  }
+  lang={lang}
+  altPath={`/admissions/university/${uni.uniId}`}
+  active="browse"
+  backHref={href(lang, '/study/universities')}
+  backLabel={isAr ? 'الجامعات' : 'Universities'}
+  jsonLd={ld}
+>
+  <article class="max-w-[960px] mx-auto space-y-8">
+    <!-- Hero Panel with Campus Banner -->
+    <section class="panel-grad overflow-hidden">
+      {uni.banner_url && (
+        <div class="relative w-full h-48 sm:h-64 bg-tf-sunken border-b border-tf-border overflow-hidden">
+          <img
+            src={uni.banner_url}
+            alt={`${uni.name} campus`}
+            loading="eager"
+            decoding="async"
+            referrerpolicy="no-referrer"
+            class="w-full h-full object-cover"
+            onerror="this.parentElement.style.display='none'"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent pointer-events-none"
+            aria-hidden="true"
+          ></div>
+        </div>
+      )}
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+          {uni.logo_url && (
+            <div
+              class={`w-full sm:w-52 h-28 rounded-[8px] border border-tf-border overflow-hidden shrink-0 flex items-center justify-center px-5 py-3 ${
+                !isFaviconUrl ? (isDarkBackdrop ? 'tf-logo-stage-dark' : 'tf-logo-stage') : 'bg-tf-sunken'
+              }`}
+            >
+              {!isFaviconUrl ? (
+                <img
+                  src={uni.logo_url}
+                  alt={uni.name}
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  class={`max-h-18 max-w-[165px] w-auto h-auto object-contain ${!isDarkBackdrop ? 'tf-logo-img' : ''}`}
+                  onerror="this.parentElement.style.display='none'"
+                />
+              ) : (
+                <span
+                  class={`w-14 h-14 rounded-[10px] border border-tf-border-strong p-2 shadow-sm flex items-center justify-center ${
+                    isDarkBackdrop ? 'tf-logo-badge-dark' : 'tf-logo-badge'
+                  }`}
+                >
+                  <img
+                    src={uni.logo_url}
+                    alt={uni.name}
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    class="w-10 h-10 object-contain"
+                    onerror="this.parentElement.parentElement.style.display='none'"
+                  />
+                </span>
+              )}
+            </div>
+          )}
+
+          <div class="min-w-0 flex-1 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[12.5px] font-mono text-tf-muted">
+              <span class="inline-flex flex-wrap items-center gap-1.5">
+                <span>{qsLabel(uni)}</span>
+                {uni.uni_type && uni.qsRankText && <span>· {uni.uni_type}</span>}
+                <span>·</span>
+                <a href={href(lang, `/study/country/${slugify(uni.country)}`)} class="text-tf-brand hover:underline font-semibold">
+                  {uni.country}
+                </a>
+                <span>· {region}</span>
+              </span>
+              <span
+                class={
+                  win.status === 'open_now'
+                    ? 'tf-status-open'
+                    : win.status === 'opening_soon'
+                      ? 'tf-status-soon'
+                      : 'tf-status-muted'
+                }
+              >
+                {isAr ? `${win.badgeAr} · ${win.intakeAr}` : `${win.badgeEn} · ${win.intakeEn}`}
+              </span>
+            </div>
+
+            <h1 class="font-display text-[clamp(1.75rem,3.4vw,2.55rem)] font-bold leading-[1.12] tracking-[-0.025em] text-tf-ink">
+              {isAr && uni.name_ar ? `${uni.name_ar} (${uni.name})` : uni.name}
+            </h1>
+
+            {uni.tf_partner && (
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-tf-pill bg-tf-brand/10 border border-tf-brand/30 text-[12px] font-semibold text-tf-brand">
+                <span class="w-2 h-2 rounded-full bg-tf-brand" aria-hidden="true"></span>
+                <span>{isAr ? 'الشريك الجامعي الأول لاتحاد TF Unions' : 'First Official University Partner · TF Unions'}</span>
+              </div>
+            )}
+
+            <p class="text-[14.5px] leading-[1.6] text-tf-muted">
+              {uni.distinctive_pitch
+                ? uni.distinctive_pitch
+                : isAr
+                  ? `متطلبات القبول العام للدراسة على النفقة الخاصة، بالإضافة إلى ${ownWays.length} منحة خاصة بالجامعة و${externalWays.length} منحة تشمل عدة جامعات.`
+                  : `Direct admission requirements for self-funded study, plus ${ownWays.length} university-exclusive and ${externalWays.length} multi-university scholarship pathways.`}
+            </p>
+          </div>
+        </div>
+
+        <!-- Hairline Fact Grid -->
+        <div class="py-5 border-y border-tf-border grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4">
+          <div>
+            <div class="text-[12px] text-tf-muted">{isAr ? 'بوابة التقديم' : 'Admissions Portal'}</div>
+            <div class="mt-0.5 text-[14px] font-semibold text-tf-ink truncate">
+              {adm?.admissions_portal_name || host || (isAr ? 'البوابة الرسمية' : 'Official University Portal')}
+            </div>
+          </div>
+          <div>
+            <div class="text-[12px] text-tf-muted">{isAr ? 'منح الجامعة فقط' : 'University-Only Aid'}</div>
+            <div class="mt-0.5 font-mono text-[15px] font-semibold text-tf-ink tabular-nums">
+              {ownWays.length} {isAr ? 'مسار' : ownWays.length === 1 ? 'pathway' : 'pathways'}
+            </div>
+          </div>
+          <div>
+            <div class="text-[12px] text-tf-muted">{isAr ? 'منح عدة جامعات' : 'Multi-University Aid'}</div>
+            <div class="mt-0.5 font-mono text-[15px] font-semibold text-tf-ink tabular-nums">
+              {externalWays.length} {isAr ? 'برنامج' : externalWays.length === 1 ? 'program' : 'programs'}
+            </div>
+          </div>
+          <div>
+            <div class="text-[12px] text-tf-muted">{isAr ? 'مسارات التمويل الكامل' : 'Full-Funding Routes'}</div>
+            <div class={`mt-0.5 font-mono text-[15px] font-semibold tabular-nums ${fullCount > 0 ? 'text-tf-accent-text' : 'text-tf-ink'}`}>
+              {fullCount}
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          {applyPortalUrl && (
+            <a
+              id="uni-apply-btn"
+              href={applyPortalUrl}
+              data-url-all={admissionViews[0].portalUrl}
+              data-url-bachelor={admissionViews[1].portalUrl}
+              data-url-master={admissionViews[2].portalUrl}
+              data-url-phd={admissionViews[3].portalUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class="btn-primary px-5 py-2.5 rounded-xl text-[13.5px] font-semibold inline-flex items-center gap-2"
+            >
+              <span>{isAr ? 'التقديم للقبول الجامعي' : 'Apply for Admission'}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {hasDistinctWebsite && (
+            <a
+              href={uni.website}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class="btn-secondary px-4 py-2.5 rounded-xl text-[13.5px] font-semibold inline-flex items-center gap-1.5"
+            >
+              <span>{isAr ? 'الموقع الرسمي' : 'Official Website'}{host ? ` (${host})` : ''}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {guide && (
+            <a
+              href={guide.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-4 py-2.5 rounded-xl bg-tf-sunken border border-tf-border hover:border-tf-brand text-[13.5px] font-semibold text-tf-ink inline-flex items-center gap-1.5 transition"
+            >
+              <span>{isAr ? guide.labelAr : guide.labelEn}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Modern Selectivity & Signature Highlights Panel -->
+    {(uni.acceptance_rate_paid || uni.acceptance_rate_scholarship || (uni.distinctive_highlights && uni.distinctive_highlights.length > 0)) && (() => {
+      const splitRate = (raw: string | undefined) => {
+        if (!raw) return null;
+        const idx = raw.indexOf('(');
+        if (idx > 0) {
+          return {
+            headline: raw.slice(0, idx).trim(),
+            detail: raw.slice(idx).replace(/^\(|\)$/g, '').trim(),
+          };
+        }
+        return { headline: raw, detail: '' };
+      };
+      const paidSplit = splitRate(uni.acceptance_rate_paid);
+      const schSplit = splitRate(uni.acceptance_rate_scholarship);
+      return (
+        <section class="panel-grad p-5 sm:p-7 space-y-5">
+          {(paidSplit || schSplit) && (
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {paidSplit && (
+                <div class="p-4 sm:p-5 rounded-xl bg-tf-sunken/70 border border-tf-border flex flex-col justify-between gap-2">
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-tf-muted flex items-center gap-1.5">
+                    <span>{isAr ? 'القبول بالتمويل الذاتي / العام' : 'Paid / General Acceptance'}</span>
+                    <InfoTip
+                      text={isAr ? 'نسبة قبول المتقدمين على النفقة الخاصة أو القبول العام بدون منحة كاملة، مبنية على بيانات القبول الرسمية أو التقدير الأكاديمي.' : 'Acceptance rate for self-funded / general applicants without a full scholarship, based on official admissions figures or calibrated academic tier estimates.'}
+                      size="xs"
+                    />
+                  </div>
+                  <div class="font-display text-[20px] sm:text-[22px] font-bold text-tf-ink leading-tight">
+                    {paidSplit.headline}
+                  </div>
+                  {paidSplit.detail && (
+                    <p class="text-[12.5px] leading-relaxed text-tf-muted m-0">
+                      {paidSplit.detail}
+                    </p>
+                  )}
+                </div>
+              )}
+              {schSplit && (
+                <div class="p-4 sm:p-5 rounded-xl bg-tf-sunken/70 border border-tf-brand/25 flex flex-col justify-between gap-2">
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-tf-muted flex items-center gap-1.5">
+                    <span>{isAr ? 'القبول بالمنح الكاملة' : 'Scholarship Acceptance'}</span>
+                    <InfoTip
+                      text={isAr ? 'نسبة اختيار الطلاب الحاصلين على منح تغطي الرسوم الدراسية كاملة أو معظمها، وهي غالباً أكثر تنافسية من القبول العام باستثناء الجامعات ذات القبول الأعمى مالياً (Need-Blind).' : 'Selection rate specifically for full-tuition or full-ride international scholarships. Usually far tighter than general admission unless the university is Need-Blind.'}
+                      size="xs"
+                    />
+                  </div>
+                  <div class="font-display text-[20px] sm:text-[22px] font-bold text-tf-brand leading-tight">
+                    {schSplit.headline}
+                  </div>
+                  {schSplit.detail && (
+                    <p class="text-[12.5px] leading-relaxed text-tf-muted m-0">
+                      {schSplit.detail}
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {uni.acceptance_rate_notes && (
+            <p class="text-[13px] text-tf-muted leading-relaxed m-0 px-1">
+              {uni.acceptance_rate_notes}
+            </p>
+          )}
+
+          {uni.distinctive_highlights && uni.distinctive_highlights.length > 0 && (
+            <div class="pt-4 border-t border-tf-border space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-tf-muted">
+                  {isAr ? 'أبرز ما يميّز الجامعة' : 'What Sets This University Apart'}
+                </span>
+                {uni.source_url && (
+                  <a href={uni.source_url} target="_blank" rel="noopener noreferrer nofollow" class="text-[12px] font-mono text-tf-brand hover:underline">
+                    {isAr ? 'المصدر التعريفي' : 'Profile Source'} ↗
+                  </a>
+                )}
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {uni.distinctive_highlights.map((hl, idx) => (
+                  <div class="p-3.5 rounded-xl bg-tf-surface border border-tf-border flex items-start gap-2.5">
+                    <span class="font-mono text-[11px] font-bold text-tf-brand shrink-0 mt-0.5">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <p class="text-[12.5px] leading-[1.5] text-tf-ink font-medium m-0">
+                      {hl}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      );
+    })()}
+
+    <!-- Global Degree Level Filter -->
+    <div class="panel-grad p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="font-mono text-[11px] uppercase tracking-wider text-tf-muted">
+          {isAr ? 'تصفية حسب الدرجة العلمية' : 'Degree Level Filter'}
+        </div>
+        <div class="text-[13.5px] font-medium text-tf-ink">
+          {isAr
+            ? 'يتم تكييف شروط القبول وقسمي المنح أدناه تلقائياً'
+            : 'Adapts admission requirements and both scholarship sections below'}
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label={isAr ? 'تصفية حسب الدرجة' : 'Filter by degree level'}>
+        {[
+          ['all', isAr ? 'جميع الدرجات' : 'All Degrees'],
+          ['bachelor', isAr ? 'بكالوريوس' : 'Bachelor'],
+          ['master', isAr ? 'ماجستير' : "Master's"],
+          ['phd', isAr ? 'دكتوراه' : 'PhD'],
+        ].map(([k, label], idx) => (
+          <button
+            type="button"
+            data-degree={k}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class="deg-btn h-9 px-4 rounded-tf-pill border border-tf-border bg-tf-sunken text-[13px] font-medium text-tf-muted hover:text-tf-ink aria-pressed:bg-tf-brand aria-pressed:border-tf-brand aria-pressed:text-white aria-pressed:font-semibold transition"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- 01. General Admission Requirements (Collapsible + Degree-Adapted) -->
+    <section class="space-y-4">
+      <div class="panel-grad p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="min-w-0 flex-1">
+            <div class="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-tf-brand">
+              {isAr ? '01 · القبول بدون منحة (على النفقة الخاصة)' : '01 · Accepted Without Scholarship'}
+            </div>
+            <h2 class="font-display text-[23px] font-bold text-tf-ink mt-0.5">
+              {isAr ? 'شروط القبول العام' : 'General Admission Requirements'}
+            </h2>
+            <p class="text-[13.5px] text-tf-muted mt-1">
+              {isAr
+                ? 'الشروط الأكاديمية واختبارات اللغة والقدرات المطلوبة للحصول على قبول جامعي حتى في حال الدراسة على النفقة الخاصة.'
+                : 'Baseline academic, testing, and language requirements to receive an admission offer — even when paying tuition yourself.'}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="toggle-adm-reqs"
+            aria-expanded="false"
+            aria-controls="adm-reqs-panel"
+            data-label-view={isAr ? 'عرض شروط القبول' : 'View admission requirements'}
+            data-label-hide={isAr ? 'إخفاء شروط القبول' : 'Hide admission requirements'}
+            class="btn-secondary h-10 px-4 rounded-xl text-[13px] font-semibold inline-flex items-center gap-2 shrink-0"
+          >
+            <span data-toggle-label>{isAr ? 'عرض شروط القبول' : 'View admission requirements'}</span>
+            <span data-toggle-arrow aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <!-- Always-visible Degree-Adapted Summary Strip -->
+        {admissionViews.map((v, idx) => (
+          <div
+            data-adm-summary={v.key}
+            hidden={idx !== 0}
+            class="pt-4 border-t border-tf-border grid grid-cols-1 md:grid-cols-3 gap-5"
+          >
+            <div>
+              <div class="text-[11.5px] font-mono text-tf-muted uppercase tracking-wide">
+                {isAr ? 'الدرجة المستهدفة' : 'Target Degree'}
+              </div>
+              <div class="mt-1 text-[14px] font-semibold text-tf-ink">{v.label}</div>
+            </div>
+            <div>
+              <div class="text-[11.5px] font-mono text-tf-muted uppercase tracking-wide">
+                {isAr ? 'بوابة التقديم المباشرة' : 'Direct Admissions Portal'}
+              </div>
+              {v.portalUrl ? (
+                <a
+                  href={v.portalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  class="mt-1 inline-flex items-center gap-1 text-[13.5px] font-semibold text-tf-brand hover:underline break-all"
+                >
+                  <span>{v.portalUrl.replace(/^https?:\/\//i, '').slice(0, 44)}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <div class="mt-1 text-[13.5px] text-tf-muted">{adm?.admissions_portal_name || (isAr ? 'الموقع الرسمي' : 'Official site')}</div>
+              )}
+            </div>
+            <div>
+              <div class="text-[11.5px] font-mono text-tf-muted uppercase tracking-wide">
+                {isAr ? 'موسم التقديم والمواعيد' : 'Intake & Dates'}
+              </div>
+              <div class="mt-1 text-[13.5px] font-semibold text-tf-ink">{v.windowText}</div>
+              {v.tuitionText && <div class="mt-0.5 text-[12px] text-tf-muted">{isAr ? 'المصروفات التقديرية:' : 'Est. Tuition:'} {v.tuitionText}</div>}
+            </div>
+          </div>
+        ))}
+
+        <!-- Collapsed Full Details Panel (revealed on click) -->
+        <div id="adm-reqs-panel" hidden class="pt-4 border-t border-tf-border space-y-4">
+          {admissionViews.map((v, idx) => (
+            <div data-adm-view={v.key} hidden={idx !== 0} class="space-y-4">
+              {v.hasDetails ? (
+                <div class="grid grid-cols-1 gap-4">
+                  {v.englishHtml && (
+                    <div class="rounded-tf-card bg-tf-sunken/50 border border-tf-border p-5 space-y-3">
+                      <h3 class="font-display text-[17px] font-bold text-tf-ink">
+                        {isAr ? 'متطلبات اللغة الإنجليزية (TOEFL / IELTS)' : 'English Proficiency Requirements'}
+                      </h3>
+                      <div dir={isAr ? 'rtl' : 'ltr'} data-ar-auto={isAr ? '1' : undefined} class={`overflow-x-auto text-start ${mdProseClass}`} set:html={v.englishHtml} />
+                    </div>
+                  )}
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {v.testsHtml && (
+                      <div class="rounded-tf-card bg-tf-sunken/50 border border-tf-border p-5 space-y-3">
+                        <h3 class="font-display text-[17px] font-bold text-tf-ink">
+                          {v.key === 'bachelor'
+                            ? isAr ? 'الاختبارات الموحدة (SAT / ACT)' : 'Standardized Tests (SAT / ACT)'
+                            : v.key === 'master' || v.key === 'phd'
+                              ? isAr ? 'الاختبارات الموحدة (GRE / GMAT)' : 'Standardized Tests (GRE / GMAT)'
+                              : isAr ? 'الاختبارات الموحدة (SAT / ACT / GRE)' : 'Standardized Tests (SAT / ACT / GRE)'}
+                        </h3>
+                        <div dir={isAr ? 'rtl' : 'ltr'} data-ar-auto={isAr ? '1' : undefined} class={`text-start ${mdProseClass}`} set:html={v.testsHtml} />
+                      </div>
+                    )}
+
+                    {v.gpaHtml && (
+                      <div class="rounded-tf-card bg-tf-sunken/50 border border-tf-border p-5 space-y-3">
+                        <h3 class="font-display text-[17px] font-bold text-tf-ink">
+                          {v.key === 'bachelor'
+                            ? isAr ? 'المعدل التراكمي وشهادة الثانوية' : 'GPA & High School / Egyptian Diplomas'
+                            : isAr ? 'المعدل التراكمي والمتطلبات الأكاديمية' : 'GPA & Academic Prerequisites'}
+                        </h3>
+                        <div dir={isAr ? 'rtl' : 'ltr'} data-ar-auto={isAr ? '1' : undefined} class={`text-start ${mdProseClass}`} set:html={v.gpaHtml} />
+                      </div>
+                    )}
+                  </div>
+
+                  {(v.deadlinesHtml || v.docsHtml) && (
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {v.deadlinesHtml && (
+                        <div class="rounded-tf-card bg-tf-sunken/50 border border-tf-border p-5 space-y-3">
+                          <h3 class="font-display text-[17px] font-bold text-tf-ink">
+                            {isAr ? 'مواعيد التقديم النهائية' : 'Application Deadlines'}
+                          </h3>
+                          <div dir={isAr ? 'rtl' : 'ltr'} data-ar-auto={isAr ? '1' : undefined} class={`text-start ${mdProseClass}`} set:html={v.deadlinesHtml} />
+                        </div>
+                      )}
+
+                      {v.docsHtml && (
+                        <div class="rounded-tf-card bg-tf-sunken/50 border border-tf-border p-5 space-y-3">
+                          <h3 class="font-display text-[17px] font-bold text-tf-ink">
+                            {isAr ? 'المستندات المطلوبة' : 'Required Application Documents'}
+                          </h3>
+                          <div dir={isAr ? 'rtl' : 'ltr'} data-ar-auto={isAr ? '1' : undefined} class={`text-start ${mdProseClass}`} set:html={v.docsHtml} />
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div class="rounded-tf-card bg-tf-sunken/50 border border-tf-border p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="space-y-1">
+                    <h3 class="font-display text-[16px] font-bold text-tf-ink">
+                      {isAr ? 'التفاصيل الدقيقة للدرجات قيد المراجعة' : 'Granular Exam & GPA Breakdown Pending Verification'}
+                    </h3>
+                    <p class="text-[13.5px] text-tf-muted leading-relaxed">
+                      {isAr
+                        ? `بوابة القبول (${adm?.admissions_portal_name || host || 'الموقع الرسمي'}) وموسم التقديم لهذه الدرجة موثّقة أعلاه؛ جارٍ استكمال الحد الأدنى الدقيق لاختبارات اللغة والمعدل التراكمي ضمن مراجعة الـ 1,501 جامعة.`
+                        : `This university's admissions portal (${adm?.admissions_portal_name || host || 'official site'}) and ${v.label} intake window are live above; exact IELTS/TOEFL cutoffs, SAT/ACT/GRE rules, and GPA minimums are queued for the upcoming 1,501-university verification pass.`}
+                    </p>
+                  </div>
+                  {v.portalUrl && (
+                    <a
+                      href={v.portalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      class="btn-secondary px-4 py-2 rounded-xl text-[13px] font-semibold shrink-0 inline-flex items-center gap-1.5"
+                    >
+                      <span>{isAr ? 'الشروط في الموقع الرسمي' : 'Official Requirements'}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. University-Only Scholarships & Financial Aid -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-tf-brand">
+            {isAr ? `02 · منح حصرية في ${uni.name}` : `02 · Exclusive to ${uni.name}`}
+          </div>
+          <h2 class="font-display text-[23px] font-bold text-tf-ink mt-0.5">
+            {isAr ? 'منح خاصة بهذه الجامعة فقط' : 'University-Only Scholarships & Aid'}{' '}
+            <span class="font-mono text-[16px] text-tf-muted font-medium">(<span data-count-group="own">{ownWays.length}</span>)</span>
+          </h2>
+          <p class="text-[13.5px] text-tf-muted mt-1">
+            {isAr
+              ? `الدعم المالي والمنح الداخلية المقدمة مباشرة من ${uni.name}.`
+              : `Institutional need-based aid, merit scholarships, and fellowships awarded directly by ${uni.name}.`}
+          </p>
+        </div>
+
+        {ownWays.length > 2 && (
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label={isAr ? 'تصفية منح الجامعة' : 'Filter university-only scholarships'}>
+            {[
+              ['all', isAr ? 'الكل' : 'All'],
+              ['full', isAr ? 'تمويل كامل' : 'Full funding'],
+              ['partial', isAr ? 'تمويل جزئي' : 'Partial'],
+            ].map(([k, label], idx) => (
+              <button
+                type="button"
+                data-filter-group="own"
+                data-wf={k}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class="wf-btn h-8 px-3 rounded-tf-pill border border-tf-border text-[12.5px] font-medium text-tf-muted hover:text-tf-ink aria-pressed:bg-tf-surface aria-pressed:border-tf-brand aria-pressed:text-tf-ink aria-pressed:font-semibold transition"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {ownWays.length === 0 ? (
+        <div class="panel-grad p-6">
+          <p class="text-[14px] leading-[1.6] text-tf-muted">
+            {isAr
+              ? `لا توجد منح حصرية مسجلة لـ ${uni.name} حالياً. راجع المنح متعددة الجامعات أدناه.`
+              : `No university-exclusive scholarships are cataloged for ${uni.name} yet. Check the multi-university programs below or inspect institutional aid on the official website.`}
+          </p>
+        </div>
+      ) : (
+        <>
+          <div class="bg-tf-surface border border-tf-border rounded-tf-card divide-y divide-tf-border" data-list-group="own">
+            {ownWays.map((w) => {
+              const wLevels = wayDegreeLevels(w);
+              const details = getWayDetails(w);
+              return (
+                <details
+                  id={`way-${w.wayNo}`}
+                  class="uni-way-row group"
+                  data-group="own"
+                  data-cov={w.coverage}
+                  data-levels={wLevels.join(',')}
+                >
+                  <summary class="list-none cursor-pointer p-5 hover:bg-tf-canvas/50 transition select-none">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2.5 text-[12px] font-mono">
+                          <span
+                            class={
+                              w.coverage === 'full'
+                                ? 'tf-status-open'
+                                : w.coverage === 'partial'
+                                  ? 'tf-status-soon'
+                                  : 'tf-status-muted'
+                            }
+                          >
+                            {w.coverage === 'full'
+                              ? isAr ? 'تمويل كامل' : 'Full funding'
+                              : w.coverage === 'partial'
+                                ? isAr ? 'تمويل جزئي' : 'Partial funding'
+                                : isAr ? 'منحة' : 'Funding'}
+                          </span>
+                          <span class="text-tf-muted">
+                            · {formatWayLevelsLabel(wLevels)} · {isAr ? 'خاصة بالجامعة' : 'University-only'}
+                          </span>
+                        </div>
+                        <h3 class="font-display text-[18.5px] font-semibold text-tf-ink mt-1.5">{w.title}</h3>
+                        {w.provider && <p class="text-[13.5px] text-tf-muted mt-1">{isAr ? 'الجهة:' : 'By'} {w.provider}</p>}
+                      </div>
+                      <span class="text-tf-muted text-[13px] font-mono shrink-0 pt-1 group-open:rotate-180 transition-transform" aria-hidden="true">▾</span>
+                    </div>
+                  </summary>
+                  <div class="px-5 pb-5 pt-2 border-t border-tf-border/60 bg-tf-canvas/35 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                      {details.eligText && (
+                        <span class="text-[12.5px] font-mono text-tf-muted">
+                          {isAr ? 'أهلية المصريين:' : 'Egypt eligibility:'} <strong class="text-tf-ink">{details.eligText}</strong>
+                        </span>
+                      )}
+                      {details.applyUrl && (
+                        <a
+                          href={details.applyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-tf-btn bg-tf-brand text-white text-[12.5px] font-semibold hover:opacity-90 transition"
+                        >
+                          {isAr ? 'الرابط الرسمي للمنحة' : 'Official scholarship page'} ↗
+                        </a>
+                      )}
+                    </div>
+                    {details.sections.map((sec) => (
+                      <div class="space-y-1.5">
+                        <h4 class="font-display text-[14.5px] font-bold text-tf-ink">{sec.title}</h4>
+                        <div class="text-[13.5px] leading-[1.65] text-tf-ink/90 space-y-2 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_a]:text-tf-brand [&_a]:underline [&_strong]:font-semibold" set:html={sec.html} />
+                      </div>
+                    ))}
+                  </div>
+                </details>
+              );
+            })}
+          </div>
+          <div data-empty-group="own" hidden class="panel-grad p-6">
+            <p class="text-[14px] text-tf-muted">
+              {isAr
+                ? 'لا توجد منح خاصة بالجامعة تطابق الفلتر المختار.'
+                : 'No university-only scholarships match the selected degree level and funding filter.'}
+            </p>
+          </div>
+        </>
+      )}
+    </section>
+
+    <!-- 03. Multi-University & External Scholarships -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-tf-brand">
+            {isAr ? '03 · برامج تشمل عدة جامعات' : '03 · Works Across Multiple Universities'}
+          </div>
+          <h2 class="font-display text-[23px] font-bold text-tf-ink mt-0.5">
+            {isAr ? 'منح وبعثات تشمل عدة جامعات' : 'Multi-University & External Scholarships'}{' '}
+            <span class="font-mono text-[16px] text-tf-muted font-medium">(<span data-count-group="external">{externalWays.length}</span>)</span>
+          </h2>
+          <p class="text-[13.5px] text-tf-muted mt-1">
+            {isAr
+              ? `برامج البعثات الحكومية والهيئات الدولية التي تغطي الدراسة في ${uni.name} وغيرها من الجامعات.`
+              : `National government missions, bilateral awards, and global foundations usable at ${uni.name} as well as peer universities.`}
+          </p>
+        </div>
+
+        {externalWays.length > 2 && (
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label={isAr ? 'تصفية المنح المشتركة' : 'Filter multi-university scholarships'}>
+            {[
+              ['all', isAr ? 'الكل' : 'All'],
+              ['full', isAr ? 'تمويل كامل' : 'Full funding'],
+              ['partial', isAr ? 'تمويل جزئي' : 'Partial'],
+            ].map(([k, label], idx) => (
+              <button
+                type="button"
+                data-filter-group="external"
+                data-wf={k}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class="wf-btn h-8 px-3 rounded-tf-pill border border-tf-border text-[12.5px] font-medium text-tf-muted hover:text-tf-ink aria-pressed:bg-tf-surface aria-pressed:border-tf-brand aria-pressed:text-tf-ink aria-pressed:font-semibold transition"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {externalWays.length === 0 ? (
+        <div class="panel-grad p-6">
+          <p class="text-[14px] leading-[1.6] text-tf-muted">
+            {isAr
+              ? `لا توجد منح مشتركة مرتبطة بـ ${uni.name} حالياً.`
+              : `No multi-university or external scholarship programs are linked to ${uni.name} yet.`}
+          </p>
+        </div>
+      ) : (
+        <>
+          <div class="bg-tf-surface border border-tf-border rounded-tf-card divide-y divide-tf-border" data-list-group="external">
+            {externalWays.map((w) => {
+              const wLevels = wayDegreeLevels(w);
+              const details = getWayDetails(w);
+              return (
+                <details
+                  id={`way-${w.wayNo}`}
+                  class="uni-way-row group"
+                  data-group="external"
+                  data-cov={w.coverage}
+                  data-levels={wLevels.join(',')}
+                >
+                  <summary class="list-none cursor-pointer p-5 hover:bg-tf-canvas/50 transition select-none">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2.5 text-[12px] font-mono">
+                          <span
+                            class={
+                              w.coverage === 'full'
+                                ? 'tf-status-open'
+                                : w.coverage === 'partial'
+                                  ? 'tf-status-soon'
+                                  : 'tf-status-muted'
+                            }
+                          >
+                            {w.coverage === 'full'
+                              ? isAr ? 'تمويل كامل' : 'Full funding'
+                              : w.coverage === 'partial'
+                                ? isAr ? 'تمويل جزئي' : 'Partial funding'
+                                : isAr ? 'منحة' : 'Funding'}
+                          </span>
+                          <span class="text-tf-muted">
+                            · {formatWayLevelsLabel(wLevels)} · {isAr ? 'متعددة الجامعات' : 'Multi-university'}
+                          </span>
+                        </div>
+                        <h3 class="font-display text-[18.5px] font-semibold text-tf-ink mt-1.5">{w.title}</h3>
+                        {w.provider && <p class="text-[13.5px] text-tf-muted mt-1">{isAr ? 'الجهة:' : 'By'} {w.provider}</p>}
+                      </div>
+                      <span class="text-tf-muted text-[13px] font-mono shrink-0 pt-1 group-open:rotate-180 transition-transform" aria-hidden="true">▾</span>
+                    </div>
+                  </summary>
+                  <div class="px-5 pb-5 pt-2 border-t border-tf-border/60 bg-tf-canvas/35 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                      {details.eligText && (
+                        <span class="text-[12.5px] font-mono text-tf-muted">
+                          {isAr ? 'أهلية المصريين:' : 'Egypt eligibility:'} <strong class="text-tf-ink">{details.eligText}</strong>
+                        </span>
+                      )}
+                      {details.applyUrl && (
+                        <a
+                          href={details.applyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-tf-btn bg-tf-brand text-white text-[12.5px] font-semibold hover:opacity-90 transition"
+                        >
+                          {isAr ? 'الرابط الرسمي للمنحة' : 'Official scholarship page'} ↗
+                        </a>
+                      )}
+                    </div>
+                    {details.sections.map((sec) => (
+                      <div class="space-y-1.5">
+                        <h4 class="font-display text-[14.5px] font-bold text-tf-ink">{sec.title}</h4>
+                        <div class="text-[13.5px] leading-[1.65] text-tf-ink/90 space-y-2 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_a]:text-tf-brand [&_a]:underline [&_strong]:font-semibold" set:html={sec.html} />
+                      </div>
+                    ))}
+                  </div>
+                </details>
+              );
+            })}
+          </div>
+          <div data-empty-group="external" hidden class="panel-grad p-6">
+            <p class="text-[14px] text-tf-muted">
+              {isAr
+                ? 'لا توجد منح مشتركة تطابق الفلتر المختار.'
+                : 'No multi-university scholarships match the selected degree level and funding filter.'}
+            </p>
+          </div>
+        </>
+      )}
+
+      <p class="text-[13px] text-tf-muted leading-relaxed">
+        {isAr
+          ? 'كل مسار موثّق من الصفحات الرسمية للجامعة أو الجهة المانحة. تأكد دائماً من المواعيد النهائية قبل التقديم.'
+          : 'Every route is sourced from official university or scholarship provider pages. Always confirm deadlines directly before submitting.'}
+      </p>
+    </section>
+  </article>
+
+  <script is:inline>
+    (function () {
+      let activeDegree = 'all';
+      const covByGroup = { own: 'all', external: 'all' };
+
+      const toggleBtn = document.getElementById('toggle-adm-reqs');
+      const admPanel = document.getElementById('adm-reqs-panel');
+      const applyBtn = document.getElementById('uni-apply-btn');
+
+      if (toggleBtn && admPanel) {
+        const lbl = toggleBtn.querySelector('[data-toggle-label]');
+        const arr = toggleBtn.querySelector('[data-toggle-arrow]');
+        const viewText = toggleBtn.getAttribute('data-label-view') || 'View admission requirements';
+        const hideText = toggleBtn.getAttribute('data-label-hide') || 'Hide admission requirements';
+        toggleBtn.addEventListener('click', () => {
+          const nextExpanded = admPanel.hidden;
+          admPanel.hidden = !nextExpanded;
+          toggleBtn.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
+          if (lbl) lbl.textContent = nextExpanded ? hideText : viewText;
+          if (arr) arr.textContent = nextExpanded ? '▴' : '▾';
+          if (nextExpanded) window.dispatchEvent(new CustomEvent('tf:ar-translate'));
+        });
+      }
+
+      function applyAllFilters() {
+        document.querySelectorAll('[data-adm-summary]').forEach((el) => {
+          el.hidden = el.getAttribute('data-adm-summary') !== activeDegree;
+        });
+        document.querySelectorAll('[data-adm-view]').forEach((el) => {
+          el.hidden = el.getAttribute('data-adm-view') !== activeDegree;
+        });
+
+        if (applyBtn) {
+          const urlAttr = applyBtn.getAttribute('data-url-' + activeDegree) || applyBtn.getAttribute('data-url-all');
+          if (urlAttr) applyBtn.setAttribute('href', urlAttr);
+        }
+
+        ['own', 'external'].forEach((group) => {
+          const covKey = covByGroup[group] || 'all';
+          const listEl = document.querySelector('[data-list-group="' + group + '"]');
+          const emptyEl = document.querySelector('[data-empty-group="' + group + '"]');
+          const countEl = document.querySelector('[data-count-group="' + group + '"]');
+          let visibleCount = 0;
+
+          document.querySelectorAll('.uni-way-row[data-group="' + group + '"]').forEach((row) => {
+            const cov = row.getAttribute('data-cov');
+            const levels = (row.getAttribute('data-levels') || '').split(',').filter(Boolean);
+            const covMatch =
+              covKey === 'all' ||
+              (covKey === 'full' && cov === 'full') ||
+              (covKey === 'partial' && cov === 'partial');
+            const degMatch = activeDegree === 'all' || levels.indexOf(activeDegree) !== -1;
+            const show = covMatch && degMatch;
+            row.style.display = show ? '' : 'none';
+            if (show) visibleCount += 1;
+          });
+
+          if (countEl) countEl.textContent = String(visibleCount);
+          if (listEl) listEl.hidden = visibleCount === 0;
+          if (emptyEl) emptyEl.hidden = visibleCount > 0;
+        });
+        window.dispatchEvent(new CustomEvent('tf:ar-translate'));
+      }
+
+      document.querySelectorAll('.deg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeDegree = btn.getAttribute('data-degree') || 'all';
+          document
+            .querySelectorAll('.deg-btn')
+            .forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          applyAllFilters();
+        });
+      });
+
+      document.querySelectorAll('.wf-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const group = btn.getAttribute('data-filter-group');
+          const key = btn.getAttribute('data-wf') || 'all';
+          if (group) covByGroup[group] = key;
+          document
+            .querySelectorAll('.wf-btn[data-filter-group="' + group + '"]')
+            .forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          applyAllFilters();
+        });
+      });
+
+      function openHashWay() {
+        const h = window.location.hash;
+        if (h && /^#way-\d+$/.test(h)) {
+          const el = document.getElementById(h.slice(1));
+          if (el && el.tagName === 'DETAILS') {
+            el.setAttribute('open', '');
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+      openHashWay();
+      window.addEventListener('hashchange', openHashWay);
+    })();
+  </script>
+</NewsLayout>

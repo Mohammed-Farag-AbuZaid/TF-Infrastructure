@@ -1,0 +1,1597 @@
+[
+  {
+    "slug": "canada",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://www.educanada.ca/menu.aspx?lang=eng",
+    "verified": {
+      "slug": "canada",
+      "current_status": "open_now",
+      "verified_deadline_window_en": "Oct – Jan / Mar",
+      "verified_deadlines_en": [
+        "Major undergraduate intakes (September): Jan 15 deadline",
+        "Graduate programs: Dec–Feb"
+      ],
+      "funding_source": "Institutional",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "As of Dec 2026, major undergraduate applications are in the final month before Jan 15 deadlines."
+    },
+    "raw": {
+      "_file": "canada.json",
+      "slug": "canada",
+      "nameAr": "كندا",
+      "nameEn": "Canada",
+      "regionAr": "أمريكا الشمالية",
+      "regionEn": "North America",
+      "guideSlug": "study_in_canada",
+      "languageAr": "الإنجليزية والفرنسية (في مقاطعة كيبيك)",
+      "languageEn": "English & French (especially in Quebec)",
+      "tuitionSummaryAr": "مرتفعة للبكالوريوس الدولي (28,000 – 65,000 دولار كندي/سنة)، وأكثر اعتدالاً في الدراسات العليا البحثية مع فرص تمويل",
+      "tuitionSummaryEn": "High for international undergraduates (CAD 28,000–65,000/yr); research-based Master's/PhDs are lower and often funded",
+      "officialPortalUrl": "https://www.educanada.ca/",
+      "requirementsAr": [
+        "معدل أكاديمي مرتفع في الثانوية العامة أو الشهادات الدولية (IG/IB/American) مع مواد علمية مؤهلة للتخصص المطلوب",
+        "شهادة لغة إنجليزية IELTS Academic (6.5+ لا يقل أي قسم عن 6.0) أو TOEFL iBT (88–100+)",
+        "الحصول على خطاب قبول من مؤسسة تعليمية معتمدة (DLI) وخطاب تأييد المقاطعة (PAL) المطلوب منذ 2024/2025",
+        "إثبات مالي يغطي السنة الأولى للرسوم + أكثر من 20,635 دولاراً كندياً للمعيشة للحصول على تصريح الدراسة (Study Permit)"
+      ],
+      "requirementsEn": [
+        "Strong Egyptian high school or international diploma grades (IG/IB/American) covering required prerequisite subjects",
+        "English proficiency: IELTS Academic (6.5+, min 6.0 per band) or TOEFL iBT (88–100+)",
+        "Acceptance letter from a Designated Learning Institution (DLI) plus a Provincial Attestation Letter (PAL) for most Bachelor's/course Master's permits",
+        "Proof of funds covering first-year tuition plus CAD 20,635+ for living expenses for the Canadian Study Permit"
+      ],
+      "deadlineWindowAr": "أكتوبر – يناير / مارس",
+      "deadlineWindowEn": "Oct – Jan / Mar",
+      "deadlinesAr": [
+        "البكالوريوس في الجامعات الكبرى (فصل سبتمبر): عادةً من أكتوبر حتى منتصف يناير (15 يناير لـ UofT/UBC)",
+        "الدراسات العليا وبرامج المنح: تغلق معظمها بين ديسمبر وفبراير"
+      ],
+      "deadlinesEn": [
+        "Major undergraduate intakes (September): typically October through mid-January (e.g., Jan 15)",
+        "Graduate programs and major funding rounds: mostly close between December and February"
+      ],
+      "prosAr": [
+        "مسار واضح ومستقر للحصول على تصريح العمل بعد التخرج (PGWP حتى 3 سنوات) ومن ثم الإقامة الدائمة",
+        "جودة تعليم ومعيشة عالية مع مجتمع مصري وعربي كبير وبيئة مرحبة بالطلاب الدوليين",
+        "برامج تدريب مدفوع الأجر أثناء الدراسة (Co-op) تتيح خبرة مهنية وعائداً مالياً ممتازاً"
+      ],
+      "prosEn": [
+        "Clear Post-Graduation Work Permit (PGWP up to 3 years) creating a structured pathway toward permanent residency",
+        "Safe, multicultural environment with strong Egyptian diaspora communities and top-tier universities",
+        "Integrated paid Co-op programs allowing students to gain Canadian work experience while studying"
+      ],
+      "consAr": [
+        "تكاليف دراسة ومعيشة مرتفعة جداً وندرة المنح الكاملة للبكالوريوس (باستثناء منح شديدة التنافسية مثل Pearson)",
+        "ارتفاع معدل رفض تأشيرات الدراسة الكندية (Study Permit) إذا لم يكن الإثبات المالي وخطاب النية محكمين",
+        "تشديد سياسات الهجرة وسقف تصاريح الدراسة (PAL) وتكلفة السكن الباهظة في تورونتو وفانكوفر"
+      ],
+      "consEn": [
+        "Very high international tuition and scarce full-ride undergraduate scholarships (outside ultra-competitive awards like Pearson)",
+        "Strict Study Permit scrutiny and elevated refusal rates without airtight financial proof and study plan",
+        "Tightened federal permit caps (PAL requirement) and severe housing costs in Toronto and Vancouver"
+      ]
+    }
+  },
+  {
+    "slug": "china",
+    "http_ok": false,
+    "http_status": 412,
+    "final_url": "https://www.campuschina.org/",
+    "verified": {
+      "slug": "china",
+      "current_status": "opening_soon",
+      "verified_deadline_window_en": "Dec – Apr",
+      "verified_deadlines_en": [
+        "CSC Government Scholarships: Dec–Mar/Apr",
+        "Self-funded: May–Jun"
+      ],
+      "funding_source": "Government",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "HTTP 412 indicates site-specific security/geo-blocking; CSC cycles typically initiate in December."
+    },
+    "raw": {
+      "_file": "china.json",
+      "slug": "china",
+      "nameAr": "الصين",
+      "nameEn": "China",
+      "regionAr": "آسيا",
+      "regionEn": "Asia",
+      "guideSlug": "study_in_china",
+      "languageAr": "الصينية والإنجليزية (برامج كثيرة في الهندسة والطب وإدارة الأعمال بالإنجليزية)",
+      "languageEn": "Chinese & English (wide English-taught offerings in Engineering, AI, Business, and MBBS)",
+      "tuitionSummaryAr": "مناسبة (2,800 – 6,000 دولار/سنة)، مع أكبر حجم منح حكومية ممولة بالكامل عالمياً عبر CSC وMOFCOM ومنح المقاطعات",
+      "tuitionSummaryEn": "Affordable ($2,800–$6,000/yr), backed by the world's largest pool of fully funded government grants (CSC, MOFCOM, Provincial)",
+      "officialPortalUrl": "https://www.campuschina.org/",
+      "requirementsAr": [
+        "شهادة الثانوية العامة المصرية أو البكالوريوس/الماجستير بمعدل جيد مع ترجمة وتصديق المستندات",
+        "إثبات إجادة الإنجليزية (IELTS 6.0–6.5 / TOEFL 80+) للبرامج الإنجليزية، أو HSK 4–5 للبرامج الصينية (أو سنة لغة ممولة ضمن المنحة)",
+        "نموذج الفحص الطبي للأجانب (Foreigner Physical Examination Form) وشهادة عدم محكومية (فيش وتشبيه)",
+        "للمنح الحكومية (CSC Type A/B أو MOFCOM): التقديم عبر منصة Campus China وتأمين خطاب قبول مبدئي من الجامعة الصينية"
+      ],
+      "requirementsEn": [
+        "Legalized Egyptian secondary or university diplomas and transcripts",
+        "English proof (IELTS 6.0–6.5 / TOEFL 80+) for English tracks, or HSK 4–5 for Chinese tracks (often preceded by a funded language year)",
+        "Completed Foreigner Physical Examination Form and clean criminal record certificate",
+        "For CSC (Type A/B) and MOFCOM scholarships: online Campus China application plus university pre-admission/agency number"
+      ],
+      "deadlineWindowAr": "ديسمبر – أبريل",
+      "deadlineWindowEn": "Dec – Apr",
+      "deadlinesAr": [
+        "منح الحكومة الصينية (CSC Type A عبر السفارة وType B عبر الجامعات): عادةً من ديسمبر حتى مارس/أبريل",
+        "التقديم المباشر على النفقة الخاصة (فصل سبتمبر): يستمر عادةً حتى مايو أو يونيو"
+      ],
+      "deadlinesEn": [
+        "CSC Government Scholarships (Type A Embassy & Type B University): December through March/April",
+        "Direct self-funded admissions (September intake): typically open until May or June"
+      ],
+      "prosAr": [
+        "أكبر عدد منح دراسية ممولة بالكامل للمصريين (CSC، MOFCOM، منح المقاطعات والجامعات) تغطي السكن والرسوم والراتب",
+        "جامعات عالمية في الترتيب مثل Tsinghua وPeking University بتكاليف معيشة منخفضة مقارنة بالغرب",
+        "فرص مهنية وبحثية واسعة في التكنولوجيا والتجارة الدولية وسلاسل الإمداد المرتبطة بمصر والعالم العربي"
+      ],
+      "prosEn": [
+        "Massive availability of full scholarships for Egyptians (CSC, MOFCOM, Confucius, provincial & university grants)",
+        "Top-20 global universities (Tsinghua, Peking) with very affordable campus dormitories and living costs",
+        "Strong career edge in AI, engineering, manufacturing, and Egypt–China trade corridors"
+      ],
+      "consAr": [
+        "قيود الإنترنت الصينية (Great Firewall) وصعوبة استخدام بعض التطبيقات والخدمات البنكية الدولية بدون ترتيب مسبق",
+        "حاجز اللغة الصينية القوي في الحياة اليومية خارج الحرم الجامعي وصعوبة الإقامة الدائمة والعمل الدائم للأجانب",
+        "اشتراط دراسة سنة لغة صينية أحياناً في برامج البكالوريوس الممولة بالكامل"
+      ],
+      "consEn": [
+        "Strict internet restrictions (Great Firewall) and localized digital/payment ecosystems (WeChat/Alipay setup required)",
+        "Significant daily language barrier outside campus and restrictive long-term work/residency rules for foreign graduates",
+        "Full undergraduate scholarships frequently mandate a Chinese-taught curriculum after a 1-year language track"
+      ]
+    }
+  },
+  {
+    "slug": "egypt",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://mohesr.gov.eg/",
+    "verified": {
+      "slug": "egypt",
+      "current_status": "closed",
+      "verified_deadline_window_en": "May – Sep",
+      "verified_deadlines_en": [
+        "Private/International: Jan–Mar through Aug",
+        "Public/National: Aug–Sep"
+      ],
+      "funding_source": "Institutional",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "Academic year 2026-2027 admissions are concluded; next cycle begins early 2027."
+    },
+    "raw": {
+      "_file": "egypt.json",
+      "slug": "egypt",
+      "nameAr": "مصر",
+      "nameEn": "Egypt",
+      "regionAr": "الشرق الأوسط وشمال أفريقيا",
+      "regionEn": "Middle East & North Africa",
+      "guideSlug": "egyptian_universities_guide",
+      "languageAr": "العربية والإنجليزية (الإنجليزية في البرامج الدولية، والأهلية، والخاصة، وكليات الهندسة والطب)",
+      "languageEn": "Arabic & English (English across private, national/ahleya, STEM, and international public-faculty programs)",
+      "tuitionSummaryAr": "شبه مجانية في الحكومية النظامية، متوسطة في الأهلية وبرامج الساعات المعتمدة (35,000 – 150,000 جنيه)، وأعلى في الخاصة والدولية (120,000 – 900,000+ جنيه/سنة)",
+      "tuitionSummaryEn": "Nearly free in mainstream public faculties; moderate in National/Ahleya & credit-hour tracks (EGP 35k–150k); higher at private/international campuses (EGP 120k–900k+/yr)",
+      "officialPortalUrl": "https://mohesr.gov.eg/",
+      "requirementsAr": [
+        "تنسيق الثانوية العامة المصرية أو معادلة الشهادات العربية والأجنبية (IGCSE, American Diploma, IB, STEM) وفق الحدود الدنيا المعلنة سنوياً من المجلس الأعلى للجامعات",
+        "اجتياز اختبارات القبول الخاصة بالجامعات المستقلة والأهلية (مثل اختبارات زويل والنيل وE-JUST والـ AUC) أو اختبارات القدرات للكليات النوعية",
+        "إثبات إجادة اللغة الإنجليزية للجامعات ذات الطابع الدولي (IELTS أو TOEFL أو اختبار تحديد مستوى مثل AUC EPT أو اختبارات GUC/BUE)",
+        "تقديم أصل شهادة الثانوية، شهادة الميلاد، وصور شخصية، واستمارة 2 جند / 6 جند للطلاب الذكور المصريين"
+      ],
+      "requirementsEn": [
+        "Egyptian Thanaweya Amma Tansik placement or SCU equivalency for IG, American Diploma, IB, and STEM certificates meeting annual minimum thresholds",
+        "University-specific entrance exams and interviews at independent/national campuses (Zewail, Nile, E-JUST, AUC) or aptitude tests",
+        "English placement/proficiency proof (IELTS/TOEFL or institutional tests such as AUC EPT) for English-medium universities",
+        "Original secondary certificate, birth certificate, and military service forms (2 Gond / 6 Gond) for Egyptian male applicants"
+      ],
+      "deadlineWindowAr": "مايو – سبتمبر",
+      "deadlineWindowEn": "May – Sep",
+      "deadlinesAr": [
+        "الجولات المبكرة للجامعات الخاصة والأهلية والدولية (AUC, GUC, BUE, Zewail, NU, E-JUST): تفتح من يناير–مارس وتمتد حتى يوليو–أغسطس",
+        "تنسيق الثانوية العامة والجامعات الحكومية والأهلية المركزي: يعمل على 3 مراحل من أغسطس حتى سبتمبر"
+      ],
+      "deadlinesEn": [
+        "Early admission & scholarship cycles at private/international/national universities (AUC, GUC, BUE, Zewail, NU, E-JUST): Jan–Mar through Aug",
+        "Central Ministry Tansik placement for public and national universities: 3 phases across August–September"
+      ],
+      "prosAr": [
+        "توفير تكاليف السفر والغربة مع وجود جامعات بمستوى بحثي ودولي قوي (مثل AUC ومدينة زويل وE-JUST وGUC)",
+        "توفر منح تفوق ومنح مالية داخلية وخارجية مميزة للمصريين (مثل منح ساويرس، منح أوائل الثانوية/STEM، ومنح الجامعات الخاصة والأهلية)",
+        "اعتراف مباشر من وزارة التعليم العالي والنقابات المهنية في مصر وسهولة التكامل مع سوق العمل المحلي والإقليمي"
+      ],
+      "prosEn": [
+        "No relocation or visa costs while accessing globally recognized campuses like AUC, Zewail City, E-JUST, and GUC",
+        "Strong domestic merit and need-based scholarships for Egyptian youth (Sawiris Foundation, STEM/top-rank waivers, university aid)",
+        "Automatic Egyptian Ministry and professional syndicate accreditation with direct local/regional career pipelines"
+      ],
+      "consAr": [
+        "ارتفاع مصروفات الجامعات الخاصة والدولية بشكل حاد نتيجة التضخم وربط بعضها بالدولار (مثل AUC)",
+        "تركز عدد كبير من الجامعات المتميزة في القاهرة الكبرى والإسكندرية مع تكاليف انتقال وسكن مرتفعة للمغتربين من الأقاليم",
+        "منافسة شديدة جداً على منح التفوق والمنح الكاملة داخل الجامعات المصرية المتميزة"
+      ],
+      "consEn": [
+        "Rapidly rising private/international tuition fees due to inflation and USD-pegged rates (notably at AUC)",
+        "Geographic concentration in Greater Cairo and Alexandria creates housing/commuting costs for governorate students",
+        "Intense competition for full-tuition merit and financial-aid scholarships at top Egyptian universities"
+      ]
+    }
+  },
+  {
+    "slug": "france",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://www.campusfrance.org/en",
+    "verified": {
+      "slug": "france",
+      "current_status": "open_now",
+      "verified_deadline_window_en": "Oct – Jan / Mar",
+      "verified_deadlines_en": [
+        "DAP (Bachelor's): Oct–Dec/Jan",
+        "Master's/Eiffel: Dec–Mar"
+      ],
+      "funding_source": "Government",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "Applications for 2027-2028 intake are currently active via Campus France."
+    },
+    "raw": {
+      "_file": "france.json",
+      "slug": "france",
+      "nameAr": "فرنسا",
+      "nameEn": "France",
+      "regionAr": "أوروبا",
+      "regionEn": "Europe",
+      "guideSlug": "study_in_france",
+      "languageAr": "الفرنسية والإنجليزية (مئات البرامج باللغة الإنجليزية خاصة في الماجستير وإدارة الأعمال والهندسة)",
+      "languageEn": "French & English (extensive English-taught Master's, Business, and Grandes Écoles tracks)",
+      "tuitionSummaryAr": "مدعومة في الجامعات الحكومية (2,770 يورو للبكالوريوس و3,770 يورو للماجستير، وبعض الجامعات تعفي أو تخفض للرسوم الوطنية ~170-243 يورو)، ومرتفعة في الـ Grandes Écoles الخاصة",
+      "tuitionSummaryEn": "Subsidized public fees (€2,770 Bachelor's, €3,770 Master's; several universities waive extra non-EU fees down to €170–€243); higher at private Grandes Écoles",
+      "officialPortalUrl": "https://www.campusfrance.org/en",
+      "requirementsAr": [
+        "التقديم الإلزامي عبر منصة Études en France (Campus France Egypt) لخريجي المدارس والجامعات في مصر",
+        "إثبات اللغة الفرنسية (DELF B2 أو DALF C1 أو TCF) للبرامج الفرنسية، أو IELTS 6.0–6.5 للبرامج الإنجليزية",
+        "شهادة الثانوية العامة المصرية أو البكالوريا الفرنسية/الدولية مترجمة ومصدقة، مع بيان درجات وسيرة ذاتية وخطاب دافع",
+        "إثبات مالي للمعيشة (حوالي 615 يورو شهرياً / ~7,380 يورو سنوياً) ومقابلة Campus France قبل التقدم لتأشيرة VLS-TS"
+      ],
+      "requirementsEn": [
+        "Mandatory application and interview via Études en France (Campus France Egypt) for Egyptian residents",
+        "French proficiency (DELF B2, DALF C1, or TCF) for French tracks, or IELTS 6.0–6.5 for English-taught degrees",
+        "Authenticated/translated Egyptian secondary certificate or degree transcripts, CV, and motivation letter",
+        "Proof of living funds (~€615/month or ~€7,380/year) to obtain the VLS-TS long-stay student visa"
+      ],
+      "deadlineWindowAr": "أكتوبر – يناير / مارس",
+      "deadlineWindowEn": "Oct – Jan / Mar",
+      "deadlinesAr": [
+        "التقديم للسنة الأولى بكالوريوس (DAP / Hors-DAP) عبر Campus France Egypt: عادةً من أكتوبر حتى منتصف ديسمبر أو يناير",
+        "الماجستير والمدارس الكبرى (Grandes Écoles) ومنحة إيفل: تغلق معظمها بين ديسمبر ومارس"
+      ],
+      "deadlinesEn": [
+        "First-year Bachelor's (DAP) via Campus France Egypt: usually October to mid-December/January",
+        "Master's programs, Grandes Écoles, and Eiffel Scholarship nominations: December through March"
+      ],
+      "prosAr": [
+        "دعم حكومي سخي يشمل إعانة السكن الطلابي (CAF/APL) التي تغطي 30–50% من الإيجار، ومطاعم CROUS بأسعار رمزية",
+        "جودة عالمية في الهندسة والعلوم والعلوم السياسية (نظام Grandes Écoles وSorbonne) وتكلفة أقل من بريطانيا وأمريكا",
+        "إمكانية الحصول على إعفاء من الرسوم التفاضلية في عدد من الجامعات الحكومية أو منحة إيفل الممولة بالكامل"
+      ],
+      "prosEn": [
+        "Generous student welfare including CAF/APL housing subsidies (30–50% of rent) and subsidized CROUS meals",
+        "World-class Grandes Écoles and research universities at a fraction of US/UK tuition",
+        "Partial/full tuition waivers at multiple public universities and prestigious Eiffel Excellence Scholarships"
+      ],
+      "consAr": [
+        "البيروقراطية الفرنسية في معاملات الإقامة (OFII) وفتح الحسابات البنكية واستخراج دعم السكن",
+        "صعوبة الاندماج والتدريب المهني (Stage) دون مستوى جيد في اللغة الفرنسية حتى لو كانت الدراسة بالإنجليزية",
+        "تطبيق الرسوم التفاضلية للطلاب من خارج الاتحاد الأوروبي في كثير من الجامعات الحكومية"
+      ],
+      "consEn": [
+        "French administrative bureaucracy around OFII visa validation, local bank accounts, and CAF paperwork",
+        "Internships (stages) and daily integration often require conversational French even for English programs",
+        "Differentiated non-EU tuition fees (€2,770–€3,770) now apply at many public institutions"
+      ]
+    }
+  },
+  {
+    "slug": "germany",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://www.study-in-germany.com/en/",
+    "verified": {
+      "slug": "germany",
+      "current_status": "open_now",
+      "verified_deadline_window_en": "Nov – Jan / May – Jul",
+      "verified_deadlines_en": [
+        "Summer Semester (April): Nov–Jan 15",
+        "Winter Semester (October): May–Jul 15"
+      ],
+      "funding_source": "Institutional",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "Summer semester applications are currently in the final window before Jan 15."
+    },
+    "raw": {
+      "_file": "germany.json",
+      "slug": "germany",
+      "nameAr": "ألمانيا",
+      "nameEn": "Germany",
+      "regionAr": "أوروبا",
+      "regionEn": "Europe",
+      "guideSlug": "study_in_germany",
+      "languageAr": "الألمانية والإنجليزية (برامج ماجستير وبكالوريوس محددة)",
+      "languageEn": "German & English (selected Bachelor's and wide range of Master's programs)",
+      "tuitionSummaryAr": "مجانية في معظم الجامعات الحكومية (رسوم فصلية 150–350 يورو)، باستثناء بادن-فورتمبيرغ (1,500 يورو/فصل) وTUM للطلاب من خارج الاتحاد الأوروبي",
+      "tuitionSummaryEn": "Tuition-free at most public universities (€150–€350 semester fee), except Baden-Württemberg (€1,500/sem) and TUM for non-EU students",
+      "officialPortalUrl": "https://www.study-in-germany.de/en/",
+      "requirementsAr": [
+        "شهادة الثانوية العامة المصرية (علمي/أدبي بمجموع مؤهل) لا تكفي وحدها في معظم التخصصات وتتطلب سنة تحضيرية (Studienkolleg) أو إتمام سنة جامعية في مصر، بينما تؤهل شهادات IG وIB والـ American Diploma (بشروط AP) للالتحاق المباشر",
+        "إثبات إجادة اللغة الألمانية (TestDaF 4x4 أو DSH-2 أو Goethe C1) للبرامج الألمانية، أو IELTS 6.5 / TOEFL iBT 88+ لبرامج اللغة الإنجليزية",
+        "فتح حساب بنكي مغلق (Sperrkonto) في ألمانيا بقيمة 11,904 يورو سنوياً لتغطية تكاليف المعيشة عند التقديم على التأشيرة الدراسية بسفارة ألمانيا بالقاهرة",
+        "التقديم في المواعيد المحددة عبر بوابة uni-assist أو مباشرة عبر بوابة الجامعة مع ترجمة وتصديق المستندات"
+      ],
+      "requirementsEn": [
+        "Egyptian Thanaweya Amma alone usually requires a one-year Studienkolleg (foundation course) or one completed university year in Egypt, whereas IG/IB/AP-backed American Diplomas can qualify for direct entry",
+        "Proof of German proficiency (TestDaF 4x4, DSH-2, or Goethe C1) for German-taught degrees, or IELTS 6.5 / TOEFL iBT 88+ for English-taught programs",
+        "Blocked bank account (Sperrkonto) holding €11,904/year to demonstrate living funds for the German student visa in Cairo",
+        "Certified translations and timely application through uni-assist or the university's direct admission portal"
+      ],
+      "deadlineWindowAr": "نوفمبر – يناير / مايو – يوليو",
+      "deadlineWindowEn": "Nov – Jan / May – Jul",
+      "deadlinesAr": [
+        "الفصل الشتوي (أكتوبر): التقديم عادةً من مايو حتى 15 يوليو للجامعات الحكومية (وبعض برامج الماجستير تغلق مبكراً في يناير–مارس)",
+        "الفصل الصيفي (أبريل): التقديم عادةً من نوفمبر حتى 15 يناير"
+      ],
+      "deadlinesEn": [
+        "Winter Semester (October intake): applications typically run May to July 15 (competitive Master's tracks often close Jan–Mar)",
+        "Summer Semester (April intake): applications typically run November to January 15"
+      ],
+      "prosAr": [
+        "تعليم جامعي حكومي مجاني أو برسوم رمزية للغاية مقارنة بأمريكا وبريطانيا",
+        "حق العمل للطلاب حتى 140 يوماً كاملاً أو 280 نصف يوم سنوياً بأجر يغطي جزءاً كبيراً من المعيشة",
+        "إقامة بحث عن عمل لمدة 18 شهراً بعد التخرج ومسار سريع للإقامة الدائمة في أكبر اقتصاد أوروبي"
+      ],
+      "prosEn": [
+        "Tuition-free or low-fee public higher education at globally ranked research universities",
+        "Generous student work rights (140 full days or 280 half days per year) to help offset living costs",
+        "18-month post-study job-seeker visa and straightforward residence pathway in Europe's largest economy"
+      ],
+      "consAr": [
+        "شرط الحساب المغلق (11,904 يورو مقدماً) يمثل عائقاً مالياً كبيراً عند تحويل العملة من مصر",
+        "طول فترات انتظار مواعيد التأشيرة الوطنية في السفارة الألمانية بالقاهرة (قد تصل لعدة أشهر)",
+        "صعوبة التأقلم والعمل بدون تعلم اللغة الألمانية حتى لو كانت الدراسة بالإنجليزية، مع أزمة سكن طلابي في المدن الكبرى"
+      ],
+      "consEn": [
+        "Upfront €11,904 blocked account requirement poses a heavy currency burden for Egyptian families",
+        "Long national student visa appointment wait times at the German Embassy in Cairo",
+        "Daily life, part-time jobs, and housing in major cities remain tough without solid German language skills"
+      ]
+    }
+  },
+  {
+    "slug": "hungary",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://studyinhungary.hu/",
+    "verified": {
+      "slug": "hungary",
+      "current_status": "open_now",
+      "verified_deadline_window_en": "Nov – Jan / May",
+      "verified_deadlines_en": [
+        "Stipendium Hungaricum: Nov–Jan 15",
+        "Self-funded: May–Jun"
+      ],
+      "funding_source": "Government",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "Stipendium Hungaricum scholarship portal is active for the Jan 15 deadline."
+    },
+    "raw": {
+      "_file": "hungary.json",
+      "slug": "hungary",
+      "nameAr": "المجر (هنغاريا)",
+      "nameEn": "Hungary",
+      "regionAr": "أوروبا",
+      "regionEn": "Europe",
+      "guideSlug": "study_in_hungary",
+      "languageAr": "الإنجليزية والمجرية",
+      "languageEn": "English & Hungarian",
+      "tuitionSummaryAr": "مناسبة نسبياً للدراسة الخاصة (4,000 – 8,000 يورو/سنة للتخصصات العامة، 16,000 يورو للطب)، ومجانية بالكامل عبر منحة Stipendium Hungaricum",
+      "tuitionSummaryEn": "Moderate self-funded fees (€4,000–€8,000/yr; ~€16,000 for Medicine), or 100% free with stipend via Stipendium Hungaricum",
+      "officialPortalUrl": "https://studyinhungary.hu/",
+      "requirementsAr": [
+        "شهادة الثانوية العامة المصرية (بمجموع مؤهل للتخصص) أو بكالوريوس معترف به للدراسات العليا",
+        "إثبات اللغة الإنجليزية (IELTS 5.5–6.5 أو TOEFL أو شهادة إثبات دراسة باللغة الإنجليزية لبعض البرامج)",
+        "اجتياز امتحان قبول ومقابلة شفوية عبر الإنترنت تُجريها الجامعة المجرية (خاصة في الهندسة والطب والحاسبات)",
+        "للمنحة الحكومية (Stipendium Hungaricum): التقديم المزدوج عبر البوابة المجرية وبوابة الإدارة المركزية للبعثات المصرية (CDM) للترشيح الرسمي"
+      ],
+      "requirementsEn": [
+        "Egyptian Thanaweya Amma or equivalent for Bachelor's, or recognized Bachelor's degree for Master's",
+        "English proficiency (IELTS 5.5–6.5, TOEFL, or university placement/interview depending on program)",
+        "Passing the university's online entrance exam and oral interview (mandatory for Medicine, Engineering, and CS)",
+        "For Stipendium Hungaricum: dual application via Tempus portal and nomination from Egypt's Central Directorate of Missions (CDM)"
+      ],
+      "deadlineWindowAr": "نوفمبر – يناير / مايو",
+      "deadlineWindowEn": "Nov – Jan / May",
+      "deadlinesAr": [
+        "منحة Stipendium Hungaricum: تفتح منتصف نوفمبر وتغلق 15 يناير من كل عام",
+        "التقديم على النفقة الخاصة للجامعات المجرية (فصل سبتمبر): يستمر عادةً حتى مايو أو يونيو"
+      ],
+      "deadlinesEn": [
+        "Stipendium Hungaricum Scholarship: opens mid-November and closes January 15 annually",
+        "Self-funded direct applications for September intake: typically open until May or June"
+      ],
+      "prosAr": [
+        "بوابة مثالية للمصريين عبر منحة Stipendium Hungaricum التي تمنح عشرات المقاعد السنوية بترشيح مصري",
+        "تعليم أوروبي معتمد (نظام بولونيا / ECTS) وتكلفة معيشة أقل مقارنة بغرب أوروبا مع موقع في منطقة شنغن",
+        "قوة متميزة في الطب البشري والهندسة والعلوم الطبيعية باللغة الإنجليزية"
+      ],
+      "prosEn": [
+        "Dedicated bilateral quota for Egyptian students through the fully funded Stipendium Hungaricum scholarship",
+        "EU/Bologna-accredited degrees in the Schengen area with significantly lower living costs than Western Europe",
+        "Long-standing strength in English-taught Medicine, Engineering, and Natural Sciences"
+      ],
+      "consAr": [
+        "قيمة الراتب الشهري لمنحة Stipendium Hungaricum (حوالي 43,700 فورنت ~110 يورو) لم تعد تكفي المعيشة في بودابست وتحتاج دعماً شخصياً",
+        "صعوبة اللغة المجرية في الحياة اليومية والبحث عن عمل بدوام جزئي خارج الحرم الجامعي",
+        "إجراءات حجز موعد التأشيرة في سفارة المجر بالقاهرة تتطلب التزاماً دقيقاً بالأوراق المبكرة"
+      ],
+      "consEn": [
+        "Stipendium Hungaricum monthly stipend (~HUF 43,700 / ~€110) is no longer enough to cover living expenses in Budapest without savings",
+        "Hungarian is difficult to learn, limiting part-time jobs outside English-speaking roles",
+        "Strict embassy visa appointment slots in Cairo require early preparation"
+      ]
+    }
+  },
+  {
+    "slug": "italy",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://www.universitaly.it/it",
+    "verified": {
+      "slug": "italy",
+      "current_status": "open_now",
+      "verified_deadline_window_en": "Jan – May / Jul",
+      "verified_deadlines_en": [
+        "Master's rounds: Nov–Mar/May",
+        "Pre-enrollment: May–Jul"
+      ],
+      "funding_source": "Institutional",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "Early bird applications for 2027-2028 are opening; Universitaly portal active."
+    },
+    "raw": {
+      "_file": "italy.json",
+      "slug": "italy",
+      "nameAr": "إيطاليا",
+      "nameEn": "Italy",
+      "regionAr": "أوروبا",
+      "regionEn": "Europe",
+      "guideSlug": "study_in_italy",
+      "languageAr": "الإيطالية والإنجليزية (مئات برامج الماجستير وبكالوريوس الهندسة والاقتصاد والطب بالإنجليزية)",
+      "languageEn": "Italian & English (wide selection of English-taught Engineering, Economics, Medicine, and Master's degrees)",
+      "tuitionSummaryAr": "منخفضة جداً (156 – 4,000 يورو/سنة حسب الدخل)، مع إمكانية الإعفاء الكامل ومنحة معيشية عبر منح DSU الإقليمية",
+      "tuitionSummaryEn": "Very affordable (€156–€4,000/yr income-based), with full fee waivers, dorms, and stipends via regional DSU grants",
+      "officialPortalUrl": "https://www.universitaly.it/",
+      "requirementsAr": [
+        "لخريجي الثانوية العامة المصرية (12 سنة دراسية): تؤهل للالتحاق المباشر ببرامج البكالوريوس في إيطاليا، مع اجتياز اختبارات القبول مثل TOLC أو IMAT للطب أو اختبار العمارة/الهندسة",
+        "إثبات إجادة اللغة الإنجليزية (IELTS 5.5–6.5 أو B2) أو الإيطالية (B2 عبر CILS/CELI)",
+        "التسجيل المسبق (Pre-enrollment) عبر بوابة Universitaly واستخراج بيان القيمة (DOV) أو شهادة CIMEA للشهادات المصرية المصدقة",
+        "ترجمة وتصديق بيان دخل الأسرة وممتلكاتها باللغة الإيطالية (ISEE Parificato) للتأهل لإعفاء الرسوم ومنحة DSU"
+      ],
+      "requirementsEn": [
+        "Egyptian 12-year Thanaweya Amma qualifies directly for Bachelor's entry, subject to entrance exams such as TOLC, IMAT (Medicine), or TIL",
+        "Language certificate: IELTS 5.5–6.5 / B2 English or B2 Italian (CILS/CELI) depending on track",
+        "Pre-enrollment on Universitaly portal and credential verification via Declaration of Value (DOV) or CIMEA",
+        "Authenticated and translated family income/asset documents (ISEE Parificato) to access tuition reductions and DSU regional scholarships"
+      ],
+      "deadlineWindowAr": "يناير – مايو / يوليو",
+      "deadlineWindowEn": "Jan – May / Jul",
+      "deadlinesAr": [
+        "التقديم للجامعات الإيطالية وبرامج الماجستير: عدة جولات تبدأ من نوفمبر وتستمر حتى مارس–مايو",
+        "بوابة Universitaly وتأشيرة الدراسة في القاهرة ومنح DSU الإقليمية: عادةً من مايو حتى يوليو–أغسطس"
+      ],
+      "deadlinesEn": [
+        "University admissions & Master's rounds: typically open November through March–May",
+        "Universitaly pre-enrollment, visa filing in Cairo, and DSU regional scholarship deadlines: May through July–August"
+      ],
+      "prosAr": [
+        "أرخص وجهة في غرب أوروبا بفضل الرسوم المعتمدة على دخل الأسرة المصري ومنح DSU التي توفر سكناً ومطعماً ومبلغاً نقدياً",
+        "جودة أكاديمية ممتازة في الهندسة والتصميم والعمارة والطب البشري باللغة الإنجليزية",
+        "عدم الحاجة لحساب بنكي مغلق ضخم مثل ألمانيا؛ فقط إثبات قدرة مالية معقولة عند التقديم للتأشيرة (أو خطاب منحة)"
+      ],
+      "prosEn": [
+        "Most affordable Western European destination via income-tiered tuition and DSU scholarships covering housing, meals, and stipend",
+        "Strong global reputation in Engineering, Architecture, Design, and English-taught Medicine",
+        "No rigid €11k+ blocked account required; reasonable bank balance or scholarship award suffices for visa"
+      ],
+      "consAr": [
+        "تعقيد الإجراءات الورقية الإيطالية (ترجمة وتصديق مستندات الدخل، DOV، وحجز مواعيد السفارة والقنصلية في القاهرة)",
+        "طول فترات صرف دفعات منحة DSU أحياناً مما يتطلب وجود مدخرات للطالب في الأشهر الأولى",
+        "قلة فرص العمل الطلابي بدوام جزئي لمن لا يتحدث اللغة الإيطالية بطلاقة"
+      ],
+      "consEn": [
+        "Heavy bureaucracy around document legalization, DOV/CIMEA, ISEE paperwork, and embassy appointment backlogs in Cairo",
+        "DSU scholarship installments can be disbursed late in the first semester, requiring initial self-funding",
+        "Part-time job options are limited without conversational Italian"
+      ]
+    }
+  },
+  {
+    "slug": "japan",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://www.studyinjapan.go.jp/en/",
+    "verified": {
+      "slug": "japan",
+      "current_status": "closed",
+      "verified_deadline_window_en": "Apr – Jun / Sep – Nov",
+      "verified_deadlines_en": [
+        "MEXT Embassy: Apr–Jun",
+        "Direct English-taught: Sep–Jan"
+      ],
+      "funding_source": "Government",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "Primary scholarship and direct admission cycles for the current academic year are closed."
+    },
+    "raw": {
+      "_file": "japan.json",
+      "slug": "japan",
+      "nameAr": "اليابان",
+      "nameEn": "Japan",
+      "regionAr": "آسيا",
+      "regionEn": "Asia",
+      "guideSlug": "study_in_japan",
+      "languageAr": "اليابانية والإنجليزية (تزايد ملحوظ في برامج الهندسة والعلوم والسياسات بالإنجليزية)",
+      "languageEn": "Japanese & English (growing English-taught Science, Engineering, and Policy tracks)",
+      "tuitionSummaryAr": "معتدلة مقارنة بالغرب في الجامعات الحكومية الوطنية (~535,800 ين/سنة أي ~3,500 دولار)، ومجانية بالكامل عبر منحة MEXT",
+      "tuitionSummaryEn": "Moderate at national public universities (~¥535,800/yr ≈ $3,500), or 100% funded with monthly stipend via MEXT",
+      "officialPortalUrl": "https://www.studyinjapan.go.jp/en/",
+      "requirementsAr": [
+        "إتمام 12 عاماً دراسياً (الثانوية المصرية) للبكالوريوس، أو درجة جامعية للدراسات العليا مع خطة بحثية مفصلة",
+        "لمنحة MEXT (مسار السفارة بالقاهرة): اجتياز امتحانات تحريرية ومقابلة في السفارة اليابانية بالقاهرة، أو القبول عبر المسار الجامعي (University Recommendation)",
+        "للبرامج الإنجليزية في الجامعات الكبرى: IELTS 6.5 / TOEFL iBT 80+، وغالباً اختبار EJU أو SAT لبرامج البكالوريوس باليابانية/الإنجليزية",
+        "الحصول على شهادة الأهلية (Certificate of Eligibility - COE) من مكتب الهجرة الياباني عبر الجامعة قبل إصدار التأشيرة"
+      ],
+      "requirementsEn": [
+        "12 years of schooling (Egyptian secondary certificate) for Bachelor's, or Bachelor's/Master's degree plus detailed research proposal for graduate entry",
+        "For MEXT Embassy Track (Cairo): written subject exams and interviews at the Embassy of Japan in Egypt, or direct University Recommendation",
+        "English-taught degrees require IELTS 6.5 / TOEFL iBT 80+, plus EJU or SAT for select undergraduate programs",
+        "Certificate of Eligibility (COE) issued by Japanese immigration through the host university prior to visa stamping"
+      ],
+      "deadlineWindowAr": "أبريل – يونيو / سبتمبر – نوفمبر",
+      "deadlineWindowEn": "Apr – Jun / Sep – Nov",
+      "deadlinesAr": [
+        "منحة MEXT مسار السفارة بالقاهرة: تفتح عادةً في أبريل وتغلق في مايو–يونيو لدخول العام التالي",
+        "برامج البكالوريوس والماجستير الإنجليزية المباشرة (دورة سبتمبر/أكتوبر): تفتح بين سبتمبر ويناير"
+      ],
+      "deadlinesEn": [
+        "MEXT Embassy Track (Cairo): typically opens April and closes May–June for the following academic year",
+        "Direct English-taught degree admissions (September/October intake): generally run September through January"
+      ],
+      "prosAr": [
+        "منحة MEXT من أفضل المنح العالمية تغطيةً (تذاكر طيران، رسوم دراسية، وراتب شهري 117,000–145,000 ين)",
+        "ريادة عالمية في الروبوتات والهندسة والفيزياء وأشباه الموصلات مع أمان مجتمعي استثنائي",
+        "تكلفة الجامعات الحكومية الوطنية معقولة جداً وجودة المعيشة والانضباط عالية"
+      ],
+      "prosEn": [
+        "MEXT is one of the world's most comprehensive scholarships (tuition, airfare, and ¥117,000–¥145,000/month stipend)",
+        "Global leadership in robotics, engineering, materials science, and physics alongside exceptional public safety",
+        "National university tuition (~$3,500/yr) is far lower than US/UK peers"
+      ],
+      "consAr": [
+        "صعوبة اللغة اليابانية والحاجة الماسة لها للاندماج والعمل بعد التخرج في معظم الشركات اليابانية",
+        "إجراءات طويلة لترتيب التواصل مع مشرف أكاديمي (Sensei) قبل التقديم على الدراسات العليا البحثية",
+        "ثقافة عمل صارمة وبعد جغرافي وتوقيت زمني كبير عن مصر"
+      ],
+      "consEn": [
+        "Japanese language mastery is demanding and usually essential for long-term employment in Japan",
+        "Research Master's/PhD routes often require securing pre-acceptance from a professor (Sensei) first",
+        "Intense work culture and long distance/time difference from Egypt"
+      ]
+    }
+  },
+  {
+    "slug": "jordan",
+    "http_ok": false,
+    "http_status": 0,
+    "final_url": "https://www.mohe.gov.jo/",
+    "verified": {
+      "slug": "jordan",
+      "current_status": "opening_soon",
+      "verified_deadline_window_en": "Jun – Sep",
+      "verified_deadlines_en": [
+        "First Semester: Jun–Sep",
+        "Second Semester: Dec–Jan"
+      ],
+      "funding_source": "Institutional",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "Second semester (Feb intake) applications are opening for non-medical tracks."
+    },
+    "raw": {
+      "_file": "jordan.json",
+      "slug": "jordan",
+      "nameAr": "الأردن",
+      "nameEn": "Jordan",
+      "regionAr": "الشرق الأوسط",
+      "regionEn": "Middle East",
+      "guideSlug": "study_in_jordan",
+      "languageAr": "العربية والإنجليزية (الإنجليزية هي لغة التدريس الأساسية في الطب والهندسة والعلوم بجامعتي الأردنية والعلوم والتكنولوجيا)",
+      "languageEn": "Arabic & English (English is standard in Medicine, Engineering, Pharmacy, and IT at UJ and JUST)",
+      "tuitionSummaryAr": "تدفع بنظام الساعات المعتمدة للطلاب الدوليين (حوالي 2,500 – 7,000 دولار/سنة للتخصصات العامة، و12,000 – 25,000 دولار للطب والأسنان)",
+      "tuitionSummaryEn": "International credit-hour fees ($2,500–$7,000/yr for general/engineering tracks; $12,000–$25,000/yr for Medicine/Dentistry)",
+      "officialPortalUrl": "https://www.mohe.gov.jo/",
+      "requirementsAr": [
+        "شهادة الثانوية العامة المصرية أو العربية المعادلة من وزارة التربية والتعليم الأردنية (بحدود القبول المقررة للطب والهندسة)",
+        "التقديم عبر بوابة القبول الموحد للطلبة الوافدين بوزارة التعليم العالي الأردنية أو مباشرة عبر مكاتب العلاقات الدولية في الجامعات",
+        "تصديق الشهادات من الخارجية المصرية والسفارة الأردنية بالقاهرة ثم الخارجية الأردنية لمعادلة الشهادة",
+        "اختبار مستوى اللغة الإنجليزية والمهارات الحاسوبية بعد الوصول للجامعة وإجراءات الإقامة السنوية في الأردن"
+      ],
+      "requirementsEn": [
+        "Egyptian Thanaweya Amma or international diploma recognized by the Jordanian Ministry of Education meeting minimum faculty cutoffs",
+        "Application through Jordan's Unified International Admissions portal (MOHE) or directly via university international offices",
+        "Document legalization at Egyptian MFA, Jordanian Embassy in Cairo, and Jordanian authorities for equivalency",
+        "University placement exams in English/IT upon arrival and annual student residency permit formalities"
+      ],
+      "deadlineWindowAr": "يونيو – سبتمبر",
+      "deadlineWindowEn": "Jun – Sep",
+      "deadlinesAr": [
+        "الفصل الأول (سبتمبر/أكتوبر): التقديم للطلبة الدوليين يستمر عادةً من يونيو حتى أواخر أغسطس/سبتمبر",
+        "الفصل الثاني (فبراير): التقديم لبعض التخصصات يمتد من ديسمبر حتى يناير"
+      ],
+      "deadlinesEn": [
+        "First Semester (Sept/Oct): international applications typically run June through late August/September",
+        "Second Semester (February): select non-medical tracks open December through January"
+      ],
+      "prosAr": [
+        "جودة ممتازة في الطب البشري وطب الأسنان والصيدلة والهندسة باللغة الإنجليزية (خصوصاً جامعة العلوم والتكنولوجيا JUST والجامعة الأردنية)",
+        "قرب جغرافي وثقافي ولغوي تام من مصر وسهولة التأقلم المعيشي",
+        "اعتراف عربي ودولي واسع بشهادات الجامعات الأردنية الحكومية الكبرى (مع مراعاة شروط المعادلة والمجموع في مصر)"
+      ],
+      "prosEn": [
+        "Strong English-taught Medicine, Dentistry, Pharmacy, and Engineering programs (especially JUST and UJ)",
+        "Close proximity and shared Arabic culture make transition effortless for Egyptian students",
+        "Well-recognized public degrees across MENA and international medical licensing bodies"
+      ],
+      "consAr": [
+        "ارتفاع رسوم الساعات الدولية مقارنة بالدراسة في مصر (خاصة في الطب البشري وطب الأسنان)",
+        "ندرة المنح الكاملة للطلاب الوافدين في البكالوريوس باستثناء برامج التبادل الثقافي المحدودة",
+        "عدم السماح للطلاب الأجانب بالعمل بسهولة وارتفاع تكاليف المعيشة في عمّان مقارنة بالقاهرة"
+      ],
+      "consEn": [
+        "High international credit-hour rates in Medicine and Dentistry compared to Egyptian public/national programs",
+        "Very few full scholarships for self-applying international undergraduates outside bilateral cultural quotas",
+        "Amman living costs exceed Cairo's, with strict restrictions on foreign student employment"
+      ]
+    }
+  },
+  {
+    "slug": "malaysia",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://educationmalaysia.gov.my/",
+    "verified": {
+      "slug": "malaysia",
+      "current_status": "open_now",
+      "verified_deadline_window_en": "Mar – Jun / Sep – Nov",
+      "verified_deadlines_en": [
+        "MIS Scholarship: Apr–Jun",
+        "University intakes: 3–4 months prior"
+      ],
+      "funding_source": "Government",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "General university applications for mid-2027 intakes are currently being accepted."
+    },
+    "raw": {
+      "_file": "malaysia.json",
+      "slug": "malaysia",
+      "nameAr": "ماليزيا",
+      "nameEn": "Malaysia",
+      "regionAr": "آسيا",
+      "regionEn": "Asia",
+      "guideSlug": "study_in_malaysia",
+      "languageAr": "الإنجليزية (لغة التدريس الأساسية في الجامعات الكبرى والخاصة)",
+      "languageEn": "English (primary medium of instruction across major public and private universities)",
+      "tuitionSummaryAr": "اقتصادية جداً (3,000 – 7,500 دولار/سنة)، مع منح حكومية (MIS) ومنح جامعية ممولة بالكامل مثل البخاري (AIU)",
+      "tuitionSummaryEn": "Very economical ($3,000–$7,500/yr), with MIS government fellowships and full undergraduate grants like AIU Albukhary",
+      "officialPortalUrl": "https://educationmalaysia.gov.my/",
+      "requirementsAr": [
+        "شهادة الثانوية العامة المصرية بمجموع مؤهل (تتطلب بعض الجامعات الحكومية سنة تأسيسية Foundation لطلاب الثانوية العامة، بينما تقبل جامعات أخرى وماليزيا عموماً بضوابط مرنة؛ وتقبل IG/IB مباشرة)",
+        "إثبات اللغة الإنجليزية: IELTS 5.5–6.5 أو TOEFL أو MUET (مع إمكانية دراسة فصل لغة تمهيدي في بعض الجامعات)",
+        "الحصول على خطاب الموافقة على التأشيرة VAL عبر بوابة EMGS (Education Malaysia Global Services) مع الفحص الطبي",
+        "لتأشيرة الطالب الماليزية: التقديم على التأشيرة الإلكترونية أو من السفارة بالقاهرة بعد صدور eVAL"
+      ],
+      "requirementsEn": [
+        "Egyptian Thanaweya Amma (some public tracks require a Foundation year depending on grades/subjects; IG/IB/A-Levels enter directly)",
+        "English proof: IELTS 5.5–6.5, TOEFL, or MUET (some institutions offer conditional admission with intensive English)",
+        "Visa Approval Letter (VAL) processed via Education Malaysia Global Services (EMGS) including medical screening",
+        "Single-Entry Student Visa stamped in Cairo after eVAL issuance"
+      ],
+      "deadlineWindowAr": "مارس – يونيو / سبتمبر – نوفمبر",
+      "deadlineWindowEn": "Mar – Jun / Sep – Nov",
+      "deadlinesAr": [
+        "منحة الحكومة الماليزية للدراسات العليا (MIS): تفتح عادةً من أبريل حتى مايو/يونيو",
+        "دورتا القبول الجامعي الرئيسيتان (سبتمبر/أكتوبر ومارس): تغلقان قبل بدء الدراسة بنحو 3–4 أشهر لإتمام إجراءات EMGS"
+      ],
+      "deadlinesEn": [
+        "Malaysia International Scholarship (MIS) for Master's/PhD: typically April through May/June",
+        "Main university intakes (September/October and March): close 3–4 months ahead to clear EMGS VAL processing"
+      ],
+      "prosAr": [
+        "تكلفة دراسة ومعيشة منخفضة جداً مع دراسة كاملة باللغة الإنجليزية وبيئة إسلامية مريحة للمصريين",
+        "وجود منح كاملة للبكالوريوس للمستحقين مادياً مثل جامعة البخاري الدولية (AIU) ومنحة MIS للدراسات العليا",
+        "إجراءات تأشيرة واضحة ومركزية عبر EMGS دون اشتراط حساب بنكي مغلق ضخم"
+      ],
+      "prosEn": [
+        "Highly affordable English-medium education in a welcoming, Muslim-majority environment comfortable for Egyptian students",
+        "Strong full-funding options such as AIU Albukhary (undergraduate) and MIS (postgraduate)",
+        "Transparent, centralized EMGS visa workflow without heavy blocked-account barriers"
+      ],
+      "consAr": [
+        "يُحظر العمل للطلاب الدوليين تقريباً باستثناء ساعات محدودة جداً أثناء العطل الرسمية وبموافقة الهجرة",
+        "فرص البقاء والعمل بعد التخرج للأجانب محدودة وتحتاج كفالة شركة وراتباً أعلى من الحد الأدنى",
+        "جودة الجامعات الخاصة المتوسطة متفاوتة ويجب التأكد من اعتراف المجلس الأعلى للجامعات المصري"
+      ],
+      "consEn": [
+        "Strict restrictions on part-time student work (permitted only up to 20 hrs/week during semester breaks with approval)",
+        "Limited post-study immigration pathways; employment visas require employer sponsorship",
+        "Varying quality among smaller private colleges—verify Egyptian SCU accreditation beforehand"
+      ]
+    }
+  },
+  {
+    "slug": "netherlands",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://www.studyinnl.org/",
+    "verified": {
+      "slug": "netherlands",
+      "current_status": "opening_soon",
+      "verified_deadline_window_en": "Oct – Jan / May",
+      "verified_deadlines_en": [
+        "Numerus Fixus: Jan 15",
+        "Standard non-EU: April 1 – May 1"
+      ],
+      "funding_source": "Institutional",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "2026-12-07: Portal active. Numerus Fixus deadlines approaching in 5 weeks."
+    },
+    "raw": {
+      "_file": "netherlands.json",
+      "slug": "netherlands",
+      "nameAr": "هولندا",
+      "nameEn": "Netherlands",
+      "regionAr": "أوروبا",
+      "regionEn": "Europe",
+      "guideSlug": "study_in_netherlands",
+      "languageAr": "الإنجليزية والهولندية (أكبر عدد برامج بالإنجليزية في أوروبا القارية)",
+      "languageEn": "English & Dutch (largest English-taught portfolio in continental Europe)",
+      "tuitionSummaryAr": "مرتفعة لغير الأوروبيين (10,000 – 22,000 يورو/سنة)، مع منح جزئية مثل NL Scholarship وبرامج تمويل محدودة",
+      "tuitionSummaryEn": "High for non-EU students (€10,000–€22,000/yr), with partial support via NL Scholarship and university excellence awards",
+      "officialPortalUrl": "https://www.studyinnl.org/",
+      "requirementsAr": [
+        "الثانوية العامة المصرية وحدها غير كافية لجامعات البحث الهولندية (WO) وتتطلب سنة جامعية في مصر أو دخول جامعة علوم تطبيقية (HBO) أو سنة تأسيسية؛ بينما تقبل IG (3 A-Levels) وIB مباشرة",
+        "إثبات إجادة اللغة الإنجليزية: IELTS Academic 6.5 (أو 7.0 في البرامج التنافسية) أو TOEFL iBT 90–100",
+        "التقديم عبر المنصة المركزية Studielink قبل المواعيد المحددة مع اجتياز اختبارات الانتقاء لبرامج Numerus Fixus",
+        "إيداع مبلغ ضمان المعيشة + رسوم السنة الأولى لدى الجامعة لكي تقدم الجامعة نيابةً عن الطالب على تأشيرة MVV"
+      ],
+      "requirementsEn": [
+        "Egyptian Thanaweya Amma does not directly grant WO research university entry (requires 1 year at an Egyptian university, HBO first year, or foundation); IB and 3 A-Levels qualify directly",
+        "English proficiency: IELTS Academic 6.5 (7.0 for competitive tracks) or TOEFL iBT 90–100",
+        "Application via central Studielink portal plus selection assessments for Numerus Fixus programs",
+        "Upfront transfer of tuition and IND living guarantee to the university, which sponsors the MVV entry visa"
+      ],
+      "deadlineWindowAr": "أكتوبر – يناير / مايو",
+      "deadlineWindowEn": "Oct – Jan / May",
+      "deadlinesAr": [
+        "برامج Numerus Fixus ذات المقاعد المحدودة (مثل علوم الحاسب والهندسة في TU Delft): تغلق 15 يناير",
+        "باقي البرامج للطلاب من خارج الاتحاد الأوروبي: تغلق عادةً بين 1 أبريل و1 مايو (وللمنح بين يناير وفبراير)"
+      ],
+      "deadlinesEn": [
+        "Numerus Fixus capped programs (e.g., CS & Aerospace at TU Delft): strict January 15 deadline",
+        "Standard non-EU Bachelor's and Master's programs: usually close April 1 – May 1 (scholarships close Jan–Feb)"
+      ],
+      "prosAr": [
+        "أعلى نسبة برامج دراسية باللغة الإنجليزية في أوروبا القارية مع بيئة دولية منفتحة يتحدث الجميع فيها الإنجليزية",
+        "تصنيفات عالمية متقدمة في الهندسة والذكاء الاصطناعي والعلوم الاجتماعية (مثل TU Delft وUvA)",
+        "سنة البحث عن عمل بعد التخرج (Orientation Year / Zoekjaar) التي تمنح مرونة عالية للعمل في هولندا"
+      ],
+      "prosEn": [
+        "Widest range of English-taught degrees in continental Europe in a highly English-fluent society",
+        "Top global rankings in engineering, AI, water management, and social sciences (TU Delft, UvA)",
+        "1-year post-study Orientation Year (Zoekjaar) permit enabling seamless transition to the Dutch job market"
+      ],
+      "consAr": [
+        "أزمة سكن طلابي شديدة جداً في أمستردام ودلفت وروتردام قد تجبر الطلاب على تأجيل الدراسة إذا لم يجدوا سكناً",
+        "ارتفاع الرسوم الدراسية لغير الأوروبيين وندرة المنح الممولة بالكامل 100%",
+        "ساعات العمل المسموحة للطلاب من خارج الاتحاد الأوروبي مقيدة (16 ساعة أسبوعياً أو بدوام صيفي) مع حاجة لتصريح عمل"
+      ],
+      "consEn": [
+        "Severe student housing crisis in Amsterdam, Delft, and Utrecht—universities explicitly warn against arriving without housing",
+        "High non-EU tuition fees and very few 100% full-ride scholarships",
+        "Strict 16-hour/week work cap for non-EU students requiring an employer work permit (TWV)"
+      ]
+    }
+  },
+  {
+    "slug": "poland",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://study.gov.pl/",
+    "verified": {
+      "slug": "poland",
+      "current_status": "closed",
+      "verified_deadline_window_en": "Mar – Jul",
+      "verified_deadlines_en": [
+        "NAWA Scholarship: Mar–May",
+        "Direct admission: Apr–Jul"
+      ],
+      "funding_source": "Government",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "2026-12-07: Portal active. Admissions cycle for 2027 intake not yet open."
+    },
+    "raw": {
+      "_file": "poland.json",
+      "slug": "poland",
+      "nameAr": "بولندا",
+      "nameEn": "Poland",
+      "regionAr": "أوروبا",
+      "regionEn": "Europe",
+      "guideSlug": "study_in_poland",
+      "languageAr": "البولندية والإنجليزية (برامج كثيرة في الهندسة والحاسبات والأعمال والطب بالإنجليزية)",
+      "languageEn": "Polish & English (strong English-taught offering in Engineering, IT, Business, and Medicine)",
+      "tuitionSummaryAr": "اقتصادية في شرق/وسط أوروبا (2,000 – 6,000 يورو/سنة للبرامج الإنجليزية، 10,000–13,000 للطب)، ومجانية عبر منحة NAWA Banach",
+      "tuitionSummaryEn": "Affordable (€2,000–€6,000/yr for English programs; €10k–€13k for Medicine), or free with stipend via NAWA Banach Scholarship",
+      "officialPortalUrl": "https://study.gov.pl/",
+      "requirementsAr": [
+        "شهادة الثانوية العامة المصرية مصدقة ومعها شهادة اعتراف (Recognition / Kuratorium) لبعض المسارات أو اعتراف الكلية عبر اتفاقية/إجراء NAWA، أو بكالوريوس معترف به للماجستير",
+        "إثبات إجادة الإنجليزية (IELTS 5.5–6.5 أو B2) أو البولندية للبرامج الوطنية",
+        "شهادة طبية تثبت اللياقة للدراسة المطلوبة وتأمين صحي سارٍ في الاتحاد الأوروبي",
+        "إثبات مالي يغطي الرسوم وتكاليف المعيشة والسكن للتقدم لتأشيرة الدراسة الوطنية البولندية (Type D) في القاهرة"
+      ],
+      "requirementsEn": [
+        "Legalized Egyptian Thanaweya Amma (subject to Polish Kuratorium/NAWA recognition rules) or recognized Bachelor's for Master's",
+        "English language proof (IELTS 5.5–6.5 / B2) or Polish B2 for Polish-taught tracks",
+        "Medical fitness certificate and valid EU travel/health insurance",
+        "Proof of accommodation and living funds to apply for the Polish Type D national student visa in Cairo"
+      ],
+      "deadlineWindowAr": "مارس – يوليو",
+      "deadlineWindowEn": "Mar – Jul",
+      "deadlinesAr": [
+        "منحة الحكومة البولندية NAWA Banach للماجستير (للطلاب من الدول الشريكة ومنها مصر): تفتح عادةً من مارس حتى نهاية مايو/يونيو",
+        "القبول المباشر في الجامعات البولندية (فصل أكتوبر): يستمر عادةً من أبريل حتى منتصف يوليو"
+      ],
+      "deadlinesEn": [
+        "Polish NAWA Stefan Banach Master's Scholarship (Egypt eligible): usually opens March to late May/June",
+        "Direct university admissions (October intake): typically run April through mid-July"
+      ],
+      "prosAr": [
+        "إتاحة منحة NAWA Banach للماجستير في الهندسة والعلوم والتقنية للمصريين بإعفاء كامل من الرسوم وراتب شهري",
+        "تكلفة دراسة ومعيشة منخفضة مقارنة بغرب أوروبا مع عضوية منطقة شنغن وسوق عمل تقني نامٍ في وارسو وكراكوف",
+        "حق العمل دون الحاجة لتصريح عمل منفصل لطلاب الدراسة النظامية بدوام كامل"
+      ],
+      "prosEn": [
+        "NAWA Banach Scholarship provides Egyptian Master's students in STEM/Engineering with full tuition waiver and monthly stipend",
+        "Low living costs within the EU/Schengen zone and a booming IT/engineering job market in Warsaw",
+        "Full-time university students in Poland are exempt from needing an extra work permit"
+      ],
+      "consAr": [
+        "تشدد إجراءات التأشيرة البولندية مؤخراً وصعوبة حجز مواعيد القنصلية في القاهرة وارتفاع نسب التدقيق على المستندات",
+        "تغييرات مستمرة في متطلبات معادلة الثانوية المصرية (مراجعة قواعد NAWA وKuratorium ضرورية قبل الدفع)",
+        "الحاجز اللغوي خارج الأوساط الجامعية والشركات الدولية"
+      ],
+      "consEn": [
+        "Stricter Polish student visa scrutiny and competitive appointment booking at the Embassy in Cairo",
+        "Evolving secondary credential recognition rules requiring careful verification via NAWA/Kuratorium before paying fees",
+        "Daily services outside major international hubs often require Polish"
+      ]
+    }
+  },
+  {
+    "slug": "qatar",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://www.edu.gov.qa/ar/",
+    "verified": {
+      "slug": "qatar",
+      "current_status": "opening_soon",
+      "verified_deadline_window_en": "Jan – Mar / Sep – Oct",
+      "verified_deadlines_en": [
+        "HBKU/Education City: Jan 15 – Feb 1",
+        "Qatar University: Feb–Mar"
+      ],
+      "funding_source": "Institutional",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "2026-12-07: Portal active. Major graduate deadlines open in ~4 weeks."
+    },
+    "raw": {
+      "_file": "qatar.json",
+      "slug": "qatar",
+      "nameAr": "قطر",
+      "nameEn": "Qatar",
+      "regionAr": "الشرق الأوسط",
+      "regionEn": "Middle East",
+      "guideSlug": "study_in_qatar",
+      "languageAr": "العربية والإنجليزية (الإنجليزية في جامعة حمد بن خليفة والمدينة التعليمية وبعض كليات جامعة قطر)",
+      "languageEn": "Arabic & English (English across HBKU, Education City, and STEM/Business at Qatar University)",
+      "tuitionSummaryAr": "مرتفعة في فروع المدينة التعليمية (~40,000+ دولار/سنة)، ومعتدلة في جامعة قطر (~800–1,000 ريال/ساعة)، مع منح كاملة تشمل السكن والراتب",
+      "tuitionSummaryEn": "High at Education City branches ($40,000+/yr), moderate at Qatar University (~QAR 800–1,000/credit), with full scholarships covering housing and stipends",
+      "officialPortalUrl": "https://www.edu.gov.qa/",
+      "requirementsAr": [
+        "شهادة ثانوية بمعدل مرتفع جداً (غالباً 95%+ للمنافسة على منحة جامعة قطر الدولية)، أو بكالوريوس قوي لبرامج جامعة حمد بن خليفة",
+        "إثبات اللغة الإنجليزية (IELTS 6.0–6.5 أو TOEFL iBT 79+) مع SAT/ACT للبكالوريوس في التخصصات الهندسية والدولية",
+        "التقديم الإلكتروني خلال نوافذ القبول القصيرة وإرسال كشوف الدرجات الرسمية مصدقة",
+        "تتولى الجامعة استخراج تأشيرة الطالب القطرية بعد القبول النهائي واجتياز الفحص الطبي"
+      ],
+      "requirementsEn": [
+        "Very high secondary grades (typically 95%+ for competitive Qatar University international scholarships) or strong Bachelor's GPA for HBKU",
+        "English proof (IELTS 6.0–6.5 / TOEFL iBT 79+) plus SAT/ACT for competitive STEM/Education City tracks",
+        "Online application during strict admission windows with authenticated transcripts",
+        "University-sponsored Qatari student visa following final admission and medical screening"
+      ],
+      "deadlineWindowAr": "يناير – مارس / سبتمبر – أكتوبر",
+      "deadlineWindowEn": "Jan – Mar / Sep – Oct",
+      "deadlinesAr": [
+        "جامعة قطر (فصل الخريف ومنح الطلاب الدوليين): يفتح التقديم عادةً بين فبراير ومارس",
+        "جامعة حمد بن خليفة (HBKU) وفروع المدينة التعليمية: تغلق الجولات الدولية بين يناير وبداية فبراير (1 فبراير تقريباً)"
+      ],
+      "deadlinesEn": [
+        "Qatar University (Fall intake & international merit scholarships): usually open February–March",
+        "Hamad Bin Khalifa University (HBKU) & Education City campuses: international deadlines cluster around Jan 15 – Feb 1"
+      ],
+      "prosAr": [
+        "منح سخية جداً تغطي الرسوم، السكن الجامعي، تذاكر السفر السنوية، ومصروفاً شهرياً في جامعة قطر وHBKU",
+        "بنية تحتية تعليمية وبحثية حديثة جداً في المدينة التعليمية (مؤسسة قطر)",
+        "بيئة آمنة وقريبة ثقافياً من مصر مع اعتراف أكاديمي قوي"
+      ],
+      "prosEn": [
+        "Generous full scholarships at Qatar University and HBKU covering tuition, dorms, annual flights, and stipends",
+        "State-of-the-art campuses and research labs across Qatar Foundation's Education City",
+        "Safe, culturally familiar environment with strong Egyptian community presence"
+      ],
+      "consAr": [
+        "محدودية عدد مقاعد المنح الدولية لغير المقيمين في قطر والمنافسة الشديدة عليها من جميع الدول",
+        "التكلفة العالية للدراسة والمعيشة عند القبول بدون منحة",
+        "صعوبة العمل أثناء الدراسة خارج الحرم الجامعي وارتباط الإقامة بكفالة الجامعة"
+      ],
+      "consEn": [
+        "Very limited international scholarship seats for non-residents, creating fierce global competition",
+        "High out-of-pocket living and tuition costs without scholarship coverage",
+        "Off-campus student employment is restricted under university visa sponsorship"
+      ]
+    }
+  },
+  {
+    "slug": "romania",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://studyinromania.gov.ro/",
+    "verified": {
+      "slug": "romania",
+      "current_status": "opening_soon",
+      "verified_deadline_window_en": "Dec – Mar / Jul",
+      "verified_deadlines_en": [
+        "MFA Scholarship: Dec–Mar",
+        "Self-funded: Apr–Jul"
+      ],
+      "funding_source": "Government",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "2026-12-07: Portal active. MFA scholarship window typically opens this month."
+    },
+    "raw": {
+      "_file": "romania.json",
+      "slug": "romania",
+      "nameAr": "رومانيا",
+      "nameEn": "Romania",
+      "regionAr": "أوروبا",
+      "regionEn": "Europe",
+      "guideSlug": "study_in_romania",
+      "languageAr": "الرومانية، الإنجليزية، والفرنسية (في الطب والهندسة وإدارة الأعمال)",
+      "languageEn": "Romanian, English, and French (Medicine, Engineering, and Business tracks)",
+      "tuitionSummaryAr": "مناسبة للغاية (2,200 – 4,500 يورو/سنة للهندسة والعلوم، و6,000 – 8,500 يورو/سنة للطب)، ومجانية عبر منحة الخارجية الرومانية MFA",
+      "tuitionSummaryEn": "Very economical (€2,200–€4,500/yr for Engineering/Sciences; €6,000–€8,500/yr for Medicine), or fully funded via Romania MFA Scholarship",
+      "officialPortalUrl": "https://studyinromania.gov.ro/",
+      "requirementsAr": [
+        "شهادة الثانوية العامة المصرية أو البكالوريوس مصدقة ومترجمة، والحصول على خطاب القبول الرسمي من وزارة التعليم الرومانية (Letter of Acceptance)",
+        "شهادة لغة إنجليزية (B2 / IELTS 6.0) للبرامج الإنجليزية، أو الالتحاق بالسنة التحضيرية للغة الرومانية (إلزامية لمنحة MFA)",
+        "شهادة طبية وإثبات مالي يغطي الرسوم ومعيشة السنة الأولى للتقديم لتأشيرة الدراسة (D/SD)",
+        "التقديم عبر بوابة StudyinRomania الرسمية بالنسبة لمنحة وزارة الخارجية الرومانية (MFA) من خارج الاتحاد الأوروبي"
+      ],
+      "requirementsEn": [
+        "Legalized Egyptian Thanaweya Amma or Bachelor's degree to obtain the Romanian Ministry of Education Letter of Acceptance",
+        "B2 English certificate for English tracks, or mandatory 1-year Romanian preparatory course (standard under MFA scholarship)",
+        "Medical certificate plus proof of tuition payment and living funds for the Type D/SD student visa",
+        "Online submission via StudyinRomania portal for the Romanian MFA Scholarship (open to non-EU citizens including Egypt)"
+      ],
+      "deadlineWindowAr": "ديسمبر – مارس / يوليو",
+      "deadlineWindowEn": "Dec – Mar / Jul",
+      "deadlinesAr": [
+        "منحة وزارة الخارجية الرومانية (MFA): تفتح عادةً من ديسمبر/يناير وتغلق في منتصف مارس",
+        "التقديم المباشر على النفقة الخاصة للجامعات الرومانية: يمتد عادةً من أبريل حتى يوليو–أغسطس"
+      ],
+      "deadlinesEn": [
+        "Romanian MFA Government Scholarship: normally opens December/January and closes mid-March",
+        "Direct self-funded admissions: typically run April through July–August"
+      ],
+      "prosAr": [
+        "تكلفة معيشة ودراسة من الأقل في الاتحاد الأوروبي مع اعتراف أوروبي بالشهادات (وخاصة الطب والهندسة)",
+        "منحة الخارجية الرومانية (MFA) مفتوحة للمصريين في البكالوريوس والماجستير والدكتوراه (عدا الطب البشري والصيدلة والأسنان)",
+        "توافر سكن جامعي اقتصادي وانضمام رومانيا الكامل لمنطقة شنغن"
+      ],
+      "prosEn": [
+        "Among the lowest tuition and living costs in the EU, with full EU recognition for Engineering and Medicine",
+        "Romanian MFA Scholarship accepts Egyptian applicants across Bachelor's, Master's, and PhD (excluding Medicine/Dentistry/Pharmacy)",
+        "Affordable university dormitories and full Schengen zone membership"
+      ],
+      "consAr": [
+        "إجراءات الحصول على خطاب القبول الوزاري (CNRED) والتصديقات وتأشيرة الدراسة في القاهرة قد تستغرق عدة أشهر",
+        "القبول على منحة MFA يشترط غالباً دراسة تخصصك باللغة الرومانية بعد سنة لغة تحضيرية",
+        "الرواتب والفرص الاقتصادية المحلية أقل من غرب أوروبا إذا لم تخطط للانتقال أو العمل عن بُعد"
+      ],
+      "consEn": [
+        "Lengthy Ministry Letter of Acceptance processing and legalization steps in Cairo",
+        "Romania MFA scholarship requires studying in Romanian (with a funded preparatory language year)",
+        "Lower local graduate salaries compared to Western Europe"
+      ]
+    }
+  },
+  {
+    "slug": "saudi_arabia",
+    "http_ok": false,
+    "http_status": 0,
+    "final_url": "https://studyinsaudi.moe.gov.sa/",
+    "verified": {
+      "slug": "saudi_arabia",
+      "current_status": "closed",
+      "verified_deadline_window_en": "Nov – Jan / May – Jun",
+      "verified_deadlines_en": [
+        "KAUST/KFUPM: Oct–Jan",
+        "National Portal: May–Jul"
+      ],
+      "funding_source": "Government",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "2026-12-07: Portal currently unreachable; relying on historical cycle data."
+    },
+    "raw": {
+      "_file": "saudi_arabia.json",
+      "slug": "saudi_arabia",
+      "nameAr": "المملكة العربية السعودية",
+      "nameEn": "Saudi Arabia",
+      "regionAr": "الشرق الأوسط",
+      "regionEn": "Middle East",
+      "guideSlug": "study_in_saudi_arabia",
+      "languageAr": "العربية والإنجليزية (الإنجليزية هي لغة التدريس في الجامعات التقنية والبحثية مثل KAUST وKFUPM)",
+      "languageEn": "Arabic & English (English is the sole medium in research/STEM leaders like KAUST and KFUPM)",
+      "tuitionSummaryAr": "مجانية بالكامل مع رواتب وسكن في المنح الحكومية ومنح KAUST وKFUPM؛ وتكلفة معقولة أو مرتفعة للقبول الخاص غير الممول",
+      "tuitionSummaryEn": "100% funded with stipends and housing for government/KAUST/KFUPM scholars; paid tuition for self-funded tracks",
+      "officialPortalUrl": "https://studyinsaudi.moe.gov.sa/",
+      "requirementsAr": [
+        "التقديم عبر المنصة الوطنية الموحدة (ادرس في السعودية - Study in Saudi) للجامعات الحكومية، أو مباشرة عبر بوابات KAUST وKFUPM",
+        "شهادة الثانوية العامة بمجموع مرتفع جداً في القسم العلمي واختباري القدرات/التحصيلي أو SAT للجامعات التنافسية",
+        "إثبات إجادة الإنجليزية (IELTS 6.5 / TOEFL iBT 79–90+) للتخصصات الهندسية والعلمية والبحثية، وGRE لبعض مسارات الدراسات العليا",
+        "تقرير طبي خالٍ من الأمراض المعدية وفيش وتشبيه مصدق، مع سقف سن محدد عادةً في منح البكالوريوس الحكومية (17–25 سنة)"
+      ],
+      "requirementsEn": [
+        "Application via the unified Study in Saudi portal for public universities, or direct portals for KAUST and KFUPM",
+        "Top Egyptian science-track secondary grades plus SAT/Qudurat/Tahsili where required by competitive STEM tracks",
+        "English proficiency (IELTS 6.5 / TOEFL iBT 79–90+) for STEM/research programs, plus GRE for select graduate tracks",
+        "Medical clearance, legalized police record, and age eligibility (usually 17–25 for public undergraduate grants)"
+      ],
+      "deadlineWindowAr": "نوفمبر – يناير / مايو – يونيو",
+      "deadlineWindowEn": "Nov – Jan / May – Jun",
+      "deadlinesAr": [
+        "منصة ادرس في السعودية (للجامعات الحكومية مثل الملك سعود): تفتح غالباً بين مايو ويوليو للبكالوريوس، وعلى مدار فترات محددة للدراسات العليا",
+        "منحة KAUST للدراسات العليا وKFUPM للبكالوريوس/الماجستير: جولات متعددة تبدأ من أكتوبر–يناير ومارس–مايو"
+      ],
+      "deadlinesEn": [
+        "Study in Saudi national portal: typically opens May–July for Bachelor's and seasonal windows for Master's/PhD",
+        "KAUST & KFUPM admissions: rolling rounds running October–January and March–May"
+      ],
+      "prosAr": [
+        "أقوى تمويل بحثي في الشرق الأوسط (خاصة في KAUST وKFUPM) مع سكن جامعي فاخر وتذاكر سنوية ومكافآت مجزية",
+        "بيئة عربية وإسلامية قريبة جداً من مصر ثقافياً وجغرافياً مع اعتراف أكاديمي فوري",
+        "نمو اقتصادي ومشاريع تقنية وهندسية ضخمة (رؤية 2030) تفتح فرص عمل للخريجين المتميزين"
+      ],
+      "prosEn": [
+        "Top-funded research ecosystem in MENA (led by KAUST and KFUPM) offering full tuition, housing, flights, and generous stipends",
+        "Geographic and cultural proximity to Egypt with seamless degree recognition",
+        "Vision 2030 megaprojects and tech hubs generate strong career demand for top STEM graduates"
+      ],
+      "consAr": [
+        "تنافسية شديدة جداً على منح جامعات القمة مثل KAUST وKFUPM (تتطلب سجلاً بحثياً أو درجات قياسية ممتازة)",
+        "يُمنع الطالب على تأشيرة الدراسة من العمل خارج الجامعة إلا بضوابط إقامة نظامية خاصة",
+        "إجراءات إصدار تأشيرة الدراسة عبر المنصة الموحدة وتصديق الملحقية الثقافية تستغرق أحياناً عدة أشهر"
+      ],
+      "consEn": [
+        "Extremely selective admissions at elite institutions like KAUST and KFUPM",
+        "Student visas restrict off-campus employment outside university-sponsored roles",
+        "Unified Study in Saudi portal visa processing and cultural attaché attestation can take months"
+      ]
+    }
+  },
+  {
+    "slug": "south_korea",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://www.studyinkorea.go.kr/ko/main.do",
+    "verified": {
+      "slug": "south_korea",
+      "current_status": "opening_soon",
+      "verified_deadline_window_en": "Feb – Mar / Sep – Oct",
+      "verified_deadlines_en": [
+        "GKS-G: Feb–Mar",
+        "GKS-U: Sep–Oct"
+      ],
+      "funding_source": "Government",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "2026-12-07: Portal active. GKS-G cycle expected to open in February."
+    },
+    "raw": {
+      "_file": "south_korea.json",
+      "slug": "south_korea",
+      "nameAr": "كوريا الجنوبية",
+      "nameEn": "South Korea",
+      "regionAr": "آسيا",
+      "regionEn": "Asia",
+      "guideSlug": "study_in_south_korea",
+      "languageAr": "الكورية والإنجليزية (نسبة كبيرة من برامج الهندسة والحاسبات والأعمال بالإنجليزية 100%)",
+      "languageEn": "Korean & English (high share of 100% English-taught STEM, CS, and Business degrees)",
+      "tuitionSummaryAr": "معتدلة (4,000 – 9,000 دولار/سنة بالجامعات الوطنية وKAIST توفر إعفاءً كاملاً لمعظم المقبولين)، وممولة بالكامل عبر منحة GKS",
+      "tuitionSummaryEn": "Moderate ($4,000–$9,000/yr at national universities; KAIST waives tuition for most admits), or fully funded via GKS",
+      "officialPortalUrl": "https://www.studyinkorea.go.kr/",
+      "requirementsAr": [
+        "شهادة الثانوية العامة المصرية أو الشهادة الجامعية بمعدل مرتفع (عادةً أكثر من 80% أو GPA 3.0+) مع تصديق الأبوستيل/القنصلية (مصر ليست في اتفاقية لاهاي فتُصدق بالخارجية المصرية والسفارة الكورية)",
+        "إثبات اللغة الإنجليزية (TOEFL iBT 80–90+ أو IELTS 6.0–6.5+) أو اللغة الكورية (TOPIK 3+)",
+        "لمنحة الحكومة الكورية GKS: التقديم إما عبر السفارة الكورية بالقاهرة أو مباشرة عبر إحدى الجامعات الكورية المشاركة (University Track)",
+        "إثبات مالي (نحو 16,000–20,000 دولار لمن يدفع بنفسه) أو خطاب منحة للحصول على تأشيرة D-2"
+      ],
+      "requirementsEn": [
+        "High Egyptian secondary or Bachelor's GPA (generally 80%+ / 3.0+ GPA) with Egyptian MFA and Korean Embassy legalization in Cairo",
+        "English proficiency (TOEFL iBT 80–90+ or IELTS 6.0–6.5+) or Korean TOPIK Level 3+",
+        "For Global Korea Scholarship (GKS): apply via Korean Embassy in Cairo (Embassy Track) or directly to a partner university (University Track)",
+        "Bank balance proof (~$16,000–$20,000 for self-funded applicants) or scholarship award for the D-2 student visa"
+      ],
+      "deadlineWindowAr": "فبراير – مارس / سبتمبر – أكتوبر",
+      "deadlineWindowEn": "Feb – Mar / Sep – Oct",
+      "deadlinesAr": [
+        "منحة GKS للدراسات العليا (GKS-G): تفتح في فبراير–مارس، ومنحة GKS للبكالوريوس (GKS-U): تفتح في سبتمبر–أكتوبر",
+        "التقديم المباشر للجامعات الكورية (فصل الربيع مارس وفصل الخريف سبتمبر): يغلق عادةً قبل موعد البدء بـ 4–6 أشهر"
+      ],
+      "deadlinesEn": [
+        "GKS Graduate (GKS-G) runs February–March; GKS Undergraduate (GKS-U) runs September–October",
+        "Direct university admissions (March & September intakes): typically close 4–6 months prior to semester start"
+      ],
+      "prosAr": [
+        "تفوق تقني وبحثي هائل في الذكاء الاصطناعي وأشباه الموصلات والهندسة في جامعات مثل KAIST وSNU",
+        "وفرة المنح الممولة بالكامل (GKS) أو إعفاءات الرسوم السخية داخل الجامعات مثل KAIST",
+        "تسهيلات تأشيرة الباحثين عن عمل (D-10) بعد التخرج في اقتصاد آسيوي متقدم"
+      ],
+      "prosEn": [
+        "Cutting-edge research in AI, semiconductors, and engineering at world-class institutions like KAIST and SNU",
+        "Generous full funding via GKS and near-automatic tuition waivers/stipends at universities like KAIST",
+        "D-10 job-seeking visa pathway after graduation in a high-tech economy"
+      ],
+      "consAr": [
+        "تنافسية شديدة على مقاعد منحة GKS المخصصة لمصر (عدد المقاعد محدود جداً سنوياً)",
+        "تكاليف تصديق وترجمة المستندات في السفارة الكورية بالقاهرة مرتفعة نسبياً",
+        "ضغط دراسي مرتفع وضرورة تعلم الكورية (TOPIK) للعمل في الشركات الكورية بعد التخرج"
+      ],
+      "consEn": [
+        "Fierce competition for the small annual GKS Egypt country quota",
+        "Consular legalization fees in Cairo can be relatively costly since Egypt is not an Apostille member",
+        "Intense academic workload and strong employer preference for TOPIK Korean proficiency"
+      ]
+    }
+  },
+  {
+    "slug": "spain",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://www.sepie.es/",
+    "verified": {
+      "slug": "spain",
+      "current_status": "opening_soon",
+      "verified_deadline_window_en": "Feb – Jun / Jul",
+      "verified_deadlines_en": [
+        "Master's: Jan/Feb–May/Jun",
+        "UNEDasiss: Mar–Jul"
+      ],
+      "funding_source": "Institutional",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "2026-12-07: Portal active. Early application rounds for 2027/28 starting soon."
+    },
+    "raw": {
+      "_file": "spain.json",
+      "slug": "spain",
+      "nameAr": "إسبانيا",
+      "nameEn": "Spain",
+      "regionAr": "أوروبا",
+      "regionEn": "Europe",
+      "guideSlug": "study_in_spain",
+      "languageAr": "الإسبانية والإنجليزية (في برامج الماجستير وإدارة الأعمال وبعض برامج البكالوريوس)",
+      "languageEn": "Spanish & English (especially in Master's, Business, and selected Bachelor's programs)",
+      "tuitionSummaryAr": "معقولة في الجامعات الحكومية (1,000 – 4,500 يورو/سنة حسب الإقليم)، ومرتفعة في الجامعات الخاصة وكليات الأعمال",
+      "tuitionSummaryEn": "Moderate at public universities (€1,000–€4,500/yr depending on region); higher at private business schools",
+      "officialPortalUrl": "https://www.sepie.es/",
+      "requirementsAr": [
+        "معادلة شهادة الثانوية العامة المصرية (Homologación) عبر وزارة التعليم الإسبانية أو نظام UNEDasiss (والحصول على بطاقة Credencial) للالتحاق بالبكالوريوس",
+        "إثبات اللغة الإسبانية (DELE B2) للبرامج الإسبانية، أو IELTS 6.0–6.5 للبرامج المقدمة بالإنجليزية",
+        "تصديق ولاهاي/قنصلية للشهادات الأكاديمية وسجل الدرجات وترجمتها ترجمة محلفة للإسبانية",
+        "إثبات قدرة مالية (100% من مؤشر IPREM أي ~600 يورو شهرياً)، تأمين صحي شامل، وسجل جنائي خالٍ (فيش وتشبيه مصدق) للتأشيرة"
+      ],
+      "requirementsEn": [
+        "Secondary school credential evaluation (UNEDasiss Credencial / Homologación) for Egyptian diplomas entering Bachelor's tracks",
+        "DELE B2 Spanish proficiency for Spanish tracks, or IELTS 6.0–6.5 for English-taught degrees",
+        "Legalized academic transcripts and certified sworn Spanish translations",
+        "Proof of funds (100% IPREM ~€600/month), full private health insurance, and legalized criminal record certificate for student visa"
+      ],
+      "deadlineWindowAr": "فبراير – يونيو / يوليو",
+      "deadlineWindowEn": "Feb – Jun / Jul",
+      "deadlinesAr": [
+        "جولات قبول الماجستير في الجامعات الحكومية (مدريد وبرشلونة): تبدأ من يناير/فبراير وتستمر حتى مايو–يونيو",
+        "تقديم UNEDasiss والقبول المركزي للبكالوريوس (فصل سبتمبر): عادةً بين مارس ويوليو"
+      ],
+      "deadlinesEn": [
+        "Public Master's admission rounds (Madrid & Catalonia): typically open January/February through May–June",
+        "UNEDasiss evaluation and central Bachelor's placement: March through July"
+      ],
+      "prosAr": [
+        "تكاليف معيشة ودراسة معتدلة مقارنة بفرنسا وبريطانيا وهولندا مع جودة حياة رائعة",
+        "تأشيرة البحث عن عمل بعد التخرج وحق العمل حتى 30 ساعة أسبوعياً تلقائياً مع إقامة الطالب منذ تعديل القانون الإسباني",
+        "بوابة لتعلم اللغة الإسبانية ثاني أكثر اللغات انتشاراً عالمياً"
+      ],
+      "prosEn": [
+        "Balanced tuition and living costs compared to Northern/Western Europe with high quality of life",
+        "Student residence permit automatically authorizes up to 30 hours/week of work alongside studies",
+        "Post-study job-search residence permit and opportunity to master Spanish"
+      ],
+      "consAr": [
+        "طول إجراءات معادلة الثانوية المصرية (Homologación/UNEDasiss) التي قد تستغرق عدة أشهر",
+        "قلة المنح الحكومية الإسبانية الممولة بالكامل للطلاب المصريين في مرحلة البكالوريوس",
+        "معظم برامج البكالوريوس في الجامعات الحكومية تُدرس بالإسبانية أو الكتالانية (في برشلونة)"
+      ],
+      "consEn": [
+        "Slow credential recognition (Homologación / UNEDasiss) requiring early planning months in advance",
+        "Scarcity of full government scholarships for Egyptian undergraduate students",
+        "Most public undergraduate degrees require Spanish (or Catalan in Barcelona regions)"
+      ]
+    }
+  },
+  {
+    "slug": "turkey",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://www.studyinturkiye.gov.tr/",
+    "verified": {
+      "slug": "turkey",
+      "current_status": "opening_soon",
+      "verified_deadline_window_en": "Jan – Feb / May – Aug",
+      "verified_deadlines_en": [
+        "Türkiye Bursları: Jan 10 – Feb 20",
+        "Direct: Mar–Aug"
+      ],
+      "funding_source": "Government",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "2026-12-07: Portal active. Scholarship window opens in ~4 weeks."
+    },
+    "raw": {
+      "_file": "turkey.json",
+      "slug": "turkey",
+      "nameAr": "تركيا",
+      "nameEn": "Turkey",
+      "regionAr": "أوراسيا / الشرق الأوسط",
+      "regionEn": "Eurasia / Middle East",
+      "guideSlug": "study_in_turkey",
+      "languageAr": "التركية والإنجليزية (برامج كثيرة بالإنجليزية في الجامعات الكبرى والخاصة)",
+      "languageEn": "Turkish & English (many English-taught tracks at top public and private universities)",
+      "tuitionSummaryAr": "اقتصادية جداً في الجامعات الحكومية (500 – 3,000 دولار/سنة)، ومرتفعة في الجامعات الخاصة المتميزة (5,000 – 32,000 دولار/سنة) مع خصومات كبيرة",
+      "tuitionSummaryEn": "Very affordable at public universities ($500–$3,000/yr); higher at elite private universities ($5,000–$32,000/yr) with merit discounts",
+      "officialPortalUrl": "https://www.studyinturkiye.gov.tr/",
+      "requirementsAr": [
+        "شهادة الثانوية العامة المصرية أو ما يعادلها، وتطلب الجامعات الحكومية القوية غالباً اختبار TR-YÖS أو SAT للقبول في البكالوريوس",
+        "إجادة اللغة الإنجليزية (TOEFL iBT أو اختبار الجامعة المعادل؛ كثير من الجامعات لا تقبل IELTS للبكالوريوس التركي وتفضل TOEFL) أو دراسة سنة تحضيرية للغة التركية (TÖMER)",
+        "تقديم ملف إلكتروني يشمل كشوف الدرجات المترجمة للتركية أو الإنجليزية، جواز السفر، وخطاب الدافع للدراسات العليا (مع GRE أحياناً)",
+        "الحصول على خطاب القبول الرسمي للتقديم على التأشيرة الدراسية من السفارة التركية بالقاهرة أو القنصلية بالإسكندرية"
+      ],
+      "requirementsEn": [
+        "Egyptian Thanaweya Amma or equivalent; competitive public universities normally require TR-YÖS or SAT scores for Bachelor's entry",
+        "English proof (TOEFL iBT or university exam—note IELTS is often not accepted by Turkish state rules) or a 1-year Turkish TÖMER prep year",
+        "Translated transcripts, passport, and motivation/reference letters (plus GRE for select graduate research tracks)",
+        "Official acceptance letter to apply for a student visa via the Turkish Embassy/Consulate in Egypt"
+      ],
+      "deadlineWindowAr": "يناير – فبراير / مايو – أغسطس",
+      "deadlineWindowEn": "Jan – Feb / May – Aug",
+      "deadlinesAr": [
+        "منحة الحكومة التركية (Türkiye Bursları): تفتح سنوياً من 10 يناير إلى 20 فبراير",
+        "التقديم المباشر على الجامعات الحكومية والخاصة: يمتد عادةً على جولات من مارس حتى أغسطس"
+      ],
+      "deadlinesEn": [
+        "Türkiye Bursları Government Scholarship: annually January 10 – February 20",
+        "Direct university admissions (public and private): rolling rounds typically March through August"
+      ],
+      "prosAr": [
+        "منحة الحكومة التركية (Türkiye Bursları) الممولة بالكامل وشعبية واسعة بين الطلاب المصريين",
+        "قرب جغرافي وثقافي من مصر وتكلفة معيشة ودراسة أقل بكثير من أوروبا الغربية وأمريكا",
+        "تطور ملحوظ في الجامعات الهندسية والبحثية مثل METU وİTÜ وKoç المعترف بها دولياً"
+      ],
+      "prosEn": [
+        "Fully funded Türkiye Bursları scholarship program open to Egyptian students at all degree levels",
+        "Cultural familiarity, proximity to Egypt, and much lower tuition/living expenses than Western Europe",
+        "High-caliber engineering and research universities (METU, İTÜ, Koç) with English instruction"
+      ],
+      "consAr": [
+        "عدم اعتراف المجلس الأعلى للجامعات في مصر ببعض الجامعات الخاصة التركية غير المدرجة أو ذات الشروط الخاصة (يجب مراجعة قائمة المعادلة دائماً)",
+        "صعوبة تجديد الإقامة الطلابية وارتفاع معدلات التضخم وتكاليف السكن في إسطنبول وأنقرة مؤخراً",
+        "الحصول على فرصة عمل بعد التخرج يتطلب إتقان اللغة التركية وتصاريح عمل صعبة للأجانب"
+      ],
+      "consEn": [
+        "Egyptian Supreme Council of Universities (SCU) accreditation rules exclude certain Turkish private universities—must verify before enrolling",
+        "High inflation, rising rents in Istanbul/Ankara, and stricter student residence permit procedures",
+        "Local employment after graduation typically requires fluent Turkish and employer-sponsored work permits"
+      ]
+    }
+  },
+  {
+    "slug": "uae",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://u.ae/en/information-and-services/education/higher-education",
+    "verified": {
+      "slug": "uae",
+      "current_status": "open_now",
+      "verified_deadline_window_en": "Nov – Jan / Mar",
+      "verified_deadlines_en": [
+        "NYUAD: Jan 1",
+        "MBZUAI/Khalifa: Jan–Mar"
+      ],
+      "funding_source": "Institutional",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "2026-12-07: Portal active. Regular decision cycles currently in progress."
+    },
+    "raw": {
+      "_file": "uae.json",
+      "slug": "uae",
+      "nameAr": "الإمارات العربية المتحدة",
+      "nameEn": "United Arab Emirates",
+      "regionAr": "الشرق الأوسط",
+      "regionEn": "Middle East",
+      "guideSlug": "study_in_uae",
+      "languageAr": "الإنجليزية (في معظم الجامعات الدولية والبحثية والخاصة)",
+      "languageEn": "English (standard medium across international campuses and research universities)",
+      "tuitionSummaryAr": "مرتفعة (15,000 – 65,000 دولار/سنة)، لكنها توفر منحاً كاملة استثنائية مثل NYU Abu Dhabi (على أساس الحاجة) وMBZUAI (ممولة 100% للذكاء الاصطناعي)",
+      "tuitionSummaryEn": "High ($15,000–$65,000/yr), offset by world-class full scholarships at NYU Abu Dhabi (need-based) and MBZUAI (100% funded AI grad)",
+      "officialPortalUrl": "https://u.ae/en/information-and-services/education/higher-education",
+      "requirementsAr": [
+        "معدل ممتاز في الثانوية العامة المصرية أو البكالوريوس مع معادلة وزارة التربية والتعليم الإماراتية (أو معادلة الكلية للشهادات الدولية)",
+        "إثبات إجادة الإنجليزية (IELTS 6.0–7.5 أو TOEFL iBT 80–100+) وSAT/AP للجامعات الأمريكية مثل NYUAD",
+        "التقديم المباشر عبر بوابة كل جامعة مع مقالات شخصية، خطابات توصية، وخطة بحثية للدراسات العليا",
+        "تتولى الجامعة غالباً كفالة الطالب واستخراج تصريح الإقامة الطلابية بعد القبول النهائي"
+      ],
+      "requirementsEn": [
+        "High Egyptian secondary or Bachelor's grades plus UAE Ministry of Education equivalency where applicable",
+        "English proof (IELTS 6.0–7.5 or TOEFL iBT 80–100+), plus SAT/AP strongly recommended for US-model campuses like NYUAD",
+        "Direct university portal applications with essays, references, and research proposals for graduate entry",
+        "University-sponsored UAE Student Residence Visa issued after formal acceptance"
+      ],
+      "deadlineWindowAr": "نوفمبر – يناير / مارس",
+      "deadlineWindowEn": "Nov – Jan / Mar",
+      "deadlinesAr": [
+        "جامعة نيويورك أبوظبي (NYUAD): القرار المبكر (ED1/ED2) في 1 نوفمبر و1 يناير، والعادي في 5 يناير",
+        "جامعة محمد بن زايد للذكاء الاصطناعي (MBZUAI) وجامعة خليفة: تغلقان الجولات الرئيسية بين يناير ومارس"
+      ],
+      "deadlinesEn": [
+        "NYU Abu Dhabi: Early Decision I/II on Nov 1 & Jan 1; Regular Decision early January",
+        "MBZUAI and Khalifa University graduate cohorts: main rounds close between January and March"
+      ],
+      "prosAr": [
+        "استضافة فروع وأنظمة جامعية عالمية بأعلى مستوى تمويل (NYUAD للبكالوريوس وMBZUAI للماجستير والدكتوراه في الذكاء الاصطناعي)",
+        "بيئة آمنة ومتطورة وقريبة من مصر مع توفر سكن جامعي وتكفل الجامعة بالتأشيرة",
+        "سوق عمل دولي نشط وإمكانية الحصول على الإقامة الذهبية للطلاب المتفوقين والباحثين"
+      ],
+      "prosEn": [
+        "Home to fully funded global flagships: NYUAD (need-based undergrad) and MBZUAI (100% funded AI Master's/PhD)",
+        "Safe, modern lifestyle close to Egypt with seamless university-sponsored student visas",
+        "Dynamic regional job market and UAE Golden Visa eligibility for top-performing graduates"
+      ],
+      "consAr": [
+        "ارتفاع تكلفة الدراسة والمعيشة جداً خارج برامج المنح الكاملة",
+        "معدلات قبول منخفضة للغاية في المنح الكاملة (خاصة NYUAD أقل من 5% وMBZUAI شديدة التنافسية)",
+        "قلة فرص التمويل الكامل في التخصصات الأدبية والاجتماعية خارج جامعات محددة"
+      ],
+      "consEn": [
+        "Very expensive tuition and living costs without full scholarship funding",
+        "Ultra-selective acceptance rates at fully funded flagships (under 5% at NYUAD, highly competitive at MBZUAI)",
+        "Limited full scholarships outside STEM, AI, and elite liberal arts campuses"
+      ]
+    }
+  },
+  {
+    "slug": "uk",
+    "http_ok": false,
+    "http_status": 403,
+    "final_url": "https://study-uk.britishcouncil.org/",
+    "verified": {
+      "slug": "uk",
+      "current_status": "open_now",
+      "verified_deadline_window_en": "Oct – Jan / Mar",
+      "verified_deadlines_en": [
+        "UCAS Equal Consideration: Jan 29"
+      ],
+      "funding_source": "Institutional",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "2026-12-07: Portal 403 error; status verified via standard UCAS cycle timelines."
+    },
+    "raw": {
+      "_file": "uk.json",
+      "slug": "uk",
+      "nameAr": "المملكة المتحدة",
+      "nameEn": "United Kingdom",
+      "regionAr": "أوروبا",
+      "regionEn": "Europe",
+      "guideSlug": "study_in_uk",
+      "languageAr": "الإنجليزية",
+      "languageEn": "English",
+      "tuitionSummaryAr": "مرتفعة للطلاب الدوليين (20,000 – 45,000+ جنيه إسترليني/سنة)، وتتميز بقصر مدة الدراسة (3 سنوات بكالوريوس، سنة واحدة ماجستير)",
+      "tuitionSummaryEn": "High international fees (£20,000–£45,000+/yr), partially offset by shorter degrees (3-yr Bachelor's, 1-yr Master's)",
+      "officialPortalUrl": "https://study-uk.britishcouncil.org/",
+      "requirementsAr": [
+        "لطلاب الثانوية العامة المصرية (Thanaweya Amma): يُشترط عادةً إتمام سنة تأسيسية (Foundation Year) في بريطانيا قبل البكالوريوس، بينما يقبل نظام IG/A-Levels وIB الالتحاق المباشر",
+        "إثبات اللغة الإنجليزية عبر IELTS UKVI Academic (عادةً 6.5–7.5) حسب الجامعة والتخصص",
+        "التقديم للبكالوريوس حصراً عبر بوابة UCAS (بحد أقصى 5 اختيارات) مع بيان شخصي قوي وتوصية أكاديمية، وللماجستير عبر بوابة كل جامعة",
+        "الحصول على خطاب CAS وإثبات القدرة المالية لـ 9 أشهر معيشة + الرسوم للحصول على تأشيرة Student Route"
+      ],
+      "requirementsEn": [
+        "Egyptian Thanaweya Amma holders normally require a UK Foundation Year before Bachelor's entry; British A-Levels or IB qualify directly",
+        "IELTS Academic / UKVI (typically 6.5–7.5 overall) meeting university and visa thresholds",
+        "Undergraduate applications run centrally via UCAS (max 5 choices) with personal statement and reference; postgraduates apply directly",
+        "Confirmation of Acceptance for Studies (CAS) plus 9-month maintenance funds and IHS health surcharge for Student Route visa"
+      ],
+      "deadlineWindowAr": "أكتوبر – يناير / مارس",
+      "deadlineWindowEn": "Oct – Jan / Mar",
+      "deadlinesAr": [
+        "الموعد المبكر في UCAS لأكسفورد وكامبريدج والطب: 15 أكتوبر",
+        "الموعد الأساسي في UCAS لمعظم تخصصات البكالوريوس: أواخر يناير (29 يناير تقريباً)، وبرامج الماجستير تقبل تباعاً حتى الربيع"
+      ],
+      "deadlinesEn": [
+        "UCAS early deadline for Oxford, Cambridge, Medicine/Dentistry: October 15",
+        "UCAS equal consideration deadline for most Bachelor's programs: late January (~Jan 29); Master's tracks roll through spring"
+      ],
+      "prosAr": [
+        "مدة دراسة مضغوطة (3 سنوات للبكالوريوس وسنة واحدة مكثفة للماجستير) مما يوفر سنة من التكاليف",
+        "الاعتراف الأكاديمي العالمي المرموق وتوافر منح شهيرة مثل Chevening وGREAT للمصريين",
+        "تأشيرة الخريجين (Graduate Route) التي تتيح العمل في بريطانيا لمدة سنتين بعد التخرج (3 سنوات للدكتوراه)"
+      ],
+      "prosEn": [
+        "Accelerated degree lengths (3-year Bachelor's and 1-year Master's) reduce total living years abroad",
+        "Globally prestigious universities and flagship Egyptian scholarships like Chevening and GREAT",
+        "Graduate Route visa allows 2 years of unrestricted post-study work (3 years for PhD graduates)"
+      ],
+      "consAr": [
+        "ارتفاع الرسوم الدراسية وتكاليف السكن خصوصاً في لندن، بالإضافة إلى رسوم التأمين الصحي (IHS) السنوية",
+        "ندرة المنح الكاملة لمرحلة البكالوريوس مقارنة بالماجستير والدكتوراه",
+        "اشتراط سنة تأسيسية لخريجي الثانوية العامة المصرية يزيد التكلفة والمدة إلى 4 سنوات"
+      ],
+      "consEn": [
+        "Steep international tuition, London living costs, and mandatory annual Immigration Health Surcharge (IHS)",
+        "Very limited full-ride undergraduate scholarships compared to postgraduate funding",
+        "Foundation year requirement for Egyptian Thanaweya Amma graduates adds an extra year and tuition cost"
+      ]
+    }
+  },
+  {
+    "slug": "usa",
+    "http_ok": true,
+    "http_status": 200,
+    "final_url": "https://educationusa.state.gov/",
+    "verified": {
+      "slug": "usa",
+      "current_status": "open_now",
+      "verified_deadline_window_en": "Oct – Jan",
+      "verified_deadlines_en": [
+        "Undergraduate Early Action / Early Decision: November 1 – November 15",
+        "Regular Decision and funded PhD/Master's cohorts: December 1 – January 15"
+      ],
+      "funding_source": "Institutional",
+      "eligibility": [
+        "Merit-Based"
+      ],
+      "notes": "As of 2026-12-07, Regular Decision cycles are active; Early Action/Decision deadlines have passed."
+    },
+    "raw": {
+      "_file": "usa.json",
+      "slug": "usa",
+      "nameAr": "الولايات المتحدة الأمريكية",
+      "nameEn": "United States",
+      "regionAr": "أمريكا الشمالية",
+      "regionEn": "North America",
+      "guideSlug": "study_in_usa",
+      "languageAr": "الإنجليزية",
+      "languageEn": "English",
+      "tuitionSummaryAr": "مرتفعة (25,000 – 65,000 دولار/سنة)، لكنها توفر أكبر حجم مساعدات مالية ومنح كاملة للطلاب الدوليين المتميزين",
+      "tuitionSummaryEn": "High sticker price ($25,000–$65,000/yr), balanced by the world's largest need-based financial aid and merit scholarships",
+      "officialPortalUrl": "https://educationusa.state.gov/",
+      "requirementsAr": [
+        "شهادة الثانوية المصرية أو الدولية بمعدل تراكمي مرتفع للبكالوريوس، أو بكالوريوس بتقدير قوي للدراسات العليا",
+        "اختبارات القبول الموحدة: SAT أو ACT للبكالوريوس (اختياري في بعض الجامعات لكنه داعم قوي)، وGRE أو GMAT لمعظم برامج الماجستير والدكتوراه",
+        "إثبات إجادة اللغة الإنجليزية عبر TOEFL iBT (90–105+) أو IELTS Academic (6.5–7.5+) أو Duolingo في الجامعات المقبولة",
+        "ملف تقديم متكامل: مقالات شخصية (Essays)، خطابات توصية أكاديمية، سجل أنشطة لاصفية، وإثبات مالي أو طلب دعم CSS Profile للحصول على I-20 وتأشيرة F-1"
+      ],
+      "requirementsEn": [
+        "Strong Egyptian high school transcript (Thanaweya Amma/STEM/IG/American) for undergraduate entry, or competitive Bachelor's GPA for graduate admission",
+        "Standardized tests: SAT/ACT for competitive Bachelor's applications (increasingly required again at top schools) and GRE/GMAT for many graduate tracks",
+        "English proficiency via TOEFL iBT (90–105+), IELTS (6.5–7.5+), or Duolingo where accepted",
+        "Holistic dossier: personal essays, recommendation letters, extracurricular portfolio, and financial certification or CSS Profile for Form I-20 and F-1 visa"
+      ],
+      "deadlineWindowAr": "أكتوبر – يناير",
+      "deadlineWindowEn": "Oct – Jan",
+      "deadlinesAr": [
+        "التقديم المبكر (Early Action / Early Decision) للبكالوريوس: 1 نوفمبر – 15 نوفمبر",
+        "التقديم العادي (Regular Decision) وبرامج الدكتوراه والماجستير الممولة: 1 ديسمبر – 15 يناير"
+      ],
+      "deadlinesEn": [
+        "Undergraduate Early Action / Early Decision: November 1 – November 15",
+        "Regular Decision and funded PhD/Master's cohorts: December 1 – January 15"
+      ],
+      "prosAr": [
+        "تضم أقوى الجامعات البحثية في العالم مع مرونة اختيار التخصص (Major/Minor) في مرحلة البكالوريوس",
+        "فرص تمويل كاملة لبرامج الدكتوراه (Assistantships) ومنح تغطي 100% من الحاجة المالية في جامعات النخبة للبكالوريوس",
+        "سوق عمل ضخم وتصريح عمل بعد التخرج (OPT لمدة سنة، وتصل إلى 3 سنوات لتخصصات STEM)"
+      ],
+      "prosEn": [
+        "World-leading research infrastructure and flexible US liberal arts curriculum (double majors, minors, undergraduate research)",
+        "Full funding via TA/RA fellowships for PhDs and 100% need-met financial aid at select elite undergraduate institutions",
+        "Optional Practical Training (OPT) offers 12 months of post-study work, extendable to 36 months for STEM graduates"
+      ],
+      "consAr": [
+        "رسوم دراسية ومعيشة باهظة جداً لمن لا يحصل على منحة أو إعفاء مالي",
+        "عملية تقديم مكلفة ومعقدة تتطلب رسوم اختبارات وإرسال تقارير ورسوم تقديم لكل جامعة",
+        "منافسة شرسة للغاية على الجامعات الممولة وقيود صارمة على العمل خارج الحرم الجامعي أثناء الدراسة"
+      ],
+      "consEn": [
+        "Prohibitive tuition and healthcare/living expenses without substantial scholarships or financial aid",
+        "Complex, costly application process involving test fees, application fees, and intensive holistic essays",
+        "Extreme competition for need-blind/full-aid spots and strict F-1 restrictions on off-campus employment"
+      ]
+    }
+  }
+]

@@ -1,0 +1,816 @@
+---
+import InfoTip from './InfoTip.astro';
+import { href, type Lang } from '../lib/i18n';
+
+export interface SubNodeDef {
+  id: string;
+  labelEn: string;
+  labelAr: string;
+}
+
+export interface BranchDef {
+  id: 'ec' | 'prep' | 'uni' | 'schol';
+  num: string;
+  titleEn: string;
+  titleAr: string;
+  tipEn: string;
+  tipAr: string;
+  dirHref: string;
+  dirLabelEn: string;
+  dirLabelAr: string;
+  subs: SubNodeDef[];
+}
+
+export interface Props {
+  lang: Lang;
+  itemsJson: string;
+  realCountsJson: string;
+  counts: {
+    openTotal: number;
+    soonTotal: number;
+  };
+}
+
+const { lang, itemsJson, realCountsJson, counts } = Astro.props;
+const isAr = lang === 'ar';
+
+const branches: BranchDef[] = [
+  {
+    id: 'ec',
+    num: '01',
+    titleEn: 'Extracurriculars & Competitions',
+    titleAr: 'الأنشطة والمسابقات',
+    tipEn: 'Competitions, Olympiads, hackathons, independent research fairs/journals, robotics, clubs, and volunteering you do alongside school or university.',
+    tipAr: 'مسابقات وأولمبياد وهاكاثونات ومعارض ومجلات بحثية وروبوتات وفرق طلابية وتطوع بجانب الدراسة.',
+    dirHref: href(lang, '/activities'),
+    dirLabelEn: 'All Extracurriculars',
+    dirLabelAr: 'كل الأنشطة والمسابقات',
+    subs: [
+      { id: 'science-math', labelEn: 'Science & Math', labelAr: 'العلوم والرياضيات' },
+      { id: 'research', labelEn: 'Research', labelAr: 'البحث العلمي' },
+      { id: 'tech', labelEn: 'Computer & Tech', labelAr: 'البرمجة والتقنية' },
+      { id: 'robotics', labelEn: 'Robotics', labelAr: 'الروبوتات' },
+      { id: 'volunteering', labelEn: 'Volunteering', labelAr: 'التطوع' },
+      { id: 'leadership', labelEn: 'Leadership & Debate', labelAr: 'القيادة والمناظرات' },
+      { id: 'entrepreneurship', labelEn: 'Entrepreneurship', labelAr: 'ريادة الأعمال' },
+      { id: 'writing', labelEn: 'Writing & Arts', labelAr: 'الكتابة والفنون' },
+    ],
+  },
+  {
+    id: 'prep',
+    num: '02',
+    titleEn: 'Summer Programs, Fellowships & Internships',
+    titleAr: 'البرامج الصيفية والزمالات والتدريب',
+    tipEn: 'Time-boxed selective cohort programs (2–12 weeks or 1 term): residential/online summer camps, summer research labs, cultural exchanges, fellowships, and internships.',
+    tipAr: 'برامج زمنية محددة (أسبوعان إلى فصل دراسي): مخيمات صيفية جامعية، مختبرات بحثية صيفية، تبادل ثقافي، زمالات، وتدريبات عملية.',
+    dirHref: href(lang, '/programs'),
+    dirLabelEn: 'All Programs & Internships',
+    dirLabelAr: 'كل البرامج والتدريبات',
+    subs: [
+      { id: 'pre-college', labelEn: 'Pre-College Camps', labelAr: 'المخيمات الصيفية' },
+      { id: 'summer-research', labelEn: 'Summer Research', labelAr: 'الأبحاث الصيفية' },
+      { id: 'exchange', labelEn: 'Exchange & Cultural', labelAr: 'التبادل الثقافي' },
+      { id: 'fellowship', labelEn: 'Fellowships & Internships', labelAr: 'الزمالات والتدريب' },
+    ],
+  },
+  {
+    id: 'uni',
+    num: '03',
+    titleEn: 'University Admissions',
+    titleAr: 'التقديم للجامعات',
+    tipEn: 'Direct university applications across 1,541 verified universities in Egypt and worldwide, including paid vs. scholarship acceptance rates.',
+    tipAr: 'مواعيد ومتطلبات التقديم المباشر في ١٥٤١ جامعة بمصر والعالم، شاملة نسب القبول بالتمويل الذاتي والمنح.',
+    dirHref: href(lang, '/study/universities'),
+    dirLabelEn: 'All 1,541 Universities',
+    dirLabelAr: 'كل الجامعات (١٥٤١)',
+    subs: [
+      { id: 'us-ca', labelEn: 'US & Canada', labelAr: 'أمريكا وكندا' },
+      { id: 'uk-eu', labelEn: 'UK & Europe', labelAr: 'بريطانيا وأوروبا' },
+      { id: 'asia-me', labelEn: 'Egypt, MENA & Asia', labelAr: 'مصر والشرق الأوسط وآسيا' },
+      { id: 'other-regions', labelEn: 'Australia & Global', labelAr: 'أستراليا ودول أخرى' },
+    ],
+  },
+  {
+    id: 'schol',
+    num: '04',
+    titleEn: 'Scholarships & Financial Aid',
+    titleAr: 'المنح والمساعدات المالية',
+    tipEn: 'External and institutional funding programs covering full or partial university tuition, stipends, housing, and flights for Egyptian students.',
+    tipAr: 'برامج المنح الدراسية الحكومية والجامعية والمؤسسات الخاصة التي تغطي المصاريف أو المعيشة والسفر.',
+    dirHref: href(lang, '/study/programs'),
+    dirLabelEn: 'All Scholarships',
+    dirLabelAr: 'كل برامج المنح',
+    subs: [
+      { id: 'gov', labelEn: 'Government', labelAr: 'منح حكومية' },
+      { id: 'inst', labelEn: 'University Aid', labelAr: 'منح الجامعات' },
+      { id: 'private', labelEn: 'Foundations & NGOs', labelAr: 'المؤسسات الخاصة' },
+    ],
+  },
+];
+
+const leftBranches = branches.slice(0, 2);
+const rightBranches = branches.slice(2, 4);
+
+const branchesMetaJson = JSON.stringify(
+  branches.map((b) => ({
+    id: b.id,
+    title: isAr ? b.titleAr : b.titleEn,
+    dirHref: b.dirHref,
+    dirLabel: isAr ? b.dirLabelAr : b.dirLabelEn,
+    subs: b.subs.map((s) => ({ id: s.id, label: isAr ? s.labelAr : s.labelEn })),
+  })),
+);
+---
+
+<section
+  class="tf-band-white mm-canvas py-6 sm:py-9 min-h-[calc(100vh-140px)]"
+  aria-label={isAr ? 'خريطة الفرص التفاعلية' : 'Interactive Opportunity Mind Map'}
+>
+  <div class="max-w-[1220px] mx-auto px-4 sm:px-6 space-y-5 sm:space-y-6">
+    <!-- Top Compact Status & Title Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="min-w-0">
+        <h1 class="font-display text-[clamp(1.45rem,2.6vw,2rem)] font-bold leading-[1.15] tracking-[-0.02em] text-tf-ink m-0">
+          {isAr ? 'خريطة الفرص المفتوحة الآن' : 'What’s open right now — pick one or more'}
+        </h1>
+        <p class="mt-1 text-[13.5px] text-tf-muted m-0">
+          {isAr
+            ? 'اختر فرعاً أو أكثر في الخريطة للوصول المباشر للتقديم أو لدليله على TF Guides.'
+            : 'Select one or multiple branches/topics on the mind map to filter live applications and TF Guides.'}
+        </p>
+      </div>
+
+      <div
+        class="inline-flex p-1 rounded-[8px] bg-tf-surface border border-tf-border-strong shrink-0"
+        role="group"
+        aria-label={isAr ? 'حالة نافذة التقديم' : 'Application window status'}
+      >
+        <button
+          type="button"
+          data-mm-status="open_now"
+          aria-pressed="true"
+          class="px-3.5 py-1.5 rounded-[5px] text-[13px] font-semibold bg-tf-brand text-white transition cursor-pointer whitespace-nowrap"
+        >
+          {isAr ? `مفتوح الآن (${counts.openTotal})` : `Open Now (${counts.openTotal})`}
+        </button>
+        <button
+          type="button"
+          data-mm-status="opening_soon"
+          aria-pressed="false"
+          class="px-3.5 py-1.5 rounded-[5px] text-[13px] font-medium text-tf-muted hover:text-tf-ink transition cursor-pointer whitespace-nowrap"
+        >
+          {isAr ? `يفتح قريباً (${counts.soonTotal})` : `Opening Soon (${counts.soonTotal})`}
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive Radial Mind Map (Desktop lg+) + Compact Branch Map (Mobile/Tablet < lg) -->
+    <div id="mm-stage" class="relative">
+      <!-- Dynamic SVG Bezier Connectors (Desktop lg+) -->
+      <svg
+        id="mm-svg"
+        class="hidden lg:block pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+        aria-hidden="true"
+      >
+        <path data-mm-line="ec" fill="none" stroke="var(--tf-border-strong)" stroke-width="1.5" stroke-linecap="round" />
+        <path data-mm-line="prep" fill="none" stroke="var(--tf-border-strong)" stroke-width="1.5" stroke-linecap="round" />
+        <path data-mm-line="uni" fill="none" stroke="var(--tf-border-strong)" stroke-width="1.5" stroke-linecap="round" />
+        <path data-mm-line="schol" fill="none" stroke="var(--tf-border-strong)" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_230px_1fr] gap-3.5 lg:gap-9 items-center">
+        <!-- Center Hub (compact root node on mobile/tablet, radial center on lg+) -->
+        <div class="order-1 lg:order-2 flex flex-col items-center">
+          <button
+            type="button"
+            id="mm-hub"
+            data-mm-pillar="all"
+            aria-pressed="true"
+            class="w-full lg:w-[230px] px-4 py-3 lg:p-5 rounded-[10px] bg-tf-surface border-2 border-tf-ink text-start lg:text-center shadow-sm hover:border-tf-brand transition cursor-pointer flex lg:block items-center justify-between gap-3"
+          >
+            <div>
+              <div class="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-tf-brand">
+                <span class="w-2 h-2 rounded-full bg-[#1F6F5F]" aria-hidden="true"></span>
+                <span>TF News · {isAr ? 'المركز' : 'Live Hub'}</span>
+              </div>
+              <div class="font-display text-[17px] lg:text-[19px] font-bold text-tf-ink mt-0.5 lg:mt-1 leading-tight">
+                {isAr ? 'كل الفرص المتاحة' : 'All Opportunities'}
+              </div>
+              <div id="mm-hub-sub" class="font-mono text-[11px] lg:text-[11.5px] text-tf-muted mt-0.5 lg:mt-1">
+                {isAr ? `${counts.openTotal} مفتوح الآن` : `${counts.openTotal} open right now`}
+              </div>
+            </div>
+            <div class="lg:mt-2.5 text-[11px] font-mono font-semibold text-tf-brand shrink-0">
+              {isAr ? 'عرض الكل ↺' : 'Reset ↺'}
+            </div>
+          </button>
+          <!-- Mobile center connector stem -->
+          <div class="lg:hidden w-[2px] h-3.5 bg-tf-border-strong" aria-hidden="true"></div>
+          <div class="lg:hidden w-[65%] h-[2px] bg-tf-border-strong rounded-full" aria-hidden="true"></div>
+        </div>
+
+        <!-- Left Wing: 01 Extracurriculars + 02 Summer/Fellowships -->
+        <div class="order-2 lg:order-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 lg:gap-4">
+          {leftBranches.map((branch) => (
+            <div
+              id={`mm-node-${branch.id}`}
+              data-mm-card={branch.id}
+              class="mm-branch-card panel-grad p-3.5 lg:p-4 transition-all duration-150 relative"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 text-[11px] font-mono">
+                    <span class="font-bold text-tf-brand">{branch.num}</span>
+                    <InfoTip
+                      text={isAr ? branch.tipAr : branch.tipEn}
+                      label={isAr ? `شرح ${branch.titleAr}` : `Explain ${branch.titleEn}`}
+                      size="xs"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    data-mm-pillar={branch.id}
+                    aria-pressed="false"
+                    class="w-full text-start font-display text-[15.5px] lg:text-[16.5px] font-bold text-tf-ink hover:text-tf-brand transition mt-0.5 leading-snug cursor-pointer"
+                  >
+                    {isAr ? branch.titleAr : branch.titleEn}
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  data-mm-pillar={branch.id}
+                  data-mm-pcount={branch.id}
+                  aria-label={isAr ? `تصفية ${branch.titleAr}` : `Filter ${branch.titleEn}`}
+                  class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-tf-sunken border border-tf-border hover:border-tf-brand text-tf-ink shrink-0 cursor-pointer"
+                >
+                  0
+                </button>
+              </div>
+
+              <div class="mt-2.5 pt-2 border-t border-tf-border flex flex-wrap gap-1.5">
+                {branch.subs.map((sub) => (
+                  <button
+                    type="button"
+                    data-mm-pillar={branch.id}
+                    data-mm-sub={sub.id}
+                    aria-pressed="false"
+                    class="mm-chip px-2 py-0.5 lg:px-2.5 lg:py-1 rounded-[5px] bg-tf-sunken border border-tf-border text-[11.5px] lg:text-[12px] font-medium text-tf-ink hover:border-tf-brand transition cursor-pointer inline-flex items-center gap-1"
+                  >
+                    <span>{isAr ? sub.labelAr : sub.labelEn}</span>
+                    <span data-mm-scount={`${branch.id}:${sub.id}`} class="font-mono text-[10px] text-tf-muted">0</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Right Wing: 03 Universities + 04 Scholarships -->
+        <div class="order-3 lg:order-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 lg:gap-4">
+          {rightBranches.map((branch) => (
+            <div
+              id={`mm-node-${branch.id}`}
+              data-mm-card={branch.id}
+              class="mm-branch-card panel-grad p-3.5 lg:p-4 transition-all duration-150 relative"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 text-[11px] font-mono">
+                    <span class="font-bold text-tf-brand">{branch.num}</span>
+                    <InfoTip
+                      text={isAr ? branch.tipAr : branch.tipEn}
+                      label={isAr ? `شرح ${branch.titleAr}` : `Explain ${branch.titleEn}`}
+                      size="xs"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    data-mm-pillar={branch.id}
+                    aria-pressed="false"
+                    class="w-full text-start font-display text-[15.5px] lg:text-[16.5px] font-bold text-tf-ink hover:text-tf-brand transition mt-0.5 leading-snug cursor-pointer"
+                  >
+                    {isAr ? branch.titleAr : branch.titleEn}
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  data-mm-pillar={branch.id}
+                  data-mm-pcount={branch.id}
+                  aria-label={isAr ? `تصفية ${branch.titleAr}` : `Filter ${branch.titleEn}`}
+                  class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-tf-sunken border border-tf-border hover:border-tf-brand text-tf-ink shrink-0 cursor-pointer"
+                >
+                  0
+                </button>
+              </div>
+
+              <div class="mt-2.5 pt-2 border-t border-tf-border flex flex-wrap gap-1.5">
+                {branch.subs.map((sub) => (
+                  <button
+                    type="button"
+                    data-mm-pillar={branch.id}
+                    data-mm-sub={sub.id}
+                    aria-pressed="false"
+                    class="mm-chip px-2 py-0.5 lg:px-2.5 lg:py-1 rounded-[5px] bg-tf-sunken border border-tf-border text-[11.5px] lg:text-[12px] font-medium text-tf-ink hover:border-tf-brand transition cursor-pointer inline-flex items-center gap-1"
+                  >
+                    <span>{isAr ? sub.labelAr : sub.labelEn}</span>
+                    <span data-mm-scount={`${branch.id}:${sub.id}`} class="font-mono text-[10px] text-tf-muted">0</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Instant Results Tray Directly Connected Below Mind Map -->
+    <div id="mm-results-tray" class="panel-grad p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-tf-border">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="mm-breadcrumb" class="font-mono text-[12px] font-semibold text-tf-brand">
+              {isAr ? 'مفتوح الآن › كل الفرص' : 'Open Now › All Branches'}
+            </div>
+            <button
+              type="button"
+              id="mm-clear-btn"
+              hidden
+              class="text-[11px] font-mono px-2 py-0.5 rounded bg-tf-sunken border border-tf-border hover:border-tf-brand text-tf-muted hover:text-tf-brand cursor-pointer"
+            >
+              {isAr ? 'مسح الاختيارات ✕' : 'Clear ✕'}
+            </button>
+          </div>
+          <div id="mm-result-count" class="text-[13px] text-tf-muted mt-0.5">
+            {isAr ? 'جاري التحميل...' : 'Loading live items...'}
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+          <label for="mm-filter-q" class="sr-only">
+            {isAr ? 'تصفية النتائج الظاهرة' : 'Filter matching results'}
+          </label>
+          <input
+            id="mm-filter-q"
+            type="search"
+            placeholder={isAr ? 'تصفية سريعة بالاسم...' : 'Quick filter by name...'}
+            class="h-9 flex-1 sm:flex-none sm:w-[220px] px-3 rounded-[6px] bg-tf-sunken border border-tf-border text-[13px] text-tf-ink placeholder:text-tf-muted focus:border-tf-brand focus:outline-none"
+          />
+          <a
+            id="mm-dir-link"
+            href={href(lang, '/activities')}
+            class="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-[6px] border border-tf-border-strong bg-tf-surface hover:border-tf-brand text-[12.5px] font-semibold text-tf-ink transition whitespace-nowrap"
+          >
+            <span id="mm-dir-label">{isAr ? 'فتح الدليل الكامل' : 'Open full directory'}</span>
+            <span aria-hidden="true">{isAr ? '←' : '→'}</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="mm-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+      <div id="mm-empty" hidden class="py-8 text-center text-[14px] text-tf-muted">
+        {isAr
+          ? 'لا توجد فرص مطابقة لهذا الاختيار في هذه الفترة — جرّب التبديل إلى "يفتح قريباً" أو اختر فرعاً آخر.'
+          : 'No items in this branch for the selected window — try switching to "Opening Soon" or picking another node.'}
+      </div>
+
+      <div id="mm-more-wrap" hidden class="pt-2 flex justify-center">
+        <button
+          type="button"
+          id="mm-more-btn"
+          class="px-4 py-2 rounded-[6px] border border-tf-border-strong bg-tf-sunken hover:border-tf-brand text-[13px] font-semibold text-tf-ink cursor-pointer transition"
+        >
+          {isAr ? 'عرض المزيد' : 'Show more'}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mm-canvas {
+    background-image: radial-gradient(var(--tf-border) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  [data-mm-card].mm-card-active {
+    border-color: var(--tf-brand);
+    box-shadow: 0 0 0 1px var(--tf-brand);
+  }
+  .mm-chip.mm-chip-active {
+    background-color: var(--tf-brand);
+    border-color: var(--tf-brand);
+    color: #ffffff;
+  }
+  .mm-chip.mm-chip-active span {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .mm-banner-pattern {
+    background-color: var(--tf-sunken);
+    background-image: radial-gradient(var(--tf-border-strong) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+</style>
+
+<script type="application/json" id="mm-items-data" set:html={itemsJson}></script>
+<script type="application/json" id="mm-branches-meta" set:html={branchesMetaJson}></script>
+<script type="application/json" id="mm-real-counts" set:html={realCountsJson}></script>
+
+<script is:inline define:vars={{ isAr, defaultDirHref: href(lang, '/activities'), defaultDirLabel: isAr ? 'كل الأنشطة والفرص' : 'Browse full directories' }}>
+  (function () {
+    var itemsEl = document.getElementById('mm-items-data');
+    var metaEl = document.getElementById('mm-branches-meta');
+    var countsEl = document.getElementById('mm-real-counts');
+    if (!itemsEl || !metaEl) return;
+
+    var allItems = [];
+    var branchesMeta = [];
+    var realCounts = null;
+    try {
+      allItems = JSON.parse(itemsEl.textContent || '[]');
+      branchesMeta = JSON.parse(metaEl.textContent || '[]');
+      realCounts = countsEl ? JSON.parse(countsEl.textContent || 'null') : null;
+    } catch (_) {
+      return;
+    }
+
+    var state = {
+      status: 'open_now',
+      pillars: [],
+      subs: [],
+      q: '',
+      limit: 9,
+    };
+
+    var statusBtns = Array.prototype.slice.call(document.querySelectorAll('[data-mm-status]'));
+    var pillarCards = Array.prototype.slice.call(document.querySelectorAll('[data-mm-card]'));
+    var pillarBtns = Array.prototype.slice.call(document.querySelectorAll('[data-mm-pillar]'));
+    var hubBtn = document.getElementById('mm-hub');
+    var hubSub = document.getElementById('mm-hub-sub');
+    var breadcrumbEl = document.getElementById('mm-breadcrumb');
+    var clearBtn = document.getElementById('mm-clear-btn');
+    var countEl = document.getElementById('mm-result-count');
+    var dirLinkEl = document.getElementById('mm-dir-link');
+    var dirLabelEl = document.getElementById('mm-dir-label');
+    var gridEl = document.getElementById('mm-grid');
+    var emptyEl = document.getElementById('mm-empty');
+    var moreWrapEl = document.getElementById('mm-more-wrap');
+    var moreBtn = document.getElementById('mm-more-btn');
+    var qInput = document.getElementById('mm-filter-q');
+
+    var activeStatusCls = 'px-3.5 py-1.5 rounded-[5px] text-[13px] font-semibold bg-tf-brand text-white transition cursor-pointer whitespace-nowrap';
+    var idleStatusCls = 'px-3.5 py-1.5 rounded-[5px] text-[13px] font-medium text-tf-muted hover:text-tf-ink transition cursor-pointer whitespace-nowrap';
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function hasActiveSelection() {
+      return state.pillars.length > 0 || state.subs.length > 0;
+    }
+
+    function pillarIsHighlighted(pid) {
+      if (state.pillars.indexOf(pid) !== -1) return true;
+      var prefix = pid + ':';
+      return state.subs.some(function (sk) { return sk.indexOf(prefix) === 0; });
+    }
+
+    function updateNodeCounts() {
+      var statusItems = allItems.filter(function (x) { return x.status === state.status; });
+      var bucket = realCounts && realCounts[state.status] ? realCounts[state.status] : null;
+      var totalCount = bucket ? bucket.total : statusItems.length;
+      if (hubSub) {
+        hubSub.textContent = isAr
+          ? (state.status === 'open_now' ? totalCount + ' فرصة مفتوحة الآن' : totalCount + ' تفتح قريباً')
+          : (state.status === 'open_now' ? totalCount + ' open right now' : totalCount + ' opening soon');
+      }
+
+      branchesMeta.forEach(function (b) {
+        var pCount = bucket && bucket.pillars
+          ? (bucket.pillars[b.id] || 0)
+          : statusItems.filter(function (x) { return x.pillar === b.id; }).length;
+        var pBadge = document.querySelector('[data-mm-pcount="' + b.id + '"]');
+        if (pBadge) pBadge.textContent = String(pCount);
+
+        b.subs.forEach(function (s) {
+          var sk = b.id + ':' + s.id;
+          var sCount = bucket && bucket.subs
+            ? (bucket.subs[sk] || 0)
+            : statusItems.filter(function (x) { return x.pillar === b.id && x.sub === s.id; }).length;
+          var sBadge = document.querySelector('[data-mm-scount="' + sk + '"]');
+          if (sBadge) sBadge.textContent = String(sCount);
+        });
+      });
+    }
+
+    function drawConnectors() {
+      var stage = document.getElementById('mm-stage');
+      var svg = document.getElementById('mm-svg');
+      if (!stage || !svg || !hubBtn) return;
+      var stageRect = stage.getBoundingClientRect();
+      if (stageRect.width < 900) return;
+
+      var hubRect = hubBtn.getBoundingClientRect();
+      var hubCenterY = hubRect.top - stageRect.top + hubRect.height / 2;
+      var hubLeft = hubRect.left - stageRect.left;
+      var hubRight = hubRect.right - stageRect.left;
+      var noneSelected = !hasActiveSelection();
+
+      ['ec', 'prep', 'uni', 'schol'].forEach(function (id) {
+        var node = document.getElementById('mm-node-' + id);
+        var path = svg.querySelector('[data-mm-line="' + id + '"]');
+        if (!node || !path) return;
+        var r = node.getBoundingClientRect();
+        var nodeY = r.top - stageRect.top + r.height / 2;
+        var nodeLeft = r.left - stageRect.left;
+        var nodeRight = r.right - stageRect.left;
+
+        var startX, endX;
+        if (nodeRight <= hubLeft) {
+          startX = hubLeft;
+          endX = nodeRight;
+        } else {
+          startX = hubRight;
+          endX = nodeLeft;
+        }
+        var dx = (endX - startX) * 0.55;
+        var d = 'M ' + startX.toFixed(1) + ' ' + hubCenterY.toFixed(1) +
+          ' C ' + (startX + dx).toFixed(1) + ' ' + hubCenterY.toFixed(1) +
+          ', ' + (endX - dx).toFixed(1) + ' ' + nodeY.toFixed(1) +
+          ', ' + endX.toFixed(1) + ' ' + nodeY.toFixed(1);
+        path.setAttribute('d', d);
+
+        var exact = pillarIsHighlighted(id);
+        path.setAttribute('stroke', exact ? 'var(--tf-brand)' : 'var(--tf-border-strong)');
+        path.setAttribute('stroke-width', exact ? '2.5' : (noneSelected ? '1.5' : '1'));
+        path.setAttribute('stroke-opacity', exact ? '1' : (noneSelected ? '0.9' : '0.45'));
+      });
+    }
+
+    function syncVisualState() {
+      statusBtns.forEach(function (b) {
+        var on = b.getAttribute('data-mm-status') === state.status;
+        b.setAttribute('aria-pressed', String(on));
+        b.className = on ? activeStatusCls : idleStatusCls;
+      });
+
+      pillarCards.forEach(function (card) {
+        var pid = card.getAttribute('data-mm-card') || '';
+        card.classList.toggle('mm-card-active', pillarIsHighlighted(pid));
+      });
+
+      var hubOn = !hasActiveSelection();
+      if (hubBtn) {
+        hubBtn.setAttribute('aria-pressed', String(hubOn));
+        hubBtn.classList.toggle('border-tf-brand', hubOn);
+      }
+      if (clearBtn) clearBtn.hidden = hubOn;
+
+      pillarBtns.forEach(function (btn) {
+        var p = btn.getAttribute('data-mm-pillar');
+        var s = btn.getAttribute('data-mm-sub') || '';
+        if (!s) return;
+        var sk = p + ':' + s;
+        var isOn = state.subs.indexOf(sk) !== -1;
+        btn.setAttribute('aria-pressed', String(isOn));
+        btn.classList.toggle('mm-chip-active', isOn);
+      });
+
+      drawConnectors();
+    }
+
+    function renderResults() {
+      var q = state.q.trim().toLowerCase();
+      var anySel = hasActiveSelection();
+
+      var matched = allItems.filter(function (x) {
+        if (x.status !== state.status) return false;
+        if (anySel) {
+          var sk = x.pillar + ':' + x.sub;
+          if (state.pillars.indexOf(x.pillar) === -1 && state.subs.indexOf(sk) === -1) return false;
+        }
+        if (q) {
+          var hay = (x.title + ' ' + x.meta + ' ' + x.subText).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      var statusLabel = state.status === 'open_now'
+        ? (isAr ? 'مفتوح الآن' : 'Open Now')
+        : (isAr ? 'يفتح قريباً' : 'Opening Soon');
+
+      var activeLabels = [];
+      state.pillars.forEach(function (pid) {
+        var bo = branchesMeta.find(function (b) { return b.id === pid; });
+        if (bo) activeLabels.push(bo.title);
+      });
+      state.subs.forEach(function (sk) {
+        var parts = sk.split(':');
+        var bo = branchesMeta.find(function (b) { return b.id === parts[0]; });
+        var so = bo ? bo.subs.find(function (s) { return s.id === parts[1]; }) : null;
+        if (so) activeLabels.push(so.label);
+      });
+
+      if (breadcrumbEl) {
+        breadcrumbEl.textContent = statusLabel + ' › ' + (activeLabels.length ? activeLabels.join(' + ') : (isAr ? 'كل الفرص' : 'All Branches'));
+      }
+
+      // Directory link: point to single selected pillar or default
+      var singleBranch = null;
+      if (state.pillars.length === 1 && state.subs.length === 0) {
+        singleBranch = branchesMeta.find(function (b) { return b.id === state.pillars[0]; });
+      } else if (state.pillars.length === 0 && state.subs.length > 0) {
+        var firstP = state.subs[0].split(':')[0];
+        var samePillar = state.subs.every(function (sk) { return sk.indexOf(firstP + ':') === 0; });
+        if (samePillar) singleBranch = branchesMeta.find(function (b) { return b.id === firstP; });
+      }
+      if (dirLinkEl && dirLabelEl) {
+        dirLinkEl.setAttribute('href', singleBranch ? singleBranch.dirHref : defaultDirHref);
+        dirLabelEl.textContent = singleBranch ? singleBranch.dirLabel : defaultDirLabel;
+      }
+
+      var shown = matched.slice(0, state.limit);
+      var bucket = realCounts && realCounts[state.status] ? realCounts[state.status] : null;
+      var dirTotal = matched.length;
+      if (!anySel && bucket) dirTotal = bucket.total;
+      else if (singleBranch && state.subs.length === 0 && bucket && bucket.pillars) dirTotal = bucket.pillars[singleBranch.id] || matched.length;
+
+      if (countEl) {
+        var extraNote = dirTotal > matched.length
+          ? (isAr ? ' · أبرز الاختيارات (' + dirTotal + ' إجمالي في الدليل)' : ' · featured highlights (' + dirTotal + ' total in full directory)')
+          : '';
+        countEl.textContent = (isAr
+          ? 'عرض ' + shown.length + ' من ' + matched.length + ' مطابقة'
+          : 'Showing ' + shown.length + ' of ' + matched.length + ' matching items') + extraNote;
+      }
+
+      if (gridEl) {
+        gridEl.innerHTML = shown.map(function (item) {
+          var statusBadgeCls = item.status === 'open_now' ? 'tf-status-open' : 'tf-status-soon';
+          var targetAttrs = item.externalAction ? ' target="_blank" rel="noopener noreferrer"' : '';
+          var actionArrow = item.externalAction ? '↗' : (isAr ? '←' : '→');
+          var guideHtml = item.guideUrl
+            ? '<a href="' + esc(item.guideUrl) + '" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-tf-sunken border border-tf-border hover:border-tf-brand font-mono text-[11px] font-medium text-tf-ink inline-flex items-center gap-1">' +
+                '<span>' + esc(item.guideLabel || (isAr ? 'الدليل على TF Guides' : 'TF Guide')) + '</span><span aria-hidden="true">↗</span>' +
+              '</a>'
+            : '';
+
+          var isOg = item.imageKind === 'og' || item.imageKind === 'banner';
+          var isFav = item.imageUrl && item.imageUrl.indexOf('google.com/s2/favicons') !== -1;
+          var isLightLogo = item.imageBg === 'dark' || Boolean(item.imageUrl && /light|white|inverse|reverse|neg/i.test(item.imageUrl));
+
+          var words = String(item.title || '').replace(/[^a-zA-Z0-9\u0600-\u06FF\s]/g, '').trim().split(/\s+/).filter(Boolean);
+          var initials = words.length >= 2
+            ? (words[0].charAt(0) + words[1].charAt(0)).toUpperCase()
+            : (words[0] ? words[0].slice(0, 2).toUpperCase() : 'TF');
+          var catShort = String(item.meta || '').split('·')[0].trim();
+
+          var fallbackBannerHtml =
+            '<div class="w-full h-full mm-banner-pattern flex items-center justify-center gap-3 px-4">' +
+              (item.imageUrl && isFav
+                ? '<span class="w-12 h-12 rounded-[10px] bg-tf-surface border border-tf-border-strong shadow-sm flex items-center justify-center shrink-0"><img src="' + esc(item.imageUrl) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-7 h-7 object-contain" onerror="this.parentElement.innerHTML=\'<span class=\\\'font-display text-[17px] font-bold text-tf-brand\\\'>' + esc(initials) + '</span>\';" /></span>'
+                : '<span class="w-12 h-12 rounded-[10px] bg-tf-surface border border-tf-border-strong shadow-sm flex items-center justify-center shrink-0 font-display text-[17px] font-bold text-tf-brand">' + esc(initials) + '</span>') +
+              (catShort
+                ? '<span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-tf-muted truncate max-w-[180px]">' + esc(catShort) + '</span>'
+                : '') +
+            '</div>';
+
+          var mediaHtml;
+          if (item.imageUrl && !isFav && !item.imageLockup) {
+            var imgClass = isOg
+              ? 'w-full h-full object-cover'
+              : ('max-h-16 max-w-[175px] w-auto h-auto object-contain p-2' + (!isLightLogo ? ' tf-logo-img' : ''));
+            var mediaBg = isLightLogo ? 'tf-logo-stage-dark' : (isOg ? 'bg-tf-sunken' : 'tf-logo-stage');
+            var imgOnload = isOg
+              ? "var u=(this.currentSrc||this.src||'').toLowerCase(); if(u.indexOf('.svg')===-1 && this.naturalWidth>0 && this.naturalWidth<140){this.style.display='none'; var fb=this.nextElementSibling; if(fb) fb.style.display='flex';}"
+              : "var u=(this.currentSrc||this.src||'').toLowerCase(); if(u.indexOf('.svg')===-1 && this.naturalWidth>0 && this.naturalWidth<48){this.style.display='none'; var fb=this.nextElementSibling; if(fb) fb.style.display='flex';}";
+            mediaHtml =
+              '<div class="relative h-28 w-full border-b border-tf-border ' + mediaBg + ' overflow-hidden flex items-center justify-center shrink-0">' +
+                '<img src="' + esc(item.imageUrl) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="' + imgClass + '" onload="' + imgOnload + '" onerror="this.style.display=\'none\'; var fb=this.nextElementSibling; if(fb) fb.style.display=\'flex\';" />' +
+                '<div style="display:none;" class="w-full h-full">' + fallbackBannerHtml + '</div>' +
+              '</div>';
+          } else {
+            mediaHtml =
+              '<div class="relative h-28 w-full border-b border-tf-border overflow-hidden flex items-center justify-center shrink-0">' +
+                fallbackBannerHtml +
+              '</div>';
+          }
+
+          var titleHtml = item.detailUrl
+            ? '<a href="' + esc(item.detailUrl) + '" class="hover:text-tf-brand hover:underline transition-colors">' + esc(item.title) + '</a>'
+            : esc(item.title);
+
+          return (
+            '<article class="rounded-[8px] bg-tf-sunken/60 border border-tf-border hover:border-tf-brand/60 transition overflow-hidden flex flex-col justify-between">' +
+              mediaHtml +
+              '<div class="p-4 flex-1 flex flex-col justify-between gap-3">' +
+                '<div class="space-y-1.5 min-w-0">' +
+                  '<div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-mono">' +
+                    '<span class="' + statusBadgeCls + ' whitespace-nowrap shrink-0">' +
+                      esc(item.badge) +
+                    '</span>' +
+                    '<span class="text-tf-muted">' + esc(item.meta) + '</span>' +
+                  '</div>' +
+                  '<h3 dir="auto" class="font-display text-[15.5px] font-bold text-tf-ink leading-snug line-clamp-2 m-0">' + titleHtml + '</h3>' +
+                  '<p dir="auto" class="text-[12.5px] leading-[1.55] text-tf-muted line-clamp-2 m-0">' + esc(item.subText) + '</p>' +
+                '</div>' +
+                '<div class="pt-2.5 border-t border-tf-border flex flex-wrap items-center justify-between gap-2 text-[12px]">' +
+                  '<a href="' + esc(item.actionUrl) + '"' + targetAttrs + ' class="font-semibold text-tf-brand hover:underline inline-flex items-center gap-1">' +
+                    '<span>' + esc(item.actionLabel) + '</span><span aria-hidden="true">' + actionArrow + '</span>' +
+                  '</a>' +
+                  guideHtml +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      if (emptyEl) emptyEl.hidden = matched.length > 0;
+      if (moreWrapEl && moreBtn) {
+        moreWrapEl.hidden = shown.length >= matched.length;
+        if (shown.length < matched.length) {
+          var rem = matched.length - shown.length;
+          moreBtn.textContent = isAr ? 'عرض المزيد (' + rem + ' متبقي)' : 'Show more (' + rem + ' more)';
+        }
+      }
+    }
+
+    statusBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.status = btn.getAttribute('data-mm-status') || 'open_now';
+        state.limit = 9;
+        updateNodeCounts();
+        syncVisualState();
+        renderResults();
+      });
+    });
+
+    pillarBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var p = btn.getAttribute('data-mm-pillar') || 'all';
+        var s = btn.getAttribute('data-mm-sub') || '';
+        if (p === 'all') {
+          state.pillars = [];
+          state.subs = [];
+        } else if (s) {
+          var sk = p + ':' + s;
+          var idx = state.subs.indexOf(sk);
+          if (idx !== -1) state.subs.splice(idx, 1);
+          else {
+            state.subs.push(sk);
+            // Remove whole-pillar selection for p when narrowing to specific subs
+            var pi = state.pillars.indexOf(p);
+            if (pi !== -1) state.pillars.splice(pi, 1);
+          }
+        } else {
+          var pidx = state.pillars.indexOf(p);
+          if (pidx !== -1) state.pillars.splice(pidx, 1);
+          else {
+            state.pillars.push(p);
+            state.subs = state.subs.filter(function (k) { return k.indexOf(p + ':') !== 0; });
+          }
+        }
+        state.limit = 9;
+        syncVisualState();
+        renderResults();
+      });
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        state.pillars = [];
+        state.subs = [];
+        state.limit = 9;
+        syncVisualState();
+        renderResults();
+      });
+    }
+
+    if (qInput) {
+      qInput.addEventListener('input', function () {
+        state.q = qInput.value;
+        state.limit = 9;
+        renderResults();
+      });
+    }
+
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        state.limit += 9;
+        renderResults();
+      });
+    }
+
+    updateNodeCounts();
+    syncVisualState();
+    renderResults();
+
+    window.addEventListener('resize', drawConnectors);
+    setTimeout(drawConnectors, 80);
+  })();
+</script>

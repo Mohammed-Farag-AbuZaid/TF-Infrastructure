@@ -1,0 +1,19 @@
+---
+export interface Props {
+  text: string;
+  label?: string;
+  size?: 'xs' | 'sm';
+}
+const { text, label = 'Explain this', size = 'sm' } = Astro.props;
+const cls =
+  size === 'xs'
+    ? 'w-[16px] h-[16px] text-[10px]'
+    : 'w-[18px] h-[18px] text-[11px]';
+---
+<button
+  type="button"
+  data-tip-text={text}
+  aria-label={label}
+  aria-expanded="false"
+  class={`${cls} rounded-full border border-tf-border-strong bg-tf-surface/90 text-tf-muted hover:text-tf-brand hover:border-tf-brand font-mono font-bold leading-none inline-flex items-center justify-center shrink-0 transition cursor-pointer align-middle`}
+>?</button>

@@ -1,0 +1,744 @@
+{
+  "Bahrain": {
+    "country": "Bahrain",
+    "iso2": "bh",
+    "flagUrl": "https://flagcdn.com/w1280/bh.png",
+    "bannerUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Manama%2C_Bahrain_Decembre_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "isFlagFallback": false
+  },
+  "Belgium": {
+    "country": "Belgium",
+    "iso2": "be",
+    "flagUrl": "https://flagcdn.com/w1280/be.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Grand-Place%2C_Brussels_-_panorama%2C_June_2018.jpg/1920px-Grand-Place%2C_Brussels_-_panorama%2C_June_2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Armenia": {
+    "country": "Armenia",
+    "iso2": "am",
+    "flagUrl": "https://flagcdn.com/w1280/am.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_Armenia.svg/1920px-Flag_of_Armenia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Argentina": {
+    "country": "Argentina",
+    "iso2": "ar",
+    "flagUrl": "https://flagcdn.com/w1280/ar.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Panorama_Obelisco_de_Buenos_Aires_2019.jpg/1920px-Panorama_Obelisco_de_Buenos_Aires_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Australia": {
+    "country": "Australia",
+    "iso2": "au",
+    "flagUrl": "https://flagcdn.com/w1280/au.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Sydney_Opera_House_2026.jpg/1920px-Sydney_Opera_House_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Bosnia and Herzegovina": {
+    "country": "Bosnia and Herzegovina",
+    "iso2": "ba",
+    "flagUrl": "https://flagcdn.com/w1280/ba.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Flag_of_Bosnia_and_Herzegovina.svg/1920px-Flag_of_Bosnia_and_Herzegovina.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Belarus": {
+    "country": "Belarus",
+    "iso2": "by",
+    "flagUrl": "https://flagcdn.com/w1280/by.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Flag_of_Belarus.svg/1920px-Flag_of_Belarus.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Bangladesh": {
+    "country": "Bangladesh",
+    "iso2": "bd",
+    "flagUrl": "https://flagcdn.com/w1280/bd.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/National_Assembly_of_Bangladesh_%2810%29.jpg/1920px-National_Assembly_of_Bangladesh_%2810%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Azerbaijan": {
+    "country": "Azerbaijan",
+    "iso2": "az",
+    "flagUrl": "https://flagcdn.com/w1280/az.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/08/Flame_towers_baku.jpg/1920px-Flame_towers_baku.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Austria": {
+    "country": "Austria",
+    "iso2": "at",
+    "flagUrl": "https://flagcdn.com/w1280/at.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Wien_-_Schloss_Sch%C3%B6nbrunn.JPG/1920px-Wien_-_Schloss_Sch%C3%B6nbrunn.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Brunei Darussalam": {
+    "country": "Brunei Darussalam",
+    "iso2": "bn",
+    "flagUrl": "https://flagcdn.com/w1280/bn.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Flag_of_Brunei.svg/1920px-Flag_of_Brunei.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Bulgaria": {
+    "country": "Bulgaria",
+    "iso2": "bg",
+    "flagUrl": "https://flagcdn.com/w1280/bg.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Flag_of_Bulgaria.svg/1920px-Flag_of_Bulgaria.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Croatia": {
+    "country": "Croatia",
+    "iso2": "hr",
+    "flagUrl": "https://flagcdn.com/w1280/hr.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Flag_of_Croatia.svg/1920px-Flag_of_Croatia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Brazil": {
+    "country": "Brazil",
+    "iso2": "br",
+    "flagUrl": "https://flagcdn.com/w1280/br.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Christ_the_Redeemer_-_Cristo_Redentor.jpg/1920px-Christ_the_Redeemer_-_Cristo_Redentor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Canada": {
+    "country": "Canada",
+    "iso2": "ca",
+    "flagUrl": "https://flagcdn.com/w1280/ca.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/CN_Tower_logo.svg/1920px-CN_Tower_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "China (Mainland)": {
+    "country": "China (Mainland)",
+    "iso2": "cn",
+    "flagUrl": "https://flagcdn.com/w1280/cn.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/The_Great_Wall_of_China_at_Jinshanling-edit.jpg/1920px-The_Great_Wall_of_China_at_Jinshanling-edit.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Costa Rica": {
+    "country": "Costa Rica",
+    "iso2": "cr",
+    "flagUrl": "https://flagcdn.com/w1280/cr.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Arenal_volcano_%2870785p%29_%28cropped%29.jpg/1920px-Arenal_volcano_%2870785p%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Chile": {
+    "country": "Chile",
+    "iso2": "cl",
+    "flagUrl": "https://flagcdn.com/w1280/cl.png",
+    "bannerUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Torres_del_Paine_y_cuernos_del_Paine%2C_montaje.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "isFlagFallback": false
+  },
+  "Colombia": {
+    "country": "Colombia",
+    "iso2": "co",
+    "flagUrl": "https://flagcdn.com/w1280/co.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Museo_Naval_del_Caribe.JPG/1920px-Museo_Naval_del_Caribe.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Cuba": {
+    "country": "Cuba",
+    "iso2": "cu",
+    "flagUrl": "https://flagcdn.com/w1280/cu.png",
+    "bannerUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/DJI_0197_crp_wiki.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "isFlagFallback": false
+  },
+  "Cyprus": {
+    "country": "Cyprus",
+    "iso2": "cy",
+    "flagUrl": "https://flagcdn.com/w1280/cy.png",
+    "bannerUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Paphos_Marine%2C_Cyprus_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "isFlagFallback": false
+  },
+  "Dominican Republic": {
+    "country": "Dominican Republic",
+    "iso2": "do",
+    "flagUrl": "https://flagcdn.com/w1280/do.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_the_Dominican_Republic.svg/1920px-Flag_of_the_Dominican_Republic.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Estonia": {
+    "country": "Estonia",
+    "iso2": "ee",
+    "flagUrl": "https://flagcdn.com/w1280/ee.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Flag_of_Estonia.svg/1920px-Flag_of_Estonia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Czechia": {
+    "country": "Czechia",
+    "iso2": "cz",
+    "flagUrl": "https://flagcdn.com/w1280/cz.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg/1920px-Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Denmark": {
+    "country": "Denmark",
+    "iso2": "dk",
+    "flagUrl": "https://flagcdn.com/w1280/dk.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/The_Nyhavn_Canal_3.jpg/1920px-The_Nyhavn_Canal_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Georgia": {
+    "country": "Georgia",
+    "iso2": "ge",
+    "flagUrl": "https://flagcdn.com/w1280/ge.png",
+    "bannerUrl": "https://flagcdn.com/w1280/ge.png",
+    "isFlagFallback": true
+  },
+  "Ecuador": {
+    "country": "Ecuador",
+    "iso2": "ec",
+    "flagUrl": "https://flagcdn.com/w1280/ec.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/FACHADA_ASAMBLEA_NACIONAL._QUITO%2C_20_DE_FEBRERO_2020._01.jpg/1920px-FACHADA_ASAMBLEA_NACIONAL._QUITO%2C_20_DE_FEBRERO_2020._01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Egypt": {
+    "country": "Egypt",
+    "iso2": "eg",
+    "flagUrl": "https://flagcdn.com/w1280/eg.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Sphinx_with_the_third_pyramid.jpg/1920px-Sphinx_with_the_third_pyramid.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Ethiopia": {
+    "country": "Ethiopia",
+    "iso2": "et",
+    "flagUrl": "https://flagcdn.com/w1280/et.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Lalibela%2C_san_giorgio%2C_esterno_24.jpg/1920px-Lalibela%2C_san_giorgio%2C_esterno_24.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Finland": {
+    "country": "Finland",
+    "iso2": "fi",
+    "flagUrl": "https://flagcdn.com/w1280/fi.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Kirkko3.png/1920px-Kirkko3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Honduras": {
+    "country": "Honduras",
+    "iso2": "hn",
+    "flagUrl": "https://flagcdn.com/w1280/hn.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Flag_of_Honduras_%281949%E2%80%932022%2C_2026%E2%80%93present%29.svg/1920px-Flag_of_Honduras_%281949%E2%80%932022%2C_2026%E2%80%93present%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "France": {
+    "country": "France",
+    "iso2": "fr",
+    "flagUrl": "https://flagcdn.com/w1280/fr.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/1920px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Guatemala": {
+    "country": "Guatemala",
+    "iso2": "gt",
+    "flagUrl": "https://flagcdn.com/w1280/gt.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Flag_of_Guatemala.svg/1920px-Flag_of_Guatemala.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Germany": {
+    "country": "Germany",
+    "iso2": "de",
+    "flagUrl": "https://flagcdn.com/w1280/de.png",
+    "bannerUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Brandenburger_Tor_abends.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "isFlagFallback": false
+  },
+  "Greece": {
+    "country": "Greece",
+    "iso2": "gr",
+    "flagUrl": "https://flagcdn.com/w1280/gr.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/1029_Acropolis_of_Athens_in_Greece_at_night_Photo_by_Giles_Laurent.jpg/1920px-1029_Acropolis_of_Athens_in_Greece_at_night_Photo_by_Giles_Laurent.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Iceland": {
+    "country": "Iceland",
+    "iso2": "is",
+    "flagUrl": "https://flagcdn.com/w1280/is.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_Iceland.svg/1920px-Flag_of_Iceland.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Ghana": {
+    "country": "Ghana",
+    "iso2": "gh",
+    "flagUrl": "https://flagcdn.com/w1280/gh.png",
+    "bannerUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Acca.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "isFlagFallback": false
+  },
+  "Israel": {
+    "country": "Israel",
+    "iso2": "il",
+    "flagUrl": "https://flagcdn.com/w1280/il.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Flag_of_Israel.svg/1920px-Flag_of_Israel.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Hungary": {
+    "country": "Hungary",
+    "iso2": "hu",
+    "flagUrl": "https://flagcdn.com/w1280/hu.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Hungarian_Parliament_Building_from_across_the_Danube%2C_2025-01-11.jpg/1920px-Hungarian_Parliament_Building_from_across_the_Danube%2C_2025-01-11.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Hong Kong SAR, China": {
+    "country": "Hong Kong SAR, China",
+    "iso2": "hk",
+    "flagUrl": "https://flagcdn.com/w1280/hk.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/1957_map_of_Victoria_Harbour_by_the_British_War_Office.jpg/1920px-1957_map_of_Victoria_Harbour_by_the_British_War_Office.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "India": {
+    "country": "India",
+    "iso2": "in",
+    "flagUrl": "https://flagcdn.com/w1280/in.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1920px-Taj_Mahal_%28Edited%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Iraq": {
+    "country": "Iraq",
+    "iso2": "iq",
+    "flagUrl": "https://flagcdn.com/w1280/iq.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/5628442718_b10fc2c47f_o.jpg/1920px-5628442718_b10fc2c47f_o.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Iran (Islamic Republic of)": {
+    "country": "Iran (Islamic Republic of)",
+    "iso2": "ir",
+    "flagUrl": "https://flagcdn.com/w1280/ir.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Azadi_Tower_%2829358497718%29.jpg/1920px-Azadi_Tower_%2829358497718%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Indonesia": {
+    "country": "Indonesia",
+    "iso2": "id",
+    "flagUrl": "https://flagcdn.com/w1280/id.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Pradaksina.jpg/1920px-Pradaksina.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Ireland": {
+    "country": "Ireland",
+    "iso2": "ie",
+    "flagUrl": "https://flagcdn.com/w1280/ie.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Cliffs-Of-Moher-OBriens-From-South.JPG/1920px-Cliffs-Of-Moher-OBriens-From-South.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Italy": {
+    "country": "Italy",
+    "iso2": "it",
+    "flagUrl": "https://flagcdn.com/w1280/it.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/1920px-Colosseo_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Japan": {
+    "country": "Japan",
+    "iso2": "jp",
+    "flagUrl": "https://flagcdn.com/w1280/jp.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg/1920px-View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Latvia": {
+    "country": "Latvia",
+    "iso2": "lv",
+    "flagUrl": "https://flagcdn.com/w1280/lv.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Flag_of_Latvia.svg/1920px-Flag_of_Latvia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Kyrgyzstan": {
+    "country": "Kyrgyzstan",
+    "iso2": "kg",
+    "flagUrl": "https://flagcdn.com/w1280/kg.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Flag_of_Kyrgyzstan.svg/1920px-Flag_of_Kyrgyzstan.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Libya": {
+    "country": "Libya",
+    "iso2": "ly",
+    "flagUrl": "https://flagcdn.com/w1280/ly.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Libya.svg/1920px-Flag_of_Libya.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Kazakhstan": {
+    "country": "Kazakhstan",
+    "iso2": "kz",
+    "flagUrl": "https://flagcdn.com/w1280/kz.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/66/Central_Downtown_Astana_2.jpg/1920px-Central_Downtown_Astana_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Kenya": {
+    "country": "Kenya",
+    "iso2": "ke",
+    "flagUrl": "https://flagcdn.com/w1280/ke.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Nairobi_skyline_from_Gem_Hotel.jpg/1920px-Nairobi_skyline_from_Gem_Hotel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Jordan": {
+    "country": "Jordan",
+    "iso2": "jo",
+    "flagUrl": "https://flagcdn.com/w1280/jo.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Al_Deir_Petra.JPG/1920px-Al_Deir_Petra.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Kuwait": {
+    "country": "Kuwait",
+    "iso2": "kw",
+    "flagUrl": "https://flagcdn.com/w1280/kw.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8c/Kuwait_Towers_RB.jpg/1920px-Kuwait_Towers_RB.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Lithuania": {
+    "country": "Lithuania",
+    "iso2": "lt",
+    "flagUrl": "https://flagcdn.com/w1280/lt.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1920px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Luxembourg": {
+    "country": "Luxembourg",
+    "iso2": "lu",
+    "flagUrl": "https://flagcdn.com/w1280/lu.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Flag_of_Luxembourg.svg/1920px-Flag_of_Luxembourg.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Macao SAR, China": {
+    "country": "Macao SAR, China",
+    "iso2": "mo",
+    "flagUrl": "https://flagcdn.com/w1280/mo.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Flag_of_Macau.svg/1920px-Flag_of_Macau.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Lebanon": {
+    "country": "Lebanon",
+    "iso2": "lb",
+    "flagUrl": "https://flagcdn.com/w1280/lb.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Temple_of_Bacchus%2C_Baalbek%2C_Lebanon_%2849890013476%29.jpg/1920px-Temple_of_Bacchus%2C_Baalbek%2C_Lebanon_%2849890013476%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Malta": {
+    "country": "Malta",
+    "iso2": "mt",
+    "flagUrl": "https://flagcdn.com/w1280/mt.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Malta.svg/1920px-Flag_of_Malta.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Malaysia": {
+    "country": "Malaysia",
+    "iso2": "my",
+    "flagUrl": "https://flagcdn.com/w1280/my.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Petronas_Towers_Logo.svg/1920px-Petronas_Towers_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Mexico": {
+    "country": "Mexico",
+    "iso2": "mx",
+    "flagUrl": "https://flagcdn.com/w1280/mx.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Chichen_Itza_3.jpg/1920px-Chichen_Itza_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Morocco": {
+    "country": "Morocco",
+    "iso2": "ma",
+    "flagUrl": "https://flagcdn.com/w1280/ma.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/ce/Hassan_II_mosque%2C_Casablanca_2.jpg/1920px-Hassan_II_mosque%2C_Casablanca_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "New Zealand": {
+    "country": "New Zealand",
+    "iso2": "nz",
+    "flagUrl": "https://flagcdn.com/w1280/nz.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Milford_Sound_%28New_Zealand%29.JPG/1920px-Milford_Sound_%28New_Zealand%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Netherlands": {
+    "country": "Netherlands",
+    "iso2": "nl",
+    "flagUrl": "https://flagcdn.com/w1280/nl.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png/1920px-Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Northern Cyprus": {
+    "country": "Northern Cyprus",
+    "iso2": "cy",
+    "flagUrl": "https://flagcdn.com/w1280/cy.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Kyrenia_01-2017_img02_Castle_exterior.jpg/1920px-Kyrenia_01-2017_img02_Castle_exterior.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Nigeria": {
+    "country": "Nigeria",
+    "iso2": "ng",
+    "flagUrl": "https://flagcdn.com/w1280/ng.png",
+    "bannerUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Zuma_Rock.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "isFlagFallback": false
+  },
+  "Norway": {
+    "country": "Norway",
+    "iso2": "no",
+    "flagUrl": "https://flagcdn.com/w1280/no.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Geirangerfjord_.jpg/1920px-Geirangerfjord_.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Oman": {
+    "country": "Oman",
+    "iso2": "om",
+    "flagUrl": "https://flagcdn.com/w1280/om.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/5b/Sultan_Qaboos_Grand_Mosque_RB.jpg/1920px-Sultan_Qaboos_Grand_Mosque_RB.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Pakistan": {
+    "country": "Pakistan",
+    "iso2": "pk",
+    "flagUrl": "https://flagcdn.com/w1280/pk.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Badshahi_Mosque_front_picture.jpg/1920px-Badshahi_Mosque_front_picture.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Paraguay": {
+    "country": "Paraguay",
+    "iso2": "py",
+    "flagUrl": "https://flagcdn.com/w1280/py.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_Paraguay.svg/1920px-Flag_of_Paraguay.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Poland": {
+    "country": "Poland",
+    "iso2": "pl",
+    "flagUrl": "https://flagcdn.com/w1280/pl.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Sukiennice_and_Main_Market_Square_Krakow_Poland.JPG/1920px-Sukiennice_and_Main_Market_Square_Krakow_Poland.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Palestine": {
+    "country": "Palestine",
+    "iso2": "ps",
+    "flagUrl": "https://flagcdn.com/w1280/ps.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Jerusalem_DomeoftheRock_J65_%28cropped%29.JPG/1920px-Jerusalem_DomeoftheRock_J65_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Republic of Korea": {
+    "country": "Republic of Korea",
+    "iso2": "kr",
+    "flagUrl": "https://flagcdn.com/w1280/kr.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Flag_of_South_Korea.svg/1920px-Flag_of_South_Korea.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Panama": {
+    "country": "Panama",
+    "iso2": "pa",
+    "flagUrl": "https://flagcdn.com/w1280/pa.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Panama_Canal_Map_EN.svg/1920px-Panama_Canal_Map_EN.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Philippines": {
+    "country": "Philippines",
+    "iso2": "ph",
+    "flagUrl": "https://flagcdn.com/w1280/ph.png",
+    "bannerUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/Chocolate_Hills_Bohol.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "isFlagFallback": false
+  },
+  "Portugal": {
+    "country": "Portugal",
+    "iso2": "pt",
+    "flagUrl": "https://flagcdn.com/w1280/pt.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Torre_Bel%C3%A9m_April_2009-4a.jpg/1920px-Torre_Bel%C3%A9m_April_2009-4a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Peru": {
+    "country": "Peru",
+    "iso2": "pe",
+    "flagUrl": "https://flagcdn.com/w1280/pe.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Machu_Picchu%2C_2023_%28012%29.jpg/1920px-Machu_Picchu%2C_2023_%28012%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Qatar": {
+    "country": "Qatar",
+    "iso2": "qa",
+    "flagUrl": "https://flagcdn.com/w1280/qa.png",
+    "bannerUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/The_Pearl_Marina_in_Nov_2013.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "isFlagFallback": false
+  },
+  "Serbia": {
+    "country": "Serbia",
+    "iso2": "rs",
+    "flagUrl": "https://flagcdn.com/w1280/rs.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Flag_of_Serbia.svg/1920px-Flag_of_Serbia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Puerto Rico": {
+    "country": "Puerto Rico",
+    "iso2": "pr",
+    "flagUrl": "https://flagcdn.com/w1280/pr.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Castillo_San_Felipe_Del_Morro_%2816869927311%29.jpg/1920px-Castillo_San_Felipe_Del_Morro_%2816869927311%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Romania": {
+    "country": "Romania",
+    "iso2": "ro",
+    "flagUrl": "https://flagcdn.com/w1280/ro.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Castelul_Bran2.jpg/1920px-Castelul_Bran2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Slovenia": {
+    "country": "Slovenia",
+    "iso2": "si",
+    "flagUrl": "https://flagcdn.com/w1280/si.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Flag_of_Slovenia_%28Pantone%29.svg/1920px-Flag_of_Slovenia_%28Pantone%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Singapore": {
+    "country": "Singapore",
+    "iso2": "sg",
+    "flagUrl": "https://flagcdn.com/w1280/sg.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Marina_Bay_Sands_%28I%29.jpg/1920px-Marina_Bay_Sands_%28I%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Saudi Arabia": {
+    "country": "Saudi Arabia",
+    "iso2": "sa",
+    "flagUrl": "https://flagcdn.com/w1280/sa.png",
+    "bannerUrl": "https://flagcdn.com/w1280/sa.png",
+    "isFlagFallback": true
+  },
+  "Russian Federation": {
+    "country": "Russian Federation",
+    "iso2": "ru",
+    "flagUrl": "https://flagcdn.com/w1280/ru.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Saint_Basil%27s_Cathedral_in_Moscow.jpg/1920px-Saint_Basil%27s_Cathedral_in_Moscow.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Sudan": {
+    "country": "Sudan",
+    "iso2": "sd",
+    "flagUrl": "https://flagcdn.com/w1280/sd.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Flag_of_Sudan.svg/1920px-Flag_of_Sudan.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Slovakia": {
+    "country": "Slovakia",
+    "iso2": "sk",
+    "flagUrl": "https://flagcdn.com/w1280/sk.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Bratislava_-_Burg_%28b%29.JPG/1920px-Bratislava_-_Burg_%28b%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "South Africa": {
+    "country": "South Africa",
+    "iso2": "za",
+    "flagUrl": "https://flagcdn.com/w1280/za.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Table_Mountain_DanieVDM.jpg/1920px-Table_Mountain_DanieVDM.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Sri Lanka": {
+    "country": "Sri Lanka",
+    "iso2": "lk",
+    "flagUrl": "https://flagcdn.com/w1280/lk.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/1920px-Sigiriya_%28141688197%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Spain": {
+    "country": "Spain",
+    "iso2": "es",
+    "flagUrl": "https://flagcdn.com/w1280/es.png",
+    "bannerUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/SF_maig_2_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "isFlagFallback": false
+  },
+  "Sweden": {
+    "country": "Sweden",
+    "iso2": "se",
+    "flagUrl": "https://flagcdn.com/w1280/se.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Stockholms_stadshus_February_2026_02.jpg/1920px-Stockholms_stadshus_February_2026_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Uganda": {
+    "country": "Uganda",
+    "iso2": "ug",
+    "flagUrl": "https://flagcdn.com/w1280/ug.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Flag_of_Uganda.svg/1920px-Flag_of_Uganda.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Switzerland": {
+    "country": "Switzerland",
+    "iso2": "ch",
+    "flagUrl": "https://flagcdn.com/w1280/ch.png",
+    "bannerUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Matterhorn_from_Domh%C3%BCtte_-_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "isFlagFallback": false
+  },
+  "Taiwan": {
+    "country": "Taiwan",
+    "iso2": "tw",
+    "flagUrl": "https://flagcdn.com/w1280/tw.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Taipei_101_logo.svg/1920px-Taipei_101_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "United States of America": {
+    "country": "United States of America",
+    "iso2": "us",
+    "flagUrl": "https://flagcdn.com/w1280/us.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Front_view_of_Statue_of_Liberty_%28cropped%29.jpg/1920px-Front_view_of_Statue_of_Liberty_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Uruguay": {
+    "country": "Uruguay",
+    "iso2": "uy",
+    "flagUrl": "https://flagcdn.com/w1280/uy.png",
+    "bannerUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/PALACIO_LEGISLATIVO_01.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "isFlagFallback": false
+  },
+  "Uzbekistan": {
+    "country": "Uzbekistan",
+    "iso2": "uz",
+    "flagUrl": "https://flagcdn.com/w1280/uz.png",
+    "bannerUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/RegistanSquare_Samarkand.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "isFlagFallback": false
+  },
+  "Syrian Arab Republic": {
+    "country": "Syrian Arab Republic",
+    "iso2": "sy",
+    "flagUrl": "https://flagcdn.com/w1280/sy.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Umayyad_Mosque%2C_Damascus.jpg/1920px-Umayyad_Mosque%2C_Damascus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Tunisia": {
+    "country": "Tunisia",
+    "iso2": "tn",
+    "flagUrl": "https://flagcdn.com/w1280/tn.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/The_Amphitheatre_of_El_Jem%2C_built_around_AD_238_in_Thysdrus_in_Africa_Proconsularis%2C_the_estimated_capacity_is_35%2C000%2C_Tunisia_-_52717762494.jpg/1920px-The_Amphitheatre_of_El_Jem%2C_built_around_AD_238_in_Thysdrus_in_Africa_Proconsularis%2C_the_estimated_capacity_is_35%2C000%2C_Tunisia_-_52717762494.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Türkiye": {
+    "country": "Türkiye",
+    "iso2": "tr",
+    "flagUrl": "https://flagcdn.com/w1280/tr.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Hagia_Sophia_%28228968325%29.jpeg/1920px-Hagia_Sophia_%28228968325%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Thailand": {
+    "country": "Thailand",
+    "iso2": "th",
+    "flagUrl": "https://flagcdn.com/w1280/th.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg/1920px-%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Ukraine": {
+    "country": "Ukraine",
+    "iso2": "ua",
+    "flagUrl": "https://flagcdn.com/w1280/ua.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D0%B7_%D1%85%D0%B8%D0%BC%D0%B5%D1%80%D0%B0%D0%BC%D0%B8%2C_%D1%81%D0%B5%D1%80%D0%BF%D0%B5%D0%BD%D1%8C_2019.jpg/1920px-%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D0%B7_%D1%85%D0%B8%D0%BC%D0%B5%D1%80%D0%B0%D0%BC%D0%B8%2C_%D1%81%D0%B5%D1%80%D0%BF%D0%B5%D0%BD%D1%8C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "United Arab Emirates": {
+    "country": "United Arab Emirates",
+    "iso2": "ae",
+    "flagUrl": "https://flagcdn.com/w1280/ae.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg/1920px-Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Viet Nam": {
+    "country": "Viet Nam",
+    "iso2": "vn",
+    "flagUrl": "https://flagcdn.com/w1280/vn.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ha_Long_Bay_in_2019.jpg/1920px-Ha_Long_Bay_in_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "United Kingdom": {
+    "country": "United Kingdom",
+    "iso2": "gb",
+    "flagUrl": "https://flagcdn.com/w1280/gb.png",
+    "bannerUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg/1920px-Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "isFlagFallback": false
+  },
+  "Venezuela (Bolivarian Republic of)": {
+    "country": "Venezuela (Bolivarian Republic of)",
+    "iso2": "ve",
+    "flagUrl": "https://flagcdn.com/w1280/ve.png",
+    "bannerUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/SaltoAngel1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "isFlagFallback": false
+  }
+}

@@ -170,3 +170,71 @@ export const CATEGORY_AR: Record<string, string> = {
 };
 
 export const catLabel = (lang: Lang, c: string) => (lang === 'ar' ? CATEGORY_AR[c] ?? c : c);
+
+const WAY_HEADING_AR: Record<string, string> = {
+  overview: 'نظرة عامة',
+  'what it covers': 'ماذا تغطي المنحة',
+  'who can apply': 'من يمكنه التقديم',
+  requirements: 'الشروط والمتطلبات',
+  deadlines: 'المواعيد النهائية',
+  'how to apply': 'كيفية التقديم',
+  'egypt-specific notes': 'ملاحظات خاصة بالطلاب المصريين',
+  'community tips': 'نصائح للطلاب المتقدمين',
+  sources: 'المصادر الرسمية',
+  'apply link': 'رابط التقديم',
+  'english proficiency': 'متطلبات اللغة الإنجليزية',
+  'standardized tests': 'الاختبارات الموحدة',
+  'gpa & academic profile': 'المعدل التراكمي والملف الأكاديمي',
+  'admissions portal': 'بوابة القبول',
+  'application window': 'فترة التقديم',
+  'interviews & selection stages': 'المقابلات ومراحل الاختيار',
+  'minimum degree grade / gpa': 'الحد الأدنى للدرجة أو المعدل التراكمي',
+  'required documents': 'المستندات المطلوبة',
+  'field restrictions / policies': 'التخصصات المشمولة والسياسات',
+};
+
+export function translateHeadingAr(title: string): string {
+  const raw = String(title || '').trim();
+  const low = raw.toLowerCase();
+  if (WAY_HEADING_AR[low]) return WAY_HEADING_AR[low];
+  if (/^1\.\s*program requirements/i.test(raw)) {
+    return raw.replace(/^1\.\s*program requirements\s*[—–-]*\s*/i, '١. متطلبات البرنامج — ');
+  }
+  if (/^2\.\s*target university requirements/i.test(raw)) {
+    return raw.replace(/^2\.\s*target university requirements\s*[—–-]*\s*/i, '٢. متطلبات الجامعة المستهدفة — ');
+  }
+  if (/^scholarship timeline/i.test(raw)) {
+    return raw.replace(/^scholarship timeline\s*[—–-]*\s*/i, 'الجدول الزمني للمنحة — ');
+  }
+  if (/^target university deadlines/i.test(raw)) {
+    return raw.replace(/^target university deadlines\s*[—–-]*\s*/i, 'المواعيد النهائية للجامعة — ');
+  }
+  return raw;
+}
+
+export function localizeWayMarkdownAr(md: string): string {
+  if (!md) return md;
+  return md
+    .split('\n')
+    .map((line) => {
+      const hm = /^(#{2,4})\s+(.+)$/.exec(line);
+      if (hm) {
+        return `${hm[1]} ${translateHeadingAr(hm[2])}`;
+      }
+      if (/^\|\s*Exam\s*\|\s*Minimum\s*\|\s*Recommended\s*\|/i.test(line.trim())) {
+        return '| الاختبار | الحد الأدنى | الموصى به |';
+      }
+      return line;
+    })
+    .join('\n');
+}
+
+export function translateEligibilityAr(val: string | null | undefined): string {
+  const s = String(val || '').trim().toLowerCase();
+  if (!s) return 'راجع الشروط الرسمية';
+  if (s === 'confirmed') return 'مؤكد للطلاب المصريين';
+  if (s === 'likely') return 'مرجّح للطلاب المصريين';
+  if (s === 'eligible') return 'مؤهل للطلاب المصريين';
+  if (s === 'restricted' || s === 'varies') return 'حسب شروط البرنامج';
+  return String(val);
+}

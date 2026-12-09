@@ -2,7 +2,7 @@
 import type { Opportunity } from '../lib/data';
 import { dateLabel, TONE_CLASS } from '../lib/dates';
 import { plainExcerpt } from '../lib/markdown';
-import { t, type Lang } from '../lib/i18n';
+import { href, t, type Lang } from '../lib/i18n';
 
 export interface Props {
   o: Opportunity;
@@ -33,7 +33,7 @@ const pillModifier = label.tone === 'urgent' || label.tone === 'soon'
   class="tf-triage-row"
 >
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4 px-1">
-    <a href={`/opportunity/${o.id}`} class="flex-1 min-w-0 group" data-opp-link>
+    <a href={href(lang, `/opportunity/${o.id}`)} class="flex-1 min-w-0 group" data-opp-link>
       <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-tf-muted">
         {overline && <span class="font-medium text-tf-accent-text">{overline}</span>}
         {o.mustKnow && (

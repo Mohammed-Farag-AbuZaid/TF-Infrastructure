@@ -35,7 +35,7 @@ export interface AnnualExtracurricular {
   official_apply_or_dates_url: string;
   egypt_local_portal_url: string;
   target_audience: string;
-  audience_bucket: 'High School' | 'University' | 'Both';
+  audience_bucket: 'High School' | 'University' | 'Undergraduate' | 'Both' | string;
   age_or_grade_range: string;
   egypt_eligibility: string;
   how_egyptians_participate_en: string;
@@ -44,7 +44,7 @@ export interface AnnualExtracurricular {
   delivery_mode: string;
   delivery_bucket: 'Online' | 'Hybrid' | 'In-Person';
   cost_model: string;
-  cost_bucket: 'Free' | 'Fully Funded' | 'Partially Funded' | 'Paid / Financial Aid' | 'Varies';
+  cost_bucket: 'Free' | 'Fully Funded' | 'Partially Funded' | 'Paid / Financial Aid' | 'Paid' | 'Varies';
   cost_details_en: string;
   cost_details_ar: string;
   summary_en: string;
@@ -68,6 +68,35 @@ export interface AnnualExtracurricular {
   latest_confirmed_cycle_year: number | null;
   status_evidence_en: string;
   status_evidence_ar: string;
+  uc_category?: string | null;
+  common_app_type?: string | null;
+  scholarship_funding_source?: string | null;
+  scholarship_eligibility?: string[];
+  verified_status?: 'open_now' | 'opening_soon' | 'closed' | null;
+  open_date?: string | null;
+  deadline_date?: string | null;
+  date_estimated?: boolean;
+  date_source?: string;
+  url_ok?: boolean;
+  origin?: 'ec' | 'opp';
+  verification_notes?: string;
+  image_url?: string;
+  image_kind?: 'og' | 'logo';
+  image_bg?: 'dark' | null;
+  image_lockup?: boolean;
+  duration?: string;
+  benefits?: string;
+  requirements?: string;
+  acceptance_rate?: string;
+  acceptance_rate_estimated?: boolean;
+  acceptance_rate_paid?: string | null;
+  acceptance_rate_funded?: string | null;
+  acceptance_rate_funded_estimated?: boolean;
+  financial_aid_notes?: string;
+  importance_score?: number;
+  popularity_score?: number;
+  rating_score?: number;
+  evaluation_rationale?: string;
 }
 
 export const annualExtracurriculars = rawEc as AnnualExtracurricular[];
@@ -132,6 +161,7 @@ export const EC_COST_AR: Record<string, string> = {
   'Partially Funded': 'تمويل جزئي',
   'Paid / Financial Aid': 'رسوم / مع دعم مالي',
   'Paid / Financial Aid Available': 'رسوم مع توفر دعم مالي',
+  Paid: 'مدفوع',
   'Varies by Track': 'يختلف حسب المسار',
   Varies: 'متغير',
 };
@@ -146,6 +176,7 @@ export const EC_DELIVERY_AR: Record<string, string> = {
 export const EC_AUDIENCE_AR: Record<string, string> = {
   'High School': 'المرحلة الثانوية',
   University: 'الجامعيون',
+  Undergraduate: 'المرحلة الجامعية',
   Both: 'الثانوي والجامعات',
   'Both High School & University': 'الثانوي والجامعات',
 };

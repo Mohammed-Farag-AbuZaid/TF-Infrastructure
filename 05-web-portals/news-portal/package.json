@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "data": "node scripts/fetch-data.mjs",
     "data:force": "node scripts/fetch-data.mjs --force",
-    "build": "node scripts/fetch-data.mjs && astro build",
+    "build": "astro build",
     "build:offline": "astro build",
     "preview": "astro preview"
   },

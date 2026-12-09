@@ -1,22 +1,106 @@
 ---
 import NewsLayout from '../layouts/NewsLayout.astro';
 import PageHead from '../components/PageHead.astro';
-import calendarRaw from '../data/opportunity-calendar.json';
+import { universities } from '../lib/data';
+import { annualExtracurriculars, ecTitle, ecCatLabel } from '../lib/extracurriculars';
+import { getEcWindowStatus, getUniversityWindowStatus } from '../lib/liveWindows';
+import { formatDate, parseDate } from '../lib/dates';
 import { href, type Lang } from '../lib/i18n';
 
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const isAr = lang === 'ar';
-const progs = (Array.isArray(calendarRaw) ? calendarRaw : [])
-  .filter((p: any) => Array.isArray(p.peak_months) && p.peak_months.length > 0)
-  .sort((a: any, b: any) => Number(b.total_mentions || 0) - Number(a.total_mentions || 0));
-const cats = Array.from(new Set(progs.map((p: any) => String(p.category || 'Scholarship'))));
+const now = new Date();
+
+const MONTHS = [
+  { num: 1, en: 'January', ar: 'يناير', short: 'Jan' },
+  { num: 2, en: 'February', ar: 'فبراير', short: 'Feb' },
+  { num: 3, en: 'March', ar: 'مارس', short: 'Mar' },
+  { num: 4, en: 'April', ar: 'أبريل', short: 'Apr' },
+  { num: 5, en: 'May', ar: 'مايو', short: 'May' },
+  { num: 6, en: 'June', ar: 'يونيو', short: 'Jun' },
+  { num: 7, en: 'July', ar: 'يوليو', short: 'Jul' },
+  { num: 8, en: 'August', ar: 'أغسطس', short: 'Aug' },
+  { num: 9, en: 'September', ar: 'سبتمبر', short: 'Sep' },
+  { num: 10, en: 'October', ar: 'أكتوبر', short: 'Oct' },
+  { num: 11, en: 'November', ar: 'نوفمبر', short: 'Nov' },
+  { num: 12, en: 'December', ar: 'ديسمبر', short: 'Dec' },
+];
+
+interface CalItem {
+  type: 'ec' | 'uni';
+  month: number;
+  dateIso: string;
+  dateDisplay: string;
+  openDisplay: string;
+  title: string;
+  sub: string;
+  status: string;
+  badge: string;
+  url: string;
+  applyUrl: string;
+}
+
+const items: CalItem[] = [];
+
+// Verified Extracurriculars with exact/estimated deadlines
+for (const ec of annualExtracurriculars) {
+  const dd = parseDate(ec.deadline_date);
+  if (!dd) continue;
+  const win = getEcWindowStatus(ec, now);
+  const od = parseDate(ec.open_date);
+  items.push({
+    type: 'ec',
+    month: dd.getUTCMonth() + 1,
+    dateIso: ec.deadline_date!.slice(0, 10),
+    dateDisplay: formatDate(dd),
+    openDisplay: od ? formatDate(od) : (ec.is_rolling ? (isAr ? 'مستمر' : 'Rolling') : '—'),
+    title: ecTitle(ec, lang),
+    sub: ecCatLabel(ec.category, lang),
+    status: win.status,
+    badge: isAr ? win.badgeAr : win.badgeEn,
+    url: href(lang, `/activities/${ec.id}`),
+    applyUrl: ec.official_apply_or_dates_url || ec.official_website,
+  });
+}
+
+// Verified Top & Open Universities with verified UG deadlines
+const sortedUnis = [...universities].sort((a, b) => (a.qsRank ?? 99999) - (b.qsRank ?? 99999));
+for (const u of sortedUnis) {
+  const win = getUniversityWindowStatus(u.country, now, u.uniId);
+  const dd = parseDate(win.ugDeadlineDate || win.pgDeadlineDate);
+  if (!dd) continue;
+  const od = parseDate(win.ugOpenDate || win.pgOpenDate);
+  items.push({
+    type: 'uni',
+    month: dd.getUTCMonth() + 1,
+    dateIso: (win.ugDeadlineDate || win.pgDeadlineDate)!.slice(0, 10),
+    dateDisplay: formatDate(dd),
+    openDisplay: od ? formatDate(od) : '—',
+    title: isAr && u.name_ar ? `${u.name_ar} — ${u.name}` : u.name,
+    sub: `${u.country}${u.qsRank ? ` · QS #${u.qsRank}` : ''}`,
+    status: win.status,
+    badge: isAr ? win.badgeAr : win.badgeEn,
+    url: href(lang, `/admissions/university/${u.uniId}`),
+    applyUrl: href(lang, `/admissions/university/${u.uniId}`),
+  });
+}
+
+items.sort((a, b) => a.dateIso.localeCompare(b.dateIso));
+
+const monthCounts = new Map<number, number>();
+for (const it of items) {
+  monthCounts.set(it.month, (monthCounts.get(it.month) || 0) + 1);
+}
+
+const currentMonth = now.getUTCMonth() + 1;
+const calJson = JSON.stringify(items).replace(/</g, '\\u003c');
 ---
 <NewsLayout
-  title={isAr ? 'تقويم الاستعداد المبكر للفرص — TF News' : 'Predictive Opportunity Calendar — TF News'}
+  title={isAr ? 'تقويم المواعيد النهائية 2026–2027 — TF News' : 'Verified Deadlines Calendar 2026–2027 — TF News'}
   description={isAr
-    ? 'متى تفتح أشهر المنح والمسابقات بناءً على تحليل 533 ألف رسالة طلابية في مصر.'
-    : 'Historical peak application months and 2-3 month early prep windows mined from 533,789 student messages.'}
+    ? 'تقويم شهري مرتب زمنياً بمواعيد إغلاق التقديم الموثّقة للأنشطة اللامنهجية والجامعات.'
+    : 'Month-by-month verified deadlines calendar across extracurriculars and global universities for 2026–2027.'}
   lang={lang}
   altPath="/calendar"
   active="deadlines"
@@ -24,61 +108,176 @@ const cats = Array.from(new Set(progs.map((p: any) => String(p.category || 'Scho
   backLabel="TF News"
 >
   <PageHead
-    title={isAr ? 'رادار الاستعداد المبكر للفرص والمنح' : 'Predictive Opportunity Prep Calendar'}
+    title={isAr ? 'تقويم المواعيد النهائية الموثّقة (٢٠٢٦–٢٠٢٧)' : 'Verified Deadlines Calendar (2026–2027)'}
     subtitle={isAr
-      ? 'لا تنتظر فتح باب التقديم: يظهر هذا الجدول ذروة التقديم التاريخية لكل برنامج ومتى يجب أن تبدأ تجهيز اللغة والأوراق قبلها بشهرين إلى ثلاثة.'
-      : 'Never get caught unready when a deadline drops. Mined across 6 years of student activity to highlight exact historical peaks and 2-3 month prep windows.'}
-    kicker={isAr ? 'بيانات تاريخية · 2020–2026' : 'HISTORICAL PATTERNS · 2020–2026'}
+      ? 'اختر أي شهر لاستعراض جميع الأنشطة اللامنهجية والجامعات التي يقترب موعد إغلاقها، مرتبة زمنياً مع روابط مباشرة.'
+      : 'Pick any month to see extracurriculars and universities closing that month, sorted chronologically with direct links.'}
+    kicker={isAr ? `${items.length.toLocaleString()} موعداً موثّقاً` : `${items.length.toLocaleString()} VERIFIED DEADLINES`}
   />
 
-  <div class="mt-4 flex flex-wrap gap-1.5 p-1 bg-tf-sunken border border-tf-border rounded-lg" id="cal-cats">
-    <button type="button" data-cat="All" class="cc-btn px-3 py-1.5 rounded-[6px] text-[12.5px] font-semibold bg-tf-surface text-tf-ink border border-tf-border">
-      {isAr ? `الكل (${progs.length})` : `All (${progs.length})`}
-    </button>
-    {cats.map((c) => (
-      <button type="button" data-cat={c} class="cc-btn px-3 py-1.5 rounded-[6px] text-[12.5px] font-medium text-tf-muted hover:text-tf-ink">
-        {c}
+  <!-- Month Picker Strip -->
+  <div class="mt-4 p-4 rounded-tf-card bg-tf-surface border border-tf-border-strong space-y-3.5">
+    <div class="flex flex-wrap gap-1.5" id="cal-months" role="group" aria-label={isAr ? 'اختر الشهر' : 'Select month'}>
+      <button
+        type="button"
+        data-cal-m="0"
+        class="cal-m-btn px-3 py-1.5 rounded-[6px] text-[12.5px] font-medium border border-tf-border bg-tf-sunken text-tf-ink hover:border-tf-brand transition cursor-pointer"
+      >
+        {isAr ? `الكل (${items.length})` : `All Months (${items.length})`}
       </button>
-    ))}
+      {MONTHS.map((m) => (
+        <button
+          type="button"
+          data-cal-m={String(m.num)}
+          class={`cal-m-btn px-3 py-1.5 rounded-[6px] text-[12.5px] transition cursor-pointer inline-flex items-center gap-1.5 ${
+            m.num === currentMonth
+              ? 'font-semibold bg-tf-brand text-white border border-tf-brand'
+              : 'font-medium border border-tf-border bg-tf-sunken text-tf-ink hover:border-tf-brand'
+          }`}
+        >
+          <span>{isAr ? m.ar : m.short}</span>
+          <span class="font-mono text-[10.5px] opacity-80">{monthCounts.get(m.num) || 0}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-tf-border">
+      <div class="inline-flex p-1 rounded-[7px] bg-tf-sunken border border-tf-border" role="group">
+        <button type="button" data-cal-type="all" class="cal-t-btn px-3 py-1 rounded-[5px] text-[12.5px] font-semibold bg-tf-brand text-white cursor-pointer">
+          {isAr ? 'الكل' : 'All'}
+        </button>
+        <button type="button" data-cal-type="ec" class="cal-t-btn px-3 py-1 rounded-[5px] text-[12.5px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer">
+          {isAr ? 'الأنشطة' : 'Extracurriculars'}
+        </button>
+        <button type="button" data-cal-type="uni" class="cal-t-btn px-3 py-1 rounded-[5px] text-[12.5px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer">
+          {isAr ? 'الجامعات' : 'Universities'}
+        </button>
+      </div>
+
+      <input
+        id="cal-q"
+        type="search"
+        placeholder={isAr ? 'ابحث بالاسم أو الدولة...' : 'Filter by name, category, or country...'}
+        class="h-9 px-3 rounded-tf-input bg-tf-surface border border-tf-border text-[13.5px] flex-1 min-w-[200px] focus:border-tf-brand focus:outline-none"
+      />
+      <span id="cal-shown" class="font-mono text-[12px] text-tf-muted"></span>
+    </div>
   </div>
 
+  <!-- Chronological Deadlines Table -->
   <div class="mt-5 bg-tf-surface border border-tf-border rounded-tf-card overflow-x-auto">
     <table class="w-full text-start text-[13.5px] border-collapse">
       <thead>
         <tr class="bg-tf-sunken text-tf-brand border-b border-tf-border">
-          <th class="p-3.5 text-start font-mono text-[12px]">{isAr ? 'ابدأ التجهيز في' : 'Start Prepping'}</th>
-          <th class="p-3.5 text-start font-mono text-[12px]">{isAr ? 'ذروة التقديم' : 'Peak Months'}</th>
-          <th class="p-3.5 text-start">{isAr ? 'الفرصة / المنحة' : 'Opportunity'}</th>
-          <th class="p-3.5 text-start">{isAr ? 'التصنيف' : 'Category'}</th>
-          <th class="p-3.5 text-start font-mono text-[12px]">{isAr ? 'إشارات الطلاب' : 'Signals'}</th>
+          <th class="p-3.5 text-start font-mono text-[12px] whitespace-nowrap">{isAr ? 'الموعد النهائي' : 'Deadline'}</th>
+          <th class="p-3.5 text-start font-mono text-[12px] whitespace-nowrap">{isAr ? 'الحالة' : 'Status'}</th>
+          <th class="p-3.5 text-start">{isAr ? 'البرنامج / الجامعة' : 'Program / University'}</th>
+          <th class="p-3.5 text-start">{isAr ? 'التصنيف / الدولة' : 'Category / Country'}</th>
+          <th class="p-3.5 text-end font-mono text-[12px] whitespace-nowrap">{isAr ? 'الفتح' : 'Opened'}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-tf-border" id="cal-tbody">
-        {progs.map((p: any) => (
-          <tr class="cal-row hover:bg-tf-canvas/60 transition" data-cat={p.category || 'Scholarship'}>
-            <td class="p-3.5 font-mono font-semibold text-tf-accent-text">{p.recommended_prep_trigger_month}</td>
-            <td class="p-3.5 font-mono text-tf-signal">{(p.peak_months || []).join(', ')}</td>
-            <td class="p-3.5 font-semibold text-tf-ink">{p.name}</td>
-            <td class="p-3.5 text-tf-muted text-[12.5px]">{p.category}</td>
-            <td class="p-3.5 font-mono text-tf-muted">{Number(p.total_mentions || 0).toLocaleString()} ({p.active_years}y)</td>
-          </tr>
-        ))}
-      </tbody>
+      <tbody class="divide-y divide-tf-border" id="cal-tbody"></tbody>
     </table>
+    <div id="cal-empty" hidden class="p-10 text-center text-tf-muted text-[14px]">
+      {isAr ? 'لا توجد مواعيد مطابقة في هذا الشهر.' : 'No verified deadlines match this filter.'}
+    </div>
+    <div id="cal-more-wrap" hidden class="p-4 border-t border-tf-border text-center">
+      <button type="button" id="cal-more-btn" class="px-4 py-2 rounded-[6px] border border-tf-border-strong bg-tf-sunken hover:border-tf-brand text-[13px] font-semibold text-tf-ink cursor-pointer">
+        {isAr ? 'عرض المزيد' : 'Show more'}
+      </button>
+    </div>
   </div>
 
-  <script is:inline>
-    document.querySelectorAll('#cal-cats .cc-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#cal-cats .cc-btn').forEach((b) => {
-          b.className = 'cc-btn px-3 py-1.5 rounded-[6px] text-[12.5px] font-medium text-tf-muted hover:text-tf-ink';
+  <script type="application/json" id="cal-data" set:html={calJson}></script>
+  <script is:inline define:vars={{ isAr, initMonth: currentMonth }}>
+    (function () {
+      var dataEl = document.getElementById('cal-data');
+      var tbody = document.getElementById('cal-tbody');
+      var emptyEl = document.getElementById('cal-empty');
+      var shownEl = document.getElementById('cal-shown');
+      var moreWrap = document.getElementById('cal-more-wrap');
+      var moreBtn = document.getElementById('cal-more-btn');
+      var qInput = document.getElementById('cal-q');
+      if (!dataEl || !tbody) return;
+
+      var all = JSON.parse(dataEl.textContent || '[]');
+      var state = { month: initMonth, type: 'all', q: '', limit: 60 };
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      var mBtns = Array.prototype.slice.call(document.querySelectorAll('.cal-m-btn'));
+      var tBtns = Array.prototype.slice.call(document.querySelectorAll('.cal-t-btn'));
+
+      function syncBtns() {
+        mBtns.forEach(function (b) {
+          var on = Number(b.getAttribute('data-cal-m')) === state.month;
+          b.className = on
+            ? 'cal-m-btn px-3 py-1.5 rounded-[6px] text-[12.5px] font-semibold bg-tf-brand text-white border border-tf-brand transition cursor-pointer inline-flex items-center gap-1.5'
+            : 'cal-m-btn px-3 py-1.5 rounded-[6px] text-[12.5px] font-medium border border-tf-border bg-tf-sunken text-tf-ink hover:border-tf-brand transition cursor-pointer inline-flex items-center gap-1.5';
         });
-        btn.className = 'cc-btn px-3 py-1.5 rounded-[6px] text-[12.5px] font-semibold bg-tf-surface text-tf-ink border border-tf-border';
-        const c = btn.getAttribute('data-cat');
-        document.querySelectorAll('#cal-tbody .cal-row').forEach((row) => {
-          row.style.display = (c === 'All' || row.getAttribute('data-cat') === c) ? '' : 'none';
+        tBtns.forEach(function (b) {
+          var on = b.getAttribute('data-cal-type') === state.type;
+          b.className = on
+            ? 'cal-t-btn px-3 py-1 rounded-[5px] text-[12.5px] font-semibold bg-tf-brand text-white cursor-pointer'
+            : 'cal-t-btn px-3 py-1 rounded-[5px] text-[12.5px] font-medium text-tf-muted hover:text-tf-ink cursor-pointer';
+        });
+      }
+
+      function render() {
+        var q = state.q.trim().toLowerCase();
+        var filtered = all.filter(function (x) {
+          if (state.month !== 0 && x.month !== state.month) return false;
+          if (state.type !== 'all' && x.type !== state.type) return false;
+          if (q && (x.title + ' ' + x.sub).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+
+        var slice = filtered.slice(0, state.limit);
+        if (shownEl) {
+          shownEl.textContent = slice.length + ' / ' + filtered.length + (isAr ? ' موعد' : ' deadlines');
+        }
+
+        tbody.innerHTML = slice.map(function (x) {
+          var stCls = x.status === 'open_now' ? 'tf-status-open' : x.status === 'opening_soon' ? 'tf-status-soon' : 'tf-status-muted';
+          var typeTag = x.type === 'ec' ? (isAr ? 'نشاط' : 'EC') : (isAr ? 'جامعة' : 'UNI');
+          return (
+            '<tr class="hover:bg-tf-canvas/60 transition">' +
+              '<td class="p-3.5 font-mono font-semibold text-tf-brand whitespace-nowrap">' + esc(x.dateDisplay) + '</td>' +
+              '<td class="p-3.5 whitespace-nowrap"><span class="' + stCls + ' text-[11.5px] font-mono">' + esc(x.badge) + '</span></td>' +
+              '<td class="p-3.5"><a href="' + esc(x.url) + '" class="font-semibold text-tf-ink hover:text-tf-brand hover:underline">' + esc(x.title) + '</a></td>' +
+              '<td class="p-3.5 text-tf-muted text-[12.5px]"><span class="font-mono text-[10.5px] px-1.5 py-0.5 rounded bg-tf-sunken border border-tf-border me-1.5">' + typeTag + '</span>' + esc(x.sub) + '</td>' +
+              '<td class="p-3.5 text-end font-mono text-[12px] text-tf-muted whitespace-nowrap">' + esc(x.openDisplay) + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        if (emptyEl) emptyEl.hidden = filtered.length > 0;
+        if (moreWrap) moreWrap.hidden = slice.length >= filtered.length;
+      }
+
+      mBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.month = Number(b.getAttribute('data-cal-m') || 0);
+          state.limit = 60;
+          syncBtns();
+          render();
         });
       });
-    });
+      tBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.type = b.getAttribute('data-cal-type') || 'all';
+          state.limit = 60;
+          syncBtns();
+          render();
+        });
+      });
+      if (qInput) qInput.addEventListener('input', function () { state.q = qInput.value; state.limit = 60; render(); });
+      if (moreBtn) moreBtn.addEventListener('click', function () { state.limit += 60; render(); });
+
+      syncBtns();
+      render();
+    })();
   </script>
 </NewsLayout>

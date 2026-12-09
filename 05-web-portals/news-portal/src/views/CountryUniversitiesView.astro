@@ -1,0 +1,296 @@
+---
+import NewsLayout from '../layouts/NewsLayout.astro';
+import { qsLabel, type CountrySummary } from '../lib/data';
+import { getUniversityWindowStatus } from '../lib/liveWindows';
+import { findUniversityOnlyGuide, findCountryGuide } from '../lib/guidesLink';
+import countryMediaRaw from '../data/country-media.json';
+import { href, type Lang } from '../lib/i18n';
+
+export interface Props {
+  countryData: CountrySummary;
+  lang: Lang;
+}
+
+const { countryData, lang } = Astro.props;
+const isAr = lang === 'ar';
+const now = new Date();
+
+type CountryMediaEntry = {
+  country: string;
+  iso2: string;
+  flagUrl: string;
+  bannerUrl: string;
+  isFlagFallback: boolean;
+};
+const mediaMap = countryMediaRaw as Record<string, CountryMediaEntry>;
+const media = mediaMap[countryData.name] || {
+  country: countryData.name,
+  iso2: '',
+  flagUrl: '',
+  bannerUrl: '',
+  isFlagFallback: false,
+};
+
+const countryGuide = findCountryGuide(countryData.name, lang);
+
+const rows = countryData.universities.map((u) => ({
+  u,
+  win: getUniversityWindowStatus(u.country, now, u.uniId),
+  guide: findUniversityOnlyGuide(u.name, lang),
+}));
+
+const uniTypes = [...new Set(countryData.universities.map((u) => u.uni_type).filter(Boolean) as string[])];
+const openCount = rows.filter((r) => r.win.status === 'open_now').length;
+const soonCount = rows.filter((r) => r.win.status === 'opening_soon').length;
+---
+<NewsLayout
+  title={isAr ? `جامعات ${countryData.name} (${countryData.universities.length}) — TF News` : `Universities in ${countryData.name} (${countryData.universities.length}) — TF News`}
+  description={isAr
+    ? `دليل ${countryData.universities.length} جامعة في ${countryData.name} و${countryData.totalWays} مسار تمويل موثق.`
+    : `Directory of ${countryData.universities.length} verified universities in ${countryData.name} with distinctive profiles and ${countryData.totalWays} funding routes.`}
+  lang={lang}
+  altPath={`/study/country/${countryData.slug}`}
+  active="browse"
+  backHref={href(lang, '/study/universities')}
+  backLabel={isAr ? 'كل الجامعات' : 'All Universities'}
+>
+  <!-- Country Landmark / Flag Hero Banner -->
+  <section class="panel-grad overflow-hidden mb-5">
+    {media.bannerUrl && (
+      <div class="relative h-52 sm:h-64 w-full bg-tf-sunken overflow-hidden border-b border-tf-border">
+        <img
+          src={media.bannerUrl}
+          alt={countryData.name}
+          loading="eager"
+          decoding="async"
+          referrerpolicy="no-referrer"
+          class="w-full h-full object-cover"
+          onerror={media.flagUrl ? `this.src='${media.flagUrl}'` : "this.parentElement.style.display='none'"}
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10 pointer-events-none"
+          aria-hidden="true"
+        ></div>
+        <div class="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex flex-wrap items-end justify-between gap-4 text-white">
+          <div class="min-w-0 space-y-1.5">
+            <div class="inline-flex items-center gap-2 text-[11.5px] font-mono uppercase tracking-wider text-white/85">
+              {media.flagUrl && (
+                <img
+                  src={media.flagUrl}
+                  alt=""
+                  class="w-5 h-3.5 object-cover rounded-[2px] border border-white/30"
+                  referrerpolicy="no-referrer"
+                />
+              )}
+              <span>{countryData.region} · {countryData.name}</span>
+            </div>
+            <h1 class="font-display text-[clamp(1.6rem,3.4vw,2.45rem)] font-bold leading-[1.1] tracking-[-0.02em] text-white m-0">
+              {isAr ? `الجامعات والمنح في ${countryData.name}` : `Universities & Funding in ${countryData.name}`}
+            </h1>
+            <p class="text-[13.5px] text-white/85 m-0">
+              {isAr
+                ? `${countryData.universities.length} جامعة موثّقة (${openCount} مفتوح للتقديم الآن) · ${countryData.totalWays} مسار تمويل`
+                : `${countryData.universities.length} verified universities (${openCount} open now) · ${countryData.totalWays} funding routes`}
+            </p>
+          </div>
+
+          <a
+            href={countryGuide.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary px-4 py-2.5 rounded-xl text-[13px] font-semibold inline-flex items-center gap-2 shrink-0 shadow-sm"
+          >
+            <span>{isAr ? countryGuide.labelAr : countryGuide.labelEn}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    )}
+
+    {!media.bannerUrl && (
+      <div class="p-6 sm:p-7 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="text-[11.5px] font-mono uppercase tracking-wider text-tf-brand">{countryData.region} · {countryData.name}</div>
+          <h1 class="font-display text-[clamp(1.6rem,3.4vw,2.45rem)] font-bold leading-[1.1] text-tf-ink m-0">
+            {isAr ? `الجامعات والمنح في ${countryData.name}` : `Universities & Funding in ${countryData.name}`}
+          </h1>
+          <p class="text-[14px] text-tf-muted m-0">
+            {isAr
+              ? `${countryData.universities.length} جامعة موثّقة (${openCount} مفتوح الآن) · ${countryData.totalWays} مسار تمويل`
+              : `${countryData.universities.length} verified universities (${openCount} open now) · ${countryData.totalWays} funding routes`}
+          </p>
+        </div>
+        <a
+          href={countryGuide.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary px-4 py-2.5 rounded-xl text-[13px] font-semibold inline-flex items-center gap-2 shrink-0"
+        >
+          <span>{isAr ? countryGuide.labelAr : countryGuide.labelEn}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    )}
+  </section>
+
+  <!-- Summary Metrics Bar -->
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+    <div class="p-4 rounded-tf-card bg-tf-surface border border-tf-border">
+      <div class="text-[11.5px] font-mono uppercase tracking-wider text-tf-muted">{isAr ? 'الجامعات' : 'Universities'}</div>
+      <div class="mt-1 font-display text-[22px] font-bold text-tf-ink tabular-nums">{countryData.universities.length}</div>
+    </div>
+    <div class="p-4 rounded-tf-card bg-tf-surface border border-tf-border">
+      <div class="text-[11.5px] font-mono uppercase tracking-wider text-tf-muted">{isAr ? 'مفتوح الآن' : 'Open Now'}</div>
+      <div class="mt-1 font-display text-[22px] font-bold text-tf-accent-text tabular-nums">{openCount}</div>
+    </div>
+    <div class="p-4 rounded-tf-card bg-tf-surface border border-tf-border">
+      <div class="text-[11.5px] font-mono uppercase tracking-wider text-tf-muted">{isAr ? 'إجمالي المنح' : 'Funding Ways'}</div>
+      <div class="mt-1 font-display text-[22px] font-bold text-tf-ink tabular-nums">{countryData.totalWays}</div>
+    </div>
+    <div class="p-4 rounded-tf-card bg-tf-surface border border-tf-border">
+      <div class="text-[11.5px] font-mono uppercase tracking-wider text-tf-muted">{isAr ? 'منح كاملة' : 'Full-Funding'}</div>
+      <div class="mt-1 font-display text-[22px] font-bold text-tf-brand tabular-nums">{countryData.fullWays}</div>
+    </div>
+  </div>
+
+  <!-- Client Filter Bar -->
+  <div class="p-4 rounded-tf-card bg-tf-surface border border-tf-border-strong space-y-3 mb-6">
+    <div class="flex flex-wrap items-center gap-3">
+      <input
+        id="country-q"
+        type="search"
+        placeholder={isAr ? `ابحث داخل جامعات ${countryData.name}...` : `Filter ${countryData.name} universities...`}
+        class="h-10 px-3 rounded-tf-input bg-tf-surface border border-tf-border text-[14px] flex-1 min-w-[200px] focus:border-tf-brand focus:outline-none"
+      />
+      <select id="country-win" class="h-10 px-3 rounded-tf-input bg-tf-surface border border-tf-border text-[14px] focus:border-tf-brand focus:outline-none">
+        <option value="">{isAr ? `كل الحالات (${rows.length})` : `All Windows (${rows.length})`}</option>
+        <option value="open_now">{isAr ? `مفتوح الآن (${openCount})` : `Open Now (${openCount})`}</option>
+        <option value="opening_soon">{isAr ? `يفتح قريباً (${soonCount})` : `Opening Soon (${soonCount})`}</option>
+      </select>
+      {uniTypes.length > 0 && (
+        <select id="country-type" class="h-10 px-3 rounded-tf-input bg-tf-surface border border-tf-border text-[14px] focus:border-tf-brand focus:outline-none">
+          <option value="">{isAr ? 'كل أنواع الجامعات' : 'All University Types'}</option>
+          {uniTypes.map((ut) => <option value={ut}>{ut}</option>)}
+        </select>
+      )}
+    </div>
+    <div class="text-[12px] font-mono text-tf-muted">
+      <span id="country-count">{rows.length}</span> / {rows.length} {isAr ? 'جامعة' : 'universities'}
+    </div>
+  </div>
+
+  <!-- University Cards -->
+  <div id="country-list" class="flex flex-col gap-3.5">
+    {rows.map(({ u, win, guide }) => {
+      const detailUrl = href(lang, `/admissions/university/${u.uniId}`);
+      const isFaviconUrl = Boolean(u.logo_url && u.logo_url.includes('google.com/s2/favicons'));
+      const isDarkBackdrop = u.logo_bg === 'dark' || Boolean(u.logo_url && /light|white|inverse|reverse|neg/i.test(u.logo_url));
+      return (
+        <article
+          data-c-row
+          data-text={`${u.name} ${u.name_ar || ''} ${u.uni_type || ''} ${u.distinctive_pitch || ''}`.toLowerCase()}
+          data-win={win.status}
+          data-utype={u.uni_type || ''}
+          class="panel-grad p-0 overflow-hidden flex flex-col sm:flex-row sm:items-stretch hover:border-tf-brand/60 transition"
+        >
+          <a
+            href={detailUrl}
+            aria-hidden="true"
+            tabindex="-1"
+            class={`w-full sm:w-44 h-24 sm:h-auto sm:min-h-[104px] shrink-0 border-b sm:border-b-0 sm:border-e border-tf-border flex items-center justify-center px-5 py-3 ${
+              u.logo_url && !isFaviconUrl
+                ? (isDarkBackdrop ? 'tf-logo-stage-dark' : 'tf-logo-stage')
+                : 'bg-tf-sunken'
+            }`}
+          >
+            {u.logo_url && !isFaviconUrl ? (
+              <img
+                src={u.logo_url}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                class={`max-h-16 max-w-[155px] w-auto h-auto object-contain ${!isDarkBackdrop ? 'tf-logo-img' : ''}`}
+                onerror="this.style.display='none'"
+              />
+            ) : u.logo_url ? (
+              <span class={`w-12 h-12 rounded-[10px] border border-tf-border-strong p-1.5 shadow-sm flex items-center justify-center ${isDarkBackdrop ? 'tf-logo-badge-dark' : 'tf-logo-badge'}`}>
+                <img src={u.logo_url} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-9 h-9 object-contain" onerror="this.parentElement.style.display='none'" />
+              </span>
+            ) : null}
+          </a>
+
+          <a href={detailUrl} class="flex-1 min-w-0 p-4 sm:px-5 sm:py-4 flex flex-col justify-center gap-1.5 group">
+            <div class="flex flex-wrap items-center gap-2 text-[12px] font-mono">
+              <span class={win.status === 'open_now' ? 'tf-status-open' : win.status === 'opening_soon' ? 'tf-status-soon' : 'tf-status-muted'}>
+                {isAr ? win.badgeAr : win.badgeEn}
+              </span>
+              <span class="text-tf-border-strong">·</span>
+              <span class="font-semibold text-tf-ink">{qsLabel(u)}</span>
+              {u.uni_type && u.qsRankText && (
+                <>
+                  <span class="text-tf-border-strong">·</span>
+                  <span class="text-tf-brand font-medium">{u.uni_type}</span>
+                </>
+              )}
+              {u.waysFound > 0 && (
+                <>
+                  <span class="text-tf-border-strong">·</span>
+                  <span class="tf-serial-chip">{u.waysFound} {isAr ? 'منحة/مسار' : 'ways'}</span>
+                </>
+              )}
+            </div>
+
+            <h2 class="font-display text-[18px] sm:text-[19px] font-bold text-tf-ink group-hover:text-tf-brand transition leading-snug">
+              {isAr && u.name_ar ? `${u.name_ar} — ${u.name}` : u.name}
+            </h2>
+
+            {u.distinctive_pitch && (
+              <p class="text-[13px] leading-[1.55] text-tf-muted line-clamp-2">
+                {u.distinctive_pitch}
+              </p>
+            )}
+          </a>
+
+          <div class="px-4 pb-4 sm:py-4 sm:px-5 sm:border-s border-tf-border/60 flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 shrink-0 text-[12px] font-mono">
+            {guide && (
+              <a href={guide.url} target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded bg-tf-sunken border border-tf-border-strong hover:border-tf-brand font-semibold text-tf-brand whitespace-nowrap">
+                {isAr ? guide.labelAr : guide.labelEn} ↗
+              </a>
+            )}
+            <a href={detailUrl} class="font-semibold text-tf-brand hover:underline whitespace-nowrap">
+              {isAr ? 'التفاصيل ←' : 'View Profile →'}
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <script is:inline>
+    (function () {
+      var q = document.getElementById('country-q');
+      var winSel = document.getElementById('country-win');
+      var typeSel = document.getElementById('country-type');
+      var countEl = document.getElementById('country-count');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('[data-c-row]'));
+      function apply() {
+        var qv = (q && q.value || '').trim().toLowerCase();
+        var wv = winSel ? winSel.value : '';
+        var tv = typeSel ? typeSel.value : '';
+        var shown = 0;
+        rows.forEach(function (r) {
+          var ok = (!qv || (r.getAttribute('data-text') || '').indexOf(qv) !== -1)
+            && (!wv || r.getAttribute('data-win') === wv)
+            && (!tv || r.getAttribute('data-utype') === tv);
+          r.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        if (countEl) countEl.textContent = String(shown);
+      }
+      if (q) q.addEventListener('input', apply);
+      if (winSel) winSel.addEventListener('change', apply);
+      if (typeSel) typeSel.addEventListener('change', apply);
+    })();
+  </script>
+</NewsLayout>

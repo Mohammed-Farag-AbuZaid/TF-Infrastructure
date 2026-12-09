@@ -57,7 +57,7 @@ const pk = `news_prog${lang === 'ar' ? '_ar' : ''}`;
             data-coverage={p.coverage}
             class="border-b border-tf-border last:border-b-0"
           >
-            <a href={`/admissions/program/${p.key}`} class="flex items-center justify-between gap-4 py-4 group">
+            <a href={href(lang, `/admissions/program/${p.key}`)} class="flex items-center justify-between gap-4 py-4 group">
               <div class="min-w-0">
                 <div class="text-[12.5px] text-tf-muted">{p.entries.length} {t(lang, 'prog.unis')} · {p.countries.slice(0, 3).join(', ')}{p.countries.length > 3 ? '…' : ''}</div>
                 <h2 class="font-display text-[18px] font-semibold mt-0.5 group-hover:text-tf-brand transition">{p.name}</h2>
